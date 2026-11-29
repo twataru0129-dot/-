@@ -1,0 +1,19 @@
+{
+  "sheet": "input/capital-trivia-batch2-final-10.png",
+  "rows": 2,
+  "cols": 5,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    { "number": 123, "key": "trophy_123", "name": "革命の炎" },
+    { "number": 124, "key": "trophy_124", "name": "東西文明の交差点" },
+    { "number": 125, "key": "trophy_125", "name": "新時代の首都" },
+    { "number": 126, "key": "trophy_126", "name": "千年の都の系譜" },
+    { "number": 127, "key": "trophy_127", "name": "ドナウの双璧" },
+    { "number": 128, "key": "trophy_128", "name": "大河の支配者" },
+    { "number": 129, "key": "trophy_129", "name": "赤道の番人" },
+    { "number": 130, "key": "trophy_130", "name": "北極への扉" },
+    { "number": 131, "key": "trophy_131", "name": "太平洋の秘宝" },
+    { "number": 132, "key": "trophy_132", "name": "大洋の孤島" }
+  ]
+}

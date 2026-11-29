@@ -1657,6 +1657,16 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_120: { 128: "assets/trophies/128/trophy_120.webp", 256: "assets/trophies/256/trophy_120.webp", 512: "assets/trophies/512/trophy_120.webp" },
   trophy_121: { 128: "assets/trophies/128/trophy_121.webp", 256: "assets/trophies/256/trophy_121.webp", 512: "assets/trophies/512/trophy_121.webp" },
   trophy_122: { 128: "assets/trophies/128/trophy_122.webp", 256: "assets/trophies/256/trophy_122.webp", 512: "assets/trophies/512/trophy_122.webp" },
+  trophy_123: { 128: "assets/trophies/128/trophy_123.webp", 256: "assets/trophies/256/trophy_123.webp", 512: "assets/trophies/512/trophy_123.webp" },
+  trophy_124: { 128: "assets/trophies/128/trophy_124.webp", 256: "assets/trophies/256/trophy_124.webp", 512: "assets/trophies/512/trophy_124.webp" },
+  trophy_125: { 128: "assets/trophies/128/trophy_125.webp", 256: "assets/trophies/256/trophy_125.webp", 512: "assets/trophies/512/trophy_125.webp" },
+  trophy_126: { 128: "assets/trophies/128/trophy_126.webp", 256: "assets/trophies/256/trophy_126.webp", 512: "assets/trophies/512/trophy_126.webp" },
+  trophy_127: { 128: "assets/trophies/128/trophy_127.webp", 256: "assets/trophies/256/trophy_127.webp", 512: "assets/trophies/512/trophy_127.webp" },
+  trophy_128: { 128: "assets/trophies/128/trophy_128.webp", 256: "assets/trophies/256/trophy_128.webp", 512: "assets/trophies/512/trophy_128.webp" },
+  trophy_129: { 128: "assets/trophies/128/trophy_129.webp", 256: "assets/trophies/256/trophy_129.webp", 512: "assets/trophies/512/trophy_129.webp" },
+  trophy_130: { 128: "assets/trophies/128/trophy_130.webp", 256: "assets/trophies/256/trophy_130.webp", 512: "assets/trophies/512/trophy_130.webp" },
+  trophy_131: { 128: "assets/trophies/128/trophy_131.webp", 256: "assets/trophies/256/trophy_131.webp", 512: "assets/trophies/512/trophy_131.webp" },
+  trophy_132: { 128: "assets/trophies/128/trophy_132.webp", 256: "assets/trophies/256/trophy_132.webp", 512: "assets/trophies/512/trophy_132.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと

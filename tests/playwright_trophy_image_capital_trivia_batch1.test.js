@@ -78,7 +78,7 @@ function check(name, cond) {
         titleCollectionStillPresent: [101, 112].every((n) => keys.includes(`trophy_${n}`)),
       };
     }, NEW_NUMBERS);
-    check("TROPHY_IMAGE_ASSETSが115件(105+10)", registry.count === 115);
+    check("TROPHY_IMAGE_ASSETSが115件以上(105+10。以降の弾の追加で件数が増える)", registry.count >= 115);
     check("重複なし", registry.dupFree === true);
     check("No.113〜122のキーがすべて新規登録されている", registry.newKeysPresent === true);
     check("首都第1弾(No.1・16)の_capitalキーに影響なし", registry.batch1CapitalStillPresent === true);
