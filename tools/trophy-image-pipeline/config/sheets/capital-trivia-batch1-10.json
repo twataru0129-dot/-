@@ -1,0 +1,19 @@
+{
+  "sheet": "input/capital-trivia-batch1-final-10.png",
+  "rows": 2,
+  "cols": 5,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    { "number": 113, "key": "trophy_113", "name": "選ばれし都" },
+    { "number": 114, "key": "trophy_114", "name": "双都の謎" },
+    { "number": 115, "key": "trophy_115", "name": "国家の名を継ぐ都" },
+    { "number": 116, "key": "trophy_116", "name": "新天地への遷都" },
+    { "number": 117, "key": "trophy_117", "name": "設計された未来都市" },
+    { "number": 118, "key": "trophy_118", "name": "天空の王座" },
+    { "number": 119, "key": "trophy_119", "name": "国境の守護都市" },
+    { "number": 120, "key": "trophy_120", "name": "古代文明の継承者" },
+    { "number": 121, "key": "trophy_121", "name": "帝国の記憶" },
+    { "number": 122, "key": "trophy_122", "name": "王冠の都" }
+  ]
+}

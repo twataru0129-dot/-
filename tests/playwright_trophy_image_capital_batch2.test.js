@@ -85,7 +85,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
         dupFree: new Set(keys).size === keys.length,
       };
     }, NEW_NUMBERS);
-    check("TROPHY_IMAGE_ASSETSが105件(73+16+16)", registry.count === 105);
+    check("TROPHY_IMAGE_ASSETSが105件以上(73+16+16。以降の弾の追加で件数が増える)", registry.count >= 105);
     check("重複なし", registry.dupFree === true);
     check("新規16種類の_capitalキーがすべて登録されている", registry.newCapitalKeysPresent === true);
     check("新規16種類の_flagキーは引き続きすべて存在する(既存画像に影響なし)", registry.newFlagKeysStillPresent === true);
