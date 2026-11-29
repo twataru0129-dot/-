@@ -16,21 +16,19 @@
     "trophy_2_capital: 512px出力は元のbbox(292x278)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_3_capital: 512px出力は元のbbox(289x279)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_4_capital: 512px出力は元のbbox(287x283)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_5_capital: 512px出力は元のbbox(291x262)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_6_capital: 512px出力は元のbbox(311x283)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_6_capital: 512px出力(52900bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_7_capital: 512px出力は元のbbox(312x304)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_7_capital: 512px出力(55930bytes)が目標サイズ(51200bytes)を超えています。",
     "trophy_8_capital: 512px出力は元のbbox(281x275)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_9_capital: 512px出力は元のbbox(293x278)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_10_capital: 512px出力は元のbbox(293x275)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_11_capital: 512px出力は元のbbox(294x276)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_12_capital: 512px出力は元のbbox(298x278)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_13_capital: 512px出力は元のbbox(297x297)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_14_capital: 512px出力は元のbbox(309x300)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_5_capital: 512px出力は元のbbox(292x289)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_6_capital: 512px出力は元のbbox(311x291)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_7_capital: 512px出力は元のbbox(312x304)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_7_capital: 512px出力(52606bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_12_capital: 512px出力は元のbbox(298x279)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_13_capital: 512px出力は元のbbox(298x297)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_14_capital: 512px出力は元のbbox(309x302)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
     "trophy_15_capital: 512px出力は元のbbox(301x296)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_16_capital: 512px出力は元のbbox(316x300)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
-    "trophy_16_capital: 512px出力(51712bytes)が目標サイズ(51200bytes)を超えています。"
+    "trophy_16_capital: 512px出力は元のbbox(316x303)より大きいためアップスケールが発生しています(画質劣化の可能性)。"
   ],
   "cells": [
     {
@@ -260,10 +258,10 @@
         592
       ],
       "detectedSize": 57166,
-      "side": 321,
+      "side": 322,
       "bbox": {
-        "width": 291,
-        "height": 262
+        "width": 292,
+        "height": 289
       },
       "circleSafety": {
         "ok": true,
@@ -276,29 +274,29 @@
         {
           "tier": "original",
           "path": "output/original/trophy_5_capital.webp",
-          "pixelSize": "321x321",
-          "bytes": 102400,
+          "pixelSize": "322x322",
+          "bytes": 108578,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_5_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 8926,
+          "bytes": 7362,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_5_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 22102,
+          "bytes": 18678,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_5_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 47772,
+          "bytes": 45872,
           "upscaled": true
         }
       ]
@@ -317,7 +315,7 @@
       "side": 343,
       "bbox": {
         "width": 311,
-        "height": 283
+        "height": 291
       },
       "circleSafety": {
         "ok": true,
@@ -331,28 +329,28 @@
           "tier": "original",
           "path": "output/original/trophy_6_capital.webp",
           "pixelSize": "343x343",
-          "bytes": 116312,
+          "bytes": 122486,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_6_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 9238,
+          "bytes": 7208,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_6_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 23722,
+          "bytes": 18756,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_6_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 52900,
+          "bytes": 47342,
           "upscaled": true
         }
       ]
@@ -385,28 +383,28 @@
           "tier": "original",
           "path": "output/original/trophy_7_capital.webp",
           "pixelSize": "344x344",
-          "bytes": 129944,
+          "bytes": 134388,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_7_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 9730,
+          "bytes": 8082,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_7_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 25558,
+          "bytes": 21124,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_7_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 55930,
+          "bytes": 52606,
           "upscaled": true
         }
       ]
@@ -641,7 +639,7 @@
       "side": 328,
       "bbox": {
         "width": 298,
-        "height": 278
+        "height": 279
       },
       "circleSafety": {
         "ok": true,
@@ -655,28 +653,28 @@
           "tier": "original",
           "path": "output/original/trophy_12_capital.webp",
           "pixelSize": "328x328",
-          "bytes": 106674,
+          "bytes": 108448,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_12_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 8890,
+          "bytes": 7208,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_12_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 21760,
+          "bytes": 18184,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_12_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 47226,
+          "bytes": 44962,
           "upscaled": true
         }
       ]
@@ -692,9 +690,9 @@
         1179
       ],
       "detectedSize": 63340,
-      "side": 327,
+      "side": 328,
       "bbox": {
-        "width": 297,
+        "width": 298,
         "height": 297
       },
       "circleSafety": {
@@ -708,29 +706,29 @@
         {
           "tier": "original",
           "path": "output/original/trophy_13_capital.webp",
-          "pixelSize": "327x327",
-          "bytes": 117708,
+          "pixelSize": "328x328",
+          "bytes": 118790,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_13_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 9072,
+          "bytes": 7526,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_13_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 22788,
+          "bytes": 19248,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_13_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 50380,
+          "bytes": 48368,
           "upscaled": true
         }
       ]
@@ -749,7 +747,7 @@
       "side": 340,
       "bbox": {
         "width": 309,
-        "height": 300
+        "height": 302
       },
       "circleSafety": {
         "ok": true,
@@ -763,28 +761,28 @@
           "tier": "original",
           "path": "output/original/trophy_14_capital.webp",
           "pixelSize": "340x340",
-          "bytes": 121438,
+          "bytes": 121878,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_14_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 8926,
+          "bytes": 7434,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_14_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 22842,
+          "bytes": 19454,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_14_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 49772,
+          "bytes": 49290,
           "upscaled": true
         }
       ]
@@ -817,28 +815,28 @@
           "tier": "original",
           "path": "output/original/trophy_15_capital.webp",
           "pixelSize": "332x332",
-          "bytes": 101916,
+          "bytes": 103138,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_15_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 8090,
+          "bytes": 8446,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_15_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 19286,
+          "bytes": 21402,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_15_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 40126,
+          "bytes": 45022,
           "upscaled": true
         }
       ]
@@ -857,7 +855,7 @@
       "side": 348,
       "bbox": {
         "width": 316,
-        "height": 300
+        "height": 303
       },
       "circleSafety": {
         "ok": true,
@@ -871,28 +869,28 @@
           "tier": "original",
           "path": "output/original/trophy_16_capital.webp",
           "pixelSize": "348x348",
-          "bytes": 127356,
+          "bytes": 130210,
           "upscaled": false
         },
         {
           "tier": "128",
           "path": "output/128/trophy_16_capital.webp",
           "pixelSize": "128x128",
-          "bytes": 9360,
+          "bytes": 7646,
           "upscaled": false
         },
         {
           "tier": "256",
           "path": "output/256/trophy_16_capital.webp",
           "pixelSize": "256x256",
-          "bytes": 23986,
+          "bytes": 20186,
           "upscaled": false
         },
         {
           "tier": "512",
           "path": "output/512/trophy_16_capital.webp",
           "pixelSize": "512x512",
-          "bytes": 51712,
+          "bytes": 50186,
           "upscaled": true
         }
       ]
@@ -901,5 +899,29 @@
   "seamCutsApplied": [],
   "sourceResolutionNote": "このシート(1312x1199px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均326px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約57%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
   "montagePath": "output/preview/montage.png",
-  "ok": true
+  "ok": true,
+  "roundFixNote": {
+    "appliedAt": "2026-11-29T02:03:11.098Z",
+    "description": "PR#99フォロー修正: lightMetric既定値(max)による金色フレームの透明化欠損(No.5,6,7,12,13,14,16)と、alphaBlurSigma既定値(0.6)による銀色フレーム外周のジャギー(No.15)を修正。capital-trophy-batch1-16.json自体は変更せず、以下の特別パラメータを個別セルにのみ適用して再生成し、選択的に差し替えた(他8セルは無変更)。",
+    "cells": {
+      "15": {
+        "alphaBlurSigma": 3.5,
+        "note": "既定sigma=0.6では銀色(無彩色)フレーム外周が二値閾値のジャギーを残していた(色誤判定ではなく形状の粗さが原因)。"
+      },
+      "5,6,7,12,13,14,16": {
+        "lightMetric": "min",
+        "note": "max方式が金色の高輝度ハイライトを背景誤判定し、月桂冠/フレームが侵食されていた。PR#97と同系統の不具合。"
+      }
+    },
+    "unchangedCells": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
 }
