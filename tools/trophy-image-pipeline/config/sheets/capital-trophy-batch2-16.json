@@ -1,0 +1,25 @@
+{
+  "sheet": "input/capital-trophy-batch2-approved-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    { "number": 17, "key": "trophy_17_capital", "name": "完全制覇" },
+    { "number": 18, "key": "trophy_18_capital", "name": "バランスの達人" },
+    { "number": 19, "key": "trophy_19_capital", "name": "安定の世界マスター" },
+    { "number": 21, "key": "trophy_21_capital", "name": "ロケット回答" },
+    { "number": 26, "key": "trophy_26_capital", "name": "瞬間判断の達人" },
+    { "number": 27, "key": "trophy_27_capital", "name": "反射神経の鬼" },
+    { "number": 30, "key": "trophy_30_capital", "name": "アジアマスター" },
+    { "number": 31, "key": "trophy_31_capital", "name": "ヨーロッパマスター" },
+    { "number": 32, "key": "trophy_32_capital", "name": "アフリカマスター" },
+    { "number": 33, "key": "trophy_33_capital", "name": "北米マスター" },
+    { "number": 34, "key": "trophy_34_capital", "name": "南米マスター" },
+    { "number": 35, "key": "trophy_35_capital", "name": "オセアニアマスター" },
+    { "number": 36, "key": "trophy_36_capital", "name": "六大地域制覇" },
+    { "number": 37, "key": "trophy_37_capital", "name": "地域探検家" },
+    { "number": 38, "key": "trophy_38_capital", "name": "世界一周達成" },
+    { "number": 39, "key": "trophy_39_capital", "name": "地球の知識王" }
+  ]
+}
