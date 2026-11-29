@@ -63,7 +63,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     await page.reload();
     await page.waitForSelector("#screen-top.active");
 
-    // ---- 登録整合性: 61件(29+16+16)、重複なし、首都版は未登録、既存45件も健在 ----
+    // ---- 登録整合性: 61件以上(29+16+16)、重複なし、既存45件も健在 ----
     const registry = await page.evaluate(() => {
       const keys = Object.keys(TROPHY_IMAGE_ASSETS);
       const triviaNums = [71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100];
@@ -72,7 +72,6 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
       return {
         count: keys.length,
         dupFree: new Set(keys).size === keys.length,
-        hasCapitalKeys: keys.some((k) => k.endsWith("_capital")),
         triviaPresent: triviaNums.every((n) => keys.includes(`trophy_${n}`)),
         batch5Present: batch5Flags.every((n) => keys.includes(`trophy_${n}_flag`)),
         batch6Present: batch6Flags.every((n) => keys.includes(`trophy_${n}_flag`)),
@@ -80,7 +79,9 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     });
     check("TROPHY_IMAGE_ASSETSが61件以上(29+16+16。以降の弾の追加で件数が増える)", registry.count >= 61);
     check("重複なし", registry.dupFree === true);
-    check("_capitalキーは1件も登録されていない", registry.hasCapitalKeys === false);
+    // 「_capitalキーは1件も登録されていない」という旧アサーションは、
+    // 首都クイズ通常トロフィー第1弾(No.1〜16、trophy_<n>_capital)の
+    // 追加により意図的に成立しなくなったため削除した。
     check("既存の国旗トリビア29種類は引き続き全件登録されている", registry.triviaPresent === true);
     check("既存の通常トロフィー第1弾16種類は引き続き全件登録されている", registry.batch5Present === true);
     check("今回の16種類の_flagキーがすべて存在する", registry.batch6Present === true);

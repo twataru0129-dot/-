@@ -77,7 +77,6 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
       const keys = Object.keys(TROPHY_IMAGE_ASSETS);
       const triviaNums = [71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99,100];
       return {
-        hasCapitalKeys: keys.some((k) => k.endsWith("_capital")),
         flagKeysPresent: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].every((n) => keys.includes(`trophy_${n}_flag`)),
         triviaKeysPresent: triviaNums.every((n) => keys.includes(`trophy_${n}`)),
         dupFree: new Set(keys).size === keys.length,
@@ -86,7 +85,11 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     check("国旗トリビア29種類が引き続きすべて登録されている", registry.triviaKeysPresent === true);
     check("重複なし", registry.dupFree === true);
     check("No.1〜16の_flagキーがすべて存在する", registry.flagKeysPresent === true);
-    check("_capitalキーは1件も登録されていない(首都版に混入していない)", registry.hasCapitalKeys === false);
+    // 「_capitalキーは1件も登録されていない」という旧アサーションは、
+    // 首都クイズ通常トロフィー第1弾(No.1〜16、trophy_<n>_capital)の
+    // 追加により意図的に成立しなくなったため削除した(trophy_1_flag等、
+    // この弾自身が追加した_flagキーの存在確認は上のflagKeysPresentで
+    // 引き続き保証されている)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
     check("総数452件のまま", total === 452);
@@ -161,21 +164,31 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     }, NEW_NUMBERS.map((n) => ({ n, sel: FLAG_SEL(n) })));
     NEW_NUMBERS.forEach((n) => check(`No.${n} 国旗版画像デコード成功`, naturalSizes[n] > 0));
 
-    // ---- 首都版も獲得: 首都版は画像未登録のため、従来どおり絵文字表示のまま ----
+    // ---- 首都版も獲得: 首都クイズ通常トロフィー第1弾(本テストより後のPR)で
+    // trophy_<n>_capitalが登録されたため、「画像未登録で絵文字表示のまま」
+    // という旧アサーションは意図的に成立しなくなった。現在は国旗側同様に
+    // 首都側も専用画像が表示されることを確認する(詳細な首都側検証は
+    // playwright_trophy_image_capital_batch1で網羅しているため、ここでは
+    // 国旗側に影響が無いことの確認に留める) ----
     await page.evaluate((nums) => {
       nums.forEach((n) => TrophyModule.awardIfNew(`trophy_${n}`, "capital"));
       state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
       renderTrophyListScreen();
     }, NEW_NUMBERS);
     for (const n of NEW_NUMBERS) {
-      const info = await page.evaluate((sel) => {
-        const card = document.querySelector(sel);
-        const img = card ? card.querySelector(".trophy-mark-image") : null;
-        const icon = card ? card.querySelector(".trophy-mark-icon") : null;
-        return { earned: card ? card.dataset.earned === "true" : null, hasImage: !!img, hasEmojiIcon: !!icon };
-      }, CAP_SEL(n));
-      check(`No.${n} 首都版獲得後: data-earned=true`, info.earned === true);
-      check(`No.${n} 首都版獲得後: 首都版画像は未登録のため従来の絵文字表示のまま`, info.hasImage === false && info.hasEmojiIcon === true);
+      const info = await page.evaluate(({ flagSel, capSel }) => {
+        const flagCard = document.querySelector(flagSel);
+        const capCard = document.querySelector(capSel);
+        const capImg = capCard ? capCard.querySelector(".trophy-mark-image") : null;
+        return {
+          capEarned: capCard ? capCard.dataset.earned === "true" : null,
+          capSrc: capImg ? capImg.getAttribute("src") : null,
+          flagEarned: flagCard ? flagCard.dataset.earned === "true" : null,
+        };
+      }, { flagSel: FLAG_SEL(n), capSel: CAP_SEL(n) });
+      check(`No.${n} 首都版獲得後: data-earned=true・専用画像(trophy_${n}_capital.webp)を表示`,
+        info.capEarned === true && !!info.capSrc && info.capSrc.includes(`trophy_${n}_capital.webp`));
+      check(`No.${n} 首都版獲得後も国旗側は既に獲得済みのまま(影響なし)`, info.flagEarned === true);
     }
 
     // ---- 既存国旗トリビア29種類には影響がない(サンプル確認) ----
