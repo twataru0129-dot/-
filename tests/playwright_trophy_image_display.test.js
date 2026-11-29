@@ -254,7 +254,7 @@ async function resetAndGoto(page, baseUrl) {
       // 記録(TrophyModule.awardIfNew)は行わないため、一覧側の確認用に
       // ここで明示的に獲得済みにする
       TrophyModule.awardIfNew("trophy_74");
-      TrophyModule.awardIfNew("trophy_19", "capital");
+      TrophyModule.awardIfNew("trophy_40");
       state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
       renderTrophyListScreen();
       showScreen("screen-trophy-list");
@@ -274,18 +274,18 @@ async function resetAndGoto(page, baseUrl) {
     check("No.74(画像あり)獲得済みマーク: 既存の光沢box-shadowが除去されている", imageChrome.boxShadow === "none");
 
     // 画像が無い(絵文字のみ)の獲得済みマークは、既存の金色チップ表示が
-    // そのまま残ることを確認する(国旗/首都分割カードNo.19の首都側を獲得。
-    // 分割対象32種類すべての国旗側はトロフィー画像第5/6弾で固有画像登録
-    // 済みのため、ここでは引き続き未登録の首都側を例に使う)
+    // そのまま残ることを確認する(分割カード対象32種類は首都クイズ通常
+    // トロフィー第1・2弾で国旗・首都側とも固有画像登録済みとなったため、
+    // ここでは引き続き未登録の単独カードNo.40(二つの扉を開く者)を例に使う)
     const noImageChrome = await page.evaluate(() => {
-      const card = document.querySelector('#trophy-grid .trophy-card-split[data-trophy-id="trophy_19"][data-split-mode="首都クイズ"]');
+      const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_40"]');
       const mark = card ? card.querySelector(".trophy-mark.earned") : null;
       if (!mark) return null;
       const cs = getComputedStyle(mark);
       return { bg: cs.backgroundImage, hasImage: !!mark.querySelector(".trophy-mark-image") };
     });
-    check("No.19首都側(画像なし)獲得済みマーク: 画像は表示されない", !!noImageChrome && noImageChrome.hasImage === false);
-    check("No.19首都側(画像なし)獲得済みマーク: 既存の金色背景は維持される", !!noImageChrome && noImageChrome.bg !== "none");
+    check("No.40(画像なし)獲得済みマーク: 画像は表示されない", !!noImageChrome && noImageChrome.hasImage === false);
+    check("No.40(画像なし)獲得済みマーク: 既存の金色背景は維持される", !!noImageChrome && noImageChrome.bg !== "none");
 
     // ---- 9.6. 表示サイズ拡大の確認(修正1) ----
     const sizeCheck = await page.evaluate(() => {
