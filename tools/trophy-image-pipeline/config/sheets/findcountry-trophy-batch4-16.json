@@ -1,0 +1,26 @@
+{
+  "sheet": "input/findcountry-batch4-final-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 207, "key": "trophy_207", "name": "マラソンマン" },
+    { "number": 208, "key": "trophy_208", "name": "ラマヌジャンの奇跡" },
+    { "number": 209, "key": "trophy_209", "name": "カプレカ数の魔法" },
+    { "number": 210, "key": "trophy_210", "name": "一瞬の永遠" },
+    { "number": 211, "key": "trophy_211", "name": "製作者の誕生日" },
+    { "number": 212, "key": "trophy_212", "name": "ハッピーニューイヤー" },
+    { "number": 213, "key": "trophy_213", "name": "良いお年を" },
+    { "number": 214, "key": "trophy_214", "name": "ファイナルヘブン" },
+    { "number": 215, "key": "trophy_215", "name": "May the Force Be With You" },
+    { "number": 216, "key": "trophy_216", "name": "E = mc²" },
+    { "number": 217, "key": "trophy_217", "name": "404 Not Found" },
+    { "number": 218, "key": "trophy_218", "name": "エベレスト" },
+    { "number": 219, "key": "trophy_219", "name": "マウント富士" },
+    { "number": 220, "key": "trophy_220", "name": "東京スカイツリー" },
+    { "number": 221, "key": "trophy_221", "name": "東京タワー" },
+    { "number": 222, "key": "trophy_222", "name": "未来のロボット誕生" }
+  ]
+}
