@@ -1,0 +1,19 @@
+{
+  "sheet": "input/capital-trivia-batch3-final-10.png",
+  "rows": 2,
+  "cols": 5,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    { "number": 133, "key": "trophy_133", "name": "カリブの覇者" },
+    { "number": 134, "key": "trophy_134", "name": "南米の双星" },
+    { "number": 135, "key": "trophy_135", "name": "ゲルマンの双都" },
+    { "number": 136, "key": "trophy_136", "name": "イベリアの王冠" },
+    { "number": 137, "key": "trophy_137", "name": "北欧の双星" },
+    { "number": 138, "key": "trophy_138", "name": "メコンの絆" },
+    { "number": 139, "key": "trophy_139", "name": "砂漠の双璧" },
+    { "number": 140, "key": "trophy_140", "name": "中央アジアの覇者" },
+    { "number": 141, "key": "trophy_141", "name": "世界の果ての双星" },
+    { "number": 142, "key": "trophy_142", "name": "都の神話" }
+  ]
+}

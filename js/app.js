@@ -1667,6 +1667,16 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_130: { 128: "assets/trophies/128/trophy_130.webp", 256: "assets/trophies/256/trophy_130.webp", 512: "assets/trophies/512/trophy_130.webp" },
   trophy_131: { 128: "assets/trophies/128/trophy_131.webp", 256: "assets/trophies/256/trophy_131.webp", 512: "assets/trophies/512/trophy_131.webp" },
   trophy_132: { 128: "assets/trophies/128/trophy_132.webp", 256: "assets/trophies/256/trophy_132.webp", 512: "assets/trophies/512/trophy_132.webp" },
+  trophy_133: { 128: "assets/trophies/128/trophy_133.webp", 256: "assets/trophies/256/trophy_133.webp", 512: "assets/trophies/512/trophy_133.webp" },
+  trophy_134: { 128: "assets/trophies/128/trophy_134.webp", 256: "assets/trophies/256/trophy_134.webp", 512: "assets/trophies/512/trophy_134.webp" },
+  trophy_135: { 128: "assets/trophies/128/trophy_135.webp", 256: "assets/trophies/256/trophy_135.webp", 512: "assets/trophies/512/trophy_135.webp" },
+  trophy_136: { 128: "assets/trophies/128/trophy_136.webp", 256: "assets/trophies/256/trophy_136.webp", 512: "assets/trophies/512/trophy_136.webp" },
+  trophy_137: { 128: "assets/trophies/128/trophy_137.webp", 256: "assets/trophies/256/trophy_137.webp", 512: "assets/trophies/512/trophy_137.webp" },
+  trophy_138: { 128: "assets/trophies/128/trophy_138.webp", 256: "assets/trophies/256/trophy_138.webp", 512: "assets/trophies/512/trophy_138.webp" },
+  trophy_139: { 128: "assets/trophies/128/trophy_139.webp", 256: "assets/trophies/256/trophy_139.webp", 512: "assets/trophies/512/trophy_139.webp" },
+  trophy_140: { 128: "assets/trophies/128/trophy_140.webp", 256: "assets/trophies/256/trophy_140.webp", 512: "assets/trophies/512/trophy_140.webp" },
+  trophy_141: { 128: "assets/trophies/128/trophy_141.webp", 256: "assets/trophies/256/trophy_141.webp", 512: "assets/trophies/512/trophy_141.webp" },
+  trophy_142: { 128: "assets/trophies/128/trophy_142.webp", 256: "assets/trophies/256/trophy_142.webp", 512: "assets/trophies/512/trophy_142.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
@@ -2061,15 +2071,24 @@ function buildTrophyCardElement(def, earnedEntry) {
   let marksHtml;
   if (isLegend) {
     // #142・#158は既存の隠しトロフィー表示(secretLocked時は🔒・「未発見」)を
-    // そのまま再利用しつつ、獲得後のアイコンだけ専用SVG(王冠+地球儀、
-    // または黄金の書物+世界地図)に置き換える
+    // そのまま再利用する。獲得後は、固有の加工済み画像(TROPHY_IMAGE_ASSETS)が
+    // 登録されていればそれを表示し、未登録の場合のみ従来どおり専用SVG
+    // (王冠+地球儀、または黄金の書物+世界地図)にフォールバックする
     const dateStr = st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "";
-    const icon = st.earned ? legendIconSvgForNumber(def.number) : "🔒";
+    let iconHtml;
+    if (st.earned) {
+      const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
+      iconHtml = assets
+        ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
+        : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+    } else {
+      iconHtml = `<span class="trophy-mark-icon">🔒</span>`;
+    }
     marksHtml = `
       <div class="trophy-marks">
         <div class="trophy-mark-col">
           <div class="trophy-mark ${st.earned ? "earned trophy-mark-legend" : "locked"}" title="${secretLocked ? "未発見のトロフィー" : "獲得マーク"}">
-            <span class="trophy-mark-icon">${icon}</span>
+            ${iconHtml}
           </div>
           <p class="trophy-mark-date">${st.earned ? `${dateStr} 取得` : "未発見"}</p>
         </div>
