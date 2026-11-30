@@ -1,0 +1,26 @@
+{
+  "sheet": "input/findcountry-batch3-final-16-v2.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 191, "key": "trophy_191", "name": "世界一周の奇跡" },
+    { "number": 192, "key": "trophy_192", "name": "PROの王" },
+    { "number": 193, "key": "trophy_193", "name": "奇跡の16連撃" },
+    { "number": 194, "key": "trophy_194", "name": "新世界の神" },
+    { "number": 195, "key": "trophy_195", "name": "運命の数字" },
+    { "number": 196, "key": "trophy_196", "name": "神のいたずら" },
+    { "number": 197, "key": "trophy_197", "name": "悪魔の契約" },
+    { "number": 198, "key": "trophy_198", "name": "天使の祝福" },
+    { "number": 199, "key": "trophy_199", "name": "黄金比の軌跡" },
+    { "number": 200, "key": "trophy_200", "name": "円周率の神秘" },
+    { "number": 201, "key": "trophy_201", "name": "素数の孤独" },
+    { "number": 202, "key": "trophy_202", "name": "フィボナッチの導き" },
+    { "number": 203, "key": "trophy_203", "name": "時を刻む数字" },
+    { "number": 204, "key": "trophy_204", "name": "奇跡の一致" },
+    { "number": 205, "key": "trophy_205", "name": "運命" },
+    { "number": 206, "key": "trophy_206", "name": "ニンニク入れますか？" }
+  ]
+}
