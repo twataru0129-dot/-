@@ -1694,7 +1694,7 @@ const TrophyModule = (() => {
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 1000 === 333,
     },
     222: {
-      name: "ドラえもん誕生", condition: "合計得点の下4桁が2112になる", mode: "findcountry",
+      name: "未来のロボット誕生", condition: "合計得点の下4桁が2112になる", mode: "findcountry",
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 10000 === 2112,
     },
     223: {

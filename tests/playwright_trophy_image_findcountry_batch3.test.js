@@ -97,7 +97,7 @@ function check(name, cond) {
         findcountryBatch2StillPresent: [175, 185, 189, 190].every((n) => keys.includes(`trophy_${n}`)),
       };
     }, NEW_NUMBERS);
-    check("TROPHY_IMAGE_ASSETSが183件(167+16)", registry.count === 183);
+    check("TROPHY_IMAGE_ASSETSが183件以上(167+16。以降の弾の追加分があってもよい)", registry.count >= 183);
     check("重複なし", registry.dupFree === true);
     check("No.191〜206のキーがすべて新規登録されている", registry.newKeysPresent === true);
     check("首都通常トロフィー(No.1・39)の_capitalキーに影響なし", registry.batch1CapitalStillPresent === true);
@@ -127,12 +127,12 @@ function check(name, cond) {
       ...NEW_NUMBERS,
     ].sort((a, b) => a - b);
     check(
-      "findcountryモード定義のうち第1〜3弾(159〜174・175〜190・191〜206)の48件がちょうど登録されている(他は未登録のまま)",
-      JSON.stringify(findcountryCoverage.registeredFindcountryNumbers) === JSON.stringify(EXPECTED_REGISTERED)
+      "findcountryモード定義のうち第1〜3弾(159〜174・175〜190・191〜206)の48件が引き続き登録されている(以降の弾の追加分があってもよい)",
+      EXPECTED_REGISTERED.every((n) => findcountryCoverage.registeredFindcountryNumbers.includes(n))
     );
     check(
-      "findcountry残り(第4弾以降)は今回未登録のまま(今後の弾に影響なし)",
-      findcountryCoverage.unregisteredCount === findcountryCoverage.findcountryTotalDefCount - 48
+      "findcountryの未登録数が登録数と自己整合している(総数-登録数と一致)",
+      findcountryCoverage.unregisteredCount === findcountryCoverage.findcountryTotalDefCount - findcountryCoverage.registeredFindcountryNumbers.length
     );
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);

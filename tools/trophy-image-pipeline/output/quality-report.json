@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-30T11:24:02.480Z",
-  "sheetConfigPath": "/tmp/claude-0/findcountry-trophy-batch3-wt/tools/trophy-image-pipeline/config/sheets/findcountry-trophy-batch3-16.json",
-  "sheetPath": "/tmp/claude-0/findcountry-trophy-batch3-wt/tools/trophy-image-pipeline/input/findcountry-batch3-final-16-v2.png",
+  "generatedAt": "2026-11-30T16:54:58.666Z",
+  "sheetConfigPath": "/tmp/claude-0/findcountry-trophy-batch4-wt/tools/trophy-image-pipeline/config/sheets/findcountry-trophy-batch4-16.json",
+  "sheetPath": "/tmp/claude-0/findcountry-trophy-batch4-wt/tools/trophy-image-pipeline/input/findcountry-batch4-final-16.png",
   "sheetSize": {
-    "width": 2560,
-    "height": 2560
+    "width": 1254,
+    "height": 1254
   },
   "darkThreshold": 18,
   "lightThreshold": 245,
@@ -13,28 +13,39 @@
   "expectedCellCount": 16,
   "problems": [],
   "warnings": [
-    "trophy_191: 512px出力(53072bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_194: 512px出力(52446bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_196: 512px出力(52556bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_203: 512px出力(55440bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_206: 512px出力(54016bytes)が目標サイズ(51200bytes)を超えています。"
+    "trophy_207: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_208: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_209: 512px出力は元のbbox(278x275)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_210: 512px出力は元のbbox(279x281)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_211: 512px出力は元のbbox(278x275)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_212: 512px出力は元のbbox(279x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_213: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_214: 512px出力は元のbbox(279x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_215: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_216: 512px出力は元のbbox(280x281)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_217: 512px出力は元のbbox(280x282)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_218: 512px出力は元のbbox(279x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_219: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_220: 512px出力は元のbbox(279x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_221: 512px出力は元のbbox(280x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。",
+    "trophy_222: 512px出力は元のbbox(279x280)より大きいためアップスケールが発生しています(画質劣化の可能性)。"
   ],
   "cells": [
     {
-      "key": "trophy_191",
-      "number": 191,
-      "name": "世界一周の奇跡",
+      "key": "trophy_207",
+      "number": 207,
+      "name": "マラソンマン",
       "detectedBbox": [
-        85,
-        70,
-        553,
-        553
+        16,
+        18,
+        295,
+        297
       ],
-      "detectedSize": 161247,
-      "side": 591,
+      "detectedSize": 61089,
+      "side": 342,
       "bbox": {
-        "width": 469,
-        "height": 484
+        "width": 280,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -46,49 +57,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_191.webp",
-          "pixelSize": "591x591",
-          "bytes": 288972,
+          "path": "output/original/trophy_207.webp",
+          "pixelSize": "342x342",
+          "bytes": 102270,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_191.webp",
+          "path": "output/128/trophy_207.webp",
           "pixelSize": "128x128",
-          "bytes": 7430,
+          "bytes": 6718,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_191.webp",
+          "path": "output/256/trophy_207.webp",
           "pixelSize": "256x256",
-          "bytes": 19982,
+          "bytes": 16756,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_191.webp",
+          "path": "output/512/trophy_207.webp",
           "pixelSize": "512x512",
-          "bytes": 53072,
-          "upscaled": false
+          "bytes": 35426,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_192",
-      "number": 192,
-      "name": "PROの王",
+      "key": "trophy_208",
+      "number": 208,
+      "name": "ラマヌジャンの奇跡",
       "detectedBbox": [
-        721,
-        69,
-        1200,
-        567
+        329,
+        18,
+        608,
+        297
       ],
-      "detectedSize": 170593,
-      "side": 609,
+      "detectedSize": 61380,
+      "side": 342,
       "bbox": {
-        "width": 480,
-        "height": 499
+        "width": 280,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -100,49 +111,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_192.webp",
-          "pixelSize": "609x609",
-          "bytes": 285814,
+          "path": "output/original/trophy_208.webp",
+          "pixelSize": "342x342",
+          "bytes": 105388,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_192.webp",
+          "path": "output/128/trophy_208.webp",
           "pixelSize": "128x128",
-          "bytes": 7498,
+          "bytes": 7342,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_192.webp",
+          "path": "output/256/trophy_208.webp",
           "pixelSize": "256x256",
-          "bytes": 20164,
+          "bytes": 18764,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_192.webp",
+          "path": "output/512/trophy_208.webp",
           "pixelSize": "512x512",
-          "bytes": 47752,
-          "upscaled": false
+          "bytes": 40046,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_193",
-      "number": 193,
-      "name": "奇跡の16連撃",
+      "key": "trophy_209",
+      "number": 209,
+      "name": "カプレカ数の魔法",
       "detectedBbox": [
-        1361,
-        69,
-        1836,
-        567
+        644,
+        17,
+        921,
+        291
       ],
-      "detectedSize": 167358,
-      "side": 609,
+      "detectedSize": 59832,
+      "side": 340,
       "bbox": {
-        "width": 476,
-        "height": 499
+        "width": 278,
+        "height": 275
       },
       "circleSafety": {
         "ok": true,
@@ -154,49 +165,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_193.webp",
-          "pixelSize": "609x609",
-          "bytes": 262598,
+          "path": "output/original/trophy_209.webp",
+          "pixelSize": "340x340",
+          "bytes": 116126,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_193.webp",
+          "path": "output/128/trophy_209.webp",
           "pixelSize": "128x128",
-          "bytes": 7314,
+          "bytes": 7764,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_193.webp",
+          "path": "output/256/trophy_209.webp",
           "pixelSize": "256x256",
-          "bytes": 18822,
+          "bytes": 20500,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_193.webp",
+          "path": "output/512/trophy_209.webp",
           "pixelSize": "512x512",
-          "bytes": 44506,
-          "upscaled": false
+          "bytes": 46218,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_194",
-      "number": 194,
-      "name": "新世界の神",
+      "key": "trophy_210",
+      "number": 210,
+      "name": "一瞬の永遠",
       "detectedBbox": [
-        1988,
-        73,
-        2490,
-        566
+        957,
+        18,
+        1235,
+        298
       ],
-      "detectedSize": 182438,
-      "side": 614,
+      "detectedSize": 61150,
+      "side": 343,
       "bbox": {
-        "width": 503,
-        "height": 494
+        "width": 279,
+        "height": 281
       },
       "circleSafety": {
         "ok": true,
@@ -208,49 +219,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_194.webp",
-          "pixelSize": "614x614",
-          "bytes": 307114,
+          "path": "output/original/trophy_210.webp",
+          "pixelSize": "343x343",
+          "bytes": 110198,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_194.webp",
+          "path": "output/128/trophy_210.webp",
           "pixelSize": "128x128",
-          "bytes": 7960,
+          "bytes": 7040,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_194.webp",
+          "path": "output/256/trophy_210.webp",
           "pixelSize": "256x256",
-          "bytes": 21960,
+          "bytes": 18346,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_194.webp",
+          "path": "output/512/trophy_210.webp",
           "pixelSize": "512x512",
-          "bytes": 52446,
-          "upscaled": false
+          "bytes": 41326,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_195",
-      "number": 195,
-      "name": "運命の数字",
+      "key": "trophy_211",
+      "number": 211,
+      "name": "製作者の誕生日",
       "detectedBbox": [
-        71,
-        705,
-        575,
-        1201
+        17,
+        331,
+        294,
+        605
       ],
-      "detectedSize": 184969,
-      "side": 617,
+      "detectedSize": 59911,
+      "side": 340,
       "bbox": {
-        "width": 505,
-        "height": 497
+        "width": 278,
+        "height": 275
       },
       "circleSafety": {
         "ok": true,
@@ -262,49 +273,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_195.webp",
-          "pixelSize": "617x617",
-          "bytes": 282716,
+          "path": "output/original/trophy_211.webp",
+          "pixelSize": "340x340",
+          "bytes": 110784,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_195.webp",
+          "path": "output/128/trophy_211.webp",
           "pixelSize": "128x128",
-          "bytes": 7366,
+          "bytes": 7694,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_195.webp",
+          "path": "output/256/trophy_211.webp",
           "pixelSize": "256x256",
-          "bytes": 19410,
+          "bytes": 19738,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_195.webp",
+          "path": "output/512/trophy_211.webp",
           "pixelSize": "512x512",
-          "bytes": 46132,
-          "upscaled": false
+          "bytes": 43040,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_196",
-      "number": 196,
-      "name": "神のいたずら",
+      "key": "trophy_212",
+      "number": 212,
+      "name": "ハッピーニューイヤー",
       "detectedBbox": [
-        714,
-        705,
-        1204,
-        1205
+        330,
+        332,
+        608,
+        611
       ],
-      "detectedSize": 180360,
-      "side": 612,
+      "detectedSize": 61171,
+      "side": 342,
       "bbox": {
-        "width": 491,
-        "height": 501
+        "width": 279,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -316,373 +327,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_196.webp",
-          "pixelSize": "612x612",
-          "bytes": 332786,
+          "path": "output/original/trophy_212.webp",
+          "pixelSize": "342x342",
+          "bytes": 114454,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_196.webp",
+          "path": "output/128/trophy_212.webp",
           "pixelSize": "128x128",
-          "bytes": 7564,
+          "bytes": 7096,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_196.webp",
-          "pixelSize": "256x256",
-          "bytes": 20060,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_196.webp",
-          "pixelSize": "512x512",
-          "bytes": 52556,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_197",
-      "number": 197,
-      "name": "悪魔の契約",
-      "detectedBbox": [
-        1345,
-        713,
-        1852,
-        1203
-      ],
-      "detectedSize": 189135,
-      "side": 620,
-      "bbox": {
-        "width": 508,
-        "height": 491
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_197.webp",
-          "pixelSize": "620x620",
-          "bytes": 275018,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_197.webp",
-          "pixelSize": "128x128",
-          "bytes": 7064,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_197.webp",
-          "pixelSize": "256x256",
-          "bytes": 19406,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_197.webp",
-          "pixelSize": "512x512",
-          "bytes": 47096,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_198",
-      "number": 198,
-      "name": "天使の祝福",
-      "detectedBbox": [
-        1986,
-        705,
-        2493,
-        1200
-      ],
-      "detectedSize": 185303,
-      "side": 620,
-      "bbox": {
-        "width": 508,
-        "height": 496
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_198.webp",
-          "pixelSize": "620x620",
-          "bytes": 254476,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_198.webp",
-          "pixelSize": "128x128",
-          "bytes": 7044,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_198.webp",
-          "pixelSize": "256x256",
-          "bytes": 18798,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_198.webp",
-          "pixelSize": "512x512",
-          "bytes": 44650,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_199",
-      "number": 199,
-      "name": "黄金比の軌跡",
-      "detectedBbox": [
-        74,
-        1343,
-        573,
-        1835
-      ],
-      "detectedSize": 182948,
-      "side": 610,
-      "bbox": {
-        "width": 500,
-        "height": 493
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_199.webp",
-          "pixelSize": "610x610",
-          "bytes": 290034,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_199.webp",
-          "pixelSize": "128x128",
-          "bytes": 7236,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_199.webp",
-          "pixelSize": "256x256",
-          "bytes": 19920,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_199.webp",
-          "pixelSize": "512x512",
-          "bytes": 48630,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_200",
-      "number": 200,
-      "name": "円周率の神秘",
-      "detectedBbox": [
-        711,
-        1348,
-        1207,
-        1848
-      ],
-      "detectedSize": 182476,
-      "side": 612,
-      "bbox": {
-        "width": 497,
-        "height": 501
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_200.webp",
-          "pixelSize": "612x612",
-          "bytes": 287510,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_200.webp",
-          "pixelSize": "128x128",
-          "bytes": 7034,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_200.webp",
-          "pixelSize": "256x256",
-          "bytes": 18738,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_200.webp",
-          "pixelSize": "512x512",
-          "bytes": 49978,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_201",
-      "number": 201,
-      "name": "素数の孤独",
-      "detectedBbox": [
-        1349,
-        1344,
-        1847,
-        1835
-      ],
-      "detectedSize": 178322,
-      "side": 609,
-      "bbox": {
-        "width": 499,
-        "height": 492
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_201.webp",
-          "pixelSize": "609x609",
-          "bytes": 245890,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_201.webp",
-          "pixelSize": "128x128",
-          "bytes": 6614,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_201.webp",
-          "pixelSize": "256x256",
-          "bytes": 18058,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_201.webp",
-          "pixelSize": "512x512",
-          "bytes": 42326,
-          "upscaled": false
-        }
-      ]
-    },
-    {
-      "key": "trophy_202",
-      "number": 202,
-      "name": "フィボナッチの導き",
-      "detectedBbox": [
-        1985,
-        1344,
-        2490,
-        1840
-      ],
-      "detectedSize": 184025,
-      "side": 618,
-      "bbox": {
-        "width": 506,
-        "height": 497
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_202.webp",
-          "pixelSize": "618x618",
-          "bytes": 292258,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_202.webp",
-          "pixelSize": "128x128",
-          "bytes": 7132,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_202.webp",
+          "path": "output/256/trophy_212.webp",
           "pixelSize": "256x256",
           "bytes": 19064,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_202.webp",
+          "path": "output/512/trophy_212.webp",
           "pixelSize": "512x512",
-          "bytes": 46036,
-          "upscaled": false
+          "bytes": 42904,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_203",
-      "number": 203,
-      "name": "時を刻む数字",
+      "key": "trophy_213",
+      "number": 213,
+      "name": "良いお年を",
       "detectedBbox": [
-        77,
-        1980,
-        561,
-        2492
+        643,
+        332,
+        922,
+        611
       ],
-      "detectedSize": 177496,
-      "side": 626,
+      "detectedSize": 61076,
+      "side": 342,
       "bbox": {
-        "width": 485,
-        "height": 513
+        "width": 280,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -694,49 +381,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_203.webp",
-          "pixelSize": "626x626",
-          "bytes": 339824,
+          "path": "output/original/trophy_213.webp",
+          "pixelSize": "342x342",
+          "bytes": 111712,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_203.webp",
+          "path": "output/128/trophy_213.webp",
           "pixelSize": "128x128",
-          "bytes": 7468,
+          "bytes": 7310,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_203.webp",
+          "path": "output/256/trophy_213.webp",
           "pixelSize": "256x256",
-          "bytes": 20508,
+          "bytes": 19466,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_203.webp",
+          "path": "output/512/trophy_213.webp",
           "pixelSize": "512x512",
-          "bytes": 55440,
-          "upscaled": false
+          "bytes": 42894,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_204",
-      "number": 204,
-      "name": "奇跡の一致",
+      "key": "trophy_214",
+      "number": 214,
+      "name": "ファイナルヘブン",
       "detectedBbox": [
-        710,
-        1981,
-        1211,
-        2475
+        957,
+        332,
+        1235,
+        611
       ],
-      "detectedSize": 182470,
-      "side": 613,
+      "detectedSize": 61120,
+      "side": 342,
       "bbox": {
-        "width": 502,
-        "height": 495
+        "width": 279,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -748,49 +435,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_204.webp",
-          "pixelSize": "613x613",
-          "bytes": 284488,
+          "path": "output/original/trophy_214.webp",
+          "pixelSize": "342x342",
+          "bytes": 118842,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_204.webp",
+          "path": "output/128/trophy_214.webp",
           "pixelSize": "128x128",
-          "bytes": 7130,
+          "bytes": 7438,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_204.webp",
+          "path": "output/256/trophy_214.webp",
           "pixelSize": "256x256",
-          "bytes": 18814,
+          "bytes": 19796,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_204.webp",
+          "path": "output/512/trophy_214.webp",
           "pixelSize": "512x512",
-          "bytes": 46178,
-          "upscaled": false
+          "bytes": 43764,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_205",
-      "number": 205,
-      "name": "運命",
+      "key": "trophy_215",
+      "number": 215,
+      "name": "May the Force Be With You",
       "detectedBbox": [
-        1351,
-        1980,
-        1845,
-        2477
+        16,
+        645,
+        295,
+        924
       ],
-      "detectedSize": 180278,
-      "side": 608,
+      "detectedSize": 61229,
+      "side": 342,
       "bbox": {
-        "width": 495,
-        "height": 498
+        "width": 280,
+        "height": 280
       },
       "circleSafety": {
         "ok": true,
@@ -802,49 +489,49 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_205.webp",
-          "pixelSize": "608x608",
-          "bytes": 302960,
+          "path": "output/original/trophy_215.webp",
+          "pixelSize": "342x342",
+          "bytes": 110852,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_205.webp",
+          "path": "output/128/trophy_215.webp",
           "pixelSize": "128x128",
-          "bytes": 7758,
+          "bytes": 7100,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_205.webp",
+          "path": "output/256/trophy_215.webp",
           "pixelSize": "256x256",
-          "bytes": 21386,
+          "bytes": 19012,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_205.webp",
+          "path": "output/512/trophy_215.webp",
           "pixelSize": "512x512",
-          "bytes": 51150,
-          "upscaled": false
+          "bytes": 40562,
+          "upscaled": true
         }
       ]
     },
     {
-      "key": "trophy_206",
-      "number": 206,
-      "name": "ニンニク入れますか？",
+      "key": "trophy_216",
+      "number": 216,
+      "name": "E = mc²",
       "detectedBbox": [
-        1988,
-        1985,
-        2490,
-        2494
+        329,
+        645,
+        608,
+        925
       ],
-      "detectedSize": 199176,
-      "side": 623,
+      "detectedSize": 61336,
+      "side": 343,
       "bbox": {
-        "width": 503,
-        "height": 510
+        "width": 280,
+        "height": 281
       },
       "circleSafety": {
         "ok": true,
@@ -856,37 +543,361 @@
       "tiers": [
         {
           "tier": "original",
-          "path": "output/original/trophy_206.webp",
-          "pixelSize": "623x623",
-          "bytes": 361544,
+          "path": "output/original/trophy_216.webp",
+          "pixelSize": "343x343",
+          "bytes": 110784,
           "upscaled": false
         },
         {
           "tier": "128",
-          "path": "output/128/trophy_206.webp",
+          "path": "output/128/trophy_216.webp",
           "pixelSize": "128x128",
-          "bytes": 7580,
+          "bytes": 7234,
           "upscaled": false
         },
         {
           "tier": "256",
-          "path": "output/256/trophy_206.webp",
+          "path": "output/256/trophy_216.webp",
           "pixelSize": "256x256",
-          "bytes": 20094,
+          "bytes": 18640,
           "upscaled": false
         },
         {
           "tier": "512",
-          "path": "output/512/trophy_206.webp",
+          "path": "output/512/trophy_216.webp",
           "pixelSize": "512x512",
-          "bytes": 54016,
+          "bytes": 40998,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_217",
+      "number": 217,
+      "name": "404 Not Found",
+      "detectedBbox": [
+        643,
+        644,
+        922,
+        925
+      ],
+      "detectedSize": 61244,
+      "side": 345,
+      "bbox": {
+        "width": 280,
+        "height": 282
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_217.webp",
+          "pixelSize": "345x345",
+          "bytes": 84780,
           "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_217.webp",
+          "pixelSize": "128x128",
+          "bytes": 6218,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_217.webp",
+          "pixelSize": "256x256",
+          "bytes": 14518,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_217.webp",
+          "pixelSize": "512x512",
+          "bytes": 29826,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_218",
+      "number": 218,
+      "name": "エベレスト",
+      "detectedBbox": [
+        957,
+        645,
+        1235,
+        924
+      ],
+      "detectedSize": 61117,
+      "side": 342,
+      "bbox": {
+        "width": 279,
+        "height": 280
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_218.webp",
+          "pixelSize": "342x342",
+          "bytes": 111304,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_218.webp",
+          "pixelSize": "128x128",
+          "bytes": 7260,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_218.webp",
+          "pixelSize": "256x256",
+          "bytes": 19304,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_218.webp",
+          "pixelSize": "512x512",
+          "bytes": 43008,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_219",
+      "number": 219,
+      "name": "マウント富士",
+      "detectedBbox": [
+        16,
+        959,
+        295,
+        1238
+      ],
+      "detectedSize": 61036,
+      "side": 342,
+      "bbox": {
+        "width": 280,
+        "height": 280
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_219.webp",
+          "pixelSize": "342x342",
+          "bytes": 116930,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_219.webp",
+          "pixelSize": "128x128",
+          "bytes": 7532,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_219.webp",
+          "pixelSize": "256x256",
+          "bytes": 20040,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_219.webp",
+          "pixelSize": "512x512",
+          "bytes": 44720,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_220",
+      "number": 220,
+      "name": "東京スカイツリー",
+      "detectedBbox": [
+        330,
+        959,
+        608,
+        1238
+      ],
+      "detectedSize": 60977,
+      "side": 342,
+      "bbox": {
+        "width": 279,
+        "height": 280
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_220.webp",
+          "pixelSize": "342x342",
+          "bytes": 94944,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_220.webp",
+          "pixelSize": "128x128",
+          "bytes": 6226,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_220.webp",
+          "pixelSize": "256x256",
+          "bytes": 15860,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_220.webp",
+          "pixelSize": "512x512",
+          "bytes": 34086,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_221",
+      "number": 221,
+      "name": "東京タワー",
+      "detectedBbox": [
+        643,
+        959,
+        922,
+        1238
+      ],
+      "detectedSize": 61007,
+      "side": 342,
+      "bbox": {
+        "width": 280,
+        "height": 280
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_221.webp",
+          "pixelSize": "342x342",
+          "bytes": 102180,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_221.webp",
+          "pixelSize": "128x128",
+          "bytes": 6782,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_221.webp",
+          "pixelSize": "256x256",
+          "bytes": 17166,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_221.webp",
+          "pixelSize": "512x512",
+          "bytes": 37384,
+          "upscaled": true
+        }
+      ]
+    },
+    {
+      "key": "trophy_222",
+      "number": 222,
+      "name": "未来のロボット誕生",
+      "detectedBbox": [
+        957,
+        959,
+        1235,
+        1238
+      ],
+      "detectedSize": 61228,
+      "side": 342,
+      "bbox": {
+        "width": 279,
+        "height": 280
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_222.webp",
+          "pixelSize": "342x342",
+          "bytes": 107334,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_222.webp",
+          "pixelSize": "128x128",
+          "bytes": 7102,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_222.webp",
+          "pixelSize": "256x256",
+          "bytes": 18006,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_222.webp",
+          "pixelSize": "512x512",
+          "bytes": 37834,
+          "upscaled": true
         }
       ]
     }
   ],
   "seamCutsApplied": [],
-  "sourceResolutionNote": "このシート(2560x2560px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均613px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約-16%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
+  "sourceResolutionNote": "このシート(1254x1254px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均342px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約50%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
   "montagePath": "output/preview/montage.png",
   "ok": true
 }
