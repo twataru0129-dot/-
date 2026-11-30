@@ -1,572 +1,78 @@
 {
-  "generatedAt": "2026-11-29T18:07:27.405Z",
-  "sheetConfigPath": "/tmp/claude-0/trophy-capital-trivia-batch3-wt/tools/trophy-image-pipeline/config/sheets/capital-trivia-batch3-10.json",
-  "sheetPath": "/tmp/claude-0/trophy-capital-trivia-batch3-wt/tools/trophy-image-pipeline/input/capital-trivia-batch3-final-10.png",
-  "sheetSize": {
-    "width": 3200,
-    "height": 1280
-  },
-  "darkThreshold": 18,
+  "generatedAt": "2026-11-29T23:05:51.534Z",
+  "note": "手動再構築レポート: No.140の銀色フレーム欠損修正に伴い、No.133-141はlightMetric:\"min\"、No.142のみlightMetric:\"min-chroma\"(lightChromaThreshold:80, lightChromaBackgroundFloor:235)で個別に再加工した結果を統合。設定ファイル(config/sheets/capital-trivia-batch3-10.json)はNo.133-141向けのlightMetric:\"min\"を記録。No.142の特殊設定は一時設定(非コミット)で再処理したものを採用(コミットメッセージに手順を記載)。",
   "lightThreshold": 245,
-  "lightMetric": "min-chroma",
-  "lightChromaThreshold": 80,
-  "lightChromaBackgroundFloor": 235,
-  "backgroundMode": "light",
-  "expectedCellCount": 10,
-  "problems": [],
-  "warnings": [
-    "trophy_133: 512px出力(65114bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_136: 512px出力(52458bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_137: 512px出力(52114bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_138: 512px出力(52238bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_140: 512px出力(65542bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_141: 512px出力(51214bytes)が目標サイズ(51200bytes)を超えています。",
-    "trophy_142: 512px出力(55336bytes)が目標サイズ(51200bytes)を超えています。"
-  ],
   "cells": [
     {
-      "key": "trophy_133",
       "number": 133,
-      "name": "カリブの覇者",
-      "detectedBbox": [
-        96,
-        86,
-        543,
-        553
-      ],
-      "detectedSize": 152306,
-      "side": 515,
-      "bbox": {
-        "width": 448,
-        "height": 468
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_133.webp",
-          "pixelSize": "515x515",
-          "bytes": 276142,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_133.webp",
-          "pixelSize": "128x128",
-          "bytes": 8210,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_133.webp",
-          "pixelSize": "256x256",
-          "bytes": 23064,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_133.webp",
-          "pixelSize": "512x512",
-          "bytes": 65114,
-          "upscaled": false
-        }
-      ]
+      "key": "trophy_133",
+      "side": 516,
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_134",
       "number": 134,
-      "name": "南米の双星",
-      "detectedBbox": [
-        729,
-        82,
-        1189,
-        555
-      ],
-      "detectedSize": 159041,
+      "key": "trophy_134",
       "side": 522,
-      "bbox": {
-        "width": 461,
-        "height": 474
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_134.webp",
-          "pixelSize": "522x522",
-          "bytes": 236354,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_134.webp",
-          "pixelSize": "128x128",
-          "bytes": 8144,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_134.webp",
-          "pixelSize": "256x256",
-          "bytes": 21774,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_134.webp",
-          "pixelSize": "512x512",
-          "bytes": 50242,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_135",
       "number": 135,
-      "name": "ゲルマンの双都",
-      "detectedBbox": [
-        1370,
-        84,
-        1827,
-        554
-      ],
-      "detectedSize": 157846,
-      "side": 519,
-      "bbox": {
-        "width": 458,
-        "height": 471
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_135.webp",
-          "pixelSize": "519x519",
-          "bytes": 233890,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_135.webp",
-          "pixelSize": "128x128",
-          "bytes": 8246,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_135.webp",
-          "pixelSize": "256x256",
-          "bytes": 21628,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_135.webp",
-          "pixelSize": "512x512",
-          "bytes": 49840,
-          "upscaled": false
-        }
-      ]
+      "key": "trophy_135",
+      "side": 521,
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_136",
       "number": 136,
-      "name": "イベリアの王冠",
-      "detectedBbox": [
-        2011,
-        82,
-        2469,
-        555
-      ],
-      "detectedSize": 158450,
+      "key": "trophy_136",
       "side": 522,
-      "bbox": {
-        "width": 459,
-        "height": 474
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_136.webp",
-          "pixelSize": "522x522",
-          "bytes": 244542,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_136.webp",
-          "pixelSize": "128x128",
-          "bytes": 8396,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_136.webp",
-          "pixelSize": "256x256",
-          "bytes": 22532,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_136.webp",
-          "pixelSize": "512x512",
-          "bytes": 52458,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_137",
       "number": 137,
-      "name": "北欧の双星",
-      "detectedBbox": [
-        2648,
-        83,
-        3112,
-        555
-      ],
-      "detectedSize": 160099,
+      "key": "trophy_137",
       "side": 521,
-      "bbox": {
-        "width": 465,
-        "height": 473
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_137.webp",
-          "pixelSize": "521x521",
-          "bytes": 241664,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_137.webp",
-          "pixelSize": "128x128",
-          "bytes": 8178,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_137.webp",
-          "pixelSize": "256x256",
-          "bytes": 22278,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_137.webp",
-          "pixelSize": "512x512",
-          "bytes": 52114,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_138",
       "number": 138,
-      "name": "メコンの絆",
-      "detectedBbox": [
-        90,
-        724,
-        549,
-        1196
-      ],
-      "detectedSize": 159533,
-      "side": 521,
-      "bbox": {
-        "width": 460,
-        "height": 473
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_138.webp",
-          "pixelSize": "521x521",
-          "bytes": 247298,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_138.webp",
-          "pixelSize": "128x128",
-          "bytes": 8264,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_138.webp",
-          "pixelSize": "256x256",
-          "bytes": 22438,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_138.webp",
-          "pixelSize": "512x512",
-          "bytes": 52238,
-          "upscaled": false
-        }
-      ]
+      "key": "trophy_138",
+      "side": 522,
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_139",
       "number": 139,
-      "name": "砂漠の双璧",
-      "detectedBbox": [
-        731,
-        724,
-        1188,
-        1196
-      ],
-      "detectedSize": 158765,
+      "key": "trophy_139",
       "side": 521,
-      "bbox": {
-        "width": 458,
-        "height": 473
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_139.webp",
-          "pixelSize": "521x521",
-          "bytes": 222986,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_139.webp",
-          "pixelSize": "128x128",
-          "bytes": 7972,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_139.webp",
-          "pixelSize": "256x256",
-          "bytes": 20292,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_139.webp",
-          "pixelSize": "512x512",
-          "bytes": 46212,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_140",
       "number": 140,
-      "name": "中央アジアの覇者",
-      "detectedBbox": [
-        1365,
-        727,
-        1832,
-        1194
-      ],
-      "detectedSize": 160107,
+      "key": "trophy_140",
       "side": 515,
-      "bbox": {
-        "width": 468,
-        "height": 468
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_140.webp",
-          "pixelSize": "515x515",
-          "bytes": 286490,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_140.webp",
-          "pixelSize": "128x128",
-          "bytes": 8412,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_140.webp",
-          "pixelSize": "256x256",
-          "bytes": 22870,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_140.webp",
-          "pixelSize": "512x512",
-          "bytes": 65542,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_141",
       "number": 141,
-      "name": "世界の果ての双星",
-      "detectedBbox": [
-        2013,
-        724,
-        2467,
-        1195
-      ],
-      "detectedSize": 157623,
-      "side": 520,
-      "bbox": {
-        "width": 455,
-        "height": 472
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_141.webp",
-          "pixelSize": "520x520",
-          "bytes": 239186,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_141.webp",
-          "pixelSize": "128x128",
-          "bytes": 8176,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_141.webp",
-          "pixelSize": "256x256",
-          "bytes": 21956,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_141.webp",
-          "pixelSize": "512x512",
-          "bytes": 51214,
-          "upscaled": false
-        }
-      ]
+      "key": "trophy_141",
+      "side": 521,
+      "outsidePixelCount": 0,
+      "ok": true
     },
     {
-      "key": "trophy_142",
       "number": 142,
-      "name": "都の神話",
-      "detectedBbox": [
-        2666,
-        725,
-        3094,
-        1194
-      ],
-      "detectedSize": 138295,
+      "key": "trophy_142",
       "side": 517,
-      "bbox": {
-        "width": 429,
-        "height": 470
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_142.webp",
-          "pixelSize": "517x517",
-          "bytes": 256546,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_142.webp",
-          "pixelSize": "128x128",
-          "bytes": 8334,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_142.webp",
-          "pixelSize": "256x256",
-          "bytes": 22610,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_142.webp",
-          "pixelSize": "512x512",
-          "bytes": 55336,
-          "upscaled": false
-        }
-      ]
+      "outsidePixelCount": 0,
+      "ok": true
     }
   ],
-  "seamCutsApplied": [],
-  "sourceResolutionNote": "このシート(3200x1280px, 2行5列)から検出した各トロフィーの正方形キャンバスは平均519px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約-1%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
-  "montagePath": "output/preview/montage.png",
-  "ok": true
+  "allCircleSafetyOk": true
 }

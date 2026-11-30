@@ -186,21 +186,70 @@ function check(name, cond) {
     check("No.142: 首都トリビア29種類全獲得後、既存の判定エンジン(evaluate)経由で正しく獲得される", legendResult.afterEarned === true);
     check("No.142: evaluate()のawardedIdsにtrophy_142が含まれる", legendResult.awardedIds.includes("trophy_142"));
 
-    // No.142は既存仕様(PR#76、本バッチ以前から存在)により、一覧カード・
-    // 詳細モーダルでは常に専用SVG(王冠+地球儀)を表示し、登録した実写真は
-    // 使わない(実写真は獲得演出画面(screen-trophy-award/screen-trophy-legend)
-    // 専用)。この挙動は「既存UI」として変更対象外のため、テストもこの
-    // 正しい実際の仕様に合わせて確認する(実写真のsrcを期待しない)
+    // 【PR#103フォロー修正・再発防止】No.142は獲得後、一覧カード・詳細モーダルの
+    // 両方で新規固有画像(trophy_142.webp)を表示する(以前は専用SVGのみ
+    // 表示され固有画像が一覧・詳細に反映されない不具合があったため、
+    // buildTrophyCardElement()のisLegend分岐を修正した。紫背景・金色の
+    // 発光演出・専用デザイン・獲得日・名称・説明文は維持し、画像未登録時
+    // (#158等)は従来どおり専用SVGにフォールバックすることも確認する)
     const legendCardInfo = await page.evaluate(() => {
       const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_142"]');
-      const svgIcon = card ? card.querySelector(".trophy-mark-legend .legend-svg") : null;
-      return { earned: card ? card.dataset.earned === "true" : null, hasLegendSvg: !!svgIcon, text: card ? card.textContent : "" };
+      const img = card ? card.querySelector(".trophy-mark-image") : null;
+      const svgIcon = card ? card.querySelector(".legend-svg") : null;
+      return {
+        earned: card ? card.dataset.earned === "true" : null,
+        hasImg: !!img,
+        src: img ? img.getAttribute("src") : null,
+        hasSvg: !!svgIcon,
+        text: card ? card.textContent : "",
+        cardClass: card ? card.className : null,
+      };
     });
-    check("No.142 獲得後: 専用SVG(既存仕様どおり)が表示される", legendCardInfo.earned === true && legendCardInfo.hasLegendSvg === true);
+    check("No.142 獲得後: 一覧カードに新規固有画像(.trophy-mark-image)が表示される", legendCardInfo.earned === true && legendCardInfo.hasImg === true);
+    check("No.142 獲得後: 一覧カードのsrcがtrophy_142.webpを指す", !!legendCardInfo.src && legendCardInfo.src.includes("trophy_142.webp"));
+    check("No.142 獲得後: 一覧カードに専用SVGは表示されない(画像で置き換わっている)", legendCardInfo.hasSvg === false);
     check("No.142 獲得後: 名称「都の神話」が表示される", legendCardInfo.text.includes("都の神話"));
+    check("No.142 獲得後: 専用デザインクラス(trophy-card-legend、紫背景・金色発光)は維持される", legendCardInfo.cardClass.includes("trophy-card-legend"));
 
-    // ---- 画像デコード成功確認(No.133〜141の9種類。No.142は上記の理由により
-    // 一覧カードに.trophy-mark-imageが存在しないため対象外) ----
+    // ---- 詳細モーダルでも新規固有画像(512px)が表示されることを確認 ----
+    await page.evaluate(() => document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_142"]').scrollIntoView({ block: "center" }));
+    await page.click('#trophy-grid .trophy-card[data-trophy-id="trophy_142"]');
+    await page.waitForSelector("#trophy-detail-modal:not(.hidden)");
+    const legendModalInfo = await page.evaluate(() => {
+      const img = document.querySelector("#trophy-detail-body .trophy-mark-image");
+      const svgIcon = document.querySelector("#trophy-detail-body .legend-svg");
+      const body = document.querySelector("#trophy-detail-body");
+      return { hasImg: !!img, src: img ? img.getAttribute("src") : null, hasSvg: !!svgIcon, text: body ? body.textContent : "" };
+    });
+    check("詳細モーダル(No.142): 新規固有画像(512px)が表示される", legendModalInfo.hasImg === true && !!legendModalInfo.src && legendModalInfo.src.includes("assets/trophies/512/trophy_142.webp"));
+    check("詳細モーダル(No.142): 専用SVGは表示されない(画像で置き換わっている)", legendModalInfo.hasSvg === false);
+    check("詳細モーダル(No.142): 取得日が表示される", /\d{4}/.test(legendModalInfo.text));
+    check("詳細モーダル(No.142): 説明文が表示される", legendModalInfo.text.includes("都の神話が誕生した"));
+    await page.click("#trophy-detail-close");
+    await page.waitForTimeout(100);
+
+    // ---- 他の特別チャレンジ(#158、画像未登録)の表示には影響しないことを確認
+    // (isLegendTrophyNumber()は142と158の両方を対象とするため、画像が
+    // 登録されていない158は従来どおり専用SVGにフォールバックするはず) ----
+    await page.evaluate(() => {
+      state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
+      renderTrophyListScreen();
+    });
+    const n158Info = await page.evaluate(() => {
+      const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_158"]');
+      return card ? { exists: true, hasImg: !!card.querySelector(".trophy-mark-image"), hasLockIcon: card.textContent.includes("🔒") } : { exists: false };
+    });
+    if (n158Info.exists) {
+      check("No.158(画像未登録・影響確認): 未獲得時は従来どおり画像を表示しない", n158Info.hasImg === false);
+    }
+
+    await page.evaluate(() => {
+      state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
+      renderTrophyListScreen();
+    });
+
+    // ---- 画像デコード成功確認(No.133〜142の10種類。No.142も今回の修正で
+    // 一覧カードに.trophy-mark-imageを持つため対象に含める) ----
     const naturalSizes = await page.evaluate(async (nums) => {
       const results = {};
       for (const n of nums) {
@@ -217,8 +266,14 @@ function check(name, cond) {
         results[n] = img.naturalWidth;
       }
       return results;
-    }, TRIVIA_ONLY);
-    TRIVIA_ONLY.forEach((n) => check(`No.${n} 画像デコード成功`, naturalSizes[n] > 0));
+    }, NEW_NUMBERS);
+    NEW_NUMBERS.forEach((n) => check(`No.${n} 画像デコード成功`, naturalSizes[n] > 0));
+
+    // 【No.140再発防止】前バッチで銀色の月桂冠(2〜3時付近)が一部欠損する
+    // 不具合が発生したため、decode後の画像が十分な正方形サイズで読み込めて
+    // いること(極端に小さい・崩れたサイズで読み込まれていないこと)を
+    // 併せて確認する(厳密なピクセル比較は画像加工時の目視比較で実施済み)
+    check("No.140 画像サイズ: 128px基本画像が妥当なサイズで読み込まれる(100px以上)", naturalSizes[140] >= 100);
 
     // ---- カテゴリフィルター: 首都トリビアで新規9種類(133〜141)が絞り込まれる ----
     const filterResult = await page.evaluate((nums) => {
@@ -280,21 +335,6 @@ function check(name, cond) {
       await page.click("#trophy-detail-close");
       await page.waitForTimeout(100);
     }
-
-    // ---- 詳細モーダル: No.142(既存仕様どおり専用SVGを表示。実写真は
-    // 獲得演出専用のため、ここでは実写真のsrcを期待しない) ----
-    await page.evaluate(() => document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_142"]').scrollIntoView({ block: "center" }));
-    await page.click('#trophy-grid .trophy-card[data-trophy-id="trophy_142"]');
-    await page.waitForSelector("#trophy-detail-modal:not(.hidden)");
-    const legendDetail = await page.evaluate(() => {
-      const svgIcon = document.querySelector("#trophy-detail-body .trophy-mark-legend .legend-svg");
-      const body = document.querySelector("#trophy-detail-body");
-      return { hasLegendSvg: !!svgIcon, text: body ? body.textContent : "" };
-    });
-    check("詳細モーダル(No.142): 専用SVG(既存仕様どおり)を表示", legendDetail.hasLegendSvg === true);
-    check("詳細モーダル(No.142): 取得日が表示される", /\d{4}/.test(legendDetail.text));
-    await page.click("#trophy-detail-close");
-    await page.waitForTimeout(100);
 
     // ---- 通常獲得演出: 単独(No.141) ----
     await page.evaluate(() => {

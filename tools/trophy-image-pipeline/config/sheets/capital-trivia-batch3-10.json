@@ -3,9 +3,7 @@
   "rows": 2,
   "cols": 5,
   "lightThreshold": 245,
-  "lightMetric": "min-chroma",
-  "lightChromaThreshold": 80,
-  "lightChromaBackgroundFloor": 235,
+  "lightMetric": "min",
   "cells": [
     { "number": 133, "key": "trophy_133", "name": "カリブの覇者" },
     { "number": 134, "key": "trophy_134", "name": "南米の双星" },

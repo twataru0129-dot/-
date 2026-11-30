@@ -2071,15 +2071,24 @@ function buildTrophyCardElement(def, earnedEntry) {
   let marksHtml;
   if (isLegend) {
     // #142・#158は既存の隠しトロフィー表示(secretLocked時は🔒・「未発見」)を
-    // そのまま再利用しつつ、獲得後のアイコンだけ専用SVG(王冠+地球儀、
-    // または黄金の書物+世界地図)に置き換える
+    // そのまま再利用する。獲得後は、固有の加工済み画像(TROPHY_IMAGE_ASSETS)が
+    // 登録されていればそれを表示し、未登録の場合のみ従来どおり専用SVG
+    // (王冠+地球儀、または黄金の書物+世界地図)にフォールバックする
     const dateStr = st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "";
-    const icon = st.earned ? legendIconSvgForNumber(def.number) : "🔒";
+    let iconHtml;
+    if (st.earned) {
+      const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
+      iconHtml = assets
+        ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
+        : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+    } else {
+      iconHtml = `<span class="trophy-mark-icon">🔒</span>`;
+    }
     marksHtml = `
       <div class="trophy-marks">
         <div class="trophy-mark-col">
           <div class="trophy-mark ${st.earned ? "earned trophy-mark-legend" : "locked"}" title="${secretLocked ? "未発見のトロフィー" : "獲得マーク"}">
-            <span class="trophy-mark-icon">${icon}</span>
+            ${iconHtml}
           </div>
           <p class="trophy-mark-date">${st.earned ? `${dateStr} 取得` : "未発見"}</p>
         </div>
