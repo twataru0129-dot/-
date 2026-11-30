@@ -1,0 +1,26 @@
+{
+  "sheet": "input/findcountry-batch6-final-16-seamfix.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 239, "key": "trophy_239", "name": "ボレロ" },
+    { "number": 240, "key": "trophy_240", "name": "ロット乱し" },
+    { "number": 241, "key": "trophy_241", "name": "罪と罰" },
+    { "number": 242, "key": "trophy_242", "name": "ギルティ" },
+    { "number": 243, "key": "trophy_243", "name": "サバイバー" },
+    { "number": 244, "key": "trophy_244", "name": "神々のトライフォース" },
+    { "number": 245, "key": "trophy_245", "name": "ナイツオブラウンド" },
+    { "number": 246, "key": "trophy_246", "name": "光と闇" },
+    { "number": 247, "key": "trophy_247", "name": "ミッション・インポッシブル" },
+    { "number": 248, "key": "trophy_248", "name": "伝説の始まり" },
+    { "number": 249, "key": "trophy_249", "name": "チート疑惑" },
+    { "number": 250, "key": "trophy_250", "name": "グランドスラム" },
+    { "number": 251, "key": "trophy_251", "name": "大航海時代" },
+    { "number": 252, "key": "trophy_252", "name": "冷戦の記憶" },
+    { "number": 253, "key": "trophy_253", "name": "東西文明の交差点" },
+    { "number": 254, "key": "trophy_254", "name": "太陽の沈まぬ帝国" }
+  ]
+}
