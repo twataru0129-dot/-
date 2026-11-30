@@ -1,0 +1,25 @@
+{
+  "sheet": "input/findcountry-batch2-final-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    { "number": 175, "key": "trophy_175", "name": "上級完全制覇" },
+    { "number": 176, "key": "trophy_176", "name": "パーフェクトナビ" },
+    { "number": 177, "key": "trophy_177", "name": "地図の精密機械" },
+    { "number": 178, "key": "trophy_178", "name": "疾風のナビゲーター" },
+    { "number": 179, "key": "trophy_179", "name": "迷わぬ旅人" },
+    { "number": 180, "key": "trophy_180", "name": "世界を知る者" },
+    { "number": 181, "key": "trophy_181", "name": "地球の半分" },
+    { "number": 182, "key": "trophy_182", "name": "世界の収集家" },
+    { "number": 183, "key": "trophy_183", "name": "秘境コレクター" },
+    { "number": 184, "key": "trophy_184", "name": "PROへの挑戦" },
+    { "number": 185, "key": "trophy_185", "name": "地球の支配者" },
+    { "number": 186, "key": "trophy_186", "name": "光速の地理学者" },
+    { "number": 187, "key": "trophy_187", "name": "不死鳥の逆転劇" },
+    { "number": 188, "key": "trophy_188", "name": "ラスト1秒の奇跡" },
+    { "number": 189, "key": "trophy_189", "name": "小さな巨人" },
+    { "number": 190, "key": "trophy_190", "name": "迷いなき一撃" }
+  ]
+}
