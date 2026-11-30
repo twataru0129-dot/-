@@ -1,0 +1,90 @@
+{
+  "sheet": "input/findcountry-trophy-batch1-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "cells": [
+    {
+      "number": 159,
+      "key": "trophy_159",
+      "name": "地図への第一歩"
+    },
+    {
+      "number": 160,
+      "key": "trophy_160",
+      "name": "はじめての発見"
+    },
+    {
+      "number": 161,
+      "key": "trophy_161",
+      "name": "駆け出し探検家"
+    },
+    {
+      "number": 162,
+      "key": "trophy_162",
+      "name": "世界を歩く者"
+    },
+    {
+      "number": 163,
+      "key": "trophy_163",
+      "name": "初級マスター"
+    },
+    {
+      "number": 164,
+      "key": "trophy_164",
+      "name": "世界の探索者"
+    },
+    {
+      "number": 165,
+      "key": "trophy_165",
+      "name": "国境を越えて"
+    },
+    {
+      "number": 166,
+      "key": "trophy_166",
+      "name": "地理の冒険者"
+    },
+    {
+      "number": 167,
+      "key": "trophy_167",
+      "name": "中級マスター"
+    },
+    {
+      "number": 168,
+      "key": "trophy_168",
+      "name": "地球の挑戦者"
+    },
+    {
+      "number": 169,
+      "key": "trophy_169",
+      "name": "世界の案内人"
+    },
+    {
+      "number": 170,
+      "key": "trophy_170",
+      "name": "地図の達人"
+    },
+    {
+      "number": 171,
+      "key": "trophy_171",
+      "name": "上級マスター"
+    },
+    {
+      "number": 172,
+      "key": "trophy_172",
+      "name": "秘境への扉"
+    },
+    {
+      "number": 173,
+      "key": "trophy_173",
+      "name": "初級完全制覇"
+    },
+    {
+      "number": 174,
+      "key": "trophy_174",
+      "name": "中級完全制覇"
+    }
+  ],
+  "circleSafetyMargin": 0.24
+}
