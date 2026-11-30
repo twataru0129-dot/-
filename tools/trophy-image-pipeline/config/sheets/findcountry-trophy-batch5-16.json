@@ -1,0 +1,26 @@
+{
+  "sheet": "input/findcountry-batch5-final-16-seamfix.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 223, "key": "trophy_223", "name": "ポケモンマスター" },
+    { "number": 224, "key": "trophy_224", "name": "令和元年" },
+    { "number": 225, "key": "trophy_225", "name": "煩悩の数" },
+    { "number": 226, "key": "trophy_226", "name": "真ポケモンマスター" },
+    { "number": 227, "key": "trophy_227", "name": "アラビアンナイト" },
+    { "number": 228, "key": "trophy_228", "name": "拍手喝采" },
+    { "number": 229, "key": "trophy_229", "name": "エンペラータイム" },
+    { "number": 230, "key": "trophy_230", "name": "閃光のように" },
+    { "number": 231, "key": "trophy_231", "name": "最速最強" },
+    { "number": 232, "key": "trophy_232", "name": "WWL（ワールド・ワイド・ラブ）" },
+    { "number": 233, "key": "trophy_233", "name": "そして伝説へ…" },
+    { "number": 234, "key": "trophy_234", "name": "遥かなる時の彼方へ" },
+    { "number": 235, "key": "trophy_235", "name": "やきとり" },
+    { "number": 236, "key": "trophy_236", "name": "ハットトリック" },
+    { "number": 237, "key": "trophy_237", "name": "ロスタイムの奇跡" },
+    { "number": 238, "key": "trophy_238", "name": "サイクルヒット" }
+  ]
+}
