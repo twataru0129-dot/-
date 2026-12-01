@@ -1936,6 +1936,26 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_369: { 128: "assets/trophies/128/trophy_369.webp", 256: "assets/trophies/256/trophy_369.webp", 512: "assets/trophies/512/trophy_369.webp" },
   trophy_370: { 128: "assets/trophies/128/trophy_370.webp", 256: "assets/trophies/256/trophy_370.webp", 512: "assets/trophies/512/trophy_370.webp" },
   trophy_371: { 128: "assets/trophies/128/trophy_371.webp", 256: "assets/trophies/256/trophy_371.webp", 512: "assets/trophies/512/trophy_371.webp" },
+  // 謎解きトロフィー第8弾(No.372〜385、通常9種類+激ムズ5種類、
+  // 2026年追加)。第1弾〜第7弾と同じbuildTrophyMarkHtml()の共通ゲート
+  // (imageKeyはearned && typeof number === "number"の場合のみ解決)
+  // により、未正解時は画像キー自体渡されずパズルピースアイコン(🧩)の
+  // ままとなる。激ムズ5種類(No.381〜385)も通常謎解きと同じ画像管理
+  // 方式・同じ秘匿ゲートを使い、専用の分岐は追加していない
+  trophy_372: { 128: "assets/trophies/128/trophy_372.webp", 256: "assets/trophies/256/trophy_372.webp", 512: "assets/trophies/512/trophy_372.webp" },
+  trophy_373: { 128: "assets/trophies/128/trophy_373.webp", 256: "assets/trophies/256/trophy_373.webp", 512: "assets/trophies/512/trophy_373.webp" },
+  trophy_374: { 128: "assets/trophies/128/trophy_374.webp", 256: "assets/trophies/256/trophy_374.webp", 512: "assets/trophies/512/trophy_374.webp" },
+  trophy_375: { 128: "assets/trophies/128/trophy_375.webp", 256: "assets/trophies/256/trophy_375.webp", 512: "assets/trophies/512/trophy_375.webp" },
+  trophy_376: { 128: "assets/trophies/128/trophy_376.webp", 256: "assets/trophies/256/trophy_376.webp", 512: "assets/trophies/512/trophy_376.webp" },
+  trophy_377: { 128: "assets/trophies/128/trophy_377.webp", 256: "assets/trophies/256/trophy_377.webp", 512: "assets/trophies/512/trophy_377.webp" },
+  trophy_378: { 128: "assets/trophies/128/trophy_378.webp", 256: "assets/trophies/256/trophy_378.webp", 512: "assets/trophies/512/trophy_378.webp" },
+  trophy_379: { 128: "assets/trophies/128/trophy_379.webp", 256: "assets/trophies/256/trophy_379.webp", 512: "assets/trophies/512/trophy_379.webp" },
+  trophy_380: { 128: "assets/trophies/128/trophy_380.webp", 256: "assets/trophies/256/trophy_380.webp", 512: "assets/trophies/512/trophy_380.webp" },
+  trophy_381: { 128: "assets/trophies/128/trophy_381.webp", 256: "assets/trophies/256/trophy_381.webp", 512: "assets/trophies/512/trophy_381.webp" },
+  trophy_382: { 128: "assets/trophies/128/trophy_382.webp", 256: "assets/trophies/256/trophy_382.webp", 512: "assets/trophies/512/trophy_382.webp" },
+  trophy_383: { 128: "assets/trophies/128/trophy_383.webp", 256: "assets/trophies/256/trophy_383.webp", 512: "assets/trophies/512/trophy_383.webp" },
+  trophy_384: { 128: "assets/trophies/128/trophy_384.webp", 256: "assets/trophies/256/trophy_384.webp", 512: "assets/trophies/512/trophy_384.webp" },
+  trophy_385: { 128: "assets/trophies/128/trophy_385.webp", 256: "assets/trophies/256/trophy_385.webp", 512: "assets/trophies/512/trophy_385.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
