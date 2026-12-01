@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch5-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 324, "key": "trophy_324", "name": "ベルリンの壁" },
+    { "number": 325, "key": "trophy_325", "name": "F1の伝説" },
+    { "number": 326, "key": "trophy_326", "name": "三つの信仰の源流" },
+    { "number": 327, "key": "trophy_327", "name": "世界を走る三大レース" },
+    { "number": 328, "key": "trophy_328", "name": "鍵盤に刻まれた三つの栄冠" },
+    { "number": 329, "key": "trophy_329", "name": "文明の四つの夜明け" },
+    { "number": 330, "key": "trophy_330", "name": "方角の支配者" },
+    { "number": 331, "key": "trophy_331", "name": "三つの海峡" },
+    { "number": 332, "key": "trophy_332", "name": "香辛料の航路" },
+    { "number": 333, "key": "trophy_333", "name": "南半球の三つの大地" },
+    { "number": 334, "key": "trophy_334", "name": "砂漠と湿地" },
+    { "number": 335, "key": "trophy_335", "name": "海の大航海" },
+    { "number": 336, "key": "trophy_336", "name": "王冠と象" },
+    { "number": 337, "key": "trophy_337", "name": "アフリカ三地域の道" },
+    { "number": 338, "key": "trophy_338", "name": "大洋を渡る鳥" },
+    { "number": 339, "key": "trophy_339", "name": "三つの伝統衣装" }
+  ]
+}
