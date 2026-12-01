@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch4-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 308, "key": "trophy_308", "name": "白い寺院の国" },
+    { "number": 309, "key": "trophy_309", "name": "二色の大地" },
+    { "number": 310, "key": "trophy_310", "name": "琥珀の海岸" },
+    { "number": 311, "key": "trophy_311", "name": "黒い双頭の鷲" },
+    { "number": 312, "key": "trophy_312", "name": "デジタルの森" },
+    { "number": 313, "key": "trophy_313", "name": "氷河とフィヨルド" },
+    { "number": 314, "key": "trophy_314", "name": "天使の滝" },
+    { "number": 315, "key": "trophy_315", "name": "湖の中の火山島" },
+    { "number": 316, "key": "trophy_316", "name": "火山の国の波" },
+    { "number": 317, "key": "trophy_317", "name": "五つ星の青白青" },
+    { "number": 318, "key": "trophy_318", "name": "アフリカの縮図" },
+    { "number": 319, "key": "trophy_319", "name": "サヘルの大地" },
+    { "number": 320, "key": "trophy_320", "name": "川に沿う細長い国" },
+    { "number": 321, "key": "trophy_321", "name": "二重の牢獄" },
+    { "number": 322, "key": "trophy_322", "name": "怪物を生みし者" },
+    { "number": 323, "key": "trophy_323", "name": "革命の旋律" }
+  ]
+}
