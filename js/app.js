@@ -1769,6 +1769,25 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_236: { 128: "assets/trophies/128/trophy_236.webp", 256: "assets/trophies/256/trophy_236.webp", 512: "assets/trophies/512/trophy_236.webp" },
   trophy_237: { 128: "assets/trophies/128/trophy_237.webp", 256: "assets/trophies/256/trophy_237.webp", 512: "assets/trophies/512/trophy_237.webp" },
   trophy_238: { 128: "assets/trophies/128/trophy_238.webp", 256: "assets/trophies/256/trophy_238.webp", 512: "assets/trophies/512/trophy_238.webp" },
+  // 「世界の国どこかな？」第6弾(No.239〜254、2026年追加)。全件隠しトロフィー
+  // (stage==="hidden61"、hidden:true)のため、未獲得時は既存のsecretLocked
+  // 分岐により画像キー自体が渡されず表示されない
+  trophy_239: { 128: "assets/trophies/128/trophy_239.webp", 256: "assets/trophies/256/trophy_239.webp", 512: "assets/trophies/512/trophy_239.webp" },
+  trophy_240: { 128: "assets/trophies/128/trophy_240.webp", 256: "assets/trophies/256/trophy_240.webp", 512: "assets/trophies/512/trophy_240.webp" },
+  trophy_241: { 128: "assets/trophies/128/trophy_241.webp", 256: "assets/trophies/256/trophy_241.webp", 512: "assets/trophies/512/trophy_241.webp" },
+  trophy_242: { 128: "assets/trophies/128/trophy_242.webp", 256: "assets/trophies/256/trophy_242.webp", 512: "assets/trophies/512/trophy_242.webp" },
+  trophy_243: { 128: "assets/trophies/128/trophy_243.webp", 256: "assets/trophies/256/trophy_243.webp", 512: "assets/trophies/512/trophy_243.webp" },
+  trophy_244: { 128: "assets/trophies/128/trophy_244.webp", 256: "assets/trophies/256/trophy_244.webp", 512: "assets/trophies/512/trophy_244.webp" },
+  trophy_245: { 128: "assets/trophies/128/trophy_245.webp", 256: "assets/trophies/256/trophy_245.webp", 512: "assets/trophies/512/trophy_245.webp" },
+  trophy_246: { 128: "assets/trophies/128/trophy_246.webp", 256: "assets/trophies/256/trophy_246.webp", 512: "assets/trophies/512/trophy_246.webp" },
+  trophy_247: { 128: "assets/trophies/128/trophy_247.webp", 256: "assets/trophies/256/trophy_247.webp", 512: "assets/trophies/512/trophy_247.webp" },
+  trophy_248: { 128: "assets/trophies/128/trophy_248.webp", 256: "assets/trophies/256/trophy_248.webp", 512: "assets/trophies/512/trophy_248.webp" },
+  trophy_249: { 128: "assets/trophies/128/trophy_249.webp", 256: "assets/trophies/256/trophy_249.webp", 512: "assets/trophies/512/trophy_249.webp" },
+  trophy_250: { 128: "assets/trophies/128/trophy_250.webp", 256: "assets/trophies/256/trophy_250.webp", 512: "assets/trophies/512/trophy_250.webp" },
+  trophy_251: { 128: "assets/trophies/128/trophy_251.webp", 256: "assets/trophies/256/trophy_251.webp", 512: "assets/trophies/512/trophy_251.webp" },
+  trophy_252: { 128: "assets/trophies/128/trophy_252.webp", 256: "assets/trophies/256/trophy_252.webp", 512: "assets/trophies/512/trophy_252.webp" },
+  trophy_253: { 128: "assets/trophies/128/trophy_253.webp", 256: "assets/trophies/256/trophy_253.webp", 512: "assets/trophies/512/trophy_253.webp" },
+  trophy_254: { 128: "assets/trophies/128/trophy_254.webp", 256: "assets/trophies/256/trophy_254.webp", 512: "assets/trophies/512/trophy_254.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
