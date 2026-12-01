@@ -982,6 +982,14 @@ function commonTrophyIcon(number) {
   return "🏆";
 }
 
+// 共通トロフィー第11弾の特別仕様6種類(No.412・421〜425、2026年追加)。
+// 世界7不思議の特別トロフィー(第9弾)と同じく、名称プレート入りの横長の
+// 特別画像(丸型フレームではない)を使うため、この6種類だけ
+// trophy-mark-landscape修飾クラスを付けて円形マスク・固定正方形サイズを
+// 解除する(CSS側のルールは第9弾で追加済みのものをそのまま再利用し、
+// 新規のCSSは追加していない)
+const COMMON_LANDSCAPE_NUMBERS = new Set([412, 421, 422, 423, 424, 425]);
+
 // 「世界の国どこかな？」専用トロフィー36種類(#159〜194)用のレア度表示
 // ラベル。rarityが未設定(既存の#1〜158)の場合はnullを返し、呼び出し側で
 // バッジ自体を出さない
@@ -1121,11 +1129,16 @@ function renderTrophyAwardScreen(overrideData) {
     const awardSide = def.mode === "both" ? (mode === "capital" ? "capital" : "flag") : null;
     const markIcon = trophyHeroImageHtml(trophyImageKey(def.number, awardSide), def.number, fallbackMarkIcon, "(min-width: 900px) 120px, (min-width: 600px) 108px, 96px");
     const markLabel = def.mode === "both" ? (mode === "capital" ? "首都クイズで達成" : "国旗クイズで達成") : "";
+    // 共通トロフィー第11弾の特別仕様6種類(No.412・421〜425)は、丸型では
+    // なく名称プレート入りの横長の特別画像を使うため、この通知リストでも
+    // 円形マスクを解除する(#425は直後にscreen-trophy-legend専用演出へ
+    // 遷移するが、遷移前の一瞬だけこのリストにも表示されるため)
+    const isLandscapeAward = COMMON_LANDSCAPE_NUMBERS.has(def.number);
     // 隠しトロフィーの発見演出: 鍵アイコンが外れて本来のトロフィーアイコンが
     // 現れるアニメーション(CSS側の@keyframesで表現、過度な点滅・長時間化は避ける)
     const markHtml = isSecret
       ? `<div class="trophy-award-mark trophy-award-mark-secret${isLegend ? " trophy-award-mark-legend" : ""}"><span class="trophy-award-mark-lock">🔓</span><span class="trophy-award-mark-icon">${markIcon}</span></div>`
-      : `<div class="trophy-award-mark">${markIcon}</div>`;
+      : `<div class="trophy-award-mark${isLandscapeAward ? " trophy-award-mark-landscape" : ""}">${markIcon}</div>`;
     // 首都トリビア(#113〜141)・#142「都の神話」のみ、対象2か国+首都または
     // 正式解説文を追加表示する(def.descriptionが無い他のトロフィーには
     // 一切影響しない)
@@ -1201,13 +1214,17 @@ function renderLegendAwardScreen(number) {
   const isGreat = n === GREAT_LEGEND_TROPHY_NUMBER;
   const isTruth = n === TRUTH_TROPHY_NUMBER; // #425「世界の真理」(トロフィー機能の最終到達点)
   const def = TrophyModule.getDefinition(`trophy_${n}`);
-  // #425のみ、正式名称を大きく掲げたうえで、最終獲得数・100%達成の表示を
-  // 解説文の下に追加する(getProgressSummary()は一覧画面と全く同じ集計元
-  // のため、ここでも必ず「獲得数/総数(100%)」になる)
+  // #425のみ、正式名称を大きく掲げたうえで、最終獲得数・達成率の表示を
+  // 解説文の下に追加する。達成率はrenderTrophyHero()と全く同じ計算式
+  // (toFixed(1)で小数点1桁)を使い、割合を決め打ちで書かない。本来
+  // この演出は全トロフィー獲得(=必ず100.0%)の瞬間にしか表示されないが、
+  // 万一の表示ズレを防ぐため、ここでも既存の正しい集計処理
+  // (getProgressSummary())から実際に計算する
   let descriptionHtml = def ? def.description : "";
   if (isTruth) {
     const summary = TrophyModule.getProgressSummary();
-    descriptionHtml += `<br><br><strong>最終獲得数: ${summary.earnedCount} / ${summary.totalCount}(100%)</strong>`;
+    const percent = summary.totalCount > 0 ? (summary.earnedCount / summary.totalCount) * 100 : 0;
+    descriptionHtml += `<br><br><strong>最終獲得数: ${summary.earnedCount} / ${summary.totalCount}(${percent.toFixed(1)}%)</strong>`;
   }
   $("trophy-legend-description").innerHTML = descriptionHtml;
   $("trophy-legend-heading").textContent = isTruth ? "全トロフィー コンプリート！" : (isGreat ? "世界図鑑 完全制覇！" : "首都トリビア完全制覇！");
@@ -2017,6 +2034,29 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_408: { 128: "assets/trophies/128/trophy_408.webp", 256: "assets/trophies/256/trophy_408.webp", 512: "assets/trophies/512/trophy_408.webp" },
   trophy_409: { 128: "assets/trophies/128/trophy_409.webp", 256: "assets/trophies/256/trophy_409.webp", 512: "assets/trophies/512/trophy_409.webp" },
   trophy_410: { 128: "assets/trophies/128/trophy_410.webp", 256: "assets/trophies/256/trophy_410.webp", 512: "assets/trophies/512/trophy_410.webp" },
+  // 共通トロフィー第11弾(No.411〜425、通常9種類+特別6種類、2026年追加)。
+  // 通常9種類(No.411・413〜420)は他の共通トロフィー(第10弾)と同じ
+  // 丸型・透過画像で、buildTrophyMarkHtml()の共通ゲート(imageKeyは
+  // earned && typeof number === "number"の場合のみ解決)がそのまま適用
+  // される。特別6種類(No.412・421〜425)は世界7不思議の特別トロフィー
+  // (第9弾)と同じく、名称プレート入りの横長の特別画像(背景も含め
+  // 非透過・無加工)で、カード生成側(buildTrophyCardElement)で
+  // trophy-mark-landscape修飾クラスを付与し丸型マスクを解除する
+  trophy_411: { 128: "assets/trophies/128/trophy_411.webp", 256: "assets/trophies/256/trophy_411.webp", 512: "assets/trophies/512/trophy_411.webp" },
+  trophy_412: { 128: "assets/trophies/128/trophy_412.webp", 256: "assets/trophies/256/trophy_412.webp", 512: "assets/trophies/512/trophy_412.webp" },
+  trophy_413: { 128: "assets/trophies/128/trophy_413.webp", 256: "assets/trophies/256/trophy_413.webp", 512: "assets/trophies/512/trophy_413.webp" },
+  trophy_414: { 128: "assets/trophies/128/trophy_414.webp", 256: "assets/trophies/256/trophy_414.webp", 512: "assets/trophies/512/trophy_414.webp" },
+  trophy_415: { 128: "assets/trophies/128/trophy_415.webp", 256: "assets/trophies/256/trophy_415.webp", 512: "assets/trophies/512/trophy_415.webp" },
+  trophy_416: { 128: "assets/trophies/128/trophy_416.webp", 256: "assets/trophies/256/trophy_416.webp", 512: "assets/trophies/512/trophy_416.webp" },
+  trophy_417: { 128: "assets/trophies/128/trophy_417.webp", 256: "assets/trophies/256/trophy_417.webp", 512: "assets/trophies/512/trophy_417.webp" },
+  trophy_418: { 128: "assets/trophies/128/trophy_418.webp", 256: "assets/trophies/256/trophy_418.webp", 512: "assets/trophies/512/trophy_418.webp" },
+  trophy_419: { 128: "assets/trophies/128/trophy_419.webp", 256: "assets/trophies/256/trophy_419.webp", 512: "assets/trophies/512/trophy_419.webp" },
+  trophy_420: { 128: "assets/trophies/128/trophy_420.webp", 256: "assets/trophies/256/trophy_420.webp", 512: "assets/trophies/512/trophy_420.webp" },
+  trophy_421: { 128: "assets/trophies/128/trophy_421.webp", 256: "assets/trophies/256/trophy_421.webp", 512: "assets/trophies/512/trophy_421.webp" },
+  trophy_422: { 128: "assets/trophies/128/trophy_422.webp", 256: "assets/trophies/256/trophy_422.webp", 512: "assets/trophies/512/trophy_422.webp" },
+  trophy_423: { 128: "assets/trophies/128/trophy_423.webp", 256: "assets/trophies/256/trophy_423.webp", 512: "assets/trophies/512/trophy_423.webp" },
+  trophy_424: { 128: "assets/trophies/128/trophy_424.webp", 256: "assets/trophies/256/trophy_424.webp", 512: "assets/trophies/512/trophy_424.webp" },
+  trophy_425: { 128: "assets/trophies/128/trophy_425.webp", 256: "assets/trophies/256/trophy_425.webp", 512: "assets/trophies/512/trophy_425.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
@@ -2112,15 +2152,27 @@ function initTrophyImageFallback() {
 // 横長の特別画像(名称プレート入り)を使うため、.trophy-markに
 // trophy-mark-landscape修飾クラスを付け、CSS側で円形マスク・固定正方形
 // サイズを解除する(画像登録・秘匿ゲート自体は他のトロフィーと同じ)
+// 横長の特別画像(trophy-mark-landscape)は丸型の小アイコン(80〜96px)とは
+// 異なり、カード幅いっぱい(おおむね220〜90vw)まで拡大して表示されるため、
+// 丸型と同じ128px固定ソースのままだと表示サイズに対して解像度が不足し
+// 粗く見える。既存のtrophyHeroImageHtml()(詳細画面・各種獲得演出で
+// 既に使われている、256/512pxのsrcset付きの高解像度版)をここでも使い、
+// ブラウザが実際の表示幅・端末の画素密度に応じて最適な解像度を選べる
+// ようにする。丸型トロフィー(400件超)の表示・読み込み方式
+// (trophyIconGlyphHtml、128px固定)には一切手を加えていない
+const TROPHY_MARK_LANDSCAPE_SIZES = "(min-width: 900px) 260px, (min-width: 560px) 45vw, 88vw";
 function buildTrophyMarkHtml(iconEarned, iconLocked, earned, dateStr, label, isSecretLocked, number, side, landscape) {
   const icon = earned ? iconEarned : (isSecretLocked ? "🔒" : iconLocked);
   const lockedText = isSecretLocked ? "未発見" : "未獲得";
   const imageKey = earned && typeof number === "number" ? trophyImageKey(number, side) : null;
   const legacyNumber = earned ? number : null;
   const markClass = "trophy-mark" + (earned ? " earned" : " locked") + (landscape ? " trophy-mark-landscape" : "");
+  const glyphHtml = landscape
+    ? trophyHeroImageHtml(imageKey, legacyNumber, `<span class="trophy-mark-icon">${icon}</span>`, TROPHY_MARK_LANDSCAPE_SIZES)
+    : trophyIconGlyphHtml(icon, imageKey, legacyNumber);
   return `
     <div class="${markClass}" title="${label}">
-      ${trophyIconGlyphHtml(icon, imageKey, legacyNumber)}
+      ${glyphHtml}
     </div>
     <p class="trophy-mark-date">${earned ? `${dateStr} 取得` : lockedText}</p>`;
 }
@@ -2421,19 +2473,31 @@ function buildTrophyCardElement(def, earnedEntry) {
     // 登録されていればそれを表示し、未登録の場合のみ従来どおり専用SVG
     // (王冠+地球儀、または黄金の書物+世界地図)にフォールバックする
     const dateStr = st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "";
+    // #425「世界の真理」のみ、丸型フレームではなく名称プレート入りの
+    // 横長の特別画像(第11弾で登録)を使うため、画像がある場合に限り
+    // 円形マスクを解除する(#142・#158は従来どおり丸型のまま変更しない)
+    const isLandscape = st.earned && COMMON_LANDSCAPE_NUMBERS.has(def.number);
     let iconHtml;
     if (st.earned) {
-      const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
-      iconHtml = assets
-        ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
-        : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+      if (isLandscape) {
+        // #425はカード幅いっぱいまで拡大して表示されるため、他の丸型
+        // レジェンド(#142・#158)と同じ128px固定ソースではなく、srcset付き
+        // の高解像度版(trophyHeroImageHtml、詳細画面・各種獲得演出と同じ
+        // 仕組み)を使う
+        iconHtml = trophyHeroImageHtml(trophyImageKey(def.number), def.number, `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`, TROPHY_MARK_LANDSCAPE_SIZES);
+      } else {
+        const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
+        iconHtml = assets
+          ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
+          : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+      }
     } else {
       iconHtml = `<span class="trophy-mark-icon">🔒</span>`;
     }
     marksHtml = `
       <div class="trophy-marks">
-        <div class="trophy-mark-col">
-          <div class="trophy-mark ${st.earned ? "earned trophy-mark-legend" : "locked"}" title="${secretLocked ? "未発見のトロフィー" : "獲得マーク"}">
+        <div class="trophy-mark-col${isLandscape ? " trophy-mark-col-landscape" : ""}">
+          <div class="trophy-mark ${st.earned ? "earned trophy-mark-legend" : "locked"}${isLandscape ? " trophy-mark-landscape" : ""}" title="${secretLocked ? "未発見のトロフィー" : "獲得マーク"}">
             ${iconHtml}
           </div>
           <p class="trophy-mark-date">${st.earned ? `${dateStr} 取得` : "未発見"}</p>
@@ -2454,10 +2518,11 @@ function buildTrophyCardElement(def, earnedEntry) {
       </div>`;
   } else {
     const icon = def.category === "common" ? commonTrophyIcon(def.number) : trophyModeIcon(def.mode);
+    const isLandscape = st.earned && COMMON_LANDSCAPE_NUMBERS.has(def.number);
     marksHtml = `
       <div class="trophy-marks">
-        <div class="trophy-mark-col">
-          ${buildTrophyMarkHtml(icon, icon, st.earned, st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "", secretLocked ? "未発見のトロフィー" : "獲得マーク", secretLocked, def.number)}
+        <div class="trophy-mark-col${isLandscape ? " trophy-mark-col-landscape" : ""}">
+          ${buildTrophyMarkHtml(icon, icon, st.earned, st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "", secretLocked ? "未発見のトロフィー" : "獲得マーク", secretLocked, def.number, undefined, isLandscape)}
         </div>
       </div>`;
   }

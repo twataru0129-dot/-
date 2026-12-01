@@ -1837,6 +1837,17 @@ img { max-width: 100%; }
   background: none;
   box-shadow: none;
 }
+/* 共通トロフィー第11弾の特別仕様6種類(No.412・421〜425)専用。この
+   画像はほぼ正方形(縦横比0.86〜1.03)のため、既存の.trophy-award-mark
+   (96〜120px四方)の大きさ・レイアウトはそのまま保ち、円形マスクだけを
+   解除する(object-fit: containで名称プレートを含む全体を見切れさせない) */
+.trophy-award-mark.trophy-award-mark-landscape {
+  border-radius: 10px;
+}
+.trophy-award-mark.trophy-award-mark-landscape .trophy-mark-image {
+  object-fit: contain;
+  border-radius: 10px;
+}
 .trophy-award-info { flex: 1; min-width: 0; }
 .trophy-award-number { font-size: 0.75rem; font-weight: 800; color: var(--color-text-sub); margin: 0; }
 .trophy-award-name { font-weight: 800; margin: 2px 0; }
@@ -1948,6 +1959,13 @@ img { max-width: 100%; }
 .trophy-mark-legend {
   background: radial-gradient(circle at 32% 26%, #4a3b7a 0%, #241b45 55%, #150f2e 100%) !important;
   box-shadow: 0 0 0 2px #ffd76a, 0 0 14px 2px rgba(255, 215, 106, .55), inset 0 -4px 0 rgba(0,0,0,.3) !important;
+}
+/* #425「世界の真理」専用の横長画像表示時は、上記の円形の紺紫背景・
+   金色の縁取りを重ねない(画像自体がすでに名称プレート入りの完成された
+   デザインのため、二重の装飾にならないようにする) */
+.trophy-mark-legend.trophy-mark-landscape {
+  background: none !important;
+  box-shadow: none !important;
 }
 .trophy-card-legend {
   border: 1.5px solid #ffd76a;
@@ -2157,6 +2175,22 @@ img { max-width: 100%; }
     radial-gradient(1.5px 1.5px at 90% 76%, #fff 60%, transparent 100%),
     radial-gradient(1px 1px at 45% 85%, #fff 60%, transparent 100%),
     radial-gradient(circle at 50% 25%, #233a6e 0%, #121b3d 45%, #05070f 100%);
+}
+/* #425の固有画像(第11弾で登録)はほぼ正方形だが名称プレートを含む特別
+   仕様の画像のため、円形マスク・内側パディングを解除し、画像全体を
+   そのまま表示する(#142・#158の既存の円形デザインには一切影響しない) */
+.legend-panel-truth .legend-icon-wrap:has(.trophy-mark-image) {
+  width: min(92vw, 320px);
+  height: auto;
+  border-radius: 12px;
+  padding: 0;
+}
+.legend-panel-truth .legend-icon-wrap:has(.trophy-mark-image) .trophy-mark-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
 }
 .truth-globe { fill: #0c1333; stroke: #ffe9a8; stroke-width: 1.4; }
 .truth-globe-line { fill: none; stroke: #ffe9a8; stroke-width: 1; opacity: .9; }
