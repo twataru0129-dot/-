@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch3-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 292, "key": "trophy_292", "name": "国の中の国" },
+    { "number": 293, "key": "trophy_293", "name": "大地を切り開く三本の道" },
+    { "number": 294, "key": "trophy_294", "name": "大河の三つの魂" },
+    { "number": 295, "key": "trophy_295", "name": "三つの円の秘密" },
+    { "number": 296, "key": "trophy_296", "name": "新世界の継承者" },
+    { "number": 297, "key": "trophy_297", "name": "海を越えた言葉" },
+    { "number": 298, "key": "trophy_298", "name": "テニス四大聖地" },
+    { "number": 299, "key": "trophy_299", "name": "コーヒーの道" },
+    { "number": 300, "key": "trophy_300", "name": "赤道の名" },
+    { "number": 301, "key": "trophy_301", "name": "青い都と古代都市" },
+    { "number": 302, "key": "trophy_302", "name": "チョコの山" },
+    { "number": 303, "key": "trophy_303", "name": "二つの海の門" },
+    { "number": 304, "key": "trophy_304", "name": "青い街と石の教会" },
+    { "number": 305, "key": "trophy_305", "name": "コンドルの空" },
+    { "number": 306, "key": "trophy_306", "name": "南太平洋の王国" },
+    { "number": 307, "key": "trophy_307", "name": "湖に浮かぶ島々" }
+  ]
+}
