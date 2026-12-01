@@ -1,0 +1,11 @@
+{
+  "sheet": "input/findcountry-batch7-trophy255.png",
+  "rows": 1,
+  "cols": 1,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 255, "key": "trophy_255", "name": "古代文明の目覚め" }
+  ]
+}
