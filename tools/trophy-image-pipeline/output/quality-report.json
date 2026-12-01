@@ -1,78 +1,130 @@
 {
-  "generatedAt": "2026-12-01T01:06:01.273Z",
-  "sheetConfigPath": "/tmp/claude-0/findcountry-trophy-batch7-wt/tools/trophy-image-pipeline/config/sheets/findcountry-trophy-batch7-1.json",
-  "sheetPath": "/tmp/claude-0/findcountry-trophy-batch7-wt/tools/trophy-image-pipeline/input/findcountry-batch7-trophy255.png",
+  "generatedAt": "2026-12-01T05:42:15.295Z",
+  "note": "PR #111フォロー修正(第2回): No.268/269/270/271/273/274/275(7件)はChatGPTから新規提供された個別画像から手動で位置確認のうえ切り出し直した。No.264/265/266/267(4件)は前回のVoronoi抽出で残っていた検出しきれない微小な'光のフレア'残留物(元画像自体に存在する、ウェルース収束点のレンズフレア効果の尾の部分が、細い首でメイン形状と連結していたため連結成分フィルタだけでは除去できなかった)を、形態学的オープニング処理(円盤構造要素による収縮r=6px→同構造要素での膨張r=6px)で除去した。No.256/257/258/263/272(5件)は目視確認の結果、現状の加工結果に欠損がないことを確認したため、一切変更していない(272は「上部フレームがやや平らに見える」との報告があったが、元画像と比較した結果、元画像どおりの正常な円形であることを確認し、変更していない)。",
   "sheetSize": {
-    "width": 1254,
-    "height": 1254
+    "width": 1448,
+    "height": 1086
   },
-  "darkThreshold": 18,
   "lightThreshold": 245,
   "lightMetric": "min",
   "backgroundMode": "light",
-  "expectedCellCount": 1,
+  "expectedCellCount": 16,
   "problems": [],
-  "warnings": [
-    "trophy_255: 512px出力(60672bytes)が目標サイズ(51200bytes)を超えています。"
-  ],
+  "warnings": [],
   "cells": [
     {
-      "key": "trophy_255",
-      "number": 255,
-      "name": "古代文明の目覚め",
-      "detectedBbox": [
-        28,
-        17,
-        1205,
-        1194
-      ],
-      "detectedSize": 1081027,
-      "side": 1438,
-      "bbox": {
-        "width": 1178,
-        "height": 1178
-      },
-      "circleSafety": {
-        "ok": true,
-        "outsidePixelCount": 0,
-        "maxExcessPx": 0,
-        "maxExcessPoint": null
-      },
-      "circleSafetyWarning": false,
-      "tiers": [
-        {
-          "tier": "original",
-          "path": "output/original/trophy_255.webp",
-          "pixelSize": "1438x1438",
-          "bytes": 1713570,
-          "upscaled": false
-        },
-        {
-          "tier": "128",
-          "path": "output/128/trophy_255.webp",
-          "pixelSize": "128x128",
-          "bytes": 7568,
-          "upscaled": false
-        },
-        {
-          "tier": "256",
-          "path": "output/256/trophy_255.webp",
-          "pixelSize": "256x256",
-          "bytes": 20926,
-          "upscaled": false
-        },
-        {
-          "tier": "512",
-          "path": "output/512/trophy_255.webp",
-          "pixelSize": "512x512",
-          "bytes": 60672,
-          "upscaled": false
-        }
-      ]
+      "key": "trophy_256",
+      "number": 256,
+      "name": "世界三大料理",
+      "method": "unchanged (no defect confirmed; left as-is)",
+      "side": 366
+    },
+    {
+      "key": "trophy_257",
+      "number": 257,
+      "name": "人口の双璧",
+      "method": "unchanged (no defect confirmed; left as-is)",
+      "side": 375
+    },
+    {
+      "key": "trophy_258",
+      "number": 258,
+      "name": "双子の旗",
+      "method": "unchanged (no defect confirmed; left as-is)",
+      "side": 330
+    },
+    {
+      "key": "trophy_263",
+      "number": 263,
+      "name": "初代世界王者",
+      "method": "unchanged (no defect confirmed; left as-is)",
+      "side": 330
+    },
+    {
+      "key": "trophy_264",
+      "number": 264,
+      "name": "音楽の神々",
+      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
+      "side": 360
+    },
+    {
+      "key": "trophy_265",
+      "number": 265,
+      "name": "赤い葉の国旗",
+      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
+      "side": 364
+    },
+    {
+      "key": "trophy_266",
+      "number": 266,
+      "name": "杉の木を探せ",
+      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
+      "side": 362
+    },
+    {
+      "key": "trophy_267",
+      "number": 267,
+      "name": "太鼓と山の国",
+      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
+      "side": 371
+    },
+    {
+      "key": "trophy_268",
+      "number": 268,
+      "name": "カカオの国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 285
+    },
+    {
+      "key": "trophy_269",
+      "number": 269,
+      "name": "砂漠の王国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 284
+    },
+    {
+      "key": "trophy_270",
+      "number": 270,
+      "name": "海のない草原",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 284
+    },
+    {
+      "key": "trophy_271",
+      "number": 271,
+      "name": "南の細長い国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 285
+    },
+    {
+      "key": "trophy_272",
+      "number": 272,
+      "name": "鳥の名を持つ国",
+      "method": "unchanged (no defect confirmed; left as-is)",
+      "side": 368
+    },
+    {
+      "key": "trophy_273",
+      "number": 273,
+      "name": "二つの島の国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 303
+    },
+    {
+      "key": "trophy_274",
+      "number": 274,
+      "name": "雷龍の王国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 303
+    },
+    {
+      "key": "trophy_275",
+      "number": 275,
+      "name": "歌がつなぐ国",
+      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
+      "side": 304
     }
   ],
-  "seamCutsApplied": [],
-  "sourceResolutionNote": "このシート(1254x1254px, 1行1列)から検出した各トロフィーの正方形キャンバスは平均1438px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約-64%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
-  "montagePath": "output/preview/montage.png",
+  "sourceResolutionNote": "このシート(1448x1086px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均365px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約40%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
   "ok": true
 }
