@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch7-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 356, "key": "trophy_356", "name": "島国の文字" },
+    { "number": 357, "key": "trophy_357", "name": "世界の屋根" },
+    { "number": 358, "key": "trophy_358", "name": "海を渡る年号" },
+    { "number": 359, "key": "trophy_359", "name": "四大陸の頂" },
+    { "number": 360, "key": "trophy_360", "name": "国名の中の色" },
+    { "number": 361, "key": "trophy_361", "name": "映画の祭典" },
+    { "number": 362, "key": "trophy_362", "name": "二つの隣国に囲まれた王国" },
+    { "number": 363, "key": "trophy_363", "name": "赤道のカカオ諸島" },
+    { "number": 364, "key": "trophy_364", "name": "細長い西アフリカ" },
+    { "number": 365, "key": "trophy_365", "name": "水上の村" },
+    { "number": 366, "key": "trophy_366", "name": "川の名を持つ国" },
+    { "number": 367, "key": "trophy_367", "name": "星界への扉を開きし者" },
+    { "number": 368, "key": "trophy_368", "name": "禁断の交信者" },
+    { "number": 369, "key": "trophy_369", "name": "七つの驚異を巡りし者" },
+    { "number": 370, "key": "trophy_370", "name": "星の階段" },
+    { "number": 371, "key": "trophy_371", "name": "消えた母音" }
+  ]
+}
