@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch6-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 340, "key": "trophy_340", "name": "草原と宇宙基地" },
+    { "number": 341, "key": "trophy_341", "name": "石の十字架" },
+    { "number": 342, "key": "trophy_342", "name": "山国の白い帽子" },
+    { "number": 343, "key": "trophy_343", "name": "燃える砂漠の穴" },
+    { "number": 344, "key": "trophy_344", "name": "世界の屋根の東" },
+    { "number": 345, "key": "trophy_345", "name": "古代都市の回廊" },
+    { "number": 346, "key": "trophy_346", "name": "二つの海の岸" },
+    { "number": 347, "key": "trophy_347", "name": "島と大陸の国" },
+    { "number": 348, "key": "trophy_348", "name": "双子のヤシの実" },
+    { "number": 349, "key": "trophy_349", "name": "カルタゴの記憶" },
+    { "number": 350, "key": "trophy_350", "name": "時の果てに立つ者" },
+    { "number": 351, "key": "trophy_351", "name": "世界を解く暗号" },
+    { "number": 352, "key": "trophy_352", "name": "数字に囚われし世界" },
+    { "number": 353, "key": "trophy_353", "name": "鏡の世界の住人" },
+    { "number": 354, "key": "trophy_354", "name": "三つの大瀑布" },
+    { "number": 355, "key": "trophy_355", "name": "南米三つの足跡" }
+  ]
+}
