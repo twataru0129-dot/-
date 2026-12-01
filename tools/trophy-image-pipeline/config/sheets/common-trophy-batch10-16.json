@@ -1,0 +1,26 @@
+{
+  "sheet": "input/common-trophy-batch10-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 395, "key": "trophy_395", "name": "チュートリアルは終わりだ" },
+    { "number": 396, "key": "trophy_396", "name": "駆け出しハンター" },
+    { "number": 397, "key": "trophy_397", "name": "シングルハンター" },
+    { "number": 398, "key": "trophy_398", "name": "ダブルハンター" },
+    { "number": 399, "key": "trophy_399", "name": "トリプルハンター" },
+    { "number": 400, "key": "trophy_400", "name": "エピックハンター" },
+    { "number": 401, "key": "trophy_401", "name": "レジェンドハンター" },
+    { "number": 402, "key": "trophy_402", "name": "ミシックハンター" },
+    { "number": 403, "key": "trophy_403", "name": "四つの扉" },
+    { "number": 404, "key": "trophy_404", "name": "トリプルスリー" },
+    { "number": 405, "key": "trophy_405", "name": "三冠王" },
+    { "number": 406, "key": "trophy_406", "name": "四天王" },
+    { "number": 407, "key": "trophy_407", "name": "世界への挑戦" },
+    { "number": 408, "key": "trophy_408", "name": "飽くなき探究心" },
+    { "number": 409, "key": "trophy_409", "name": "終わらない旅" },
+    { "number": 410, "key": "trophy_410", "name": "知識の積み重ね" }
+  ]
+}
