@@ -1546,6 +1546,26 @@ img { max-width: 100%; }
   object-fit: cover;
   border-radius: 50%;
 }
+/* 世界7不思議本体7問(#386〜392)+隠し特別2種(#393ミステリーハンター・
+   #394全知全能の神)専用。この9種類だけ正方形・円形フレームではなく、
+   名称プレート入りの横長画像をそのまま(変形・円形マスクなし)表示する。
+   .trophy-markと.trophy-mark-imageの基本の円形・固定正方形ルールより
+   詳細度を上げて上書きするため、クラスを2つ組み合わせたセレクターにする */
+.trophy-mark-col.trophy-mark-col-landscape { width: 100%; }
+.trophy-mark.trophy-mark-landscape {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: none;
+  overflow: hidden;
+}
+.trophy-mark.trophy-mark-landscape .trophy-mark-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
 .trophy-mark-date {
   font-size: 0.68rem;
   color: var(--tl-text-sub);
@@ -1744,6 +1764,13 @@ img { max-width: 100%; }
 }
 @media (max-width: 380px) {
   .trophy-detail-content .trophy-mark { width: 180px; height: 180px; font-size: 4.5rem; }
+}
+/* 世界7不思議本体7問+隠し特別2種(#386〜394)専用。詳細モーダルでも
+   丸型・固定正方形を解除し、横長画像全体を変形なく表示する */
+.trophy-detail-content .trophy-mark.trophy-mark-landscape {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
 }
 
 /* 詳細情報: 獲得条件・謎解きの問題文・説明文・注釈・共通トロフィーの
@@ -2345,6 +2372,23 @@ img { max-width: 100%; }
   .puzzle-award-icon-wrap { width: 112px; height: 112px; font-size: 3.2rem; }
   .puzzle-award-heading { font-size: 1.3rem; }
   .puzzle-award-subheading { font-size: 1rem; }
+}
+/* 世界7不思議本体7問+隠し特別2種(#386〜394)専用。獲得演出でも
+   丸型・固定正方形を解除し、名称プレート入りの横長画像をそのまま表示する */
+.puzzle-award-icon-wrap.puzzle-award-icon-wrap-landscape {
+  width: min(92vw, 480px);
+  height: auto;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  animation: puzzleAwardIconIn .9s ease both;
+}
+.puzzle-award-icon-wrap.puzzle-award-icon-wrap-landscape .trophy-mark-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
 }
 
 /* ---------- トロフィー一覧: スクロール移動ボタン(PR #89 第4回⑤) ----------

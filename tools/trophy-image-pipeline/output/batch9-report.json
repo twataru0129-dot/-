@@ -1,0 +1,308 @@
+[
+  {
+    "key": "trophy_386",
+    "number": 386,
+    "name": "暗号作戦634",
+    "bbox": {
+      "x0": 0,
+      "y0": 0,
+      "w": 509,
+      "h": 322
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6680,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 162,
+        "bytes": 22134,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 322,
+        "bytes": 64486,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_387",
+    "number": 387,
+    "name": "沈黙のエニグマ",
+    "bbox": {
+      "x0": 514,
+      "y0": 0,
+      "w": 507,
+      "h": 322
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6834,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 163,
+        "bytes": 22140,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 507,
+        "height": 322,
+        "bytes": 62704,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_388",
+    "number": 388,
+    "name": "第五の王座",
+    "bbox": {
+      "x0": 1027,
+      "y0": 0,
+      "w": 509,
+      "h": 322
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6740,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 162,
+        "bytes": 22766,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 322,
+        "bytes": 65798,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_389",
+    "number": 389,
+    "name": "時の羅針盤",
+    "bbox": {
+      "x0": 0,
+      "y0": 326,
+      "w": 509,
+      "h": 321
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6866,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 161,
+        "bytes": 22762,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 321,
+        "bytes": 67534,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_390",
+    "number": 390,
+    "name": "星を継ぐ者",
+    "bbox": {
+      "x0": 514,
+      "y0": 326,
+      "w": 507,
+      "h": 321
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6558,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 162,
+        "bytes": 21582,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 507,
+        "height": 321,
+        "bytes": 62508,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_391",
+    "number": 391,
+    "name": "沈黙の密書",
+    "bbox": {
+      "x0": 1027,
+      "y0": 326,
+      "w": 509,
+      "h": 321
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 81,
+        "bytes": 6466,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 161,
+        "bytes": 21140,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 321,
+        "bytes": 62328,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_392",
+    "number": 392,
+    "name": "始まりの六旗",
+    "bbox": {
+      "x0": 0,
+      "y0": 650,
+      "w": 509,
+      "h": 374
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 94,
+        "bytes": 7738,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 188,
+        "bytes": 24254,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 374,
+        "bytes": 70124,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_393",
+    "number": 393,
+    "name": "ミステリーハンター",
+    "bbox": {
+      "x0": 514,
+      "y0": 650,
+      "w": 507,
+      "h": 374
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 94,
+        "bytes": 7106,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 189,
+        "bytes": 22796,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 507,
+        "height": 374,
+        "bytes": 65412,
+        "upscaled": false
+      }
+    ]
+  },
+  {
+    "key": "trophy_394",
+    "number": 394,
+    "name": "全知全能の神",
+    "bbox": {
+      "x0": 1027,
+      "y0": 650,
+      "w": 509,
+      "h": 374
+    },
+    "tiers": [
+      {
+        "tier": 128,
+        "width": 128,
+        "height": 94,
+        "bytes": 8594,
+        "upscaled": false
+      },
+      {
+        "tier": 256,
+        "width": 256,
+        "height": 188,
+        "bytes": 28338,
+        "upscaled": false
+      },
+      {
+        "tier": 512,
+        "width": 509,
+        "height": 374,
+        "bytes": 84862,
+        "upscaled": false
+      }
+    ]
+  }
+]

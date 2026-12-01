@@ -1269,10 +1269,21 @@ function renderPuzzleTrophyAwardScreen(def, options) {
   lastPuzzleAwardTrophyId = def.id;
   $("puzzle-award-name").textContent = def.name;
   $("puzzle-award-description").textContent = def.description || "";
+  // 世界7不思議本体7問(#386〜392)+隠し特別2種(#393ミステリーハンター・
+  // #394全知全能の神)は、丸型ではなく横長の特別画像(名称プレート入り)を
+  // 使うため、アイコン枠にだけ横長表示用の修飾クラスを付ける(画像登録・
+  // 秘匿ゲート自体は他の謎解きトロフィーと完全に同じ)
+  const isSevenWondersFamily = typeof TrophyModule !== "undefined"
+    && Array.isArray(TrophyModule.SEVEN_WONDERS_TROPHY_NUMBERS)
+    && (TrophyModule.SEVEN_WONDERS_TROPHY_NUMBERS.includes(def.number)
+      || def.number === TrophyModule.MYSTERY_HUNTER_NUMBER
+      || def.number === TrophyModule.OMNISCIENT_GOD_NUMBER);
+  const iconWrap = $("puzzle-award-icon-wrap");
+  iconWrap.classList.toggle("puzzle-award-icon-wrap-landscape", isSevenWondersFamily);
   // 謎解き・世界7不思議専用の固有画像が将来登録された場合はそれを使い、
   // 未登録の間は既存の🏆のまま変わらない。この演出は正解直後(=獲得済み)
   // にのみ表示されるため、常に画像を見せてよい
-  $("puzzle-award-icon-wrap").innerHTML = trophyHeroImageHtml(trophyImageKey(def.number), def.number, "🏆", "112px");
+  iconWrap.innerHTML = trophyHeroImageHtml(trophyImageKey(def.number), def.number, "🏆", "112px");
   const screenEl = $("screen-puzzle-trophy-award");
   const panel = screenEl.querySelector(".puzzle-award-panel");
   panel.classList.remove("puzzle-award-skip"); // 前回表示時のスキップ状態を引き継がない
@@ -1417,6 +1428,12 @@ function showSevenWondersUnlockScreen(afterFn) {
     ? TrophyModule.getDefinition(`trophy_${TrophyModule.MYSTERY_HUNTER_NUMBER}`)
     : null;
   $("seven-wonders-unlock-description").textContent = def ? (def.description || "") : "";
+  // この演出は#393「ミステリーハンター」を新規獲得した瞬間にのみ呼ばれる
+  // (=常に獲得済み)ため、固有画像を見せてよい。画像が未登録の間は空のまま
+  // (既存の封印演出のみ)で、登録済みの場合だけ横長の専用画像を追加表示する
+  $("seven-wonders-unlock-icon-wrap").innerHTML = def
+    ? trophyHeroImageHtml(trophyImageKey(def.number), def.number, "", "(min-width: 600px) 420px, 92vw")
+    : "";
   showScreen("screen-seven-wonders-unlock");
 }
 
@@ -1426,6 +1443,11 @@ function showSevenWondersOmniscientScreen(afterFn) {
     ? TrophyModule.getDefinition(`trophy_${TrophyModule.OMNISCIENT_GOD_NUMBER}`)
     : null;
   $("seven-wonders-omniscient-description").textContent = def ? (def.description || "") : "";
+  // 同上。#394「全知全能の神」を新規獲得した瞬間にのみ呼ばれるため、
+  // 固有画像を見せてよい
+  $("seven-wonders-omniscient-icon-wrap").innerHTML = def
+    ? trophyHeroImageHtml(trophyImageKey(def.number), def.number, "", "(min-width: 600px) 420px, 92vw")
+    : "";
   const confettiWrap = $("seven-wonders-omniscient-confetti-wrap");
   confettiWrap.innerHTML = "";
   runConfetti(confettiWrap);
@@ -1956,6 +1978,23 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_383: { 128: "assets/trophies/128/trophy_383.webp", 256: "assets/trophies/256/trophy_383.webp", 512: "assets/trophies/512/trophy_383.webp" },
   trophy_384: { 128: "assets/trophies/128/trophy_384.webp", 256: "assets/trophies/256/trophy_384.webp", 512: "assets/trophies/512/trophy_384.webp" },
   trophy_385: { 128: "assets/trophies/128/trophy_385.webp", 256: "assets/trophies/256/trophy_385.webp", 512: "assets/trophies/512/trophy_385.webp" },
+  // 世界7不思議本体7問(#386〜392)+隠し特別2種(#393ミステリーハンター・
+  // #394全知全能の神、2026年追加)。この9種類だけは丸型の円形フレーム
+  // ではなく、名称プレート入りの横長の特別画像(背景も含め非透過・無加工)
+  // を使う。buildTrophyMarkHtml()の既存の共通秘匿ゲート(imageKeyは
+  // earned && typeof number === "number"の場合のみ解決)はそのまま適用され、
+  // 未獲得・未発見の間は画像キー自体が渡されない点は他のトロフィーと同じ。
+  // 丸型マスクの解除はCSS側のtrophy-mark-landscape修飾クラスのみで行い、
+  // 画像管理の仕組み自体(このオブジェクトの構造)は変更していない
+  trophy_386: { 128: "assets/trophies/128/trophy_386.webp", 256: "assets/trophies/256/trophy_386.webp", 512: "assets/trophies/512/trophy_386.webp" },
+  trophy_387: { 128: "assets/trophies/128/trophy_387.webp", 256: "assets/trophies/256/trophy_387.webp", 512: "assets/trophies/512/trophy_387.webp" },
+  trophy_388: { 128: "assets/trophies/128/trophy_388.webp", 256: "assets/trophies/256/trophy_388.webp", 512: "assets/trophies/512/trophy_388.webp" },
+  trophy_389: { 128: "assets/trophies/128/trophy_389.webp", 256: "assets/trophies/256/trophy_389.webp", 512: "assets/trophies/512/trophy_389.webp" },
+  trophy_390: { 128: "assets/trophies/128/trophy_390.webp", 256: "assets/trophies/256/trophy_390.webp", 512: "assets/trophies/512/trophy_390.webp" },
+  trophy_391: { 128: "assets/trophies/128/trophy_391.webp", 256: "assets/trophies/256/trophy_391.webp", 512: "assets/trophies/512/trophy_391.webp" },
+  trophy_392: { 128: "assets/trophies/128/trophy_392.webp", 256: "assets/trophies/256/trophy_392.webp", 512: "assets/trophies/512/trophy_392.webp" },
+  trophy_393: { 128: "assets/trophies/128/trophy_393.webp", 256: "assets/trophies/256/trophy_393.webp", 512: "assets/trophies/512/trophy_393.webp" },
+  trophy_394: { 128: "assets/trophies/128/trophy_394.webp", 256: "assets/trophies/256/trophy_394.webp", 512: "assets/trophies/512/trophy_394.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
@@ -2046,13 +2085,19 @@ function initTrophyImageFallback() {
 // マーク自体も鍵アイコン・「未発見」表記にする(名称・条件を伏せるのと揃える)。
 // number/sideは常に渡してよい(獲得済み(earned)の場合のみ画像解決を
 // 行うため、未獲得・未発見のトロフィーの画像が誤って表示されることはない)
-function buildTrophyMarkHtml(iconEarned, iconLocked, earned, dateStr, label, isSecretLocked, number, side) {
+// landscape: 世界7不思議本体7問(#386〜392)+隠し特別2種(#393ミステリー
+// ハンター・#394全知全能の神)専用。この9種類だけ丸型フレームではなく
+// 横長の特別画像(名称プレート入り)を使うため、.trophy-markに
+// trophy-mark-landscape修飾クラスを付け、CSS側で円形マスク・固定正方形
+// サイズを解除する(画像登録・秘匿ゲート自体は他のトロフィーと同じ)
+function buildTrophyMarkHtml(iconEarned, iconLocked, earned, dateStr, label, isSecretLocked, number, side, landscape) {
   const icon = earned ? iconEarned : (isSecretLocked ? "🔒" : iconLocked);
   const lockedText = isSecretLocked ? "未発見" : "未獲得";
   const imageKey = earned && typeof number === "number" ? trophyImageKey(number, side) : null;
   const legacyNumber = earned ? number : null;
+  const markClass = "trophy-mark" + (earned ? " earned" : " locked") + (landscape ? " trophy-mark-landscape" : "");
   return `
-    <div class="trophy-mark ${earned ? "earned" : "locked"}" title="${label}">
+    <div class="${markClass}" title="${label}">
       ${trophyIconGlyphHtml(icon, imageKey, legacyNumber)}
     </div>
     <p class="trophy-mark-date">${earned ? `${dateStr} 取得` : lockedText}</p>`;
@@ -2266,8 +2311,8 @@ function buildSevenWonderPuzzleCard(card, def, st) {
       <div class="trophy-card-badges"><span class="trophy-category-badge">世界7不思議</span></div>
     </div>
     <div class="trophy-marks">
-      <div class="trophy-mark-col">
-        ${buildTrophyMarkHtml("🗝️", "🗝️", state === "completed", st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "", "獲得マーク", false, def.number)}
+      <div class="trophy-mark-col${state === "completed" ? " trophy-mark-col-landscape" : ""}">
+        ${buildTrophyMarkHtml("🗝️", "🗝️", state === "completed", st.earnedAt ? formatJapaneseDate(new Date(st.earnedAt)) : "", "獲得マーク", false, def.number, undefined, state === "completed")}
       </div>
     </div>
     <p class="trophy-name">${nameHtml}</p>
@@ -2306,8 +2351,8 @@ function buildSevenWonderSpecialCard(card, def, st) {
       <div class="trophy-card-badges"><span class="trophy-category-badge">${categoryBadgeLabel}</span></div>
     </div>
     <div class="trophy-marks">
-      <div class="trophy-mark-col">
-        ${buildTrophyMarkHtml("👑", "🔒", st.earned, dateStr, secretLocked ? "未発見のトロフィー" : "獲得マーク", secretLocked, def.number)}
+      <div class="trophy-mark-col${st.earned ? " trophy-mark-col-landscape" : ""}">
+        ${buildTrophyMarkHtml("👑", "🔒", st.earned, dateStr, secretLocked ? "未発見のトロフィー" : "獲得マーク", secretLocked, def.number, undefined, st.earned)}
       </div>
     </div>
     <p class="trophy-name">${nameHtml}</p>
