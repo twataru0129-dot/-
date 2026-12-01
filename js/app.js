@@ -1788,6 +1788,11 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_252: { 128: "assets/trophies/128/trophy_252.webp", 256: "assets/trophies/256/trophy_252.webp", 512: "assets/trophies/512/trophy_252.webp" },
   trophy_253: { 128: "assets/trophies/128/trophy_253.webp", 256: "assets/trophies/256/trophy_253.webp", 512: "assets/trophies/512/trophy_253.webp" },
   trophy_254: { 128: "assets/trophies/128/trophy_254.webp", 256: "assets/trophies/256/trophy_254.webp", 512: "assets/trophies/512/trophy_254.webp" },
+  // 「世界の国どこかな？」第7弾・最終バッチ(No.255、2026年追加)。
+  // 隠しトロフィー(stage==="hidden61"、hidden:true)のため、未獲得時は
+  // 既存のsecretLocked分岐により画像キー自体が渡されず表示されない。
+  // これで「世界の国どこかな？」(No.159〜255)の画像実装が完了する
+  trophy_255: { 128: "assets/trophies/128/trophy_255.webp", 256: "assets/trophies/256/trophy_255.webp", 512: "assets/trophies/512/trophy_255.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと

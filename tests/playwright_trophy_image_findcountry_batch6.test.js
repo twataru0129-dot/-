@@ -140,8 +140,8 @@ function check(name, cond) {
       findcountryCoverage.unregisteredCount === findcountryCoverage.findcountryTotalDefCount - findcountryCoverage.registeredFindcountryNumbers.length
     );
     check(
-      "findcountryモード定義は97件、うち96件が今回までに登録される(残り1件は今回対象外)",
-      findcountryCoverage.findcountryTotalDefCount === 97 && findcountryCoverage.registeredFindcountryNumbers.length === 96
+      "findcountryモード定義は97件、うち96件以上が今回までに登録されている(以降の弾で全97件登録されてもよい)",
+      findcountryCoverage.findcountryTotalDefCount === 97 && findcountryCoverage.registeredFindcountryNumbers.length >= 96
     );
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
