@@ -1,0 +1,18 @@
+{
+  "sheet": "input/common-batch11-normal-9.png",
+  "rows": 3,
+  "cols": 3,
+  "darkThreshold": 80,
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 411, "key": "trophy_411", "name": "知識の大海原" },
+    { "number": 413, "key": "trophy_413", "name": "七日間の旅人" },
+    { "number": 414, "key": "trophy_414", "name": "継続は力なり" },
+    { "number": 415, "key": "trophy_415", "name": "百日の冒険" },
+    { "number": 416, "key": "trophy_416", "name": "世界一周の旅" },
+    { "number": 417, "key": "trophy_417", "name": "三位一体" },
+    { "number": 418, "key": "trophy_418", "name": "七転び八起き" },
+    { "number": 419, "key": "trophy_419", "name": "万国の覇者" },
+    { "number": 420, "key": "trophy_420", "name": "万都の支配者" }
+  ]
+}
