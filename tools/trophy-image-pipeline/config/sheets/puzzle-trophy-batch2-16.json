@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch2-16.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 276, "key": "trophy_276", "name": "砂漠の半島" },
+    { "number": 277, "key": "trophy_277", "name": "森と海の国" },
+    { "number": 278, "key": "trophy_278", "name": "大西洋の火山群島" },
+    { "number": 279, "key": "trophy_279", "name": "消えた巨鳥の島" },
+    { "number": 280, "key": "trophy_280", "name": "火山と砂絵の島々" },
+    { "number": 281, "key": "trophy_281", "name": "七人の戦士たち" },
+    { "number": 282, "key": "trophy_282", "name": "100年の恩義" },
+    { "number": 283, "key": "trophy_283", "name": "ラグビーの聖地" },
+    { "number": 284, "key": "trophy_284", "name": "自由の女神の約束" },
+    { "number": 285, "key": "trophy_285", "name": "五輪の創始者" },
+    { "number": 286, "key": "trophy_286", "name": "悲劇の恋人たち" },
+    { "number": 287, "key": "trophy_287", "name": "新たなる王者" },
+    { "number": 288, "key": "trophy_288", "name": "神の手" },
+    { "number": 289, "key": "trophy_289", "name": "緑の島と氷の島" },
+    { "number": 290, "key": "trophy_290", "name": "リズムの故郷" },
+    { "number": 291, "key": "trophy_291", "name": "三つの王冠" }
+  ]
+}

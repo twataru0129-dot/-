@@ -1,130 +1,893 @@
 {
-  "generatedAt": "2026-12-01T05:42:15.295Z",
-  "note": "PR #111フォロー修正(第2回): No.268/269/270/271/273/274/275(7件)はChatGPTから新規提供された個別画像から手動で位置確認のうえ切り出し直した。No.264/265/266/267(4件)は前回のVoronoi抽出で残っていた検出しきれない微小な'光のフレア'残留物(元画像自体に存在する、ウェルース収束点のレンズフレア効果の尾の部分が、細い首でメイン形状と連結していたため連結成分フィルタだけでは除去できなかった)を、形態学的オープニング処理(円盤構造要素による収縮r=6px→同構造要素での膨張r=6px)で除去した。No.256/257/258/263/272(5件)は目視確認の結果、現状の加工結果に欠損がないことを確認したため、一切変更していない(272は「上部フレームがやや平らに見える」との報告があったが、元画像と比較した結果、元画像どおりの正常な円形であることを確認し、変更していない)。",
+  "generatedAt": "2026-12-01T06:28:37.582Z",
+  "sheetConfigPath": "/tmp/claude-0/puzzle-trophy-batch2-wt/tools/trophy-image-pipeline/config/sheets/puzzle-trophy-batch2-16.json",
+  "sheetPath": "/tmp/claude-0/puzzle-trophy-batch2-wt/tools/trophy-image-pipeline/input/puzzle-trophy-batch2-16.png",
   "sheetSize": {
-    "width": 1448,
-    "height": 1086
+    "width": 2560,
+    "height": 2560
   },
+  "darkThreshold": 18,
   "lightThreshold": 245,
   "lightMetric": "min",
   "backgroundMode": "light",
   "expectedCellCount": 16,
   "problems": [],
-  "warnings": [],
+  "warnings": [
+    "trophy_281: 512px出力(53478bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_283: 512px出力(53144bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_285: 512px出力(56726bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_286: 512px出力(52544bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_287: 512px出力(62142bytes)が目標サイズ(51200bytes)を超えています。",
+    "trophy_288: 512px出力(62598bytes)が目標サイズ(51200bytes)を超えています。"
+  ],
   "cells": [
     {
-      "key": "trophy_256",
-      "number": 256,
-      "name": "世界三大料理",
-      "method": "unchanged (no defect confirmed; left as-is)",
-      "side": 366
+      "key": "trophy_276",
+      "number": 276,
+      "name": "砂漠の半島",
+      "detectedBbox": [
+        61,
+        83,
+        578,
+        555
+      ],
+      "detectedSize": 192782,
+      "side": 632,
+      "bbox": {
+        "width": 518,
+        "height": 473
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_276.webp",
+          "pixelSize": "632x632",
+          "bytes": 275396,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_276.webp",
+          "pixelSize": "128x128",
+          "bytes": 6442,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_276.webp",
+          "pixelSize": "256x256",
+          "bytes": 17158,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_276.webp",
+          "pixelSize": "512x512",
+          "bytes": 41954,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_257",
-      "number": 257,
-      "name": "人口の双璧",
-      "method": "unchanged (no defect confirmed; left as-is)",
-      "side": 375
+      "key": "trophy_277",
+      "number": 277,
+      "name": "森と海の国",
+      "detectedBbox": [
+        701,
+        81,
+        1218,
+        557
+      ],
+      "detectedSize": 194625,
+      "side": 632,
+      "bbox": {
+        "width": 518,
+        "height": 477
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_277.webp",
+          "pixelSize": "632x632",
+          "bytes": 301584,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_277.webp",
+          "pixelSize": "128x128",
+          "bytes": 7330,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_277.webp",
+          "pixelSize": "256x256",
+          "bytes": 20432,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_277.webp",
+          "pixelSize": "512x512",
+          "bytes": 49438,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_258",
-      "number": 258,
-      "name": "双子の旗",
-      "method": "unchanged (no defect confirmed; left as-is)",
-      "side": 330
+      "key": "trophy_278",
+      "number": 278,
+      "name": "大西洋の火山群島",
+      "detectedBbox": [
+        1340,
+        81,
+        1858,
+        557
+      ],
+      "detectedSize": 195507,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 477
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_278.webp",
+          "pixelSize": "634x634",
+          "bytes": 296740,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_278.webp",
+          "pixelSize": "128x128",
+          "bytes": 7014,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_278.webp",
+          "pixelSize": "256x256",
+          "bytes": 18888,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_278.webp",
+          "pixelSize": "512x512",
+          "bytes": 46578,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_263",
-      "number": 263,
-      "name": "初代世界王者",
-      "method": "unchanged (no defect confirmed; left as-is)",
-      "side": 330
+      "key": "trophy_279",
+      "number": 279,
+      "name": "消えた巨鳥の島",
+      "detectedBbox": [
+        1981,
+        82,
+        2498,
+        557
+      ],
+      "detectedSize": 194579,
+      "side": 632,
+      "bbox": {
+        "width": 518,
+        "height": 476
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_279.webp",
+          "pixelSize": "632x632",
+          "bytes": 296690,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_279.webp",
+          "pixelSize": "128x128",
+          "bytes": 7242,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_279.webp",
+          "pixelSize": "256x256",
+          "bytes": 19684,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_279.webp",
+          "pixelSize": "512x512",
+          "bytes": 46802,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_264",
-      "number": 264,
-      "name": "音楽の神々",
-      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
-      "side": 360
+      "key": "trophy_280",
+      "number": 280,
+      "name": "火山と砂絵の島々",
+      "detectedBbox": [
+        60,
+        727,
+        578,
+        1192
+      ],
+      "detectedSize": 191284,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 466
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_280.webp",
+          "pixelSize": "634x634",
+          "bytes": 300604,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_280.webp",
+          "pixelSize": "128x128",
+          "bytes": 7170,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_280.webp",
+          "pixelSize": "256x256",
+          "bytes": 19968,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_280.webp",
+          "pixelSize": "512x512",
+          "bytes": 48412,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_265",
-      "number": 265,
-      "name": "赤い葉の国旗",
-      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
-      "side": 364
+      "key": "trophy_281",
+      "number": 281,
+      "name": "七人の戦士たち",
+      "detectedBbox": [
+        701,
+        703,
+        1218,
+        1215
+      ],
+      "detectedSize": 208866,
+      "side": 632,
+      "bbox": {
+        "width": 518,
+        "height": 513
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_281.webp",
+          "pixelSize": "632x632",
+          "bytes": 351890,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_281.webp",
+          "pixelSize": "128x128",
+          "bytes": 7946,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_281.webp",
+          "pixelSize": "256x256",
+          "bytes": 21344,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_281.webp",
+          "pixelSize": "512x512",
+          "bytes": 53478,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_266",
-      "number": 266,
-      "name": "杉の木を探せ",
-      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
-      "side": 362
+      "key": "trophy_282",
+      "number": 282,
+      "name": "100年の恩義",
+      "detectedBbox": [
+        1340,
+        703,
+        1858,
+        1217
+      ],
+      "detectedSize": 210336,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 515
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_282.webp",
+          "pixelSize": "634x634",
+          "bytes": 330930,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_282.webp",
+          "pixelSize": "128x128",
+          "bytes": 7672,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_282.webp",
+          "pixelSize": "256x256",
+          "bytes": 20262,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_282.webp",
+          "pixelSize": "512x512",
+          "bytes": 49582,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_267",
-      "number": 267,
-      "name": "太鼓と山の国",
-      "method": "voronoi + morphological opening (disk r=6) to remove detached lens-flare-tail residue",
-      "side": 371
+      "key": "trophy_283",
+      "number": 283,
+      "name": "ラグビーの聖地",
+      "detectedBbox": [
+        1981,
+        704,
+        2499,
+        1216
+      ],
+      "detectedSize": 209692,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 513
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_283.webp",
+          "pixelSize": "634x634",
+          "bytes": 329396,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_283.webp",
+          "pixelSize": "128x128",
+          "bytes": 7688,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_283.webp",
+          "pixelSize": "256x256",
+          "bytes": 21054,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_283.webp",
+          "pixelSize": "512x512",
+          "bytes": 53144,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_268",
-      "number": 268,
-      "name": "カカオの国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 285
+      "key": "trophy_284",
+      "number": 284,
+      "name": "自由の女神の約束",
+      "detectedBbox": [
+        61,
+        1344,
+        578,
+        1854
+      ],
+      "detectedSize": 207791,
+      "side": 632,
+      "bbox": {
+        "width": 518,
+        "height": 511
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_284.webp",
+          "pixelSize": "632x632",
+          "bytes": 329634,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_284.webp",
+          "pixelSize": "128x128",
+          "bytes": 7578,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_284.webp",
+          "pixelSize": "256x256",
+          "bytes": 20314,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_284.webp",
+          "pixelSize": "512x512",
+          "bytes": 50540,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_269",
-      "number": 269,
-      "name": "砂漠の王国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 284
+      "key": "trophy_285",
+      "number": 285,
+      "name": "五輪の創始者",
+      "detectedBbox": [
+        702,
+        1341,
+        1218,
+        1858
+      ],
+      "detectedSize": 208362,
+      "side": 632,
+      "bbox": {
+        "width": 517,
+        "height": 518
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_285.webp",
+          "pixelSize": "632x632",
+          "bytes": 373444,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_285.webp",
+          "pixelSize": "128x128",
+          "bytes": 7460,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_285.webp",
+          "pixelSize": "256x256",
+          "bytes": 20374,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_285.webp",
+          "pixelSize": "512x512",
+          "bytes": 56726,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_270",
-      "number": 270,
-      "name": "海のない草原",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 284
+      "key": "trophy_286",
+      "number": 286,
+      "name": "悲劇の恋人たち",
+      "detectedBbox": [
+        1341,
+        1342,
+        1859,
+        1856
+      ],
+      "detectedSize": 210216,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 515
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_286.webp",
+          "pixelSize": "634x634",
+          "bytes": 350344,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_286.webp",
+          "pixelSize": "128x128",
+          "bytes": 7646,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_286.webp",
+          "pixelSize": "256x256",
+          "bytes": 20892,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_286.webp",
+          "pixelSize": "512x512",
+          "bytes": 52544,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_271",
-      "number": 271,
-      "name": "南の細長い国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 285
+      "key": "trophy_287",
+      "number": 287,
+      "name": "新たなる王者",
+      "detectedBbox": [
+        1984,
+        1340,
+        2495,
+        1859
+      ],
+      "detectedSize": 205996,
+      "side": 635,
+      "bbox": {
+        "width": 512,
+        "height": 520
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_287.webp",
+          "pixelSize": "635x635",
+          "bytes": 400006,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_287.webp",
+          "pixelSize": "128x128",
+          "bytes": 7852,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_287.webp",
+          "pixelSize": "256x256",
+          "bytes": 21818,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_287.webp",
+          "pixelSize": "512x512",
+          "bytes": 62142,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_272",
-      "number": 272,
-      "name": "鳥の名を持つ国",
-      "method": "unchanged (no defect confirmed; left as-is)",
-      "side": 368
+      "key": "trophy_288",
+      "number": 288,
+      "name": "神の手",
+      "detectedBbox": [
+        63,
+        1980,
+        576,
+        2499
+      ],
+      "detectedSize": 206833,
+      "side": 635,
+      "bbox": {
+        "width": 514,
+        "height": 520
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_288.webp",
+          "pixelSize": "635x635",
+          "bytes": 396354,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_288.webp",
+          "pixelSize": "128x128",
+          "bytes": 7874,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_288.webp",
+          "pixelSize": "256x256",
+          "bytes": 22462,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_288.webp",
+          "pixelSize": "512x512",
+          "bytes": 62598,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_273",
-      "number": 273,
-      "name": "二つの島の国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 303
+      "key": "trophy_289",
+      "number": 289,
+      "name": "緑の島と氷の島",
+      "detectedBbox": [
+        700,
+        2003,
+        1218,
+        2475
+      ],
+      "detectedSize": 193294,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 473
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_289.webp",
+          "pixelSize": "634x634",
+          "bytes": 291370,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_289.webp",
+          "pixelSize": "128x128",
+          "bytes": 7164,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_289.webp",
+          "pixelSize": "256x256",
+          "bytes": 19474,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_289.webp",
+          "pixelSize": "512x512",
+          "bytes": 47244,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_274",
-      "number": 274,
-      "name": "雷龍の王国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 303
+      "key": "trophy_290",
+      "number": 290,
+      "name": "リズムの故郷",
+      "detectedBbox": [
+        1340,
+        2003,
+        1858,
+        2475
+      ],
+      "detectedSize": 193400,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 473
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_290.webp",
+          "pixelSize": "634x634",
+          "bytes": 302570,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_290.webp",
+          "pixelSize": "128x128",
+          "bytes": 7094,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_290.webp",
+          "pixelSize": "256x256",
+          "bytes": 19870,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_290.webp",
+          "pixelSize": "512x512",
+          "bytes": 50040,
+          "upscaled": false
+        }
+      ]
     },
     {
-      "key": "trophy_275",
-      "number": 275,
-      "name": "歌がつなぐ国",
-      "method": "re-extracted from new ChatGPT-provided individual source image (manual per-image crop, not grid auto-split)",
-      "side": 304
+      "key": "trophy_291",
+      "number": 291,
+      "name": "三つの王冠",
+      "detectedBbox": [
+        1980,
+        2004,
+        2498,
+        2474
+      ],
+      "detectedSize": 192268,
+      "side": 634,
+      "bbox": {
+        "width": 519,
+        "height": 471
+      },
+      "circleSafety": {
+        "ok": true,
+        "outsidePixelCount": 0,
+        "maxExcessPx": 0,
+        "maxExcessPoint": null
+      },
+      "circleSafetyWarning": false,
+      "tiers": [
+        {
+          "tier": "original",
+          "path": "output/original/trophy_291.webp",
+          "pixelSize": "634x634",
+          "bytes": 300460,
+          "upscaled": false
+        },
+        {
+          "tier": "128",
+          "path": "output/128/trophy_291.webp",
+          "pixelSize": "128x128",
+          "bytes": 7152,
+          "upscaled": false
+        },
+        {
+          "tier": "256",
+          "path": "output/256/trophy_291.webp",
+          "pixelSize": "256x256",
+          "bytes": 19052,
+          "upscaled": false
+        },
+        {
+          "tier": "512",
+          "path": "output/512/trophy_291.webp",
+          "pixelSize": "512x512",
+          "bytes": 46230,
+          "upscaled": false
+        }
+      ]
     }
   ],
-  "sourceResolutionNote": "このシート(1448x1086px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均365px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約40%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
+  "seamCutsApplied": [],
+  "sourceResolutionNote": "このシート(2560x2560px, 4行4列)から検出した各トロフィーの正方形キャンバスは平均633px角。512px出力はこれより大きいため全セルで軽度のアップスケール(約-19%拡大)が発生している。次回シート生成時は、1セルあたりネイティブ解像度が512px角以上になるよう、より高解像度(例: 3x3なら2048x2048px以上)で生成することを推奨する。",
+  "montagePath": "output/preview/montage.png",
   "ok": true
 }
