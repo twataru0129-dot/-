@@ -589,6 +589,22 @@
   70% { opacity: 1; transform: scale(1.12) rotate(6deg); }
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
+/* #393「ミステリーハンター」・#394「全知全能の神」専用の横長画像
+   (名称プレート入り)。封印アニメーションの直下、見出しの直前に表示する。
+   画像が未登録の場合は空のままで、既存の演出(封印+見出し+説明文)だけが
+   表示される(=従来どおりの見た目のまま) */
+.seven-wonders-cinematic-icon-wrap:empty { display: none; }
+.seven-wonders-cinematic-icon-wrap {
+  max-width: min(92vw, 480px);
+  margin: 0 auto 20px;
+}
+.seven-wonders-cinematic-icon-wrap .trophy-mark-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
 .seven-wonders-cinematic-heading {
   font-size: 1.7rem;
   font-weight: 800;
