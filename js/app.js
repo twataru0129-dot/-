@@ -1214,13 +1214,17 @@ function renderLegendAwardScreen(number) {
   const isGreat = n === GREAT_LEGEND_TROPHY_NUMBER;
   const isTruth = n === TRUTH_TROPHY_NUMBER; // #425「世界の真理」(トロフィー機能の最終到達点)
   const def = TrophyModule.getDefinition(`trophy_${n}`);
-  // #425のみ、正式名称を大きく掲げたうえで、最終獲得数・100%達成の表示を
-  // 解説文の下に追加する(getProgressSummary()は一覧画面と全く同じ集計元
-  // のため、ここでも必ず「獲得数/総数(100%)」になる)
+  // #425のみ、正式名称を大きく掲げたうえで、最終獲得数・達成率の表示を
+  // 解説文の下に追加する。達成率はrenderTrophyHero()と全く同じ計算式
+  // (toFixed(1)で小数点1桁)を使い、割合を決め打ちで書かない。本来
+  // この演出は全トロフィー獲得(=必ず100.0%)の瞬間にしか表示されないが、
+  // 万一の表示ズレを防ぐため、ここでも既存の正しい集計処理
+  // (getProgressSummary())から実際に計算する
   let descriptionHtml = def ? def.description : "";
   if (isTruth) {
     const summary = TrophyModule.getProgressSummary();
-    descriptionHtml += `<br><br><strong>最終獲得数: ${summary.earnedCount} / ${summary.totalCount}(100%)</strong>`;
+    const percent = summary.totalCount > 0 ? (summary.earnedCount / summary.totalCount) * 100 : 0;
+    descriptionHtml += `<br><br><strong>最終獲得数: ${summary.earnedCount} / ${summary.totalCount}(${percent.toFixed(1)}%)</strong>`;
   }
   $("trophy-legend-description").innerHTML = descriptionHtml;
   $("trophy-legend-heading").textContent = isTruth ? "全トロフィー コンプリート！" : (isGreat ? "世界図鑑 完全制覇！" : "首都トリビア完全制覇！");
@@ -2148,15 +2152,27 @@ function initTrophyImageFallback() {
 // 横長の特別画像(名称プレート入り)を使うため、.trophy-markに
 // trophy-mark-landscape修飾クラスを付け、CSS側で円形マスク・固定正方形
 // サイズを解除する(画像登録・秘匿ゲート自体は他のトロフィーと同じ)
+// 横長の特別画像(trophy-mark-landscape)は丸型の小アイコン(80〜96px)とは
+// 異なり、カード幅いっぱい(おおむね220〜90vw)まで拡大して表示されるため、
+// 丸型と同じ128px固定ソースのままだと表示サイズに対して解像度が不足し
+// 粗く見える。既存のtrophyHeroImageHtml()(詳細画面・各種獲得演出で
+// 既に使われている、256/512pxのsrcset付きの高解像度版)をここでも使い、
+// ブラウザが実際の表示幅・端末の画素密度に応じて最適な解像度を選べる
+// ようにする。丸型トロフィー(400件超)の表示・読み込み方式
+// (trophyIconGlyphHtml、128px固定)には一切手を加えていない
+const TROPHY_MARK_LANDSCAPE_SIZES = "(min-width: 900px) 260px, (min-width: 560px) 45vw, 88vw";
 function buildTrophyMarkHtml(iconEarned, iconLocked, earned, dateStr, label, isSecretLocked, number, side, landscape) {
   const icon = earned ? iconEarned : (isSecretLocked ? "🔒" : iconLocked);
   const lockedText = isSecretLocked ? "未発見" : "未獲得";
   const imageKey = earned && typeof number === "number" ? trophyImageKey(number, side) : null;
   const legacyNumber = earned ? number : null;
   const markClass = "trophy-mark" + (earned ? " earned" : " locked") + (landscape ? " trophy-mark-landscape" : "");
+  const glyphHtml = landscape
+    ? trophyHeroImageHtml(imageKey, legacyNumber, `<span class="trophy-mark-icon">${icon}</span>`, TROPHY_MARK_LANDSCAPE_SIZES)
+    : trophyIconGlyphHtml(icon, imageKey, legacyNumber);
   return `
     <div class="${markClass}" title="${label}">
-      ${trophyIconGlyphHtml(icon, imageKey, legacyNumber)}
+      ${glyphHtml}
     </div>
     <p class="trophy-mark-date">${earned ? `${dateStr} 取得` : lockedText}</p>`;
 }
@@ -2463,10 +2479,18 @@ function buildTrophyCardElement(def, earnedEntry) {
     const isLandscape = st.earned && COMMON_LANDSCAPE_NUMBERS.has(def.number);
     let iconHtml;
     if (st.earned) {
-      const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
-      iconHtml = assets
-        ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
-        : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+      if (isLandscape) {
+        // #425はカード幅いっぱいまで拡大して表示されるため、他の丸型
+        // レジェンド(#142・#158)と同じ128px固定ソースではなく、srcset付き
+        // の高解像度版(trophyHeroImageHtml、詳細画面・各種獲得演出と同じ
+        // 仕組み)を使う
+        iconHtml = trophyHeroImageHtml(trophyImageKey(def.number), def.number, `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`, TROPHY_MARK_LANDSCAPE_SIZES);
+      } else {
+        const assets = resolveTrophyImageAssets(trophyImageKey(def.number), def.number);
+        iconHtml = assets
+          ? `<img src="${assets[128] || assets[256] || assets[512]}" data-src256="${assets[256] || assets[128] || assets[512]}" data-src512="${assets[512] || assets[256] || assets[128]}" data-fallback-emoji="" alt="" class="trophy-mark-image" loading="lazy" decoding="async">`
+          : `<span class="trophy-mark-icon">${legendIconSvgForNumber(def.number)}</span>`;
+      }
     } else {
       iconHtml = `<span class="trophy-mark-icon">🔒</span>`;
     }

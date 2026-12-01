@@ -20,6 +20,18 @@
 // (isLegend分岐)を通る。この分岐・screen-trophy-legend(獲得演出)にも
 // 今回landscape対応を追加しているため、個別に確認する。
 //
+// 【ユーザーフィードバックによる追加修正】
+// 1. 特別6種類(412/421〜425)は初回実装で背景を透過していなかったため、
+//    外側の不要な背景だけを透過する再加工を行った(内部の背景・翼・
+//    宝石・文字・光のエフェクトは維持)。このテストでは、再加工後の
+//    512px画像の四隅のアルファ値が透明に近いことを直接確認する。
+// 2. 特別6種類はカード幅いっぱいまで拡大されるため、128px固定ソースでは
+//    解像度不足で粗く見えていた。trophyHeroImageHtml()(srcset付き)に
+//    切り替えたことを、一覧カードのimg要素のsrcset属性の有無で確認する。
+// 3. No.425専用の完全制覇演出(screen-trophy-legend)の「最終獲得数」表示が
+//    ハードコードされた「(100%)」ではなく、実際の集計から計算した値に
+//    なっていることを確認する。
+//
 // 実行方法: node tests/playwright_trophy_image_common_batch11.test.js
 // ==========================================================
 const { chromium } = require("playwright");
@@ -221,6 +233,52 @@ function check(name, cond) {
     }, ALL_NUMBERS);
     ALL_NUMBERS.forEach((n) => check(`No.${n} 画像デコード成功`, naturalSizes[n] > 0));
 
+    // ---- 追加修正1: 特別6種類の背景透過確認。512px画像の四隅ピクセルの
+    // アルファ値が透明に近い(=外側の不要な濃紺の背景が透過されている)
+    // ことをCanvas経由で直接確認する ----
+    const transparencyCheck = await page.evaluate(async (nums) => {
+      const results = {};
+      for (const n of nums) {
+        const img = new Image();
+        img.src = `assets/trophies/512/trophy_${n}.webp`;
+        await new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const corners = [
+          [2, 2], [canvas.width - 3, 2], [2, canvas.height - 3], [canvas.width - 3, canvas.height - 3],
+        ];
+        const alphas = corners.map(([x, y]) => ctx.getImageData(x, y, 1, 1).data[3]);
+        results[n] = { alphas, maxAlpha: Math.max(...alphas) };
+      }
+      return results;
+    }, LANDSCAPE_NUMBERS);
+    for (const n of LANDSCAPE_NUMBERS) {
+      check(`No.${n}(特別仕様) 四隅の背景が透過されている(alpha<=40)`, transparencyCheck[n].maxAlpha <= 40);
+    }
+
+    // ---- 追加修正2: 特別6種類は一覧カードでsrcset(256w/512w)付きの
+    // 高解像度版を使っていることを確認する(通常9種類は従来どおり128px
+    // 固定のままで変更していないことも併せて確認する) ----
+    const srcsetCheck = await page.evaluate((numToName) => {
+      const results = {};
+      Object.keys(numToName).forEach((numStr) => {
+        const n = Number(numStr);
+        const card = document.querySelector(`#trophy-grid [data-trophy-id="trophy_${n}"]`);
+        const img = card ? card.querySelector(".trophy-mark-image") : null;
+        results[n] = img ? img.getAttribute("srcset") : null;
+      });
+      return results;
+    }, NAMES);
+    for (const n of LANDSCAPE_NUMBERS) {
+      check(`No.${n}(特別仕様) 一覧でsrcset(256w/512w)付きの高解像度版を使用`, !!srcsetCheck[n] && srcsetCheck[n].includes("256w") && srcsetCheck[n].includes("512w"));
+    }
+    for (const n of NORMAL_NUMBERS) {
+      check(`No.${n}(通常仕様) 一覧は従来どおりsrcsetなし(128px固定、既存の丸型トロフィーと同じ読み込み方式)`, !srcsetCheck[n]);
+    }
+
     // ---- 獲得演出(screen-trophy-award、汎用キュー経由): 通常1件(No.413)+
     // 特別1件(No.421)を同時獲得した想定で、横長表示の有無が仕様どおりに
     // なることを確認する ----
@@ -258,6 +316,23 @@ function check(name, cond) {
     });
     check("No.425専用演出(screen-trophy-legend): 固有画像が表示される", legendInfo.hasImg === true && legendInfo.src.includes("trophy_425.webp"));
     check("No.425専用演出: 既存のlegend-panel-truthクラスが維持されている", legendInfo.hasTruthClass === true);
+
+    // ---- 追加修正3: 「最終獲得数」の達成率がハードコードされた
+    // 「(100%)」ではなく、実際の集計(getProgressSummary())から計算した
+    // 値になっていることを確認する。この時点ではまだ15件しか獲得して
+    // いないため、正しく計算されていれば100%にはならないはず ----
+    const truthPercentInfo = await page.evaluate(() => {
+      const text = document.getElementById("trophy-legend-description").textContent;
+      const summary = TrophyModule.getProgressSummary();
+      const expectedPercent = ((summary.earnedCount / summary.totalCount) * 100).toFixed(1);
+      return { text, earnedCount: summary.earnedCount, totalCount: summary.totalCount, expectedPercent };
+    });
+    check(
+      "No.425専用演出: 達成率がハードコードではなく実際の獲得数から計算されている(この時点では100%にならない)",
+      truthPercentInfo.totalCount > truthPercentInfo.earnedCount
+        && truthPercentInfo.text.includes(`${truthPercentInfo.earnedCount} / ${truthPercentInfo.totalCount}(${truthPercentInfo.expectedPercent}%)`)
+        && !truthPercentInfo.text.includes("(100%)")
+    );
 
     // ---- 既存の丸型トロフィー(No.71・159・256・395)・既存のレジェンド2種
     // (No.142=画像登録済み・No.158=画像未登録)には影響がない(回帰確認) ----
