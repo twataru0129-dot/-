@@ -1,0 +1,26 @@
+{
+  "sheet": "input/puzzle-trophy-batch1-16-seamfix.png",
+  "rows": 4,
+  "cols": 4,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 256, "key": "trophy_256", "name": "世界三大料理" },
+    { "number": 257, "key": "trophy_257", "name": "人口の双璧" },
+    { "number": 258, "key": "trophy_258", "name": "双子の旗" },
+    { "number": 263, "key": "trophy_263", "name": "初代世界王者" },
+    { "number": 264, "key": "trophy_264", "name": "音楽の神々" },
+    { "number": 265, "key": "trophy_265", "name": "赤い葉の国旗" },
+    { "number": 266, "key": "trophy_266", "name": "杉の木を探せ" },
+    { "number": 267, "key": "trophy_267", "name": "太鼓と山の国" },
+    { "number": 268, "key": "trophy_268", "name": "カカオの国" },
+    { "number": 269, "key": "trophy_269", "name": "砂漠の王国" },
+    { "number": 270, "key": "trophy_270", "name": "海のない草原" },
+    { "number": 271, "key": "trophy_271", "name": "南の細長い国" },
+    { "number": 272, "key": "trophy_272", "name": "鳥の名を持つ国" },
+    { "number": 273, "key": "trophy_273", "name": "二つの島の国" },
+    { "number": 274, "key": "trophy_274", "name": "雷龍の王国" },
+    { "number": 275, "key": "trophy_275", "name": "歌がつなぐ国" }
+  ]
+}
