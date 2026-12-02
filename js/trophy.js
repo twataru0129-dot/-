@@ -210,8 +210,18 @@ const TrophyModule = (() => {
   const TROPHY_STATS_KEY = STORAGE_PREFIX + "trophy_stats";
   const TROPHY_STATS_VERSION = 1;
 
-  // 企画の確定仕様どおりの欠番(50・55・56・57・90)
+  // 企画の確定仕様どおりの欠番(50・55・56・57・90)。内部番号・id・保存データの
+  // キーは今後もこの値のまま変更しない(欠番対応第1段階は表示番号のみの整理)
   const SKIPPED_NUMBERS = [50, 55, 56, 57, 90];
+  // 欠番対応 第1段階: 既存トロフィーの番号・配置整理。内部番号(number)・id
+  // ("trophy_<number>")・保存データのキー・画像キー・category/hidden/dual判定・
+  // 他トロフィーからの参照は一切変更せず、一覧・詳細・獲得演出で画面に表示する
+  // 「No.◯◯」の番号(displayNumber)だけをここでずらす。内部番号51〜54・58・59を
+  // 表示上は50〜55に詰め、将来の新規トロフィー追加に備えて56・57・58・59・90を
+  // 表示上の欠番として空ける(内部番号の欠番50・55・56・57・90とは別の概念)。
+  // 将来No.56〜59として追加する新規トロフィーには、この6件の内部番号(51〜54・
+  // 58・59)と衝突しない未使用の新しい内部番号(426以降)を割り振ること
+  const DISPLAY_NUMBER_OVERRIDES = { 51: 50, 52: 51, 53: 52, 54: 53, 58: 54, 59: 55 };
   // 首都トリビア29件(#113〜141)の追加により、通し番号の上限が112から141に
   // 拡張された(欠番は追加されていない。112-5+29=136件)。
   // さらに特別な隠しトロフィー#142「都の神話」(首都トリビア29種類を
@@ -2167,6 +2177,9 @@ const TrophyModule = (() => {
       list.push({
         number,
         id: `trophy_${number}`,
+        // 画面表示用の番号。既定では内部番号と同じ値のまま(後段のforEachで
+        // DISPLAY_NUMBER_OVERRIDESに該当する6件だけ上書きする)
+        displayNumber: number,
         // 正式な獲得条件が確認できていないため、推測で埋めずすべてnullのまま
         // にしておく(確定ではない名前・条件文を書かないため)。
         name: null,
@@ -2912,6 +2925,9 @@ const TrophyModule = (() => {
   //   この61件を一切判定しないようにするための絞り込み専用マーカー。
   //   表示には使わない。No.220もこのstageのまま変更しない)
   TROPHIES.forEach((t) => {
+    // 欠番対応第1段階: 表示番号のみの上書き。category/hidden/stage判定・
+    // image key・保存データキー等はすべて内部番号(t.number)のまま変更しない
+    t.displayNumber = DISPLAY_NUMBER_OVERRIDES[t.number] || t.number;
     t.category = categoryForNumber(t.number);
     t.hidden = HIDDEN_TROPHY_NUMBERS.has(t.number)
       || (HIDDEN61_NUMBERS.includes(t.number) && t.number !== HIDDEN61_NOW_VISIBLE_NUMBER)
@@ -2943,6 +2959,17 @@ const TrophyModule = (() => {
     console.assert(ids.size === TROPHIES.length, "トロフィー定義のidに重複があります");
     SKIPPED_NUMBERS.forEach((n) => {
       console.assert(!numbers.has(n), `欠番(${n})がトロフィー定義に含まれています`);
+    });
+    // 欠番対応第1段階: 表示番号(displayNumber)の自己検証。内部番号の欠番
+    // (上のSKIPPED_NUMBERSチェック、50・55・56・57・90)とは別に、画面表示用の
+    // 欠番が意図どおり56・57・58・59・90の5件になっていること・displayNumberに
+    // 重複が無いことを確認する(将来No.56〜59へ新規トロフィーを追加する際の
+    // 衝突防止チェックとしてそのまま使える)
+    const DISPLAY_SKIPPED_NUMBERS = [56, 57, 58, 59, 90];
+    const displayNumbers = new Set(TROPHIES.map((t) => t.displayNumber));
+    console.assert(displayNumbers.size === TROPHIES.length, "表示番号(displayNumber)に重複があります");
+    DISPLAY_SKIPPED_NUMBERS.forEach((n) => {
+      console.assert(!displayNumbers.has(n), `表示用の欠番(${n})がdisplayNumberに含まれています`);
     });
     // Stage B・D・首都トリビア・#142「都の神話」・世界図鑑(#143〜158)で
     // 列挙した件数の合計だけがconfirmed:trueになっていることを確認する

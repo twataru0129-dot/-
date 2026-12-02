@@ -1156,7 +1156,7 @@ function renderTrophyAwardScreen(overrideData) {
       ${markHtml}
       <div class="trophy-award-info">
         ${isSecret ? `<p class="trophy-award-secret-label">${isLegend ? "👑 特別な隠しトロフィー発見！" : "🔓 隠しトロフィー発見！"}</p>` : ""}
-        <p class="trophy-award-number">No.${def.number}</p>
+        <p class="trophy-award-number">No.${def.displayNumber}</p>
         <p class="trophy-award-name">${def.name}</p>
         <p class="trophy-award-cond">${def.condition}</p>
         ${markLabel ? `<p class="trophy-award-sub">${markLabel}</p>` : ""}
@@ -2260,7 +2260,7 @@ function buildTrophySplitSideCard(def, modeLabel, icon, earned, earnedAt, side) 
   const dateStr = earnedAt ? formatCompactDate(new Date(earnedAt)) : "";
   card.innerHTML = `
     <div class="trophy-card-top">
-      <span class="trophy-number">No.${def.number}</span>
+      <span class="trophy-number">No.${def.displayNumber}</span>
       <span class="trophy-split-mode-badge">${modeLabel}</span>
     </div>
     <div class="trophy-marks">
@@ -2329,7 +2329,7 @@ function buildPuzzleTrophyCardElement(def, earnedEntry) {
 
   card.innerHTML = `
     <div class="trophy-card-top">
-      <span class="trophy-number">No.${def.number}</span>
+      <span class="trophy-number">No.${def.displayNumber}</span>
       <div class="trophy-card-badges">
         <span class="trophy-category-badge">${categoryLabel}</span>
       </div>
@@ -2406,7 +2406,7 @@ function buildSevenWonderPuzzleCard(card, def, st) {
   if (state === "locked") {
     card.innerHTML = `
       <div class="trophy-card-top">
-        <span class="trophy-number">No.${def.number}</span>
+        <span class="trophy-number">No.${def.displayNumber}</span>
         <div class="trophy-card-badges"><span class="trophy-category-badge">世界7不思議</span></div>
       </div>
       <div class="seven-wonder-card-seal" aria-hidden="true">🔒</div>
@@ -2439,7 +2439,7 @@ function buildSevenWonderPuzzleCard(card, def, st) {
 
   card.innerHTML = `
     <div class="trophy-card-top">
-      <span class="trophy-number">No.${def.number}</span>
+      <span class="trophy-number">No.${def.displayNumber}</span>
       <div class="trophy-card-badges"><span class="trophy-category-badge">世界7不思議</span></div>
     </div>
     <div class="trophy-marks">
@@ -2479,7 +2479,7 @@ function buildSevenWonderSpecialCard(card, def, st) {
   const categoryBadgeLabel = TROPHY_CATEGORY_LABELS[def.category] || "世界7不思議";
   card.innerHTML = `
     <div class="trophy-card-top">
-      <span class="trophy-number">No.${def.number}</span>
+      <span class="trophy-number">No.${def.displayNumber}</span>
       <div class="trophy-card-badges"><span class="trophy-category-badge">${categoryBadgeLabel}</span></div>
     </div>
     <div class="trophy-marks">
@@ -2611,7 +2611,7 @@ function buildTrophyCardElement(def, earnedEntry) {
   const progressHtml = !earnedOverall && def.category === "common" ? buildCommonTrophyProgressHtml(def.number) : "";
   card.innerHTML = `
     <div class="trophy-card-top">
-      <span class="trophy-number">No.${def.number}</span>
+      <span class="trophy-number">No.${def.displayNumber}</span>
       <div class="trophy-card-badges">
         <span class="trophy-category-badge">${categoryDef}</span>
         ${rarityBadgeHtml}
