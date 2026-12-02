@@ -2051,7 +2051,12 @@ const TrophyModule = (() => {
     { id: "trivia", label: "国旗トリビア", range: "#71〜100" },
     { id: "legacy", label: "称号コレクション", range: "#101〜112" },
     { id: "capital_trivia", label: "首都トリビア", range: "#113〜141" },
-    { id: "encyclopedia", label: "世界図鑑", range: "#143〜157" },
+    // 世界図鑑トロフィー(第14弾で追加されたNo.259〜262(世界図鑑追加分)を含む。
+    // rangeは一覧画面の絞り込み等では一切参照されない内部コメント表示用の
+    // 文字列で、実際のカテゴリー判定はcategoryForNumber()のENCYCLOPEDIA4_
+    // NUMBERS実在チェックで行っている(このrange文字列を書き換えなくても
+    // 判定自体は正しく動作する)
+    { id: "encyclopedia", label: "世界図鑑", range: "#143〜157,259〜262" },
     { id: "findcountry", label: "世界の国どこかな？", range: "#159〜194" },
     { id: "findcountry_hidden", label: "世界の国どこかな？ 隠しトロフィー", range: "#195〜255" },
     // 謎解きトロフィー(第3段階)。件数がPUZZLE_QUESTIONSの増減に応じて
@@ -2869,7 +2874,7 @@ const TrophyModule = (() => {
       case 424: {
         const u = getAllValidUnits();
         const current = countEarnedUnitsInSnapshot(u, snapshot);
-        const percent = u.length ? Math.floor((current / u.length) * 1000) / 10 : 0;
+        const percent = truncatedPercent(current, u.length);
         return { current, total: u.length, percent, unit: "件" };
       }
       case 425: {
@@ -3652,6 +3657,29 @@ const TrophyModule = (() => {
     return { earnedCount, totalCount };
   }
 
+  // 達成率(%)の表示用に、小数点第1位で「切り捨て」た数値を返す純粋関数。
+  // 四捨五入ではなく切り捨てにすることで、実際の達成率より高い値を
+  // 表示することは絶対にない(獲得済み件数が同じまま見かけ上の%だけが
+  // 先に進んでしまう事態を避ける)。トロフィー一覧ヘッダー(renderTrophyHero)・
+  // 完全制覇演出画面(renderLegendAwardScreen)・個別の進捗表示
+  // (getCommonTrophyProgressのNo.423/424)の3箇所で、それぞれ別々の丸め方式
+  // (四捨五入/切り捨て)が使われていた不整合(総点検レポートD-1)を解消する
+  // ため、この1箇所に統一する。
+  // 浮動小数点誤差対策: current*1000を先に計算してから1回だけtotalで割ることで、
+  // current/totalを先に計算してから1000倍する場合に比べて誤差の発生源を1回の
+  // 除算だけに抑える。さらに、currentとtotalが等しい(=100%達成)場合は
+  // current*1000/totalが数学的にもIEEE754の計算上も必ず厳密に1000になる
+  // (丸め誤差が入り込む余地がない)ため、全トロフィー獲得時は必ず厳密に
+  // 100.0を返す。ごく僅かな浮動小数点誤差によって本来切り捨てるべきでない
+  // 値まで繰り下げてしまわないよう、切り捨て前に無視できるほど小さい
+  // イプシロンを加える(EPSILONは実際の%の刻み幅より十分小さく、本来の
+  // 切り捨て結果が変わることはない)。
+  function truncatedPercent(current, total) {
+    if (!total || total <= 0) return 0;
+    const EPSILON = 1e-9;
+    return Math.floor((current * 1000) / total + EPSILON) / 10;
+  }
+
   // ========================================================
   // 第2段階: 既存データだけから導出できる判定ヘルパー(読み取り専用の
   // 純粋関数)。どれも新しい保存領域を追加しない。将来、正式な107項目の
@@ -4079,5 +4107,6 @@ const TrophyModule = (() => {
     recordCommonModeUsed,
     evaluateCommonTrophiesCatchUp,
     getCommonTrophyProgress,
+    truncatedPercent,
   };
 })();
