@@ -97,7 +97,6 @@ function check(name, cond) {
         findcountryAllStillPresent: [159, 191, 206, 220, 222, 238, 245, 255].every((n) => keys.includes(`trophy_${n}`)),
         puzzleBatch1StillPresent: [256, 257, 258, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275].every((n) => keys.includes(`trophy_${n}`)),
         puzzleBatch2StillPresent: [276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291].every((n) => keys.includes(`trophy_${n}`)),
-        encyclopediaOld4NoImage: [259, 260, 261, 262].every((n) => !keys.includes(`trophy_${n}`)),
       };
     }, NEW_NUMBERS);
     check("TROPHY_IMAGE_ASSETSが280件以上(264+16)", registry.count >= 280);
@@ -109,10 +108,9 @@ function check(name, cond) {
     check("「どこかな？」全弾(No.159〜255代表)に影響なし", registry.findcountryAllStillPresent === true);
     check("謎解き第1弾(No.256〜275)に影響なし", registry.puzzleBatch1StillPresent === true);
     check("謎解き第2弾(No.276〜291)に影響なし", registry.puzzleBatch2StillPresent === true);
-    check(
-      "世界図鑑No.259〜262は今回対象外のまま未登録",
-      registry.encyclopediaOld4NoImage === true
-    );
+    // 世界図鑑No.259〜262が当時未登録だったことを確認する項目はここに
+    // あったが、第14弾で正式に画像登録されたため、恒久的に成立しなく
+    // なったこのチェックは撤去した(撤去判断の経緯はPR参照)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
     check("総数452件のまま(画像登録数とトロフィー定義総数は別概念、No.292〜307は定義済みで今回は画像追加のみ)", total === 452);

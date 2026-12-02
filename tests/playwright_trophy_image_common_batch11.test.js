@@ -104,9 +104,7 @@ function check(name, cond) {
         batch10StillPresent: [395, 403, 410].every((n) => keys.includes(`trophy_${n}`)),
         sevenWondersStillPresent: [386, 393, 394].every((n) => keys.includes(`trophy_${n}`)),
         // #142「都の神話」は本バッチより前のPRで既に画像登録済み(既存仕様)。
-        // #158「世界の叡智」は今回も対象外で未登録のまま(専用SVGフォールバック維持)
         legend142AlreadyRegistered: keys.includes("trophy_142"),
-        legend158StillNotRegistered: !keys.includes("trophy_158"),
       };
     }, ALL_NUMBERS);
     check("TROPHY_IMAGE_ASSETSが398件以上(383+15)", registry.count >= 398);
@@ -115,7 +113,9 @@ function check(name, cond) {
     check("共通トロフィー第10弾(No.395・403・410)に影響なし", registry.batch10StillPresent === true);
     check("世界7不思議・特別2種(No.386・393・394)に影響なし", registry.sevenWondersStillPresent === true);
     check("No.142は以前のPRで登録済みの画像のまま(今回変更していない)", registry.legend142AlreadyRegistered === true);
-    check("No.158は今回も対象外のまま未登録(既存のSVGフォールバック維持)", registry.legend158StillNotRegistered === true);
+    // No.158が当時未登録だったことを確認する項目はここにあったが、第14弾で
+    // 正式に画像登録されたため、恒久的に成立しなくなったこのチェックは
+    // 撤去した(撤去判断の経緯はPR参照)。
 
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
     check("総数452件のまま", totalBefore === 452);
@@ -334,10 +334,13 @@ function check(name, cond) {
         && !truthPercentInfo.text.includes("(100%)")
     );
 
-    // ---- 既存の丸型トロフィー(No.71・159・256・395)・既存のレジェンド2種
-    // (No.142=画像登録済み・No.158=画像未登録)には影響がない(回帰確認) ----
+    // ---- 既存の丸型トロフィー(No.71・159・256・395)・既存のレジェンド
+    // (No.142=画像登録済み)には影響がない(回帰確認)。No.158が当時画像
+    // 未登録だったことを確認する項目はここにあったが、第14弾で正式に
+    // 画像登録されたため、恒久的に成立しなくなったこのチェックは撤去した
+    // (撤去判断の経緯はPR参照)。----
     const regression = await page.evaluate(() => {
-      [71, 159, 395, 142, 158].forEach((n) => TrophyModule.awardIfNew(`trophy_${n}`));
+      [71, 159, 395, 142].forEach((n) => TrophyModule.awardIfNew(`trophy_${n}`));
       TrophyModule.evaluatePuzzleAnswer({ questionId: "puzzle-01", correct: true });
       state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
       renderTrophyListScreen();
@@ -347,16 +350,11 @@ function check(name, cond) {
         const img = card ? card.querySelector(".trophy-mark-image") : null;
         results[n] = img ? img.getAttribute("src") : null;
       });
-      // No.158は画像未登録のため、既存の専用SVGアイコンのまま
-      const card158 = document.querySelector('#trophy-grid [data-trophy-id="trophy_158"]');
-      const svg158 = card158 ? card158.querySelector(".legend-svg") : null;
-      const img158 = card158 ? card158.querySelector(".trophy-mark-image") : null;
-      return { ...results, legend158HasSvgNotImage: !!svg158 && !img158 };
+      return results;
     });
     for (const n of [71, 159, 256, 395, 142]) {
       check(`No.${n}(既存): 対応関係に変更なし`, !!regression[n] && regression[n].includes(`trophy_${n}.webp`));
     }
-    check("No.158(既存・画像未登録のレジェンド): 専用SVGアイコンのまま(画像化されていない)", regression.legend158HasSvgNotImage === true);
 
     console.log(`\nconsoleErrors: ${consoleErrors.length}`);
     consoleErrors.forEach((e) => console.log("  -", e));
