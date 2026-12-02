@@ -1,0 +1,19 @@
+{
+  "sheet": "input/sheet-49-61.png",
+  "rows": 3,
+  "cols": 3,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 49, "key": "trophy_49", "name": "究極の世界マスター" },
+    { "number": 51, "key": "trophy_51", "name": "知識の番人" },
+    { "number": 52, "key": "trophy_52", "name": "表と裏の達人" },
+    { "number": 53, "key": "trophy_53", "name": "奇跡の一問" },
+    { "number": 54, "key": "trophy_54", "name": "あきらめない挑戦者" },
+    { "number": 58, "key": "trophy_58", "name": "真の世界王" },
+    { "number": 59, "key": "trophy_59", "name": "世界の伝説" },
+    { "number": 60, "key": "trophy_60", "name": "完璧じゃなくてもいい" },
+    { "number": 61, "key": "trophy_61", "name": "ラストワンの魔法" }
+  ]
+}

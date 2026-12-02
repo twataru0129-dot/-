@@ -1,0 +1,19 @@
+{
+  "sheet": "input/sheet-62-70.png",
+  "rows": 3,
+  "cols": 3,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 62, "key": "trophy_62", "name": "虹の架け橋" },
+    { "number": 63, "key": "trophy_63", "name": "運命の再会" },
+    { "number": 64, "key": "trophy_64", "name": "真夜中の探検家" },
+    { "number": 65, "key": "trophy_65", "name": "奇跡の数字" },
+    { "number": 66, "key": "trophy_66", "name": "リベンジ成功！" },
+    { "number": 67, "key": "trophy_67", "name": "世界の反対側" },
+    { "number": 68, "key": "trophy_68", "name": "逆転の天才" },
+    { "number": 69, "key": "trophy_69", "name": "ラストの伝説" },
+    { "number": 70, "key": "trophy_70", "name": "早朝の探検家" }
+  ]
+}
