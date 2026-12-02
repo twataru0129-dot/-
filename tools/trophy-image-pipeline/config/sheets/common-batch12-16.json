@@ -1,0 +1,25 @@
+{
+  "sheet": "input/common-batch12-16.png",
+  "rows": 4,
+  "cols": 4,
+  "darkThreshold": 40,
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 20, "key": "trophy_20", "name": "電光石火" },
+    { "number": 22, "key": "trophy_22", "name": "即答マスター" },
+    { "number": 23, "key": "trophy_23", "name": "疾風の挑戦者" },
+    { "number": 24, "key": "trophy_24", "name": "スピードキング" },
+    { "number": 25, "key": "trophy_25", "name": "超速トラベラー" },
+    { "number": 28, "key": "trophy_28", "name": "秒速の王者" },
+    { "number": 29, "key": "trophy_29", "name": "光速レジェンド" },
+    { "number": 40, "key": "trophy_40", "name": "二つの扉を開く者" },
+    { "number": 41, "key": "trophy_41", "name": "ダブルビギナー" },
+    { "number": 42, "key": "trophy_42", "name": "ダブルチャレンジャー" },
+    { "number": 43, "key": "trophy_43", "name": "ダブルトラベラー" },
+    { "number": 44, "key": "trophy_44", "name": "ダブルエキスパート" },
+    { "number": 45, "key": "trophy_45", "name": "ダブルマスター" },
+    { "number": 46, "key": "trophy_46", "name": "世界知識の王者" },
+    { "number": 47, "key": "trophy_47", "name": "世界を読み解く者" },
+    { "number": 48, "key": "trophy_48", "name": "世界の知識王" }
+  ]
+}

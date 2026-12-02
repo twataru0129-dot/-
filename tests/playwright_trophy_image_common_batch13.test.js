@@ -113,7 +113,7 @@ function check(name, cond) {
         batch11StillPresent: [411, 412, 421, 425].every((n) => keys.includes(`trophy_${n}`)),
       };
     }, { allNums: ALL_NUMBERS, hiddenNums: HIDDEN_NUMBERS });
-    check("TROPHY_IMAGE_ASSETSが416件(398+18)", registry.count === 416);
+    check("TROPHY_IMAGE_ASSETSが416件以上(398+18、以降のバッチで増加しうる)", registry.count >= 416);
     check("重複なし", registry.dupFree === true);
     check("No.49・51〜54・58〜70のキーがすべて新規登録されている", registry.newKeysPresent === true);
     check("No.53・61・62・64・65・67・70は既存仕様どおりhidden:true", registry.hiddenCorrect === true);
