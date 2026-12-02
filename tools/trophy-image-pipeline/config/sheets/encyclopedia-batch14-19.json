@@ -1,0 +1,29 @@
+{
+  "sheet": "input/encyclopedia-batch14-grid-19.png",
+  "rows": 4,
+  "cols": 5,
+  "lightThreshold": 245,
+  "lightMetric": "min",
+  "circleSafetyMargin": 0.22,
+  "cells": [
+    { "number": 143, "key": "trophy_143", "name": "はじめての探検" },
+    { "number": 144, "key": "trophy_144", "name": "世界への第一歩" },
+    { "number": 145, "key": "trophy_145", "name": "知識の探求者" },
+    { "number": 146, "key": "trophy_146", "name": "世界を知る者" },
+    { "number": 147, "key": "trophy_147", "name": "世界図鑑マスター" },
+    { "number": 148, "key": "trophy_148", "name": "アジアの研究者" },
+    { "number": 149, "key": "trophy_149", "name": "ヨーロッパの研究者" },
+    { "number": 150, "key": "trophy_150", "name": "アフリカの研究者" },
+    { "number": 151, "key": "trophy_151", "name": "北米の研究者" },
+    { "number": 152, "key": "trophy_152", "name": "南米の研究者" },
+    { "number": 153, "key": "trophy_153", "name": "オセアニアの研究者" },
+    { "number": 154, "key": "trophy_154", "name": "未知への好奇心" },
+    { "number": 155, "key": "trophy_155", "name": "世界をつなぐ旅人" },
+    { "number": 156, "key": "trophy_156", "name": "知識を力に" },
+    { "number": 157, "key": "trophy_157", "name": "学び直しの達人" },
+    { "number": 158, "key": "trophy_158", "name": "世界の叡智" },
+    { "number": 259, "key": "trophy_259", "name": "未知なる領域の探究者" },
+    { "number": 260, "key": "trophy_260", "name": "世界を結ぶ地図師" },
+    { "number": 261, "key": "trophy_261", "name": "知識の道しるべ" }
+  ]
+}

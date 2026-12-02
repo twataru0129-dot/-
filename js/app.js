@@ -988,7 +988,11 @@ function commonTrophyIcon(number) {
 // trophy-mark-landscape修飾クラスを付けて円形マスク・固定正方形サイズを
 // 解除する(CSS側のルールは第9弾で追加済みのものをそのまま再利用し、
 // 新規のCSSは追加していない)
-const COMMON_LANDSCAPE_NUMBERS = new Set([412, 421, 422, 423, 424, 425]);
+// #262「世界の大賢者」(世界図鑑トロフィーの最上位、第14弾)も同じ理由で
+// 追加。このSetは名前に反して「common」カテゴリーに限らず、呼び出し元の
+// 非dual・非legendの汎用分岐(buildTrophyCardElement・
+// renderTrophyAwardScreen)でカテゴリーを問わず参照される
+const COMMON_LANDSCAPE_NUMBERS = new Set([412, 421, 422, 423, 424, 425, 262]);
 
 // 「世界の国どこかな？」専用トロフィー36種類(#159〜194)用のレア度表示
 // ラベル。rarityが未設定(既存の#1〜158)の場合はnullを返し、呼び出し側で
@@ -1750,6 +1754,22 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_140: { 128: "assets/trophies/128/trophy_140.webp", 256: "assets/trophies/256/trophy_140.webp", 512: "assets/trophies/512/trophy_140.webp" },
   trophy_141: { 128: "assets/trophies/128/trophy_141.webp", 256: "assets/trophies/256/trophy_141.webp", 512: "assets/trophies/512/trophy_141.webp" },
   trophy_142: { 128: "assets/trophies/128/trophy_142.webp", 256: "assets/trophies/256/trophy_142.webp", 512: "assets/trophies/512/trophy_142.webp" },
+  trophy_143: { 128: "assets/trophies/128/trophy_143.webp", 256: "assets/trophies/256/trophy_143.webp", 512: "assets/trophies/512/trophy_143.webp" },
+  trophy_144: { 128: "assets/trophies/128/trophy_144.webp", 256: "assets/trophies/256/trophy_144.webp", 512: "assets/trophies/512/trophy_144.webp" },
+  trophy_145: { 128: "assets/trophies/128/trophy_145.webp", 256: "assets/trophies/256/trophy_145.webp", 512: "assets/trophies/512/trophy_145.webp" },
+  trophy_146: { 128: "assets/trophies/128/trophy_146.webp", 256: "assets/trophies/256/trophy_146.webp", 512: "assets/trophies/512/trophy_146.webp" },
+  trophy_147: { 128: "assets/trophies/128/trophy_147.webp", 256: "assets/trophies/256/trophy_147.webp", 512: "assets/trophies/512/trophy_147.webp" },
+  trophy_148: { 128: "assets/trophies/128/trophy_148.webp", 256: "assets/trophies/256/trophy_148.webp", 512: "assets/trophies/512/trophy_148.webp" },
+  trophy_149: { 128: "assets/trophies/128/trophy_149.webp", 256: "assets/trophies/256/trophy_149.webp", 512: "assets/trophies/512/trophy_149.webp" },
+  trophy_150: { 128: "assets/trophies/128/trophy_150.webp", 256: "assets/trophies/256/trophy_150.webp", 512: "assets/trophies/512/trophy_150.webp" },
+  trophy_151: { 128: "assets/trophies/128/trophy_151.webp", 256: "assets/trophies/256/trophy_151.webp", 512: "assets/trophies/512/trophy_151.webp" },
+  trophy_152: { 128: "assets/trophies/128/trophy_152.webp", 256: "assets/trophies/256/trophy_152.webp", 512: "assets/trophies/512/trophy_152.webp" },
+  trophy_153: { 128: "assets/trophies/128/trophy_153.webp", 256: "assets/trophies/256/trophy_153.webp", 512: "assets/trophies/512/trophy_153.webp" },
+  trophy_154: { 128: "assets/trophies/128/trophy_154.webp", 256: "assets/trophies/256/trophy_154.webp", 512: "assets/trophies/512/trophy_154.webp" },
+  trophy_155: { 128: "assets/trophies/128/trophy_155.webp", 256: "assets/trophies/256/trophy_155.webp", 512: "assets/trophies/512/trophy_155.webp" },
+  trophy_156: { 128: "assets/trophies/128/trophy_156.webp", 256: "assets/trophies/256/trophy_156.webp", 512: "assets/trophies/512/trophy_156.webp" },
+  trophy_157: { 128: "assets/trophies/128/trophy_157.webp", 256: "assets/trophies/256/trophy_157.webp", 512: "assets/trophies/512/trophy_157.webp" },
+  trophy_158: { 128: "assets/trophies/128/trophy_158.webp", 256: "assets/trophies/256/trophy_158.webp", 512: "assets/trophies/512/trophy_158.webp" },
   // 「世界の国どこかな？」第1弾(No.159〜174、2026年追加)
   trophy_159: { 128: "assets/trophies/128/trophy_159.webp", 256: "assets/trophies/256/trophy_159.webp", 512: "assets/trophies/512/trophy_159.webp" },
   trophy_160: { 128: "assets/trophies/128/trophy_160.webp", 256: "assets/trophies/256/trophy_160.webp", 512: "assets/trophies/512/trophy_160.webp" },
@@ -1876,6 +1896,10 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_256: { 128: "assets/trophies/128/trophy_256.webp", 256: "assets/trophies/256/trophy_256.webp", 512: "assets/trophies/512/trophy_256.webp" },
   trophy_257: { 128: "assets/trophies/128/trophy_257.webp", 256: "assets/trophies/256/trophy_257.webp", 512: "assets/trophies/512/trophy_257.webp" },
   trophy_258: { 128: "assets/trophies/128/trophy_258.webp", 256: "assets/trophies/256/trophy_258.webp", 512: "assets/trophies/512/trophy_258.webp" },
+  trophy_259: { 128: "assets/trophies/128/trophy_259.webp", 256: "assets/trophies/256/trophy_259.webp", 512: "assets/trophies/512/trophy_259.webp" },
+  trophy_260: { 128: "assets/trophies/128/trophy_260.webp", 256: "assets/trophies/256/trophy_260.webp", 512: "assets/trophies/512/trophy_260.webp" },
+  trophy_261: { 128: "assets/trophies/128/trophy_261.webp", 256: "assets/trophies/256/trophy_261.webp", 512: "assets/trophies/512/trophy_261.webp" },
+  trophy_262: { 128: "assets/trophies/128/trophy_262.webp", 256: "assets/trophies/256/trophy_262.webp", 512: "assets/trophies/512/trophy_262.webp" },
   trophy_263: { 128: "assets/trophies/128/trophy_263.webp", 256: "assets/trophies/256/trophy_263.webp", 512: "assets/trophies/512/trophy_263.webp" },
   trophy_264: { 128: "assets/trophies/128/trophy_264.webp", 256: "assets/trophies/256/trophy_264.webp", 512: "assets/trophies/512/trophy_264.webp" },
   trophy_265: { 128: "assets/trophies/128/trophy_265.webp", 256: "assets/trophies/256/trophy_265.webp", 512: "assets/trophies/512/trophy_265.webp" },

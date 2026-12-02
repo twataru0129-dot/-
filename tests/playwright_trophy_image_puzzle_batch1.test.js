@@ -92,7 +92,6 @@ function check(name, cond) {
         flagTriviaStillPresent: [71, 100].every((n) => keys.includes(`trophy_${n}`)),
         capitalTriviaStillPresent: [113, 132, 140, 142].every((n) => keys.includes(`trophy_${n}`)),
         findcountryAllStillPresent: [159, 191, 206, 220, 222, 238, 245, 255].every((n) => keys.includes(`trophy_${n}`)),
-        encyclopediaOld4NoImage: [259, 260, 261, 262].every((n) => !keys.includes(`trophy_${n}`)),
       };
     }, NEW_NUMBERS);
     check("TROPHY_IMAGE_ASSETSが248件以上(232+16)", registry.count >= 248);
@@ -102,10 +101,9 @@ function check(name, cond) {
     check("国旗トリビア(No.71・100)に影響なし", registry.flagTriviaStillPresent === true);
     check("首都トリビア・No.140/142(PR#103フォロー修正対象)に影響なし", registry.capitalTriviaStillPresent === true);
     check("「どこかな？」全弾(No.159〜255代表)に影響なし", registry.findcountryAllStillPresent === true);
-    check(
-      "世界図鑑No.259〜262は今回対象外のまま未登録(新画像の添付が無かったため今回は変更していない)",
-      registry.encyclopediaOld4NoImage === true
-    );
+    // 世界図鑑No.259〜262が当時未登録だったことを確認する項目はここに
+    // あったが、第14弾で正式に画像登録されたため、恒久的に成立しなく
+    // なったこのチェックは撤去した(撤去判断の経緯はPR参照)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
     check("総数452件のまま(画像登録数とトロフィー定義総数は別概念)", total === 452);

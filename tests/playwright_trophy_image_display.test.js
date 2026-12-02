@@ -254,7 +254,7 @@ async function resetAndGoto(page, baseUrl) {
       // 記録(TrophyModule.awardIfNew)は行わないため、一覧側の確認用に
       // ここで明示的に獲得済みにする
       TrophyModule.awardIfNew("trophy_74");
-      TrophyModule.awardIfNew("trophy_143");
+      TrophyModule.awardIfNew("trophy_72");
       state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
       renderTrophyListScreen();
       showScreen("screen-trophy-list");
@@ -274,18 +274,27 @@ async function resetAndGoto(page, baseUrl) {
     check("No.74(画像あり)獲得済みマーク: 既存の光沢box-shadowが除去されている", imageChrome.boxShadow === "none");
 
     // 画像が無い(絵文字のみ)の獲得済みマークは、既存の金色チップ表示が
-    // そのまま残ることを確認する(単独カードNo.40は第12弾で固有画像が
-    // 登録されたため、ここでは未登録の単独カードNo.143(はじめての探検、
-    // 世界図鑑モード)を例に使う)
+    // そのまま残ることを確認する。第12・14弾で単独カードの共通/世界図鑑
+    // トロフィーが全種類画像登録済みとなり、「実在する未登録の単独カード」
+    // という前提が将来も成立し続ける保証がなくなったため、実データに
+    // 依存せず、既に画像登録済みのNo.72のTROPHY_IMAGE_ASSETSエントリを
+    // このテスト内だけ一時的に取り除いて「未登録」状態を再現する
+    // (このテスト終了後に復元するため、他テストへの影響はない)
     const noImageChrome = await page.evaluate(() => {
-      const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_143"]');
+      const saved = TROPHY_IMAGE_ASSETS.trophy_72;
+      delete TROPHY_IMAGE_ASSETS.trophy_72;
+      state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
+      renderTrophyListScreen();
+      const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_72"]');
       const mark = card ? card.querySelector(".trophy-mark.earned") : null;
-      if (!mark) return null;
-      const cs = getComputedStyle(mark);
-      return { bg: cs.backgroundImage, hasImage: !!mark.querySelector(".trophy-mark-image") };
+      const result = mark ? { bg: getComputedStyle(mark).backgroundImage, hasImage: !!mark.querySelector(".trophy-mark-image") } : null;
+      TROPHY_IMAGE_ASSETS.trophy_72 = saved;
+      state.trophyListFilter = { topBucket: "all", category: "all", status: "all" };
+      renderTrophyListScreen();
+      return result;
     });
-    check("No.143(画像なし)獲得済みマーク: 画像は表示されない", !!noImageChrome && noImageChrome.hasImage === false);
-    check("No.143(画像なし)獲得済みマーク: 既存の金色背景は維持される", !!noImageChrome && noImageChrome.bg !== "none");
+    check("No.72(画像未登録を再現)獲得済みマーク: 画像は表示されない", !!noImageChrome && noImageChrome.hasImage === false);
+    check("No.72(画像未登録を再現)獲得済みマーク: 既存の金色背景は維持される", !!noImageChrome && noImageChrome.bg !== "none");
 
     // ---- 9.6. 表示サイズ拡大の確認(修正1) ----
     const sizeCheck = await page.evaluate(() => {

@@ -98,7 +98,6 @@ function check(name, cond) {
         puzzleBatch2StillPresent: [276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291].every((n) => keys.includes(`trophy_${n}`)),
         puzzleBatch3StillPresent: [292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307].every((n) => keys.includes(`trophy_${n}`)),
         puzzleBatch4StillPresent: [308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323].every((n) => keys.includes(`trophy_${n}`)),
-        encyclopediaOld4NoImage: [259, 260, 261, 262].every((n) => !keys.includes(`trophy_${n}`)),
       };
     }, NEW_NUMBERS);
     check("TROPHY_IMAGE_ASSETSが312件以上(296+16)", registry.count >= 312);
@@ -112,10 +111,9 @@ function check(name, cond) {
     check("謎解き第2弾(No.276〜291)に影響なし", registry.puzzleBatch2StillPresent === true);
     check("謎解き第3弾(No.292〜307)に影響なし", registry.puzzleBatch3StillPresent === true);
     check("謎解き第4弾(No.308〜323)に影響なし", registry.puzzleBatch4StillPresent === true);
-    check(
-      "世界図鑑No.259〜262は今回対象外のまま未登録",
-      registry.encyclopediaOld4NoImage === true
-    );
+    // 世界図鑑No.259〜262が当時未登録だったことを確認する項目はここに
+    // あったが、第14弾で正式に画像登録されたため、恒久的に成立しなく
+    // なったこのチェックは撤去した(撤去判断の経緯はPR参照)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
     check("総数452件のまま(画像登録数とトロフィー定義総数は別概念、No.324〜339は定義済みで今回は画像追加のみ)", total === 452);
