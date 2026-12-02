@@ -1219,15 +1219,15 @@ function renderLegendAwardScreen(number) {
   const isTruth = n === TRUTH_TROPHY_NUMBER; // #425「世界の真理」(トロフィー機能の最終到達点)
   const def = TrophyModule.getDefinition(`trophy_${n}`);
   // #425のみ、正式名称を大きく掲げたうえで、最終獲得数・達成率の表示を
-  // 解説文の下に追加する。達成率はrenderTrophyHero()と全く同じ計算式
-  // (toFixed(1)で小数点1桁)を使い、割合を決め打ちで書かない。本来
-  // この演出は全トロフィー獲得(=必ず100.0%)の瞬間にしか表示されないが、
-  // 万一の表示ズレを防ぐため、ここでも既存の正しい集計処理
+  // 解説文の下に追加する。達成率はrenderTrophyHero()と全く同じ
+  // TrophyModule.truncatedPercent()(切り捨て方式)を使い、割合を決め打ちで
+  // 書かない。本来この演出は全トロフィー獲得(=必ず100.0%)の瞬間にしか
+  // 表示されないが、万一の表示ズレを防ぐため、ここでも既存の正しい集計処理
   // (getProgressSummary())から実際に計算する
   let descriptionHtml = def ? def.description : "";
   if (isTruth) {
     const summary = TrophyModule.getProgressSummary();
-    const percent = summary.totalCount > 0 ? (summary.earnedCount / summary.totalCount) * 100 : 0;
+    const percent = TrophyModule.truncatedPercent(summary.earnedCount, summary.totalCount);
     descriptionHtml += `<br><br><strong>最終獲得数: ${summary.earnedCount} / ${summary.totalCount}(${percent.toFixed(1)}%)</strong>`;
   }
   $("trophy-legend-description").innerHTML = descriptionHtml;
@@ -2782,7 +2782,9 @@ function computeNextGoal() {
 
 function renderTrophyHero() {
   const summary = TrophyModule.getProgressSummary();
-  const percent = summary.totalCount > 0 ? (summary.earnedCount / summary.totalCount) * 100 : 0;
+  // 表示用の達成率は、切り捨て方式(TrophyModule.truncatedPercent)に統一する
+  // (総点検レポートD-1。全獲得時は必ず厳密に100.0%になることが保証される)
+  const percent = TrophyModule.truncatedPercent(summary.earnedCount, summary.totalCount);
   $("trophy-hero-earned").textContent = String(summary.earnedCount);
   $("trophy-hero-total").textContent = String(summary.totalCount);
   $("trophy-hero-percent").textContent = `${percent.toFixed(1)}%`;
