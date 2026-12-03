@@ -240,15 +240,16 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   min-height: 100dvh;
 }
 
-/* ---------- 上部: ネイビーのヒーローエリア ---------- */
+/* ---------- 上部: ネイビーのヒーローエリア(専用背景画像) ---------- */
 .home-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--tl-bg) 0%, var(--tl-bg-soft) 70%, #15224a 100%);
+  background: var(--tl-bg); /* 画像読み込み完了前の一瞬だけ見える下地色 */
   color: #fff;
   padding: 28px 24px 36px;
   border-radius: 0 0 32px 32px;
   text-align: center;
+  min-height: 272px;
   /* .screenがenv(safe-area-inset-*)分のpaddingを既に確保しているため、
      同じ量だけ負のmarginで打ち消し、ヒーローの背景をノッチ・ステータス
      バーの下まで届かせる(打ち消す量と追加するpadding-topが同じ
@@ -258,38 +259,19 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   padding-left: calc(24px + env(safe-area-inset-left));
   padding-right: calc(24px + env(safe-area-inset-right));
 }
-/* 控えめな世界地図風ドットパターン。実際の大陸形状のデータ(world-countries.
-   geojson、約900KB)を読み込むと起動が重くなるため、軽量なCSSのみの
-   格子状ドットで「世界地図らしい質感」だけを再現する簡略表現 */
-.home-hero-dotmap {
+/* 専用背景画像(assets/home/hero-background.webp、深いネイビーの宇宙・
+   世界地図のドットパターン・金色の軌道線・月桂樹・地球の地平線と日の出を
+   1枚にまとめた画像)。object-fit: coverで画面幅に応じて拡大・位置調整し、
+   object-position: center 68%で地平線と日の出(画像下部)を優先的に
+   見せる。タイトル・国旗・キャッチフレーズは背景に合成せず、引き続き
+   独立したHTML要素としてこの上に重ねて表示する */
+.home-hero-bg-img {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(231, 196, 104, 0.35) 1px, transparent 1.6px);
-  background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 55%, transparent 100%);
-  opacity: 0.6;
-}
-.home-hero-orbits {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 180%;
-  max-width: 760px;
-  height: auto;
-  transform: translateX(-50%);
-  color: rgba(231, 196, 104, 0.4);
-  pointer-events: none;
-}
-/* 地球の地平線と日の出をイメージした、画面下部の暖色グロー */
-.home-hero-horizon {
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -60px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 199, 90, 0.55) 0%, rgba(255, 199, 90, 0.18) 45%, transparent 72%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
   pointer-events: none;
 }
 
@@ -309,38 +291,26 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
-.home-title-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.home-laurel {
-  flex-shrink: 0;
-  width: 15px;
-  height: 34px;
-  color: var(--tl-gold);
-  opacity: 0.9;
-}
-.home-laurel-right { transform: scaleX(-1); }
-
 .app-title {
+  position: relative;
   font-size: 1.9rem;
-  margin: 0;
+  margin: 6px 0 0;
   font-weight: 800;
   background: linear-gradient(135deg, #fff, var(--tl-gold-strong) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* 背景画像の明暗に関わらず視認性を保つための控えめな陰影 */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
 }
 
 .app-subtitle {
   position: relative;
-  color: #cfd8f2;
+  color: #e3e9fb;
   margin: 10px 0 0;
   font-size: 0.98rem;
   white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 /* 狭い端末では1行固定をやめ、自然な改行を許容する(文言・句読点は変更しない) */
 @media (max-width: 380px) {
@@ -371,31 +341,39 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 }
 .mode-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  gap: 2px;
   background: var(--color-bg-card);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 18px 16px;
+  padding: 18px 12px 16px;
   cursor: pointer;
   box-shadow: var(--shadow-card);
   transition: border-color .15s ease, transform .1s ease, box-shadow .15s ease;
-  text-align: left;
+  text-align: center;
 }
+/* map.css の .mode-card-map .mode-card-title (緑系)がトップ画面にも
+   効いてしまうのを防ぎ、タイトルは常にネイビーで統一するための
+   コンパウンドセレクタでの上書き(cssの読み込み順に関係なく確実に勝つ) */
+.mode-card.home-mode-card-map .mode-card-title { color: var(--tl-ink); }
 .mode-card:active { transform: scale(0.97); }
 .mode-card:hover { border-color: var(--color-primary); box-shadow: 0 8px 20px rgba(30, 40, 60, 0.14); }
-.mode-card-icon { font-size: 1.5rem; line-height: 1; }
 .mode-card-title {
+  position: relative;
   font-size: 1.02rem;
   font-weight: 800;
   color: var(--tl-ink);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .mode-card-desc {
+  position: relative;
   font-size: 0.76rem;
   color: var(--tl-ink-sub);
+  margin-top: 2px;
+  margin-bottom: 10px;
   /* 追加修正: 文章そのものに改行用の特殊文字を挟まず、自然な日本語の
      ままにする。text-wrap: balanceは2行になる際、ブラウザがその時の
      カード幅に応じて2行の見た目の幅が揃う位置で改めることで、「う！」
@@ -406,73 +384,117 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
      表示が崩れたり空白が見えたりすることはない */
   text-wrap: balance;
 }
-.home-mode-card-icon-wrap {
-  display: inline-flex;
+/* カード上部中央に配置する専用イラスト(assets/home/*.webp)。
+   絵文字・丸い背景バッジは廃止し、画像そのものを主役として大きめに表示する */
+.home-mode-card-icon-img {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(20, 30, 60, 0.18));
+}
+/* カード下部の控えめな波形装飾。background-imageのSVGはcurrentColorが
+   効かない(背景画像として読み込まれるため要素のcolorを継承しない)ため、
+   カードごとに塗り色を直接埋め込んだ別々のdata URIを用意する */
+.home-mode-card-wave {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -6%;
+  height: 46%;
+  background-repeat: no-repeat;
+  background-size: 115% 100%;
+  background-position: center bottom;
+  pointer-events: none;
+}
+.home-mode-card-arrow-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(47, 111, 237, 0.1);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 1px 4px rgba(20, 30, 60, 0.18);
 }
 .home-mode-card-arrow {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   color: var(--tl-ink-sub);
-  opacity: 0.6;
 }
 
 .home-mode-card-flag { background: linear-gradient(145deg, #fffdf8, #fdf0d2); border-color: #ecd6a0; }
-.home-mode-card-flag .home-mode-card-icon-wrap { background: rgba(212, 160, 23, 0.14); }
+.home-mode-card-flag .home-mode-card-wave { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 60 10, 110 70, 170 40 S 260 10, 300 35 L 300 100 L 0 100 Z' fill='%23e8c06a' fill-opacity='0.4'/%3E%3C/svg%3E"); }
 .home-mode-card-capital { background: linear-gradient(145deg, #f2f8ff, #dcebff); border-color: #aecdf3; }
-.home-mode-card-capital .home-mode-card-icon-wrap { background: rgba(47, 111, 237, 0.12); }
+.home-mode-card-capital .home-mode-card-wave { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 60 10, 110 70, 170 40 S 260 10, 300 35 L 300 100 L 0 100 Z' fill='%235a9ae6' fill-opacity='0.4'/%3E%3C/svg%3E"); }
 .mode-card-map.home-mode-card-map { background: linear-gradient(145deg, #f1fbf8, #dcf3ec); border-color: #8fd1bd; }
-.home-mode-card-map .home-mode-card-icon-wrap { background: rgba(29, 122, 104, 0.14); }
+.home-mode-card-map .home-mode-card-wave { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 60 10, 110 70, 170 40 S 260 10, 300 35 L 300 100 L 0 100 Z' fill='%234fb894' fill-opacity='0.4'/%3E%3C/svg%3E"); }
 .mode-card-encyclopedia.home-mode-card-encyclopedia { background: linear-gradient(145deg, #fdf8ee, #f6e8ce); border-color: #e3cb97; }
-.home-mode-card-encyclopedia .home-mode-card-icon-wrap { background: rgba(163, 112, 15, 0.14); }
+.home-mode-card-encyclopedia .home-mode-card-wave { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 60 10, 110 70, 170 40 S 260 10, 300 35 L 300 100 L 0 100 Z' fill='%23c99a52' fill-opacity='0.35'/%3E%3C/svg%3E"); }
 
-/* ---------- 「世界の国どこかな？」: 横幅いっぱいの特別なバナー ----------
+/* ---------- 「世界の国どこかな？」: 横長の特別なバナー ----------
    findcountry.css の既存ルール(.mode-card-findcountry、紫系の背景・
    grid-column指定)を読み込み順に関係なく確実に上書きするため、
-   コンパウンドセレクタ(.mode-card.home-findcountry-card)で指定する */
+   コンパウンドセレクタ(.mode-card.home-findcountry-card)で指定する。
+   モックアップに合わせ、左に地球儀画像・中央にテキスト・右端に
+   矢印バッジを横一列に並べる構成(スマホでも横並びを維持し、
+   小画面では文字サイズとpaddingだけを縮める) */
 .mode-card.home-findcountry-card {
   position: relative;
   overflow: hidden;
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   max-width: 420px;
   margin-bottom: 14px;
-  padding: 18px 20px;
-  background: linear-gradient(120deg, #0a1328, #1b3a73 65%, #16407a);
-  border: 1px solid var(--tl-border-strong);
+  padding: 14px 16px;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 30%),
+    linear-gradient(120deg, #0a1328, #1b3a73 65%, #16407a);
+  border: 1.5px solid var(--tl-gold);
   border-radius: var(--radius-lg);
-  box-shadow: var(--tl-shadow);
+  box-shadow: var(--tl-shadow), 0 0 0 1px rgba(231, 196, 104, 0.25) inset;
   cursor: pointer;
   text-align: left;
   transition: transform .1s ease;
 }
 .home-findcountry-card:active { transform: scale(0.98); }
-.home-findcountry-orbit {
+/* 地球儀を思わせる緯線・経線を背景下部にうっすらと */
+.home-findcountry-card::before {
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 10%;
-  width: 140px;
-  height: 140px;
-  margin-top: -70px;
-  border: 1px solid rgba(231, 196, 104, 0.3);
-  border-radius: 50%;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(231, 196, 104, 0.09) 14px 15px),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(231, 196, 104, 0.07) 22px 23px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%);
   pointer-events: none;
 }
-.home-findcountry-icon {
+/* 右上から左下へ流れる斜めの光の筋 */
+.home-findcountry-sheen {
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 60%;
+  height: 180%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.home-findcountry-icon-img {
   position: relative;
   flex-shrink: 0;
-  font-size: 2rem;
-  line-height: 1;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
 }
 .home-findcountry-text {
   position: relative;
@@ -480,36 +502,74 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   flex-direction: column;
   gap: 2px;
   flex: 1;
+  min-width: 0;
 }
-.home-findcountry-title { font-size: 1rem; font-weight: 800; color: #fff; }
-.home-findcountry-desc { font-size: 0.78rem; color: #c7d4ef; }
-.home-findcountry-arrow {
+.home-findcountry-title {
+  font-size: 1rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--tl-gold-strong) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-findcountry-desc { font-size: 0.78rem; color: #d8e4ff; }
+.home-findcountry-arrow-badge {
   position: relative;
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  color: var(--tl-gold);
-}
-
-/* ---------- トロフィー一覧ボタン ---------- */
-.home-trophy-btn {
-  width: 100%;
-  max-width: 420px;
-  margin-top: 4px;
-  margin-bottom: auto;
-  padding: 16px 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(231, 196, 104, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+}
+.home-findcountry-arrow { width: 16px; height: 16px; color: var(--tl-gold); }
+
+/* ---------- トロフィーコレクションボタン ----------
+   モックアップではメニュー全体(カードグリッド・findcountryバナー)
+   より幅を狙く、中央寄せの横長ピル型にする */
+.home-trophy-btn {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 4px;
+  margin-bottom: auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
-  background: var(--tl-bg);
-  border: 1px solid var(--tl-border-strong);
+  background: linear-gradient(120deg, #0a1328, #1b3a73 65%, #16407a);
+  border: 1.5px solid var(--tl-gold);
   border-radius: 999px;
   color: #fff;
   box-shadow: var(--tl-shadow);
 }
-.home-trophy-icon { font-size: 1.3rem; }
-.home-trophy-label { flex: 1; text-align: left; font-weight: 800; font-size: 1rem; }
-.home-trophy-arrow { width: 18px; height: 18px; color: var(--tl-gold); flex-shrink: 0; }
+.home-trophy-icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+.home-trophy-label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.home-trophy-arrow-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(231, 196, 104, 0.6);
+}
+.home-trophy-arrow { width: 13px; height: 13px; color: var(--tl-gold); }
 
 .top-footer {
   margin-top: 28px;
@@ -534,12 +594,21 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   .home-hero { padding-left: 16px; padding-right: 16px; }
   .app-title { font-size: 1.6rem; }
   .home-flags-row img { width: 32px; height: 24px; }
+  .home-mode-card-icon-img { width: 60px; height: 60px; }
+  .home-findcountry-card { gap: 8px; padding: 12px 12px; }
+  .home-findcountry-icon-img { width: 52px; height: 52px; }
+  .home-findcountry-title { font-size: 0.9rem; }
+  .home-findcountry-desc { font-size: 0.72rem; }
+  .home-trophy-btn { max-width: 260px; padding: 9px 14px; gap: 8px; }
+  .home-trophy-icon-img { width: 28px; height: 28px; }
+  .home-trophy-label { font-size: 0.84rem; }
 }
 @media (min-width: 600px) {
   .home-hero { padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: 48px; }
   .app-title { font-size: 2.3rem; }
   .home-menu { max-width: 560px; padding-top: 32px; }
-  .mode-select-grid, .home-findcountry-card, .home-trophy-btn { max-width: 500px; }
+  .mode-select-grid, .home-findcountry-card { max-width: 500px; }
+  .home-trophy-btn { max-width: 320px; }
 }
 
 /* ==========================================================

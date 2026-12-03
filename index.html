@@ -21,17 +21,7 @@
 <section id="screen-top" class="screen active">
   <div class="home-screen">
     <header class="home-hero">
-      <div class="home-hero-bg" aria-hidden="true">
-        <div class="home-hero-dotmap"></div>
-        <svg class="home-hero-orbits" viewBox="0 0 400 220" preserveAspectRatio="none">
-          <ellipse cx="200" cy="10" rx="260" ry="86" fill="none" stroke="currentColor" stroke-width="1"></ellipse>
-          <ellipse cx="200" cy="10" rx="185" ry="58" fill="none" stroke="currentColor" stroke-width="1"></ellipse>
-          <circle cx="58" cy="-18" r="2.5" fill="currentColor"></circle>
-          <circle cx="344" cy="8" r="2" fill="currentColor"></circle>
-          <circle cx="250" cy="-30" r="1.6" fill="currentColor"></circle>
-        </svg>
-        <div class="home-hero-horizon"></div>
-      </div>
+      <img class="home-hero-bg-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
 
       <div class="home-flags-row" aria-hidden="true">
         <img src="./assets/flags/jp.svg" alt="">
@@ -42,68 +32,58 @@
         <img src="./assets/flags/ca.svg" alt="">
       </div>
 
-      <div class="home-title-row">
-        <svg class="home-laurel home-laurel-left" viewBox="0 0 40 80" aria-hidden="true">
-          <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
-          <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        </svg>
-        <h1 class="app-title home-title">世界の国旗クイズ</h1>
-        <svg class="home-laurel home-laurel-right" viewBox="0 0 40 80" aria-hidden="true">
-          <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
-          <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        </svg>
-      </div>
+      <!-- 月桂樹は背景画像(hero-background.webp)に合成済みのため、
+           CSS/SVGによる月桂樹装飾は重複を避けるため追加しない -->
+      <h1 class="app-title home-title">世界の国旗クイズ</h1>
       <p class="app-subtitle home-subtitle">世界は広い。君はどこまで知っている？</p>
     </header>
 
     <div class="home-menu">
       <div class="mode-select-grid home-mode-grid">
         <button id="btn-mode-flag" class="mode-card home-mode-card home-mode-card-flag" data-mode="flag">
-          <span class="home-mode-card-icon-wrap" aria-hidden="true"><span class="mode-card-icon">🌍</span></span>
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/flag-quiz.webp" alt="" aria-hidden="true">
           <span class="mode-card-title">国旗クイズ</span>
           <span class="mode-card-desc">国旗を見て国名を当てよう！</span>
-          <svg class="home-mode-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
         </button>
         <button id="btn-mode-capital" class="mode-card home-mode-card home-mode-card-capital" data-mode="capital">
-          <span class="home-mode-card-icon-wrap" aria-hidden="true"><span class="mode-card-icon">🏙️</span></span>
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/capital-quiz.webp" alt="" aria-hidden="true">
           <span class="mode-card-title">首都クイズ</span>
           <span class="mode-card-desc">国名を見て首都を当てよう！</span>
-          <svg class="home-mode-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
         </button>
         <button id="btn-mode-map" class="mode-card mode-card-map home-mode-card home-mode-card-map" data-mode="map">
-          <span class="home-mode-card-icon-wrap" aria-hidden="true"><span class="mode-card-icon">🗺️</span></span>
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/world-map.webp" alt="" aria-hidden="true">
           <span class="mode-card-title">世界地図</span>
           <span class="mode-card-desc">地球を自由に探索しよう！</span>
-          <svg class="home-mode-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
         </button>
         <button id="btn-mode-encyclopedia" class="mode-card mode-card-encyclopedia home-mode-card home-mode-card-encyclopedia" data-mode="encyclopedia">
-          <span class="home-mode-card-icon-wrap" aria-hidden="true"><span class="mode-card-icon">📖</span></span>
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/encyclopedia.webp" alt="" aria-hidden="true">
           <span class="mode-card-title">世界図鑑</span>
           <span class="mode-card-desc">世界の国・地域を調べよう！</span>
-          <svg class="home-mode-card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
         </button>
       </div>
 
       <button id="btn-mode-findcountry" class="mode-card mode-card-findcountry home-findcountry-card" data-mode="findcountry">
-        <span class="home-findcountry-orbit" aria-hidden="true"></span>
-        <span class="home-findcountry-icon" aria-hidden="true">🌐</span>
+        <span class="home-findcountry-sheen" aria-hidden="true"></span>
+        <img class="home-findcountry-icon-img" src="./assets/home/find-country.webp" alt="" aria-hidden="true">
         <span class="home-findcountry-text">
           <span class="home-findcountry-title">世界の国どこかな？</span>
           <span class="home-findcountry-desc">国名を見て地球儀で探そう！</span>
         </span>
-        <svg class="home-findcountry-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="home-findcountry-arrow-badge" aria-hidden="true"><svg class="home-findcountry-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
       </button>
 
       <button id="btn-trophy-list" class="btn home-trophy-btn">
-        <span class="home-trophy-icon" aria-hidden="true">🏆</span>
-        <span class="home-trophy-label">トロフィー　一覧</span>
-        <svg class="home-trophy-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <img class="home-trophy-icon-img" src="./assets/home/trophy-collection.webp" alt="" aria-hidden="true">
+        <span class="home-trophy-label">トロフィーコレクション</span>
+        <span class="home-trophy-arrow-badge" aria-hidden="true"><svg class="home-trophy-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
       </button>
 
       <div class="top-footer home-footer">
