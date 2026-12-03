@@ -131,7 +131,9 @@ async function answerCurrentFlagScreen(page, answerIds) {
   {
     const page = await newPage(browser, consoleErrors);
     await page.goto(base, { waitUntil: "load" });
-    const flagSrcs = await page.$$eval(".top-flags-deco img", (imgs) => imgs.map((i) => i.getAttribute("src")));
+    // 【UI刷新】トップ画面のクラス名を.top-flags-deco→.home-flags-rowに
+    // 変更したため、セレクタのみ追従させる(表示する国旗・順序は変更なし)
+    const flagSrcs = await page.$$eval(".home-flags-row img", (imgs) => imgs.map((i) => i.getAttribute("src")));
     check(
       "トップ画面の国旗表示順が jp/fr/br/za/au/ca のまま",
       JSON.stringify(flagSrcs) === JSON.stringify([

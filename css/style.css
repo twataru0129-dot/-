@@ -69,6 +69,49 @@ button, input {
 
 img { max-width: 100%; }
 
+/* ==========================================================
+   長押しによる意図しない文字選択・コピー/翻訳/検索メニュー・画像の
+   ドラッグ保存メニューの防止(アプリ全画面が対象)。
+   - user-select: 文字の選択(ハンドル)自体を無効化する
+   - -webkit-touch-callout: iOS Safariの長押しメニュー(コピー・調べる・
+     共有・画像を保存等)を無効化する
+   - img自体のドラッグ開始(デスクトップブラウザでのドラッグ&ドロップ)も
+     合わせて防止する
+   タップ・スクロール・スワイプ・ピンチズーム・地球儀の回転・地図の
+   選択・モーダルの開閉・キーボード操作等は、要素のクリック/ポインター
+   イベントやブラウザ標準のスクロール/ズーム処理のままで、JS側で
+   touchstart/touchmove/pointerdown等を奪っていないため一切変更しない。
+   ブラウザの拡大操作(ピンチズーム)もmeta viewportやtouch-actionを
+   いじっていないため無効化されない ---------- */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img, svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* 例外: 通常の文字選択・コピー・貼り付け・入力操作を維持する要素。
+   input/textarea/contenteditableは要素の種類そのものを対象にしている
+   ため、図鑑の検索欄・プレイヤー名やランキング登録名の入力欄・今後
+   追加するプロフィール入力欄など、個別に列挙しなくても自動的に対象になる */
+input, textarea, [contenteditable="true"], [contenteditable=""] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+/* 意図的にコピー機能を提供している要素(例: ランキング共有用の生成
+   文字列・今後のシェア機能のプレビュー文面)用の明示的な解除クラス。
+   現時点ではどの画面にも付与していないが、将来そうした要素を追加する
+   際にこのクラスを付けるだけで例外にできるよう用意しておく */
+.allow-select {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 /* ---------- 画面切り替え ---------- */
 .screen {
   display: none;
@@ -183,51 +226,138 @@ img { max-width: 100%; }
 }
 
 /* ==========================================================
-   トップ画面
-   ========================================================== */
-.top-inner {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 48px 24px 40px;
+   トップ画面(UI刷新): ネイビー×ゴールドのヒーロー+明るいメニュー
+   ==========================================================
+   このセクションのクラスはすべて#screen-top専用(home-*またはこの画面
+   専用のapp-title/app-subtitle/mode-card-*/top-footer/btn-sound)。
+   トロフィー一覧画面のダークネイビー×ゴールド配色(--tl-*変数)を
+   そのまま再利用し、既存のトロフィー画面との統一感を持たせている。
+   他の画面のCSSには一切影響しない ---------- */
+.home-screen {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   min-height: 100vh;
   min-height: 100dvh;
 }
 
-.top-flags-deco {
+/* ---------- 上部: ネイビーのヒーローエリア ---------- */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--tl-bg) 0%, var(--tl-bg-soft) 70%, #15224a 100%);
+  color: #fff;
+  padding: 28px 24px 36px;
+  border-radius: 0 0 32px 32px;
+  text-align: center;
+  /* .screenがenv(safe-area-inset-*)分のpaddingを既に確保しているため、
+     同じ量だけ負のmarginで打ち消し、ヒーローの背景をノッチ・ステータス
+     バーの下まで届かせる(打ち消す量と追加するpadding-topが同じ
+     env()式なので、内容の開始位置自体は変わらない) */
+  margin: calc(-1 * env(safe-area-inset-top)) calc(-1 * env(safe-area-inset-right)) 0 calc(-1 * env(safe-area-inset-left));
+  padding-top: calc(28px + env(safe-area-inset-top));
+  padding-left: calc(24px + env(safe-area-inset-left));
+  padding-right: calc(24px + env(safe-area-inset-right));
+}
+/* 控えめな世界地図風ドットパターン。実際の大陸形状のデータ(world-countries.
+   geojson、約900KB)を読み込むと起動が重くなるため、軽量なCSSのみの
+   格子状ドットで「世界地図らしい質感」だけを再現する簡略表現 */
+.home-hero-dotmap {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(231, 196, 104, 0.35) 1px, transparent 1.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 55%, transparent 100%);
+  opacity: 0.6;
+}
+.home-hero-orbits {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 180%;
+  max-width: 760px;
+  height: auto;
+  transform: translateX(-50%);
+  color: rgba(231, 196, 104, 0.4);
+  pointer-events: none;
+}
+/* 地球の地平線と日の出をイメージした、画面下部の暖色グロー */
+.home-hero-horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -60px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 199, 90, 0.55) 0%, rgba(255, 199, 90, 0.18) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.home-flags-row {
+  position: relative;
   display: flex;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
   justify-content: center;
 }
-.top-flags-deco img {
+.home-flags-row img {
   width: 40px;
   height: 30px;
   object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
+.home-title-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.home-laurel {
+  flex-shrink: 0;
+  width: 15px;
+  height: 34px;
+  color: var(--tl-gold);
+  opacity: 0.9;
+}
+.home-laurel-right { transform: scaleX(-1); }
+
 .app-title {
-  font-size: 2.1rem;
-  margin: 0 0 6px;
-  color: var(--color-primary-dark);
+  font-size: 1.9rem;
+  margin: 0;
   font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--tl-gold-strong) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .app-subtitle {
-  color: var(--color-text-sub);
-  margin: 0 0 36px;
-  font-size: 1rem;
+  position: relative;
+  color: #cfd8f2;
+  margin: 10px 0 0;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+/* 狭い端末では1行固定をやめ、自然な改行を許容する(文言・句読点は変更しない) */
+@media (max-width: 380px) {
+  .app-subtitle { white-space: normal; font-size: 0.92rem; }
 }
 
-/* モード選択カードとの間隔(18px)と、画面下部の余白(footerまでの可変
-   スペースを吸収するmargin-bottom:auto)を両方確保する */
-#btn-trophy-list { margin-top: 18px; margin-bottom: auto; }
+/* ---------- 下部: 明るいメニューエリア ---------- */
+.home-menu {
+  flex: 1;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 /* トップ画面のモード選択カード(国旗クイズ/首都クイズ/世界地図/世界図鑑)。
    4枚になってもスマホで窮屈にならないよう、1列ではなく2列×2行を基本にする */
@@ -237,32 +367,35 @@ img { max-width: 100%; }
   gap: 14px;
   width: 100%;
   max-width: 420px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .mode-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
   background: var(--color-bg-card);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 18px 10px;
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
   cursor: pointer;
   box-shadow: var(--shadow-card);
-  transition: border-color .15s ease, transform .1s ease;
+  transition: border-color .15s ease, transform .1s ease, box-shadow .15s ease;
+  text-align: left;
 }
 .mode-card:active { transform: scale(0.97); }
-.mode-card:hover { border-color: var(--color-primary); }
-.mode-card-icon { font-size: 1.8rem; }
+.mode-card:hover { border-color: var(--color-primary); box-shadow: 0 8px 20px rgba(30, 40, 60, 0.14); }
+.mode-card-icon { font-size: 1.5rem; line-height: 1; }
 .mode-card-title {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
-  color: var(--color-primary-dark);
+  color: var(--tl-ink);
+  margin-top: 6px;
 }
 .mode-card-desc {
-  font-size: 0.78rem;
-  color: var(--color-text-sub);
+  font-size: 0.76rem;
+  color: var(--tl-ink-sub);
   /* 追加修正: 文章そのものに改行用の特殊文字を挟まず、自然な日本語の
      ままにする。text-wrap: balanceは2行になる際、ブラウザがその時の
      カード幅に応じて2行の見た目の幅が揃う位置で改めることで、「う！」
@@ -273,9 +406,113 @@ img { max-width: 100%; }
      表示が崩れたり空白が見えたりすることはない */
   text-wrap: balance;
 }
+.home-mode-card-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(47, 111, 237, 0.1);
+}
+.home-mode-card-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--tl-ink-sub);
+  opacity: 0.6;
+}
+
+.home-mode-card-flag { background: linear-gradient(145deg, #fffdf8, #fdf0d2); border-color: #ecd6a0; }
+.home-mode-card-flag .home-mode-card-icon-wrap { background: rgba(212, 160, 23, 0.14); }
+.home-mode-card-capital { background: linear-gradient(145deg, #f2f8ff, #dcebff); border-color: #aecdf3; }
+.home-mode-card-capital .home-mode-card-icon-wrap { background: rgba(47, 111, 237, 0.12); }
+.mode-card-map.home-mode-card-map { background: linear-gradient(145deg, #f1fbf8, #dcf3ec); border-color: #8fd1bd; }
+.home-mode-card-map .home-mode-card-icon-wrap { background: rgba(29, 122, 104, 0.14); }
+.mode-card-encyclopedia.home-mode-card-encyclopedia { background: linear-gradient(145deg, #fdf8ee, #f6e8ce); border-color: #e3cb97; }
+.home-mode-card-encyclopedia .home-mode-card-icon-wrap { background: rgba(163, 112, 15, 0.14); }
+
+/* ---------- 「世界の国どこかな？」: 横幅いっぱいの特別なバナー ----------
+   findcountry.css の既存ルール(.mode-card-findcountry、紫系の背景・
+   grid-column指定)を読み込み順に関係なく確実に上書きするため、
+   コンパウンドセレクタ(.mode-card.home-findcountry-card)で指定する */
+.mode-card.home-findcountry-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(120deg, #0a1328, #1b3a73 65%, #16407a);
+  border: 1px solid var(--tl-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--tl-shadow);
+  cursor: pointer;
+  text-align: left;
+  transition: transform .1s ease;
+}
+.home-findcountry-card:active { transform: scale(0.98); }
+.home-findcountry-orbit {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 140px;
+  height: 140px;
+  margin-top: -70px;
+  border: 1px solid rgba(231, 196, 104, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.home-findcountry-icon {
+  position: relative;
+  flex-shrink: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+.home-findcountry-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.home-findcountry-title { font-size: 1rem; font-weight: 800; color: #fff; }
+.home-findcountry-desc { font-size: 0.78rem; color: #c7d4ef; }
+.home-findcountry-arrow {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--tl-gold);
+}
+
+/* ---------- トロフィー一覧ボタン ---------- */
+.home-trophy-btn {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 4px;
+  margin-bottom: auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border-strong);
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: var(--tl-shadow);
+}
+.home-trophy-icon { font-size: 1.3rem; }
+.home-trophy-label { flex: 1; text-align: left; font-weight: 800; font-size: 1rem; }
+.home-trophy-arrow { width: 18px; height: 18px; color: var(--tl-gold); flex-shrink: 0; }
 
 .top-footer {
-  margin-top: 40px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -290,6 +527,19 @@ img { max-width: 100%; }
   font-size: 0.85rem;
   color: var(--color-text-sub);
   cursor: pointer;
+}
+
+/* ---------- 小型スマホ・iPad・PC向けの微調整 ---------- */
+@media (max-width: 360px) {
+  .home-hero { padding-left: 16px; padding-right: 16px; }
+  .app-title { font-size: 1.6rem; }
+  .home-flags-row img { width: 32px; height: 24px; }
+}
+@media (min-width: 600px) {
+  .home-hero { padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: 48px; }
+  .app-title { font-size: 2.3rem; }
+  .home-menu { max-width: 560px; padding-top: 32px; }
+  .mode-select-grid, .home-findcountry-card, .home-trophy-btn { max-width: 500px; }
 }
 
 /* ==========================================================
