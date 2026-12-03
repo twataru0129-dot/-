@@ -63,12 +63,19 @@ function check(name, cond) {
     }
     check(`[${label}] 他の既存メニュー(国旗/首都/地図/図鑑/どこかな/トロフィー一覧/音/リセット)が全て表示される`, allVisible);
 
-    // レイアウト崩れの簡易確認: モード選択グリッドとトロフィー一覧ボタンの間隔が
-    // 自然な範囲(0〜120px、重なりなし)に収まっていること
+    // レイアウト崩れの簡易確認。【UI刷新】により「世界の国どこかな？」が
+    // モード選択グリッドとトロフィー一覧ボタンの間に横幅いっぱいの専用
+    // バナー(#btn-mode-findcountry)として独立して配置されるようになった
+    // (以前はモード選択グリッドの5枚目のカードだった)。そのため、グリッド
+    // →バナー→トロフィー一覧ボタンの各区間ごとに、自然な間隔(0〜120px、
+    // 重なりなし)に収まっているかを確認する
     const gridBox = await page.$eval(".mode-select-grid", (el) => el.getBoundingClientRect());
+    const findcountryBox = await page.$eval("#btn-mode-findcountry", (el) => el.getBoundingClientRect());
     const trophyBtnBox = await page.$eval("#btn-trophy-list", (el) => el.getBoundingClientRect());
-    const gap = trophyBtnBox.top - gridBox.bottom;
-    check(`[${label}] モード選択とトロフィー一覧ボタンの間隔が自然(0〜120px、重なりなし): ${gap.toFixed(1)}px`, gap >= 0 && gap <= 120);
+    const gap1 = findcountryBox.top - gridBox.bottom;
+    const gap2 = trophyBtnBox.top - findcountryBox.bottom;
+    check(`[${label}] モード選択とどこかなバナーの間隔が自然(0〜120px、重なりなし): ${gap1.toFixed(1)}px`, gap1 >= 0 && gap1 <= 120);
+    check(`[${label}] どこかなバナーとトロフィー一覧ボタンの間隔が自然(0〜120px、重なりなし): ${gap2.toFixed(1)}px`, gap2 >= 0 && gap2 <= 120);
 
     // トロフィー一覧が正常に開き、固定ヘッダー・隠しトロフィーの表示が維持
     // されている(「世界の国どこかな？」専用トロフィー36種類の追加により

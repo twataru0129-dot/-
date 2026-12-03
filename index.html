@@ -17,54 +17,81 @@
 </head>
 <body>
 
-<!-- ============ トップ画面 ============ -->
+<!-- ============ トップ画面(UI刷新: ネイビー×ゴールドのヒーロー+明るいメニュー) ============ -->
 <section id="screen-top" class="screen active">
-  <div class="top-inner">
-    <div class="top-flags-deco" aria-hidden="true">
-      <img src="./assets/flags/jp.svg" alt="">
-      <img src="./assets/flags/fr.svg" alt="">
-      <img src="./assets/flags/br.svg" alt="">
-      <img src="./assets/flags/za.svg" alt="">
-      <img src="./assets/flags/au.svg" alt="">
-      <img src="./assets/flags/ca.svg" alt="">
-    </div>
-    <h1 class="app-title">世界の国旗クイズ</h1>
-    <p class="app-subtitle">世界198の国・地域に挑戦！</p>
+  <div class="home-screen">
+    <header class="home-hero">
+      <img class="home-hero-bg-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
 
-    <div class="mode-select-grid">
-      <button id="btn-mode-flag" class="mode-card" data-mode="flag">
-        <span class="mode-card-icon">🌍</span>
-        <span class="mode-card-title">国旗クイズ</span>
-        <span class="mode-card-desc">国旗を見て国名を当てよう！</span>
-      </button>
-      <button id="btn-mode-capital" class="mode-card" data-mode="capital">
-        <span class="mode-card-icon">🏙️</span>
-        <span class="mode-card-title">首都クイズ</span>
-        <span class="mode-card-desc">国名を見て首都を当てよう！</span>
-      </button>
-      <button id="btn-mode-map" class="mode-card mode-card-map" data-mode="map">
-        <span class="mode-card-icon">🌐</span>
-        <span class="mode-card-title">世界地図</span>
-        <span class="mode-card-desc">地球を自由に探索しよう！</span>
-      </button>
-      <button id="btn-mode-encyclopedia" class="mode-card mode-card-encyclopedia" data-mode="encyclopedia">
-        <span class="mode-card-icon">📖</span>
-        <span class="mode-card-title">世界図鑑</span>
-        <span class="mode-card-desc">世界の国・地域を調べよう！</span>
-      </button>
-      <button id="btn-mode-findcountry" class="mode-card mode-card-findcountry" data-mode="findcountry">
-        <span class="mode-card-icon">🧭</span>
-        <span class="mode-card-title">世界の国どこかな？</span>
-        <span class="mode-card-desc">国名を見て地球儀で探そう！</span>
-      </button>
-    </div>
-    <button id="btn-trophy-list" class="btn btn-secondary">🏆 トロフィー　一覧</button>
+      <div class="home-flags-row" aria-hidden="true">
+        <img src="./assets/flags/jp.svg" alt="">
+        <img src="./assets/flags/fr.svg" alt="">
+        <img src="./assets/flags/br.svg" alt="">
+        <img src="./assets/flags/za.svg" alt="">
+        <img src="./assets/flags/au.svg" alt="">
+        <img src="./assets/flags/ca.svg" alt="">
+      </div>
 
-    <div class="top-footer">
-      <button id="btn-sound-toggle" class="btn-sound" aria-pressed="true">
-        <span id="sound-icon">🔊</span> <span id="sound-label">効果音 ON</span>
+      <!-- 月桂樹は背景画像(hero-background.webp)に合成済みのため、
+           CSS/SVGによる月桂樹装飾は重複を避けるため追加しない -->
+      <h1 class="app-title home-title">世界の国旗クイズ</h1>
+      <p class="app-subtitle home-subtitle">世界は広い。君はどこまで知っている？</p>
+    </header>
+
+    <div class="home-menu">
+      <div class="mode-select-grid home-mode-grid">
+        <button id="btn-mode-flag" class="mode-card home-mode-card home-mode-card-flag" data-mode="flag">
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/flag-quiz.webp" alt="" aria-hidden="true">
+          <span class="mode-card-title">国旗クイズ</span>
+          <span class="mode-card-desc">国旗を見て国名を当てよう！</span>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </button>
+        <button id="btn-mode-capital" class="mode-card home-mode-card home-mode-card-capital" data-mode="capital">
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/capital-quiz.webp" alt="" aria-hidden="true">
+          <span class="mode-card-title">首都クイズ</span>
+          <span class="mode-card-desc">国名を見て首都を当てよう！</span>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </button>
+        <button id="btn-mode-map" class="mode-card mode-card-map home-mode-card home-mode-card-map" data-mode="map">
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/world-map.webp" alt="" aria-hidden="true">
+          <span class="mode-card-title">世界地図</span>
+          <span class="mode-card-desc">地球を自由に探索しよう！</span>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </button>
+        <button id="btn-mode-encyclopedia" class="mode-card mode-card-encyclopedia home-mode-card home-mode-card-encyclopedia" data-mode="encyclopedia">
+          <span class="home-mode-card-wave" aria-hidden="true"></span>
+          <img class="home-mode-card-icon-img" src="./assets/home/encyclopedia.webp" alt="" aria-hidden="true">
+          <span class="mode-card-title">世界図鑑</span>
+          <span class="mode-card-desc">世界の国・地域を調べよう！</span>
+          <span class="home-mode-card-arrow-badge" aria-hidden="true"><svg class="home-mode-card-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </button>
+      </div>
+
+      <button id="btn-mode-findcountry" class="mode-card mode-card-findcountry home-findcountry-card" data-mode="findcountry">
+        <span class="home-findcountry-sheen" aria-hidden="true"></span>
+        <img class="home-findcountry-icon-img" src="./assets/home/find-country.webp" alt="" aria-hidden="true">
+        <span class="home-findcountry-text">
+          <span class="home-findcountry-title">世界の国どこかな？</span>
+          <span class="home-findcountry-desc">国名を見て地球儀で探そう！</span>
+        </span>
+        <span class="home-findcountry-arrow-badge" aria-hidden="true"><svg class="home-findcountry-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
       </button>
-      <button id="btn-reset-data" class="btn-link-small">データをリセット</button>
+
+      <button id="btn-trophy-list" class="btn home-trophy-btn">
+        <img class="home-trophy-icon-img" src="./assets/home/trophy-collection.webp" alt="" aria-hidden="true">
+        <span class="home-trophy-label">トロフィーコレクション</span>
+        <span class="home-trophy-arrow-badge" aria-hidden="true"><svg class="home-trophy-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </button>
+
+      <div class="top-footer home-footer">
+        <button id="btn-sound-toggle" class="btn-sound home-sound-btn" aria-pressed="true">
+          <span id="sound-icon">🔊</span> <span id="sound-label">効果音 ON</span>
+        </button>
+        <button id="btn-reset-data" class="btn-link-small">データをリセット</button>
+      </div>
     </div>
   </div>
 </section>
