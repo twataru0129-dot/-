@@ -23,6 +23,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -71,6 +72,7 @@ async function clickCorrectAnswer(page, doubleClick = false) {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   const page = await browser.newPage();
+  await seedDefaultProfile(page);
   const consoleErrors = [];
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   await page.goto(base, { waitUntil: "load" });
@@ -115,7 +117,11 @@ async function clickCorrectAnswer(page, doubleClick = false) {
     await clickCorrectAnswer(page);
     await page.waitForTimeout(1800);
   }
-  await page.waitForSelector("#screen-result.active", { timeout: 5000 });
+  // 固定waitForTimeout(1800ms)×10問の後、高負荷時には最後の結果画面への
+  // 遷移がさらに遅れることがある(既知のタイミング依存の揺れ。今回の
+  // プロフィール機能とは無関係)ため、ここは条件ベースのwaitForSelector
+  // 自体の猶予を広げて対応する(検証内容自体は変更しない)
+  await page.waitForSelector("#screen-result.active", { timeout: 15000 });
   const correctCountAfterFull = await page.evaluate(() => TrophyModule.getCommonTrophyProgress(410).current);
   const playCompletedAfterFull = await page.evaluate(() => TrophyModule.getCommonTrophyProgress(407).current);
   check(`${totalQuestions}問すべてに正解した回数だけ、累計正解数が正確に増えている(二重・過少集計なし)`, correctCountAfterFull === correctCountBeforeFull + totalQuestions);

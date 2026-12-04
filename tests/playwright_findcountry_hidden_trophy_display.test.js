@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -38,6 +39,7 @@ function check(name, cond) {
 
 async function newPage(browser, consoleErrors) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
   page.on("dialog", (d) => d.dismiss().catch(() => {}));

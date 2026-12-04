@@ -12,14 +12,27 @@
 // すべてのキー(StorageKeys・TROPHY_KEY・SEVEN_WONDERS_LOCK_KEY等、
 // 全てSTORAGE_PREFIXから派生)が、テストラボ使用時だけ自動的に別の
 // 名前空間("wfq_v1_lab_"等)になり、本番の保存データと一切重ならない
-const STORAGE_PREFIX = (typeof window !== "undefined" && typeof window.__WFQ_LAB_STORAGE_PREFIX__ === "string" && window.__WFQ_LAB_STORAGE_PREFIX__)
-  ? window.__WFQ_LAB_STORAGE_PREFIX__
-  : "wfq_v1_";
+// プロフィール機能(第1段階)導入により、保存キーの接頭辞を2種類に分離する。
+// - SHARED_STORAGE_PREFIX: 端末内の全プロフィールで共有するデータ用。
+//   これまでのSTORAGE_PREFIXと完全に同じ値・同じラボ切り替えロジック
+//   (js/profile.jsのPROFILE_BASE_PREFIXをそのまま参照。2箇所で同じ
+//   ロジックを重複させず、常に同じ値になることを保証する)
+// - STORAGE_PREFIX: プロフィールごとに独立させるデータ用。
+//   SHARED_STORAGE_PREFIXに「pf<アクティブなプロフィールID>_」を追加した
+//   もの。js/profile.js(このファイルより前に読み込まれる)が管理する
+//   プロフィール一覧から、現在アクティブなプロフィールのIDを取得する。
+//   このファイル・js/trophy.js内の各キー定数はスクリプト読み込み時に
+//   一度だけ評価されるため、プロフィール切り替え時は必ずページを
+//   再読み込みして正しい接頭辞で再評価させる(js/profile.js参照)
+const SHARED_STORAGE_PREFIX = PROFILE_BASE_PREFIX;
+const STORAGE_PREFIX = SHARED_STORAGE_PREFIX + ProfileModule.getActiveProfileIdForStorage() + "_";
 
 // 国旗クイズ(既存)のキーは今までどおり据え置き、既存ユーザーのデータを壊さない。
 // 首都クイズは "wfq_v1_capital_xxx" という別キーで完全に分けて保存する。
+// SOUND(効果音設定)だけは「モード共通」どころか「プロフィール共通」の
+// 端末設定のため、プロフィールごとに分離しないSHARED_STORAGE_PREFIXを使う
 const StorageKeys = {
-  SOUND: STORAGE_PREFIX + "sound_enabled", // 効果音設定はモード共通
+  SOUND: SHARED_STORAGE_PREFIX + "sound_enabled",
   TITLES: STORAGE_PREFIX + "earned_titles",
   ATTEMPTS: STORAGE_PREFIX + "attempts_count",
   BEST_RATE: STORAGE_PREFIX + "best_rate",
@@ -34,8 +47,11 @@ const CapitalStorageKeys = {
 };
 
 // 「世界の国どこかな？」第5段階前半: ランキング・成績保存。国旗/首都クイズとは
-// 完全に別のキーに保存し、既存のStorageKeys/CapitalStorageKeysには一切触れない
-const FINDCOUNTRY_RANKING_KEY = STORAGE_PREFIX + "findcountry_ranking";
+// 完全に別のキーに保存し、既存のStorageKeys/CapitalStorageKeysには一切触れない。
+// プロフィール機能(第1段階)の確定仕様により、各種ランキングは端末内の
+// 全プロフィールで共有するため、SOUND同様SHARED_STORAGE_PREFIXを使う
+// (プロフィールを切り替えてもランキングの内容が変わらない・消えない)
+const FINDCOUNTRY_RANKING_KEY = SHARED_STORAGE_PREFIX + "findcountry_ranking";
 // 追加修正(名前入力・正解数ベースのクリア条件)でレコードの意味・出題数の
 // 数え方が変わるため、バージョンを2に上げて旧形式のデータは読み込まない
 // (テスト段階のため、互換性維持より確定仕様への統一を優先する)
@@ -803,23 +819,25 @@ const Storage = {
   },
   SEVEN_WONDERS_LOCK_DURATION_MS,
 
-  // ---- データリセット(国旗・首都両方の称号・記録だけを消す) ----
+  // ---- データリセット(現在アクティブなプロフィールの称号・記録だけを消す) ----
   // 効果音設定(StorageKeys.SOUND)は確認画面の文言(「称号・記録をリセット」)
   // に合わせて対象外にする。以前はStorageKeysの全キー(SOUNDを含む)を
   // 削除していたため、記録をリセットすると効果音設定まで初期化されてしまう
   // 不一致があった。
-  // findcountryのランキング(第5段階前半)・コレクション(第5段階後半)・
-  // 12コースのクリア記録とPRO解放状態(第6段階)も、称号・最高記録と同じ
-  // 「実績・成績」の性質を持つデータのため、ここに含めて一緒にリセットできる
-  // ようにする(このボタンでしか消せない孤立したデータを残さないため。
-  // リセット後はPROが再び未解放に戻る)。その代わり、ユーザーが何を削除するか
-  // 正しく分かるよう、呼び出し元(js/app.js)の確認ダイアログの文言に
-  // 「ランキング・コレクション」も明記している
+  // findcountryのコレクション(第5段階後半)・12コースのクリア記録とPRO解放
+  // 状態(第6段階)も、称号・最高記録と同じ「実績・成績」の性質を持つデータ
+  // のため、ここに含めて一緒にリセットできるようにする(このボタンでしか
+  // 消せない孤立したデータを残さないため。リセット後はPROが再び未解放に戻る)。
+  // FINDCOUNTRY_RANKING_KEY(ランキング)は、プロフィール機能(第1段階)の
+  // 確定仕様により端末内の全プロフィールで共有するデータのため、ここでは
+  // 削除しない(他プロフィールの記録も含むランキング全体が消えてしまうことを
+  // 防ぐ)。ここで削除する残りのキーはすべてSTORAGE_PREFIX(プロフィールごと
+  // に分離済み)から作られているため、このままで「現在アクティブな
+  // プロフィールの記録だけ」を安全にリセットできる
   resetAll() {
     const keysToRemove = [
       StorageKeys.TITLES, StorageKeys.ATTEMPTS, StorageKeys.BEST_RATE, StorageKeys.BEST_RECORDS,
       ...Object.values(CapitalStorageKeys),
-      FINDCOUNTRY_RANKING_KEY,
       FINDCOUNTRY_COLLECTION_KEY,
       FINDCOUNTRY_PROGRESS_KEY,
       FINDCOUNTRY_NOMISS_KEY,

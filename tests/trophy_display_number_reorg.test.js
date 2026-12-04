@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, "..");
 const FILES = [
   "js/countries.js", "js/puzzle-questions.js", "js/seven-wonders-questions.js",
   "js/map-regions.js", "js/capital-display.js", "js/encyclopedia-data.js",
-  "js/storage.js", "js/trophy.js",
+  "js/profile.js", "js/storage.js", "js/trophy.js",
 ];
 
 function freshSandbox() {

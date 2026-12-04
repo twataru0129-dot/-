@@ -15,6 +15,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -44,6 +45,7 @@ function check(name, cond) {
 
 async function newPage(browser, consoleErrors) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
@@ -226,8 +228,19 @@ async function warmUpGlobe(page) {
     check("テストA: #229の条件を満たす3問目正解後も通知・画面停止が発生しない(screen-mapのまま)", activeAfter3rd === "screen-map");
 
     check("テストA: #229が実際に獲得される(即時保存)", (await isEarned(page, "trophy_229")) === true);
-    const hiddenIds = await getHiddenAwardedIdsThisPlay(page);
-    check("テストA: getHiddenAwardedIdsThisPlay()で#229の新規獲得を取得できる", hiddenIds.includes("trophy_229"));
+    // 固定waitForTimeoutだと高負荷時にまれに間に合わないため(既知のタイミング
+    // 依存の揺れ。今回のプロフィール機能とは無関係)、実際にidが積まれるまで
+    // 条件ベースで待つ(検証内容自体は変更しない。最大3秒待っても積まれて
+    // いなければ、それはテストが本来検出すべき不具合として失敗させる)
+    const hiddenIds = await page.waitForFunction(
+      () => {
+        const ids = FindCountryModule.getHiddenAwardedIdsThisPlay();
+        return ids.includes("trophy_229") ? ids : false;
+      },
+      null,
+      { timeout: 3000 }
+    ).then((handle) => handle.jsonValue()).catch(() => getHiddenAwardedIdsThisPlay(page));
+    check("テストA: getHiddenAwardedIdsThisPlay()で#229の新規獲得を取得できる", Array.isArray(hiddenIds) && hiddenIds.includes("trophy_229"));
 
     await page.close();
   }
@@ -261,7 +274,9 @@ async function warmUpGlobe(page) {
 
     check("テストB: 中断後も#229の獲得状態がTrophyModule.isEarned()で保持される", (await isEarned(page, "trophy_229")) === true);
     const stillEarnedAfterReload = await page.evaluate(() => {
-      const raw = localStorage.getItem("wfq_v1_trophy_earned");
+      // プロフィール機能(第1段階)導入後、このキーはプロフィールごとに
+      // 分離されるため、固定の"wfq_v1_"ではなくSTORAGE_PREFIXを参照する
+      const raw = localStorage.getItem(STORAGE_PREFIX + "trophy_earned");
       if (!raw) return false;
       const data = JSON.parse(raw);
       return !!(data.earned && data.earned.trophy_229 && data.earned.trophy_229.earnedAt);

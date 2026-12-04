@@ -20,7 +20,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
-const BASE_FILES = ["js/countries.js", "js/map-regions.js", "js/capital-display.js", "js/storage.js"];
+const BASE_FILES = ["js/countries.js", "js/map-regions.js", "js/capital-display.js", "js/profile.js", "js/storage.js"];
 
 // 本番のjs/puzzle-questions.js(PR #81時点)と同じtrophyNumber割り当て
 const REAL_PUZZLE_01 = `{ id: "puzzle-01", number: 1, trophyNumber: 256, title: "世界三大料理", genre: "g", judgeMode: "unordered", answerIds: ["fr","cn","tr"], questionText: "q1", explanationText: "e1" }`;

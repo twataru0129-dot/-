@@ -38,6 +38,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = {
@@ -85,6 +86,7 @@ function check(name, cond) {
   const browser = await chromium.launch();
   const consoleErrors = [];
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
 

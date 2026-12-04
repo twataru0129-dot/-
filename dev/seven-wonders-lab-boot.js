@@ -23,6 +23,7 @@
   // 同じ階層)基準で解決される
   const PRODUCTION_SCRIPTS = [
     "js/countries.js",
+    "js/profile.js",
     "js/puzzle-questions.js",
     "js/seven-wonders-questions.js",
     "js/map-regions.js",
@@ -88,6 +89,18 @@
       PRODUCTION_SCRIPTS,
       0,
       () => {
+        // プロフィール機能(第1段階)導入後、initApp()はプロフィールが
+        // 1件も無いと強制作成画面を表示してしまう。このラボは本番の
+        // プロフィールUIを検証する場ではないため、本物のProfileModule API
+        // (createProfile)でラボ専用の名前空間に単一のダミープロフィールを
+        // 1件だけ用意する。保存キー接頭辞はスクリプト読み込み時に一度だけ
+        // 確定するため、本番のプロフィール作成・切り替えと全く同じ考え方で、
+        // 作成直後にページを再読み込みして正しい接頭辞で再初期化させる
+        if (typeof window.ProfileModule !== "undefined" && !window.ProfileModule.hasAnyProfile()) {
+          window.ProfileModule.createProfile({ name: "ラボ", flagId: "jp" });
+          window.location.reload();
+          return;
+        }
         // app.jsはdocument.addEventListener("DOMContentLoaded", initApp)で
         // 初期化される設計だが、このページ自体のDOMContentLoadedはとっくに
         // 発火済みのため、ここで明示的に呼び出す

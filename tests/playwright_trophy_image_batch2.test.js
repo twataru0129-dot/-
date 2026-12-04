@@ -10,6 +10,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = {
@@ -43,6 +44,7 @@ function check(name, cond) {
 
 async function newPage(browser, consoleErrors, viewport) {
   const page = await browser.newPage({ viewport: viewport || { width: 390, height: 844 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
   return page;
