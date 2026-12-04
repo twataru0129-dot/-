@@ -86,6 +86,21 @@ function showScreen(id) {
   const target = $(id);
   if (target) target.classList.add("active");
   window.scrollTo(0, 0);
+  // 全クイズモードのトロフィー通知タイミング統一(2026年追加): プレイ中に
+  // 即時付与されたが通知を保留していたトロフィー(TrophyModule側の永続
+  // キュー)が、何らかの理由で各クイズモード側の保留解除処理(結果画面
+  // 表示時・結果画面を経由しない終了時)を経由せずに残ってしまった場合の
+  // 最終的な安全策。トップ画面に到達した時点で必ず確認する(ここで既に
+  // 空であれば何もしない。既存の通知キュー・重複防止はnotifyNonQuizTrophy
+  // Award側にそのまま委譲するため、二重表示や無限ループは発生しない)
+  if (id === "screen-top") {
+    try {
+      if (typeof TrophyModule !== "undefined" && typeof TrophyModule.drainPendingTrophyNotifications === "function") {
+        const pendingIds = TrophyModule.drainPendingTrophyNotifications();
+        if (pendingIds.length) notifyNonQuizTrophyAward(pendingIds);
+      }
+    } catch (e) { /* noop */ }
+  }
 }
 
 // ==========================================================

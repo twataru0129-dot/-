@@ -210,6 +210,49 @@ const TrophyModule = (() => {
   const TROPHY_STATS_KEY = STORAGE_PREFIX + "trophy_stats";
   const TROPHY_STATS_VERSION = 1;
 
+  // プレイ中トロフィー通知タイミング統一用: クイズのプレイ中に即時付与された
+  // トロフィー(No.159・172等、evaluateFindCountryAnswerのような「プレイ終了を
+  // 待たない獲得判定」経路)の獲得・保存(awardIfNew)自体はこれまでと全く
+  // 変更せず即時に行うが、その「通知・獲得演出」だけをここに一時保留し、
+  // 結果画面への遷移が完了してから表示する。STORAGE_PREFIXはプロフィールごとに
+  // 異なる値になるため、このキーも自動的にプロフィール単位で分離される
+  // (別プロフィールに保留通知が漏れることはない)。中断・再読み込み・アプリ
+  // 終了をまたいでも消えないよう、quizStateのような単純なメモリ上の配列ではなく
+  // localStorageに保存する
+  const TROPHY_PENDING_NOTIFY_KEY = STORAGE_PREFIX + "trophy_pending_notify";
+
+  function loadPendingNotifyIds() {
+    try {
+      const raw = safeGet(TROPHY_PENDING_NOTIFY_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePendingNotifyIds(ids) {
+    try { safeSet(TROPHY_PENDING_NOTIFY_KEY, JSON.stringify(ids)); } catch (e) { /* noop */ }
+  }
+
+  // クイズのプレイ中に獲得が確定したトロフィーidを、通知待ちとして保留する。
+  // 獲得・保存(awardIfNew)自体はこの関数を呼ぶ前に既に完了している前提で、
+  // ここでは「後で通知するidの一覧」を保存するだけ(重複は除去する)
+  function queuePendingTrophyNotification(ids) {
+    if (!Array.isArray(ids) || !ids.length) return;
+    const current = loadPendingNotifyIds();
+    const merged = Array.from(new Set(current.concat(ids)));
+    savePendingNotifyIds(merged);
+  }
+
+  // 保留中の通知idをすべて取り出し、保留キューを空にする。結果画面への遷移が
+  // 完了した直後など、実際に通知・演出を表示する直前に呼ぶ想定
+  function drainPendingTrophyNotifications() {
+    const ids = loadPendingNotifyIds();
+    if (ids.length) savePendingNotifyIds([]);
+    return ids;
+  }
+
   // 企画の確定仕様どおりの欠番(50・55・56・57・90)。内部番号・id・保存データの
   // キーは今後もこの値のまま変更しない(欠番対応第1段階は表示番号のみの整理)
   const SKIPPED_NUMBERS = [50, 55, 56, 57, 90];
@@ -4072,6 +4115,7 @@ const TrophyModule = (() => {
     try { localStorage.removeItem(TROPHY_KEY); } catch (e) { /* noop */ }
     try { localStorage.removeItem(TROPHY_STATS_KEY); } catch (e) { /* noop */ }
     try { localStorage.removeItem(COMMON_PROGRESS_KEY); } catch (e) { /* noop */ }
+    try { localStorage.removeItem(TROPHY_PENDING_NOTIFY_KEY); } catch (e) { /* noop */ }
   }
 
   // 世界7不思議テストラボ(dev/seven-wonders-lab.html)専用。通常謎解き126問
@@ -4144,5 +4188,7 @@ const TrophyModule = (() => {
     evaluateCommonTrophiesCatchUp,
     getCommonTrophyProgress,
     truncatedPercent,
+    queuePendingTrophyNotification,
+    drainPendingTrophyNotifications,
   };
 })();
