@@ -63,7 +63,7 @@ function profileStorageKeyFor(profileId, suffix) {
 }
 
 function emptyProfileRegistry() {
-  return { version: PROFILE_REGISTRY_VERSION, nextSeq: 1, activeProfileId: null, profiles: [] };
+  return { version: PROFILE_REGISTRY_VERSION, nextSeq: 1, activeProfileId: null, profiles: [], rev: 0 };
 }
 
 function isValidProfileEntry(p) {
@@ -84,6 +84,7 @@ function loadProfileRegistry() {
       return emptyProfileRegistry();
     }
     parsed.profiles = parsed.profiles.filter(isValidProfileEntry);
+    if (!Number.isFinite(parsed.rev)) parsed.rev = 0;
     return parsed;
   } catch (e) {
     console.warn("プロフィール一覧の読み込みに失敗しました。空の状態として扱います", e);
@@ -94,6 +95,23 @@ function loadProfileRegistry() {
 function saveProfileRegistry(reg) {
   return profileSafeSet(PROFILE_REGISTRY_KEY, JSON.stringify(reg));
 }
+
+// 複数タブ対策: 書き込み直前に、読み込んだ時点(expectedRev)から
+// レジストリが他のタブによって変更されていないかを確認してから保存する
+// (楽観的ロック)。変更されていた場合は一切書き込まず、呼び出し元に
+// 衝突を伝える。これにより、2つのタブが同時にプロフィールを作成・
+// 削除・切り替え・編集した場合に、後から保存した側が前の変更を無断で
+// 上書きして消してしまう事故(lost update)を防ぐ
+function saveProfileRegistryWithCAS(reg, expectedRev) {
+  const current = loadProfileRegistry();
+  if (current.rev !== expectedRev) {
+    return { ok: false, conflict: true };
+  }
+  reg.rev = expectedRev + 1;
+  const saved = saveProfileRegistry(reg);
+  return { ok: saved, conflict: false };
+}
+const PROFILE_CONFLICT_ERROR = "別のタブでプロフィール情報が更新されました。このページを再読み込みしてから、もう一度お試しください。";
 
 // ---------- 国旗(プロフィールアイコン)の確定idリスト ----------
 let profileFlagListCache = null;
@@ -153,19 +171,20 @@ function hasLegacyProfileData() {
   return PER_PROFILE_KEY_SUFFIXES.some((suffix) => profileSafeGet(PROFILE_BASE_PREFIX + suffix) !== null);
 }
 
-// 指定したプロフィールID宛てに、既存(移行前)の保存データを安全にコピーする。
-// 手順(いずれも「移行成功前に旧データを削除しない」「失敗時に空データで
-// 上書きしない」を満たすための順序):
+// 指定したプロフィールID宛てに、既存(移行前)の保存データを安全にコピーする
+// (このフェーズでは旧キーの削除は一切行わない)。
+// 手順:
 //   1. 対象キーごとに「移行前の値」を読み取る
 //   2. 新しい(プロフィール接頭辞付きの)キーへそのままコピーする
 //   3. コピー後に新キーを読み戻し、元の値と完全一致するか検証する
-//   4. 1つでも不一致(=保存失敗)があれば、どのキーも削除しない
-//      (コピー自体は残る。重複は許容し、データ消失だけを避ける)
-//   5. 全て一致していれば、このときだけ移行前のキーを削除する
-// 戻り値: { migratedCount, failedSuffixes }
-function migrateLegacyDataInto(profileId) {
+// 戻り値: { copiedSuffixes, failedSuffixes }
+// 旧キーの削除はfinalizeLegacyMigration()が別途行う(createProfile()側で、
+// プロフィールレジストリの保存が実際に成功した後にだけ呼ぶ。コピー先の
+// データとレジストリの両方が安全に確定するまで、旧データを一切削除しない
+// ため)
+function copyLegacyDataInto(profileId) {
   const presentSuffixes = PER_PROFILE_KEY_SUFFIXES.filter((suffix) => profileSafeGet(PROFILE_BASE_PREFIX + suffix) !== null);
-  if (presentSuffixes.length === 0) return { migratedCount: 0, failedSuffixes: [] };
+  if (presentSuffixes.length === 0) return { copiedSuffixes: [], failedSuffixes: [] };
 
   const failedSuffixes = [];
   const copiedSuffixes = [];
@@ -182,14 +201,16 @@ function migrateLegacyDataInto(profileId) {
       copiedSuffixes.push(suffix);
     }
   });
+  return { copiedSuffixes, failedSuffixes };
+}
 
-  // 1件でも検証に失敗した場合は、どの旧キーも削除しない(安全側に倒す)。
-  // 検証に成功した分のコピーはそのまま残してよい(新旧に同じデータが
-  // 二重に存在するだけで、データが失われるわけではない)
-  if (failedSuffixes.length === 0) {
-    copiedSuffixes.forEach((suffix) => profileSafeRemove(PROFILE_BASE_PREFIX + suffix));
-  }
-  return { migratedCount: copiedSuffixes.length, failedSuffixes };
+// コピー先のデータとプロフィールレジストリの両方が安全に確定した後にのみ
+// 呼ぶ。1件でも検証に失敗した接尾辞があった場合は、どの旧キーも削除しない
+// (安全側に倒す。検証に成功した分のコピーはそのまま残ってよく、新旧に
+// 同じデータが二重に存在するだけでデータが失われるわけではない)
+function finalizeLegacyMigration(copyResult) {
+  if (!copyResult || copyResult.failedSuffixes.length > 0) return;
+  copyResult.copiedSuffixes.forEach((suffix) => profileSafeRemove(PROFILE_BASE_PREFIX + suffix));
 }
 
 // 指定したプロフィールIDに属する、プロフィール固有データをすべて削除する
@@ -280,23 +301,27 @@ const ProfileModule = {
     const seq = reg.nextSeq || 1;
     const profileId = "p" + seq;
 
-    if (isFirstEver) {
-      // 初回のプロフィール作成時だけ、既存(移行前)データの移行を試みる。
-      // 2人目以降の追加プロフィールには、既存データを複製しない
-      migrateLegacyDataInto(profileId);
-    }
+    // 初回のプロフィール作成時だけ、既存(移行前)データのコピーを試みる
+    // (2人目以降の追加プロフィールには、既存データを複製しない)。
+    // この時点では「コピー」だけを行い、旧キーの削除はまだ一切行わない。
+    // コピー先のデータとプロフィールレジストリの両方が安全に確定して
+    // (=下のsaveProfileRegistry()が成功して)初めて、旧キーを削除する
+    // (finalizeLegacyMigration()参照)。totalCountはプロフィールの状態に
+    // 関わらず常に一定(全トロフィー定義数)だが、earnedCountはこの時点では
+    // まだ正しく算出できない(STORAGE_PREFIXがスクリプト読み込み時の
+    // プレースホルダーのままのため)。そのため作成直後の値は暫定的に0とし、
+    // 作成成功後に必ず行われるページ再読み込み後、起動時の
+    // refreshActiveProfileTrophyCache()で実際の獲得状況に基づき正しい値に
+    // 補正する(js/app.js参照)
+    const copyResult = isFirstEver ? copyLegacyDataInto(profileId) : null;
 
-    const trophySummaryForNewProfile = (() => {
+    const trophyTotalCount = (() => {
       try {
         if (typeof TrophyModule !== "undefined" && typeof TrophyModule.getProgressSummary === "function") {
-          // totalCountは獲得状況に関わらず常に一定(全トロフィー定義数)の
-          // ため、どのプロフィールの文脈で呼んでも同じ値になる。
-          // 新規プロフィールのearnedCountは移行直後の実際の獲得数
-          // (多くの場合0、移行があった場合はその引き継いだ実績)にする
-          return TrophyModule.getProgressSummary();
+          return TrophyModule.getProgressSummary().totalCount || 0;
         }
       } catch (e) { /* noop */ }
-      return { earnedCount: 0, totalCount: 0 };
+      return 0;
     })();
 
     const entry = {
@@ -308,14 +333,23 @@ const ProfileModule = {
       nameFrameId: null,
       backgroundId: null,
       favoriteTrophyIds: null,
-      trophyEarnedCount: isFirstEver ? trophySummaryForNewProfile.earnedCount || 0 : 0,
-      trophyTotalCount: trophySummaryForNewProfile.totalCount || 0,
+      trophyEarnedCount: 0,
+      trophyTotalCount,
     };
     reg.profiles.push(entry);
     reg.nextSeq = seq + 1;
     reg.activeProfileId = profileId;
-    const saved = saveProfileRegistry(reg);
-    if (!saved) return { ok: false, error: "プロフィールの保存に失敗しました" };
+    // 楽観的ロック: 読み込んでからここまでの間に他のタブがレジストリを
+    // 書き換えていた場合(同時に2人目のプロフィールを作成した等)、
+    // 無条件に上書きせず、ここで検知してエラーを返す(呼び出し元は再読み込み
+    // の上で再試行できる。これにより、2つのタブが同時に同じnextSeqから
+    // 同じプロフィールIDを採番してしまう衝突も、どちらか一方は必ず
+    // ここで弾かれるため回避できる)
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "プロフィールの保存に失敗しました" };
+    // レジストリの保存が確実に成功した後にだけ、旧キーを削除する
+    if (copyResult) finalizeLegacyMigration(copyResult);
     return { ok: true, profile: entry };
   },
 
@@ -326,7 +360,9 @@ const ProfileModule = {
     const target = reg.profiles.find((p) => p.id === profileId);
     if (!target) return { ok: false, error: "プロフィールが見つかりません" };
     target.name = validated.name;
-    if (!saveProfileRegistry(reg)) return { ok: false, error: "保存に失敗しました" };
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
     return { ok: true, profile: target };
   },
 
@@ -336,7 +372,9 @@ const ProfileModule = {
     const target = reg.profiles.find((p) => p.id === profileId);
     if (!target) return { ok: false, error: "プロフィールが見つかりません" };
     target.flagId = flagId;
-    if (!saveProfileRegistry(reg)) return { ok: false, error: "保存に失敗しました" };
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
     return { ok: true, profile: target };
   },
 
@@ -349,7 +387,9 @@ const ProfileModule = {
     if (!target) return { ok: false, error: "プロフィールが見つかりません" };
     if (reg.activeProfileId === profileId) return { ok: true, reloaded: false };
     reg.activeProfileId = profileId;
-    if (!saveProfileRegistry(reg)) return { ok: false, error: "保存に失敗しました" };
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
     window.location.reload();
     return { ok: true, reloaded: true };
   },
@@ -363,12 +403,14 @@ const ProfileModule = {
     if (idx === -1) return { ok: false, error: "プロフィールが見つかりません" };
 
     const wasActive = reg.activeProfileId === profileId;
+    const expectedRev = reg.rev;
     reg.profiles.splice(idx, 1);
     if (wasActive) {
       reg.activeProfileId = reg.profiles[0].id;
     }
-    const saved = saveProfileRegistry(reg);
-    if (!saved) return { ok: false, error: "保存に失敗しました" };
+    const result = saveProfileRegistryWithCAS(reg, expectedRev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
     // レジストリから除外した後にだけ、このプロフィール固有のデータを削除する
     deleteProfileOwnedData(profileId);
     if (wasActive) {
@@ -561,7 +603,26 @@ const ProfileModule = {
         card.classList.toggle("is-selected", card.dataset.id === id);
       });
     }
+    renderSelectedFlagPreview(id);
     updateCreateSubmitState();
+  }
+
+  // 検索欄の直下に、選択中の国旗画像と国名を表示する(どれを選んだか
+  // 一覧をスクロールしなくても分かるようにする)
+  function renderSelectedFlagPreview(id) {
+    const preview = $("profile-flag-selected-preview");
+    const img = $("profile-flag-selected-img");
+    const nameEl = $("profile-flag-selected-name");
+    if (!preview || !img || !nameEl) return;
+    const entry = id ? profileFlagEntry(id) : null;
+    if (!entry) {
+      preview.classList.add("hidden");
+      return;
+    }
+    img.src = entry.flag;
+    img.alt = "";
+    nameEl.textContent = entry.name;
+    preview.classList.remove("hidden");
   }
 
   // ---------- プロフィール新規作成 / 国旗変更画面(同じ画面を共有) ----------
@@ -663,6 +724,7 @@ const ProfileModule = {
     flagPickerSelectedId = null;
     flagPickerRegion = "all";
     flagPickerSearch = "";
+    renderSelectedFlagPreview(null);
     const grid = $("profile-flag-grid");
     if (grid) grid.querySelectorAll(".profile-flag-grid-item").forEach((c) => { c.classList.remove("hidden", "is-selected"); });
     const filterWrap = $("profile-flag-region-filter");
@@ -720,7 +782,10 @@ const ProfileModule = {
     const trophyEl = $("profile-manage-trophy-text");
     if (trophyEl) trophyEl.textContent = `${refreshed.trophyEarnedCount || 0} / ${refreshed.trophyTotalCount || 0}`;
     const deleteBtn = $("btn-profile-delete");
-    if (deleteBtn) deleteBtn.disabled = loadProfileRegistry().profiles.length <= 1;
+    const isLastProfile = loadProfileRegistry().profiles.length <= 1;
+    if (deleteBtn) deleteBtn.disabled = isLastProfile;
+    const disabledNote = $("profile-delete-disabled-note");
+    if (disabledNote) disabledNote.classList.toggle("hidden", !isLastProfile);
   }
 
   function openManageScreen() {
@@ -815,9 +880,35 @@ const ProfileModule = {
     }
   }
 
+  // 複数タブ対策: 他のタブでプロフィール登録簿(作成・切り替え・削除・
+  // 名前変更・国旗変更のいずれか)が更新されたことを、ブラウザ標準の
+  // storageイベント(自分自身のタブでの変更では発火せず、他のタブでの
+  // 変更でのみ発火する)で検知し、簡単な再読み込み案内バナーを表示する。
+  // このタブ自身の保存キー接頭辞(STORAGE_PREFIX)はスクリプト読み込み時に
+  // 固定されているため、ここで強制的に何かを書き換えることはしない
+  // (ユーザー自身の判断で再読み込みしてもらう、最も安全な方法)
+  let staleTabBannerShown = false;
+  function showStaleTabBanner() {
+    if (staleTabBannerShown) return;
+    staleTabBannerShown = true;
+    const banner = document.createElement("div");
+    banner.className = "profile-stale-tab-banner";
+    banner.innerHTML =
+      '<span>別のタブでプロフィールが更新されました。</span>' +
+      '<button type="button" class="profile-stale-tab-reload">再読み込み</button>';
+    banner.querySelector(".profile-stale-tab-reload").addEventListener("click", () => window.location.reload());
+    document.body.appendChild(banner);
+  }
+  function initStaleTabWatcher() {
+    window.addEventListener("storage", (e) => {
+      if (e.key === PROFILE_REGISTRY_KEY) showStaleTabBanner();
+    });
+  }
+
   ProfileModule.initUI = function initUI() {
     initHomeProfileButton();
     initManageScreenEventsOnce();
+    initStaleTabWatcher();
     const addBtn = $("btn-profile-add");
     if (addBtn) addBtn.addEventListener("click", () => openCreateScreen({ mode: "create" }));
     const manageOpenBtn = $("btn-profile-manage-open");

@@ -3442,6 +3442,11 @@ async function handleResetDataClick() {
     // させない(「世界の国どこかな？」の12コースクリア記録・PRO解放状態も
     // Storage.resetAll()側に既に含めているため、ここでは何も追加しない)
     Storage.resetAll();
+    // リセット直後、プロフィール登録簿上のトロフィー獲得数キャッシュが
+    // 古い(リセット前の)値のまま残らないよう、ここで即座に補正する
+    if (typeof ProfileModule !== "undefined" && typeof ProfileModule.refreshActiveProfileTrophyCache === "function") {
+      ProfileModule.refreshActiveProfileTrophyCache();
+    }
     alert("データをリセットしました");
   } finally {
     resetConfirmBusy = false;
@@ -3701,6 +3706,14 @@ function initApp() {
       }
     } catch (e) {
       console.warn("共通トロフィーの起動時評価に失敗しました", e);
+    }
+    // プロフィール選択画面を一度も開いていなくても、プロフィール登録簿上の
+    // トロフィー獲得数キャッシュが起動のたびに必ず最新化されるようにする。
+    // (作成直後・切り替え直後・移行直後は、保存キー接頭辞がスクリプト
+    // 読み込み時に確定する関係で、再読み込み前の集計値が不正確なままに
+    // なり得るため、再読み込み後のこのタイミングで必ず補正する)
+    if (typeof ProfileModule !== "undefined" && typeof ProfileModule.refreshActiveProfileTrophyCache === "function") {
+      ProfileModule.refreshActiveProfileTrophyCache();
     }
   }
 

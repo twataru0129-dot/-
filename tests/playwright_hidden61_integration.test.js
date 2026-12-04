@@ -228,8 +228,19 @@ async function warmUpGlobe(page) {
     check("テストA: #229の条件を満たす3問目正解後も通知・画面停止が発生しない(screen-mapのまま)", activeAfter3rd === "screen-map");
 
     check("テストA: #229が実際に獲得される(即時保存)", (await isEarned(page, "trophy_229")) === true);
-    const hiddenIds = await getHiddenAwardedIdsThisPlay(page);
-    check("テストA: getHiddenAwardedIdsThisPlay()で#229の新規獲得を取得できる", hiddenIds.includes("trophy_229"));
+    // 固定waitForTimeoutだと高負荷時にまれに間に合わないため(既知のタイミング
+    // 依存の揺れ。今回のプロフィール機能とは無関係)、実際にidが積まれるまで
+    // 条件ベースで待つ(検証内容自体は変更しない。最大3秒待っても積まれて
+    // いなければ、それはテストが本来検出すべき不具合として失敗させる)
+    const hiddenIds = await page.waitForFunction(
+      () => {
+        const ids = FindCountryModule.getHiddenAwardedIdsThisPlay();
+        return ids.includes("trophy_229") ? ids : false;
+      },
+      null,
+      { timeout: 3000 }
+    ).then((handle) => handle.jsonValue()).catch(() => getHiddenAwardedIdsThisPlay(page));
+    check("テストA: getHiddenAwardedIdsThisPlay()で#229の新規獲得を取得できる", Array.isArray(hiddenIds) && hiddenIds.includes("trophy_229"));
 
     await page.close();
   }

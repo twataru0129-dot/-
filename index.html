@@ -104,55 +104,69 @@
   </div>
 </section>
 
-<!-- ============ プロフィール機能(第1段階) ============ -->
+<!-- ============ プロフィール機能(第1段階) ============
+     ホーム画面(#screen-top)のヒーロー(hero-background.webp・6国旗・
+     キャッチフレーズ)とは完全に独立した、これらの画面専用のヘッダー。
+     戻るボタン・タイトルは画像に重ねる絶対配置ではなく、同じ行の中で
+     横並びにすることで、どの画面幅でも装飾と重ならないようにしている ============ -->
 <section id="screen-profile-select" class="screen profile-screen">
   <div class="profile-screen-inner">
-    <button class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
     <div class="profile-screen-banner">
-      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
-      <h2 class="profile-screen-title">プロフィールを選択</h2>
+      <div class="profile-screen-header-row">
+        <button class="btn-back profile-screen-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
+        <h2 class="profile-screen-title">プロフィールを選択</h2>
+        <span class="profile-screen-header-spacer" aria-hidden="true"></span>
+      </div>
     </div>
     <p class="profile-screen-lead">プレイするプロフィールを選んでください</p>
     <div id="profile-select-list" class="profile-select-list"></div>
-    <button id="btn-profile-add" class="btn profile-add-btn"><span aria-hidden="true">👤+</span> 新しいプロフィールを作成</button>
-    <button id="btn-profile-manage-open" class="profile-manage-link">⚙️ 現在のプロフィールを管理</button>
+    <button id="btn-profile-add" class="btn profile-add-btn"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 7.5v5M15.5 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを追加</button>
+    <button id="btn-profile-manage-open" class="profile-manage-link"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M19.4 13a7.97 7.97 0 0 0 0-2l2-1.5-2-3.4-2.3 1a8 8 0 0 0-1.7-1L15 3h-6l-.4 2.1a8 8 0 0 0-1.7 1l-2.3-1-2 3.4L4.6 11a7.97 7.97 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 1.7 1L9 21h6l.4-2.1a8 8 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg> 現在のプロフィールを管理</button>
     <p class="profile-screen-note">プロフィールごとにトロフィー・実績・プレイ記録が保存されます</p>
   </div>
 </section>
 
 <section id="screen-profile-create" class="screen profile-screen">
   <div class="profile-screen-inner">
-    <button id="profile-create-back" class="btn-back profile-screen-back" aria-label="戻る">← 戻る</button>
     <div class="profile-screen-banner">
-      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
-      <h2 id="profile-create-title" class="profile-screen-title">新しいプロフィールを作成</h2>
+      <div class="profile-screen-header-row">
+        <button id="profile-create-back" class="btn-back profile-screen-back" aria-label="戻る">← 戻る</button>
+        <h2 id="profile-create-title" class="profile-screen-title">新しいプロフィールを作成</h2>
+        <span class="profile-screen-header-spacer" aria-hidden="true"></span>
+      </div>
     </div>
     <p id="profile-create-migration-notice" class="profile-migration-notice hidden">以前にプレイした記録が見つかりました。作成すると、その記録がこのプロフィールに引き継がれます。</p>
     <div id="profile-create-name-section" class="profile-create-section">
-      <label class="profile-create-label" for="profile-create-name-input">👤 プレイヤー名</label>
+      <label class="profile-create-label" for="profile-create-name-input"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プレイヤー名</label>
       <input id="profile-create-name-input" class="profile-create-name-input" type="text" maxlength="40" placeholder="プレイヤー名を入力（1〜12文字）" autocomplete="off">
       <p id="profile-create-name-error" class="profile-create-name-error"></p>
     </div>
     <div class="profile-create-section">
-      <label class="profile-create-label">🏳️ 国旗（アイコン）を選択</label>
+      <label class="profile-create-label"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M5 4.5h13l-3 3.75 3 3.75H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg> 国旗（アイコン）を選択</label>
       <p class="profile-create-flag-lead">世界198の国・地域の国旗から、あなたのアイコンを選べます。</p>
+      <div id="profile-flag-selected-preview" class="profile-flag-selected-preview hidden">
+        <img id="profile-flag-selected-img" class="profile-flag-selected-img" src="" alt="">
+        <span id="profile-flag-selected-name" class="profile-flag-selected-name"></span>
+      </div>
       <div class="profile-flag-search-wrap">
-        <span class="profile-flag-search-icon" aria-hidden="true">🔍</span>
+        <span class="profile-flag-search-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
         <input id="profile-flag-search-input" class="profile-flag-search-input" type="search" placeholder="国名を検索" autocomplete="off">
       </div>
       <div id="profile-flag-region-filter" class="profile-flag-region-filter"></div>
       <div id="profile-flag-grid" class="profile-flag-grid" role="listbox" aria-label="国旗を選択"></div>
     </div>
-    <button id="profile-create-submit" class="btn profile-create-submit-btn" disabled><span aria-hidden="true">👤+</span> プロフィールを作成</button>
+    <button id="profile-create-submit" class="btn profile-create-submit-btn" disabled><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 7.5v5M15.5 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを作成</button>
   </div>
 </section>
 
 <section id="screen-profile-manage" class="screen profile-screen">
   <div class="profile-screen-inner">
-    <button class="btn-back" data-back="screen-profile-select" aria-label="戻る">← 戻る</button>
     <div class="profile-screen-banner">
-      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
-      <h2 class="profile-screen-title">プロフィール管理</h2>
+      <div class="profile-screen-header-row">
+        <button class="btn-back profile-screen-back" data-back="screen-profile-select" aria-label="戻る">← 戻る</button>
+        <h2 class="profile-screen-title">プロフィール管理</h2>
+        <span class="profile-screen-header-spacer" aria-hidden="true"></span>
+      </div>
     </div>
     <div class="profile-manage-current-card">
       <span class="profile-manage-current-label">現在のプロフィール</span>
@@ -164,10 +178,11 @@
         </span>
       </div>
     </div>
-    <button id="btn-profile-add-from-manage" class="btn profile-manage-action"><span aria-hidden="true">👤+</span> プロフィールを追加</button>
-    <button id="btn-profile-rename" class="btn profile-manage-action"><span aria-hidden="true">✏️</span> 名前を変更</button>
-    <button id="btn-profile-change-flag" class="btn profile-manage-action"><span aria-hidden="true">🏳️</span> 国旗を変更</button>
-    <button id="btn-profile-delete" class="btn profile-manage-action profile-manage-delete"><span aria-hidden="true">🗑️</span> プロフィールを削除</button>
+    <button id="btn-profile-add-from-manage" class="btn profile-manage-action"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 7.5v5M15.5 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを追加</button>
+    <button id="btn-profile-rename" class="btn profile-manage-action"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l.8-3.6L15.2 6a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2L8.6 19.2 4 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M13.6 7.6l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg> 名前を変更</button>
+    <button id="btn-profile-change-flag" class="btn profile-manage-action"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M5 4.5h13l-3 3.75 3 3.75H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg> 国旗を変更</button>
+    <button id="btn-profile-delete" class="btn profile-manage-action profile-manage-delete"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M9.5 7V4.5h5V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M6.5 7.5l.9 12h9.2l.9-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M10.2 11v6M13.8 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを削除</button>
+    <p id="profile-delete-disabled-note" class="profile-delete-disabled-note hidden">最後のプロフィールは削除できません</p>
   </div>
 </section>
 
