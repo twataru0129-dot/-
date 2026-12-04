@@ -113,8 +113,8 @@
   <div class="profile-screen-inner">
     <div class="profile-screen-banner">
       <div class="profile-screen-header-row">
-        <button class="btn-back profile-screen-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
-        <h2 class="profile-screen-title">プロフィールを選択</h2>
+        <button class="btn-back profile-screen-back" data-back="screen-top" aria-label="戻る">← <span class="profile-screen-back-label">戻る</span></button>
+        <h2 class="profile-screen-title">プロフィール選択</h2>
         <span class="profile-screen-header-spacer" aria-hidden="true"></span>
       </div>
     </div>
@@ -130,8 +130,8 @@
   <div class="profile-screen-inner">
     <div class="profile-screen-banner">
       <div class="profile-screen-header-row">
-        <button id="profile-create-back" class="btn-back profile-screen-back" aria-label="戻る">← 戻る</button>
-        <h2 id="profile-create-title" class="profile-screen-title">新しいプロフィールを作成</h2>
+        <button id="profile-create-back" class="btn-back profile-screen-back" aria-label="戻る">← <span class="profile-screen-back-label">戻る</span></button>
+        <h2 id="profile-create-title" class="profile-screen-title">プロフィール作成</h2>
         <span class="profile-screen-header-spacer" aria-hidden="true"></span>
       </div>
     </div>
@@ -155,7 +155,18 @@
       <div id="profile-flag-region-filter" class="profile-flag-region-filter"></div>
       <div id="profile-flag-grid" class="profile-flag-grid" role="listbox" aria-label="国旗を選択"></div>
     </div>
-    <button id="profile-create-submit" class="btn profile-create-submit-btn" disabled><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 7.5v5M15.5 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを作成</button>
+  </div>
+  <!-- 作成ボタンは.profile-screen-innerの通常の流れから外し、画面下部に
+       固定表示する(198国旗分の長い一覧を最後までスクロールしなくても
+       作成できるようにするため)。一覧側はpadding-bottomで固定バーの高さ分
+       の余白を確保しており、最下段の国旗がボタンに隠れることはない。
+       このバーはid参照のみで動くupdateCreateSubmitState()・送信処理には
+       影響しないため、有効/無効の判定(名前・国旗が有効な場合のみ作成可能)
+       はそのまま維持される -->
+  <div class="profile-create-submit-bar">
+    <div class="profile-create-submit-bar-inner">
+      <button id="profile-create-submit" class="btn profile-create-submit-btn" disabled><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 7.5v5M15.5 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg> プロフィールを作成</button>
+    </div>
   </div>
 </section>
 
@@ -163,7 +174,7 @@
   <div class="profile-screen-inner">
     <div class="profile-screen-banner">
       <div class="profile-screen-header-row">
-        <button class="btn-back profile-screen-back" data-back="screen-profile-select" aria-label="戻る">← 戻る</button>
+        <button class="btn-back profile-screen-back" data-back="screen-profile-select" aria-label="戻る">← <span class="profile-screen-back-label">戻る</span></button>
         <h2 class="profile-screen-title">プロフィール管理</h2>
         <span class="profile-screen-header-spacer" aria-hidden="true"></span>
       </div>

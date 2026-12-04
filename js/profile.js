@@ -748,7 +748,7 @@ const ProfileModule = {
       const active = ProfileModule.getActiveProfile();
       if (active) selectFlag(active.flagId);
     } else {
-      if (title) title.textContent = "新しいプロフィールを作成";
+      if (title) title.textContent = "プロフィール作成";
       if (nameSection) nameSection.classList.remove("hidden");
       if (nameInput) nameInput.value = "";
       if (nameError) nameError.textContent = "";

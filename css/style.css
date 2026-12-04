@@ -713,6 +713,16 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   width: 68px; /* .btn-backの実測幅とおおむね揃え、タイトルを真に中央寄せする */
 }
 .profile-screen.is-forced .profile-screen-header-spacer { width: 0; }
+
+/* iPhone SE相当(320〜360px幅)では「プロフィール選択」等のタイトルが
+   「プロフィ…」のように省略されてしまうため、戻るボタンを矢印のみに
+   縮小してスペーサーも合わせて縮め、タイトルのフォントサイズも一段階
+   小さくすることで、どのプロフィール関連タイトルも省略されないようにする */
+@media (max-width: 360px) {
+  .profile-screen-back-label { display: none; }
+  .profile-screen-header-spacer { width: 40px; }
+  .profile-screen-title { font-size: 1.04rem; }
+}
 .profile-screen-lead {
   text-align: center;
   color: #aab4d6;
@@ -964,6 +974,41 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 .profile-create-submit-btn:active:not(:disabled) { transform: scale(0.98); }
 .profile-create-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 
+/* 198国旗の一覧が長いため、作成ボタンを画面下部に固定し、一覧を
+   最後までスクロールしなくても作成できるようにする。
+   - pointer-events: noneをバー全体にかけ、内側のボタンだけ
+     pointer-events: autoに戻すことで、半透明の余白部分は国旗一覧の
+     スクロール・タップを一切妨げない(ボタン本体の上だけが操作対象)。
+   - 対応する#screen-profile-create側のpadding-bottom(下記)で、
+     一覧の最下段がこのバーの背後に隠れないよう十分な余白を確保している。
+   - env(safe-area-inset-bottom)でiPhoneのホームインジケーター等の
+     セーフエリアを考慮する。
+   - 画面上部の名前入力欄とは離れた位置に固定されるため、キーボード
+     表示時にも入力操作の邪魔にならない。
+   - #screen-profile-createは「国旗変更」画面(profileCreateMode=
+     "changeFlag")とも共有している同じDOMのため、この改善は国旗変更
+     画面にも自動的に適用される */
+.profile-create-submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(10, 19, 40, 0) 0%, rgba(8, 13, 28, 0.85) 42%, rgba(8, 13, 28, 0.97) 100%);
+  pointer-events: none;
+}
+.profile-create-submit-bar-inner {
+  width: 100%;
+  max-width: 480px;
+  pointer-events: auto;
+}
+#screen-profile-create .profile-screen-inner {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
 /* 強制作成画面(初回起動時、プロフィール未作成): 戻るボタンを表示せず、
    他の画面へ逃げられないようにする */
 .profile-screen.is-forced .profile-screen-back { display: none; }
@@ -973,6 +1018,7 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 @media (min-width: 600px) {
   .profile-screen-inner { max-width: 560px; }
   .profile-flag-grid { grid-template-columns: repeat(5, 1fr); }
+  .profile-create-submit-bar-inner { max-width: 560px; }
 }
 
 /* ---------- 複数タブ対策: 他タブでのプロフィール更新を知らせるバナー ----------
