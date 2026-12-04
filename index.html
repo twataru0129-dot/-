@@ -232,11 +232,13 @@
   </div>
 </section>
 
-<!-- ============ 世界の国どこかな？: ランキング画面(第5段階前半) ============ -->
-<section id="screen-findcountry-ranking" class="screen">
+<!-- ============ 世界の国どこかな？: ランキング画面(第5段階前半、プロフィール機能
+     第2段階でネイビー×ゴールドの配色・プロフィール連携表示に刷新) ============ -->
+<section id="screen-findcountry-ranking" class="screen findcountry-ranking-screen">
   <div class="panel findcountry-ranking-panel">
     <button class="btn-back" data-back="screen-findcountry-difficulty" aria-label="戻る">← 戻る</button>
     <h2 class="screen-title">🏆 ランキング</h2>
+    <p class="findcountry-ranking-shared-note">📱 この端末の全プロフィールで記録を共有しています</p>
     <div id="findcountry-ranking-difficulty-tabs" class="findcountry-ranking-tabs"></div>
     <div id="findcountry-ranking-count-tabs" class="findcountry-ranking-tabs"></div>
     <p id="findcountry-ranking-course-label" class="findcountry-ranking-course-label"></p>
@@ -244,17 +246,29 @@
   </div>
 </section>
 
-<!-- ============ 世界の国どこかな？: ランキングTOP5入賞時の名前入力画面(追加修正)
-     結果画面を表示する前に、TOP5に入った場合だけこの画面を経由する。
-     名前は任意入力(空なら「ななし」)で、「登録する」を押すまで保存しない ============ -->
-<section id="screen-findcountry-name-entry" class="screen">
-  <div class="panel">
-    <h2 class="screen-title">🏆 TOP5入賞！</h2>
-    <p class="findcountry-name-entry-lead">ランキングに登録する名前を入力してください</p>
-    <label class="field-label" for="findcountry-name-entry-input">名前(省略可)</label>
-    <input id="findcountry-name-entry-input" class="text-input" type="text" placeholder="例：たろう" maxlength="12" autocomplete="off" enterkeyhint="done">
-    <p class="field-note">※未入力の場合は「ななし」として登録されます</p>
-    <button id="findcountry-name-entry-submit" class="btn btn-primary btn-large">登録する</button>
+<!-- ============ 世界の国どこかな？: ランキングTOP5入賞時のランクイン演出画面
+     (プロフィール機能 第2段階で名前入力画面から置き換え)
+     結果画面を表示する前に、TOP5に入り、かつ実際に保存が成功した場合だけ
+     この画面を経由する(画面遷移の位置は旧・名前入力画面と同じ)。
+     名前入力を廃止したため、プレイ中のプロフィールの名前・国旗を
+     自動的に表示するだけで、利用者の入力は一切必要ない ============ -->
+<section id="screen-findcountry-rankin" class="screen findcountry-rankin-screen">
+  <div class="panel findcountry-rankin-panel">
+    <h2 class="screen-title">🏆 ランクイン！</h2>
+    <p id="findcountry-rankin-rank" class="findcountry-rankin-rank">第1位</p>
+    <div class="findcountry-rankin-player">
+      <span class="findcountry-rank-flag-wrap findcountry-rankin-flag-wrap">
+        <img id="findcountry-rankin-flag" class="findcountry-rank-flag-img hidden" alt="">
+        <span id="findcountry-rankin-flag-neutral" class="findcountry-rank-flag-neutral">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </span>
+      </span>
+      <span class="findcountry-rank-nameframe-wrap findcountry-rankin-nameframe-wrap"><span id="findcountry-rankin-name" class="findcountry-rankin-name"></span></span>
+    </div>
+    <p id="findcountry-rankin-score" class="findcountry-rankin-score">0点</p>
+    <p id="findcountry-rankin-course" class="findcountry-rankin-course"></p>
+    <p class="findcountry-rankin-message">ランキングに登録されました！</p>
+    <button id="findcountry-rankin-continue" class="btn btn-large findcountry-rankin-continue-btn">結果を見る</button>
   </div>
 </section>
 

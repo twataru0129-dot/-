@@ -3421,9 +3421,15 @@ async function handleResetDataClick() {
   try {
     const activeProfile = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
     const profileLabel = activeProfile ? `「${activeProfile.name}」の` : "";
+    // プロフィール機能 第2段階(セクション11)確定仕様: これまでは
+    // 「世界の国どこかな？」の端末内共有ランキングはデータリセットの
+    // 対象外としていたが、プロフィール連携の導入にあわせ、現在使用中の
+    // プロフィールに紐付くランキング記録(新形式のみ)もリセット対象に
+    // 含める方針に変更する。他のプロフィールの記録・名前入力方式の
+    // 旧形式の記録・端末内共有ランキングの構造自体には一切影響しない
     const step1 = await showResetConfirmStep(
       `${profileLabel}保存データをすべて削除しますか？`,
-      "称号・トロフィー・記録・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)が削除されます。他のプロフィールや、端末内で共有しているランキングには影響しません。この操作は取り消せません。",
+      "称号・トロフィー・記録・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)に加え、「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録が削除されます。他のプロフィールの記録や、名前入力方式の旧ランキング記録には影響しません。この操作は取り消せません。",
       "すべて削除する",
       "キャンセル"
     );
@@ -3442,6 +3448,15 @@ async function handleResetDataClick() {
     // させない(「世界の国どこかな？」の12コースクリア記録・PRO解放状態も
     // Storage.resetAll()側に既に含めているため、ここでは何も追加しない)
     Storage.resetAll();
+    // 現在使用中のプロフィールに紐付く新形式のランキング記録だけを削除する。
+    // resetAll()とは別のキー(端末内共有)のため、ここで明示的に呼ぶ必要がある
+    if (activeProfile && typeof Storage.removeFindCountryRankingRecordsForProfile === "function") {
+      try {
+        Storage.removeFindCountryRankingRecordsForProfile(activeProfile.id);
+      } catch (e) {
+        console.warn("データリセットに伴うランキング記録の削除に失敗しました", e);
+      }
+    }
     // リセット直後、プロフィール登録簿上のトロフィー獲得数キャッシュが
     // 古い(リセット前の)値のまま残らないよう、ここで即座に補正する
     if (typeof ProfileModule !== "undefined" && typeof ProfileModule.refreshActiveProfileTrophyCache === "function") {

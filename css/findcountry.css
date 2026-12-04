@@ -151,12 +151,30 @@
   white-space: nowrap;
 }
 
-/* ---------- ランキング画面(第5段階前半) ----------
+/* ---------- ランキング画面(第5段階前半、プロフィール機能第2段階で
+   ネイビー×ゴールドに刷新) ----------
    13コース(初級/中級/上級×5・10・20・30問 + PRO)を難易度タブ・
    問題数タブで切り替え、選んだコースのTOP5を一覧表示する。
-   新しいグリッドコンポーネントは追加せず、タブ・行とも
-   style.cssの色変数(--color-primary/--color-gold等)だけで組む */
+   新しいグリッドコンポーネントは追加せず、タブ・行ともプロフィール
+   選択・管理画面と同じ--tl-*(ダークネイビー×ゴールド)の色変数だけで組む。
+   画面全体の背景もプロフィール画面と同じ.profile-screenの考え方を踏襲し、
+   .findcountry-ranking-screenクラスで--tl-bgに切り替える(他の画面には
+   一切影響しない、このクラスのセレクタの中だけの変更) */
+.findcountry-ranking-screen { background: var(--tl-bg); }
+.findcountry-ranking-screen .screen-title,
+.findcountry-rankin-screen .screen-title { color: var(--tl-text); }
+.findcountry-ranking-screen .btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(231, 196, 104, 0.45);
+  color: #fff;
+}
 .findcountry-ranking-panel { max-width: 480px; }
+.findcountry-ranking-shared-note {
+  text-align: center;
+  color: var(--tl-text-sub);
+  font-size: 0.78rem;
+  margin: -8px 0 14px;
+}
 .findcountry-ranking-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -168,22 +186,22 @@
 .findcountry-ranking-tab {
   padding: 6px 14px;
   border-radius: 999px;
-  border: 2px solid var(--color-border);
-  background: var(--color-bg-card);
+  border: 2px solid var(--tl-border);
+  background: var(--tl-card-bg);
   font-weight: 700;
   font-size: 0.82rem;
-  color: var(--color-text-sub);
+  color: var(--tl-text-sub);
   cursor: pointer;
 }
 .findcountry-ranking-tab.active {
-  border-color: var(--color-primary);
-  color: var(--color-primary-dark);
-  background: #eef3ff;
+  border-color: var(--tl-gold);
+  color: var(--tl-bg);
+  background: var(--tl-gold);
 }
 .findcountry-ranking-course-label {
   text-align: center;
   font-weight: 800;
-  color: var(--color-primary-dark);
+  color: var(--tl-gold-strong);
   margin: 10px 0 6px;
 }
 .findcountry-ranking-list {
@@ -197,39 +215,89 @@
   gap: 12px;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
 }
+/* 1〜3位は既存デザインとの整合性を考慮し、金・銀・銅で装飾する */
 .findcountry-rank-row.rank-1 {
-  border-color: var(--color-gold);
-  background: #fff8e6;
+  border-color: var(--tl-gold);
+  background: linear-gradient(145deg, rgba(231, 196, 104, 0.16), var(--tl-card-bg));
+  box-shadow: 0 0 0 1.5px rgba(231, 196, 104, 0.35) inset;
+}
+.findcountry-rank-row.rank-2 {
+  border-color: #c7cedb;
+  background: linear-gradient(145deg, rgba(199, 206, 219, 0.16), var(--tl-card-bg));
+}
+.findcountry-rank-row.rank-3 {
+  border-color: #cd8a5a;
+  background: linear-gradient(145deg, rgba(205, 138, 90, 0.16), var(--tl-card-bg));
 }
 .findcountry-rank-num {
   flex: 0 0 2.6em;
   text-align: center;
   font-weight: 800;
-  color: var(--color-text-sub);
+  color: var(--tl-text-sub);
 }
-.findcountry-rank-row.rank-1 .findcountry-rank-num { color: var(--color-gold); }
+.findcountry-rank-row.rank-1 .findcountry-rank-num { color: var(--tl-gold); }
+.findcountry-rank-row.rank-2 .findcountry-rank-num { color: #c7cedb; }
+.findcountry-rank-row.rank-3 .findcountry-rank-num { color: #cd8a5a; }
+/* 国旗/中立アイコン: プロフィール選択画面のカードと同じ、縦横比を保った
+   正方形の枠。198種類すべての国旗画像をそのまま再利用し、絵文字には
+   置き換えない。ネパール・スイス等、正方形でない国旗画像もobject-fit:
+   containで縦横比を保ったまま枠内に収める */
+.findcountry-rank-flag-wrap {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.findcountry-rank-flag-img { width: 100%; height: 100%; object-fit: contain; }
+.findcountry-rank-flag-neutral { display: flex; color: var(--tl-text-sub); }
+.findcountry-rank-flag-neutral.hidden { display: none; }
+.findcountry-rank-flag-neutral-svg { width: 22px; height: 22px; }
 .findcountry-rank-main {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
+/* 将来のネームフレーム表示(プロフィールレジストリのnameFrameId)用の
+   受け皿。フレームは国旗アイコンを囲むものではなく、名前の周囲に
+   重ねて表示する想定のため、国旗とは別にこの名前専用のラップで囲む。
+   現時点ではフレーム画像を描画しないため、見た目は中の.findcountry-rank-nameと
+   変わらない */
+.findcountry-rank-nameframe-wrap {
+  display: block;
+  max-width: 100%;
+}
 .findcountry-rank-score {
   font-weight: 800;
   font-size: 1.1rem;
-  color: var(--color-primary-dark);
+  color: var(--tl-gold-strong);
 }
 .findcountry-rank-row.empty .findcountry-rank-score {
   font-weight: 700;
-  color: var(--color-text-sub);
+  color: var(--tl-text-sub);
 }
 .findcountry-rank-meta,
 .findcountry-rank-date {
   font-size: 0.72rem;
-  color: var(--color-text-sub);
+  color: var(--tl-text-sub);
+}
+/* 小型スマートフォンでも、長いプレイヤー名で順位・国旗・得点が
+   見切れないようにする */
+@media (max-width: 360px) {
+  .findcountry-rank-row { gap: 8px; padding: 9px 10px; }
+  .findcountry-rank-num { flex-basis: 2.1em; font-size: 0.9rem; }
+  .findcountry-rank-flag-wrap { width: 32px; height: 32px; }
+  .findcountry-rank-flag-neutral-svg { width: 18px; height: 18px; }
+  .findcountry-rank-score { font-size: 1rem; }
 }
 
 /* ---------- コレクション画面(第5段階後半) ----------
@@ -729,20 +797,82 @@
   }
 }
 
-/* ---------- ランキングTOP5入賞時の名前入力画面(追加修正) ----------
-   既存の.field-label/.text-input/.field-note(メダル画像作成画面で使用)を
-   そのまま再利用し、見出し文だけこのモード用に追加する */
-.findcountry-name-entry-lead {
-  text-align: center;
-  color: var(--color-text-sub);
-  font-weight: 700;
-  margin: -12px 0 20px;
+/* ランキング一覧: 名前はStorageに保存された任意の文字列、またはプロフィールの
+   現在の名前のため、HTMLとしては解釈せずtextContentで安全に差し込む
+   (js/findcountry.js参照)。長い名前でも得点・メタ情報の行まで横に
+   押し出さないよう、折り返しつつ省略記号で収める */
+.findcountry-rank-name {
+  display: block;
+  font-weight: 800;
+  color: var(--tl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
-/* ランキング一覧: 名前はStorageに保存された任意の文字列のため、
-   HTMLとしては解釈せずtextContentで安全に差し込む(js/findcountry.js参照) */
-.findcountry-rank-name {
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  word-break: break-all;
+/* ---------- ランキングTOP5入賞時のランクイン演出画面
+   (プロフィール機能 第2段階、旧・名前入力画面から置き換え) ----------
+   ネイビー×ゴールドのプロフィール画面と統一感のある配色にし、既存の
+   称号/トロフィー獲得演出画面(.award-panel)と同じ中央寄せの縦並び
+   レイアウトを踏襲する */
+.findcountry-rankin-screen { background: var(--tl-bg); }
+.findcountry-rankin-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: calc(32px + env(safe-area-inset-top));
 }
+.findcountry-rankin-rank {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--tl-gold-strong);
+  margin: 4px 0 18px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.findcountry-rankin-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  max-width: 100%;
+}
+.findcountry-rankin-flag-wrap { width: 48px; height: 48px; flex-shrink: 0; }
+.findcountry-rankin-nameframe-wrap { min-width: 0; }
+.findcountry-rankin-name {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--tl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.findcountry-rankin-score {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--tl-gold-strong);
+  margin: 0 0 4px;
+}
+.findcountry-rankin-course {
+  color: var(--tl-text-sub);
+  font-size: 0.9rem;
+  margin: 0 0 18px;
+}
+.findcountry-rankin-message {
+  color: var(--tl-text);
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+.findcountry-rankin-continue-btn {
+  width: 100%;
+  max-width: 320px;
+  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  color: #1b1304;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
+}
+.findcountry-rankin-continue-btn:active { transform: scale(0.98); }

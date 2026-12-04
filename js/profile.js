@@ -254,6 +254,18 @@ const ProfileModule = {
     return reg.profiles.find((p) => p.id === reg.activeProfileId) || null;
   },
 
+  // プロフィール機能 第2段階: 「世界の国どこかな？」ランキング表示用。
+  // アクティブかどうかに関わらず、指定したIDのプロフィール情報(現在の
+  // 名前・国旗)を取得する。名前変更・国旗変更が過去のランキング表示にも
+  // 反映されるのは、この関数が常にレジストリから最新の状態を読み直す
+  // ことによる(ランキング記録側はprofileIdしか保持しないため)。
+  // 該当プロフィールが存在しない(削除済み等)場合はnullを返す
+  getProfileById(profileId) {
+    if (typeof profileId !== "string" || !profileId) return null;
+    const reg = loadProfileRegistry();
+    return reg.profiles.find((p) => p.id === profileId) || null;
+  },
+
   flagList() { return profileFlagList(); },
   flagEntry(id) { return profileFlagEntry(id); },
   regionOrder() { return PROFILE_REGION_ORDER.slice(); },
@@ -413,6 +425,19 @@ const ProfileModule = {
     if (!result.ok) return { ok: false, error: "保存に失敗しました" };
     // レジストリから除外した後にだけ、このプロフィール固有のデータを削除する
     deleteProfileOwnedData(profileId);
+    // プロフィール機能 第2段階(セクション11): 端末内で共有している
+    // 「世界の国どこかな？」ランキングのうち、削除したプロフィールIDに
+    // 紐付く新形式の記録だけを削除する。他のプロフィールの記録・profileIdを
+    // 持たない旧形式の記録には一切触れない。レジストリからの除外が確実に
+    // 成功した後にのみ行う(削除済みプロフィールIDの再利用は禁止のため、
+    // このIDは二度と使われず、ここで取りこぼしても後から安全に再試行できる)
+    try {
+      if (typeof Storage !== "undefined" && typeof Storage.removeFindCountryRankingRecordsForProfile === "function") {
+        Storage.removeFindCountryRankingRecordsForProfile(profileId);
+      }
+    } catch (e) {
+      console.warn("プロフィール削除に伴うランキング記録の削除に失敗しました", e);
+    }
     if (wasActive) {
       window.location.reload();
       return { ok: true, reloaded: true };
@@ -853,7 +878,7 @@ const ProfileModule = {
           if (!active) return;
           const step1 = await showResetConfirmStep(
             `「${active.name}」を削除しますか？`,
-            "このプロフィールのトロフィー・記録・図鑑や謎解きの進捗データがすべて失われます。他のプロフィールには影響しません。",
+            "このプロフィールのトロフィー・記録・図鑑や謎解きの進捗データ、および「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録がすべて失われます。他のプロフィールや、名前が一致するだけの記録には影響しません。",
             "削除する",
             "キャンセル"
           );
