@@ -16,7 +16,7 @@ const FILES = [
   "js/map-regions.js",
   "js/capital-display.js",
   "js/encyclopedia-data.js",
-  "js/storage.js",
+  "js/profile.js", "js/storage.js",
   "js/trophy.js",
 ];
 

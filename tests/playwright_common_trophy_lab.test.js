@@ -74,7 +74,13 @@ function check(name, cond) {
     summary: TrophyModule.getProgressSummary(),
   }));
   check("ラボ専用の保存接頭辞(wfq_v1_lab_)が設定されている", initialInfo.prefix === "wfq_v1_lab_");
-  check("ラボの初期状態で保存キーが存在しない(まっさらな状態)", initialInfo.keys.length === 0);
+  // プロフィール機能(第1段階)導入後は、ラボ起動時に自動作成される
+  // ダミープロフィール1件分のレジストリキーだけが存在する。トロフィー・
+  // 記録等の実績データが「まっさらな状態」であることは変わらず検証する
+  check(
+    "ラボの初期状態で、プロフィール登録簿以外の保存キーが存在しない(実績はまっさらな状態)",
+    initialInfo.keys.filter((k) => k !== "wfq_v1_lab_profiles").length === 0
+  );
   check("トロフィー総数は452件(421+共通31)", initialInfo.summary.totalCount === 452);
   check("ラボの初期状態では0件獲得", initialInfo.summary.earnedCount === 0);
 

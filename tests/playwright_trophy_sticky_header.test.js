@@ -6,6 +6,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -35,6 +36,7 @@ function check(name, cond) {
 
 async function runForViewport(browser, base, viewport, label) {
   const page = await browser.newPage({ viewport });
+  await seedDefaultProfile(page);
   const consoleErrors = [];
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -142,6 +144,7 @@ async function runForViewport(browser, base, viewport, label) {
     // ---- No.142・No.158の専用演出に影響しないこと(トロフィー一覧画面の
     // 固定ヘッダーCSSが、別画面のscreen-trophy-legendに意図せず影響しないか) ----
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedDefaultProfile(page);
     const consoleErrors = [];
     page.on("pageerror", (e) => consoleErrors.push(String(e)));
     page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });

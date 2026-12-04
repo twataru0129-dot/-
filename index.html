@@ -23,6 +23,14 @@
     <header class="home-hero">
       <img class="home-hero-bg-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
 
+      <div class="home-profile-row">
+        <button id="btn-profile-open" class="home-profile-btn" aria-label="プロフィールを切り替える">
+          <img id="home-profile-flag-img" class="home-profile-flag-img" src="./assets/flags/jp.svg" alt="">
+          <span id="home-profile-name" class="home-profile-name">プレイヤー</span>
+          <svg class="home-profile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+
       <div class="home-flags-row" aria-hidden="true">
         <img src="./assets/flags/jp.svg" alt="">
         <img src="./assets/flags/fr.svg" alt="">
@@ -95,6 +103,85 @@
     </div>
   </div>
 </section>
+
+<!-- ============ プロフィール機能(第1段階) ============ -->
+<section id="screen-profile-select" class="screen profile-screen">
+  <div class="profile-screen-inner">
+    <button class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
+    <div class="profile-screen-banner">
+      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
+      <h2 class="profile-screen-title">プロフィールを選択</h2>
+    </div>
+    <p class="profile-screen-lead">プレイするプロフィールを選んでください</p>
+    <div id="profile-select-list" class="profile-select-list"></div>
+    <button id="btn-profile-add" class="btn profile-add-btn"><span aria-hidden="true">👤+</span> 新しいプロフィールを作成</button>
+    <button id="btn-profile-manage-open" class="profile-manage-link">⚙️ 現在のプロフィールを管理</button>
+    <p class="profile-screen-note">プロフィールごとにトロフィー・実績・プレイ記録が保存されます</p>
+  </div>
+</section>
+
+<section id="screen-profile-create" class="screen profile-screen">
+  <div class="profile-screen-inner">
+    <button id="profile-create-back" class="btn-back profile-screen-back" aria-label="戻る">← 戻る</button>
+    <div class="profile-screen-banner">
+      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
+      <h2 id="profile-create-title" class="profile-screen-title">新しいプロフィールを作成</h2>
+    </div>
+    <p id="profile-create-migration-notice" class="profile-migration-notice hidden">以前にプレイした記録が見つかりました。作成すると、その記録がこのプロフィールに引き継がれます。</p>
+    <div id="profile-create-name-section" class="profile-create-section">
+      <label class="profile-create-label" for="profile-create-name-input">👤 プレイヤー名</label>
+      <input id="profile-create-name-input" class="profile-create-name-input" type="text" maxlength="40" placeholder="プレイヤー名を入力（1〜12文字）" autocomplete="off">
+      <p id="profile-create-name-error" class="profile-create-name-error"></p>
+    </div>
+    <div class="profile-create-section">
+      <label class="profile-create-label">🏳️ 国旗（アイコン）を選択</label>
+      <p class="profile-create-flag-lead">世界198の国・地域の国旗から、あなたのアイコンを選べます。</p>
+      <div class="profile-flag-search-wrap">
+        <span class="profile-flag-search-icon" aria-hidden="true">🔍</span>
+        <input id="profile-flag-search-input" class="profile-flag-search-input" type="search" placeholder="国名を検索" autocomplete="off">
+      </div>
+      <div id="profile-flag-region-filter" class="profile-flag-region-filter"></div>
+      <div id="profile-flag-grid" class="profile-flag-grid" role="listbox" aria-label="国旗を選択"></div>
+    </div>
+    <button id="profile-create-submit" class="btn profile-create-submit-btn" disabled><span aria-hidden="true">👤+</span> プロフィールを作成</button>
+  </div>
+</section>
+
+<section id="screen-profile-manage" class="screen profile-screen">
+  <div class="profile-screen-inner">
+    <button class="btn-back" data-back="screen-profile-select" aria-label="戻る">← 戻る</button>
+    <div class="profile-screen-banner">
+      <img class="profile-screen-banner-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
+      <h2 class="profile-screen-title">プロフィール管理</h2>
+    </div>
+    <div class="profile-manage-current-card">
+      <span class="profile-manage-current-label">現在のプロフィール</span>
+      <div class="profile-manage-current-main">
+        <img id="profile-manage-flag-img" class="profile-manage-flag-img" src="" alt="">
+        <span class="profile-manage-current-text">
+          <span id="profile-manage-name" class="profile-manage-name"></span>
+          <span class="profile-manage-trophy"><span aria-hidden="true">🏆</span> <span id="profile-manage-trophy-text"></span></span>
+        </span>
+      </div>
+    </div>
+    <button id="btn-profile-add-from-manage" class="btn profile-manage-action"><span aria-hidden="true">👤+</span> プロフィールを追加</button>
+    <button id="btn-profile-rename" class="btn profile-manage-action"><span aria-hidden="true">✏️</span> 名前を変更</button>
+    <button id="btn-profile-change-flag" class="btn profile-manage-action"><span aria-hidden="true">🏳️</span> 国旗を変更</button>
+    <button id="btn-profile-delete" class="btn profile-manage-action profile-manage-delete"><span aria-hidden="true">🗑️</span> プロフィールを削除</button>
+  </div>
+</section>
+
+<div id="profile-rename-modal" class="modal hidden">
+  <div class="modal-box">
+    <p class="modal-text">名前を変更</p>
+    <input id="profile-rename-input" class="profile-create-name-input" type="text" maxlength="40" autocomplete="off">
+    <p id="profile-rename-error" class="profile-create-name-error"></p>
+    <div class="modal-buttons">
+      <button id="profile-rename-cancel" class="btn btn-secondary">キャンセル</button>
+      <button id="profile-rename-save" class="btn">保存</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ 問題数選択画面 ============ -->
 <section id="screen-select" class="screen">
@@ -975,6 +1062,7 @@
 <canvas id="hidden-render-canvas" style="display:none;"></canvas>
 
 <script src="./js/countries.js"></script>
+<script src="./js/profile.js"></script>
 <!-- js/puzzle-questions.js(謎解き問題データ)は、js/trophy.jsが起動時に
      読み込んで謎解きトロフィー(#256〜)を自動生成するため、js/trophy.jsより
      前に読み込む必要がある(以前はjs/findcountry.jsの後にあった) -->

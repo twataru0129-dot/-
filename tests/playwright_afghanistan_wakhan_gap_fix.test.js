@@ -24,6 +24,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".geojson": "application/json" };
@@ -100,6 +101,7 @@ function shoelaceArea(ring) {
   // 世界地図モードの描画処理自体が壊れていないことを確認)
   // ========================================================
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
   await page.goto(base, { waitUntil: "load" });

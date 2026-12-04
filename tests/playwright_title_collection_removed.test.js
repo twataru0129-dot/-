@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -46,6 +47,7 @@ function check(name, cond) {
   // ---- A. UI: ホーム画面・トロフィー一覧 ----
   for (const [label, viewport] of [["iPhone", { width: 390, height: 844 }], ["iPad", { width: 834, height: 1194 }], ["PC", { width: 1280, height: 800 }]]) {
     const page = await browser.newPage({ viewport });
+    await seedDefaultProfile(page);
     const consoleErrors = [];
     page.on("pageerror", (e) => consoleErrors.push(String(e)));
     page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -110,6 +112,7 @@ function check(name, cond) {
   // ---- B. データ・判定: 称号獲得判定が画面廃止後も従来どおり機能すること ----
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedDefaultProfile(page);
     const consoleErrors = [];
     page.on("pageerror", (e) => consoleErrors.push(String(e)));
     page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -181,6 +184,10 @@ function check(name, cond) {
   }
 
   // ---- C. 既存データの保護: 更新前からの保存データがそのまま読み込めること ----
+  // プロフィール機能(第1段階)導入後は、更新前(プロフィール接頭辞なし)の
+  // 保存データは「最初のプロフィールを作成した瞬間」に安全に移行される
+  // 設計のため、このテストもその実際の経路(強制作成画面からの作成)を
+  // 通して検証する(あえてプロフィールを事前に用意しない)
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(base, { waitUntil: "load" });
@@ -192,6 +199,14 @@ function check(name, cond) {
       localStorage.setItem("wfq_v1_best_records", JSON.stringify({ 10: { correct: 10, total: 10 }, 100: { correct: 95, total: 100 } }));
     }, earnedAt);
     await page.reload({ waitUntil: "load" });
+    await page.waitForSelector("#screen-profile-create.active", { timeout: 5000 });
+    const migrationNoticeShown = await page.locator("#profile-create-migration-notice").evaluate((el) => !el.classList.contains("hidden"));
+    check("更新前データがある場合、初回プロフィール作成画面に移行案内が表示される", migrationNoticeShown);
+    await page.fill("#profile-create-name-input", "更新前データ確認");
+    await page.click('.profile-flag-grid-item[data-id="jp"]');
+    await page.click("#profile-create-submit");
+    await page.waitForLoadState("load");
+    await page.waitForSelector("#screen-top.active", { timeout: 5000 });
 
     const loaded = await page.evaluate(() => ({
       titles: Storage.getEarnedTitles("flag"),
@@ -201,20 +216,24 @@ function check(name, cond) {
       trophy101: TrophyModule.isEarned("trophy_101"),
       trophy105: TrophyModule.isEarned("trophy_105"),
     }));
-    check("更新前に保存されていた称号データがそのまま読み込める", loaded.titles.beginner && loaded.titles.beginner.earnedAt === earnedAt && loaded.titles.master && loaded.titles.master.earnedAt === earnedAt);
+    check("更新前に保存されていた称号データがプロフィール作成を通じてそのまま読み込める", loaded.titles.beginner && loaded.titles.beginner.earnedAt === earnedAt && loaded.titles.master && loaded.titles.master.earnedAt === earnedAt);
     check("更新前の挑戦回数が保持される(42回)", loaded.attempts === 42);
     check("更新前の最高正答率が保持される(87.5%)", loaded.bestRate === 87.5);
     check("更新前の最高記録が保持される", loaded.bestRecords["10"].correct === 10 && loaded.bestRecords["100"].correct === 95);
     check("既存の称号データと連動してトロフィー#101(国旗ビギナー)が獲得済みとして読み込める", loaded.trophy101 === true);
     check("既存の称号データと連動してトロフィー#105(国旗マスター)が獲得済みとして読み込める", loaded.trophy105 === true);
 
-    // 保存データが「意図せず変化していない」こと(読み込んだだけで書き換わっていないか)
+    // 保存データが「意図せず変化していない」こと(読み込んだだけで書き換わっていないか)。
+    // 移行成功後は旧(接頭辞なし)キーが削除され、新しいプロフィール専用の
+    // 名前空間(wfq_v1_p1_)に引き継がれているため、そちらを確認する
     const rawAfterLoad = await page.evaluate(() => ({
-      titles: localStorage.getItem("wfq_v1_earned_titles"),
-      attempts: localStorage.getItem("wfq_v1_attempts_count"),
+      legacyTitlesGone: localStorage.getItem("wfq_v1_earned_titles") === null,
+      titles: localStorage.getItem("wfq_v1_p1_earned_titles"),
+      attempts: localStorage.getItem("wfq_v1_p1_attempts_count"),
     }));
-    check("称号データを読み込んだだけでは保存内容が書き換わらない", JSON.parse(rawAfterLoad.titles).beginner.earnedAt === earnedAt);
-    check("挑戦回数を読み込んだだけでは保存内容が書き換わらない", rawAfterLoad.attempts === "42");
+    check("移行後、更新前(接頭辞なし)の称号キーが削除されている", rawAfterLoad.legacyTitlesGone);
+    check("称号データを読み込んだだけでは移行後の保存内容が書き換わらない", JSON.parse(rawAfterLoad.titles).beginner.earnedAt === earnedAt);
+    check("挑戦回数を読み込んだだけでは移行後の保存内容が書き換わらない", rawAfterLoad.attempts === "42");
 
     await page.close();
   }
@@ -222,6 +241,7 @@ function check(name, cond) {
   // ---- D. リセット機能: 称号データも含めて従来どおりリセットされること(変更していないことの確認) ----
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedDefaultProfile(page);
     await page.goto(base, { waitUntil: "load" });
     await page.evaluate(() => {
       Storage.awardTitleIfNew("beginner", "flag");

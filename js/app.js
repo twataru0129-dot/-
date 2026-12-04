@@ -145,6 +145,8 @@ function initTopScreen() {
 
   $("btn-reset-data").addEventListener("click", handleResetDataClick);
 
+  if (typeof ProfileModule !== "undefined") ProfileModule.initUI();
+
   document.querySelectorAll("[data-back]").forEach((btn) => {
     btn.addEventListener("click", () => {
       // 難易度選択画面へ戻る場合だけは、PRO解放状況(第6段階)が画面を
@@ -3417,9 +3419,11 @@ async function handleResetDataClick() {
   if (resetConfirmBusy) return;
   resetConfirmBusy = true;
   try {
+    const activeProfile = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
+    const profileLabel = activeProfile ? `「${activeProfile.name}」の` : "";
     const step1 = await showResetConfirmStep(
-      "保存データをすべて削除しますか？",
-      "称号・トロフィー・記録・ランキング・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)が削除されます。この操作は取り消せません。",
+      `${profileLabel}保存データをすべて削除しますか？`,
+      "称号・トロフィー・記録・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)が削除されます。他のプロフィールや、端末内で共有しているランキングには影響しません。この操作は取り消せません。",
       "すべて削除する",
       "キャンセル"
     );
@@ -3667,28 +3671,52 @@ function initApp() {
   initMapEncyclopediaLink();
   FindCountryModule.initEvents();
   PuzzleModule.initEvents();
-  // 世界7不思議: 本更新より前からすでに通常謎解き126問を全問獲得済みだった
-  // 利用者を、次回起動時に静かに解放する。新規に解放された場合のみ、
-  // トップ画面の代わりに解放演出を初期表示する(「続ける」でトップ画面へ)
-  if (runSevenWondersStartupCatchUp()) {
-    showSevenWondersUnlockScreen(() => showScreen("screen-top"));
-  } else {
-    showScreen("screen-top");
-  }
-  // 共通トロフィー31種類: 本更新より前からすでに条件を満たしていた利用者
-  // (累計獲得数・各モード完全制覇・四天王・世界一周の旅・最終到達3種)を、
-  // 次回起動時に静かに評価・付与する。画面がまだ何も表示されていない
-  // 状態から直接演出を出すとレイアウトが崩れるため、screen-top(または
-  // 世界7不思議の解放演出)の表示が確定した直後に呼ぶ
-  try {
-    if (typeof TrophyModule !== "undefined" && typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
-      const commonCatchUpResult = TrophyModule.evaluateCommonTrophiesCatchUp();
-      if (commonCatchUpResult && Array.isArray(commonCatchUpResult) && commonCatchUpResult.length) {
-        notifyNonQuizTrophyAward(commonCatchUpResult);
-      }
+
+  // トップ画面(および、その先のすべての画面)へ進む処理。プロフィール機能
+  // (第1段階)導入により、この時点で必ずアクティブなプロフィールが1件
+  // 存在することが保証されてから呼ぶ(下のガード参照)。世界7不思議・
+  // 共通トロフィーの起動時評価はいずれもStorage/TrophyModuleへの書き込みを
+  // 伴うため、プロフィール未確定のまま実行しない
+  function proceedPastProfileGate() {
+    if (typeof ProfileModule !== "undefined") ProfileModule.renderHomeProfileButton();
+    // 世界7不思議: 本更新より前からすでに通常謎解き126問を全問獲得済みだった
+    // 利用者を、次回起動時に静かに解放する。新規に解放された場合のみ、
+    // トップ画面の代わりに解放演出を初期表示する(「続ける」でトップ画面へ)
+    if (runSevenWondersStartupCatchUp()) {
+      showSevenWondersUnlockScreen(() => showScreen("screen-top"));
+    } else {
+      showScreen("screen-top");
     }
-  } catch (e) {
-    console.warn("共通トロフィーの起動時評価に失敗しました", e);
+    // 共通トロフィー31種類: 本更新より前からすでに条件を満たしていた利用者
+    // (累計獲得数・各モード完全制覇・四天王・世界一周の旅・最終到達3種)を、
+    // 次回起動時に静かに評価・付与する。画面がまだ何も表示されていない
+    // 状態から直接演出を出すとレイアウトが崩れるため、screen-top(または
+    // 世界7不思議の解放演出)の表示が確定した直後に呼ぶ
+    try {
+      if (typeof TrophyModule !== "undefined" && typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
+        const commonCatchUpResult = TrophyModule.evaluateCommonTrophiesCatchUp();
+        if (commonCatchUpResult && Array.isArray(commonCatchUpResult) && commonCatchUpResult.length) {
+          notifyNonQuizTrophyAward(commonCatchUpResult);
+        }
+      }
+    } catch (e) {
+      console.warn("共通トロフィーの起動時評価に失敗しました", e);
+    }
+  }
+
+  // プロフィール機能(第1段階): プロフィールが1件も存在しない場合
+  // (真の初回起動、または本更新より前からのユーザーの初回起動)は、
+  // プロフィール作成画面を強制表示し、作成完了までゲームへ進めない。
+  // ProfileModule.createProfile()が、初回作成時に限り既存(移行前)の
+  // 保存データを新しいプロフィールへ安全に移行する
+  if (typeof ProfileModule !== "undefined" && !ProfileModule.hasAnyProfile()) {
+    // 作成が成功すると必ずページが再読み込みされ、このinitApp()が最初から
+    // 再実行される(その時点ではhasAnyProfile()===trueになっているため、
+    // 下のproceedPastProfileGate()へ自然に進む)。そのためここでは
+    // 完了後のコールバックを渡さず、画面を表示するだけでよい
+    ProfileModule.showForcedCreateScreen();
+  } else {
+    proceedPastProfileGate();
   }
 }
 

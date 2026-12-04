@@ -15,6 +15,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { seedDefaultProfile } = require("./_profile_test_helper");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -44,6 +45,7 @@ function check(name, cond) {
 
 async function newPage(browser, consoleErrors) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
@@ -261,7 +263,9 @@ async function warmUpGlobe(page) {
 
     check("テストB: 中断後も#229の獲得状態がTrophyModule.isEarned()で保持される", (await isEarned(page, "trophy_229")) === true);
     const stillEarnedAfterReload = await page.evaluate(() => {
-      const raw = localStorage.getItem("wfq_v1_trophy_earned");
+      // プロフィール機能(第1段階)導入後、このキーはプロフィールごとに
+      // 分離されるため、固定の"wfq_v1_"ではなくSTORAGE_PREFIXを参照する
+      const raw = localStorage.getItem(STORAGE_PREFIX + "trophy_earned");
       if (!raw) return false;
       const data = JSON.parse(raw);
       return !!(data.earned && data.earned.trophy_229 && data.earned.trophy_229.earnedAt);

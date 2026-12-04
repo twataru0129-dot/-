@@ -87,7 +87,14 @@ function check(name, cond) {
     unlocked: typeof TrophyModule !== "undefined" ? TrophyModule.isSevenWondersUnlocked() : null,
   }));
   check("ラボ専用の保存接頭辞(wfq_v1_lab_)が設定されている", initialInfo.prefix === "wfq_v1_lab_");
-  check("ラボの初期状態で本番キー・ラボキーのどちらも存在しない(まっさらな状態)", initialInfo.keys.length === 0);
+  // プロフィール機能(第1段階)導入後は、ラボ起動時に自動作成される
+  // ダミープロフィール1件分のレジストリキーだけが存在する。本番キーが
+  // 混ざっていないこと・実績データがまっさらであることは変わらず検証する
+  check(
+    "ラボの初期状態で本番キーが存在せず、プロフィール登録簿以外のラボキーも存在しない(まっさらな状態)",
+    initialInfo.keys.every((k) => k.startsWith("wfq_v1_lab_")) &&
+    initialInfo.keys.filter((k) => k !== "wfq_v1_lab_profiles").length === 0
+  );
   check("ラボの初期状態では世界7不思議は未解放", initialInfo.unlocked === false);
 
   // ---------- テスト3: 「通常126問をすべて正解にする」で解放条件を満たす ----------

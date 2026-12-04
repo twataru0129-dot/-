@@ -611,6 +611,300 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   .home-trophy-btn { max-width: 320px; }
 }
 
+/* ---------- ホーム画面: プロフィールボタン ----------
+   6国旗(世界7不思議の鍵)の行より前に独立した行として配置することで、
+   どんな画面幅でも6国旗と重ならないようにする(絶対配置にすると、狭い
+   画面で6国旗との重なりが避けられないため、あえて通常の行として追加する) */
+.home-profile-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.home-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 14px 6px 6px;
+  background: rgba(10, 15, 30, 0.45);
+  border: 1px solid rgba(231, 196, 104, 0.45);
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+}
+.home-profile-flag-img {
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.home-profile-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  max-width: 34vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-profile-arrow { width: 14px; height: 14px; color: var(--tl-gold); flex-shrink: 0; transform: rotate(90deg); }
+@media (max-width: 360px) {
+  .home-profile-name { max-width: 28vw; font-size: 0.8rem; }
+}
+
+/* ==========================================================
+   プロフィール機能(第1段階): プロフィール選択・新規作成・管理画面
+   既存のトロフィー一覧・ホーム画面と同じネイビー×ゴールド(--tl-*)を
+   使い、世界観を統一する。これらのクラスはscreen-profile-*専用のため、
+   他の画面の見た目には影響しない
+   ========================================================== */
+.profile-screen { background: var(--tl-bg); }
+.profile-screen-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px calc(40px + env(safe-area-inset-bottom));
+  position: relative;
+}
+.profile-screen .btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(231, 196, 104, 0.4);
+  color: #fff;
+  top: max(16px, env(safe-area-inset-top));
+  z-index: 2;
+}
+.profile-screen-banner {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -20px 20px;
+  padding: calc(56px + env(safe-area-inset-top)) 20px 28px;
+  text-align: center;
+  border-radius: 0 0 24px 24px;
+}
+.profile-screen-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+  pointer-events: none;
+}
+.profile-screen-title {
+  position: relative;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.profile-screen-lead {
+  text-align: center;
+  color: var(--tl-text-sub);
+  font-size: 0.85rem;
+  margin: 0 0 16px;
+}
+.profile-screen-note {
+  text-align: center;
+  color: var(--tl-text-sub);
+  font-size: 0.75rem;
+  margin-top: 16px;
+}
+
+/* ---------- プロフィール選択: カード一覧 ---------- */
+.profile-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.profile-select-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--tl-text);
+}
+.profile-select-card.is-active { border-color: var(--tl-gold); box-shadow: 0 0 0 1px rgba(231, 196, 104, 0.3) inset; }
+.profile-select-card-flag {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.profile-select-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.profile-select-card-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-select-card-name { font-weight: 800; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.profile-select-card-active-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--tl-bg);
+  background: var(--tl-gold);
+  border-radius: 999px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+.profile-select-card-stats-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--tl-text-sub); }
+.profile-select-card-trophy-icon { color: var(--tl-gold); }
+.profile-select-card-percent { margin-left: auto; color: var(--tl-gold); font-weight: 700; }
+.profile-select-card-progress-track {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.profile-select-card-progress-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--tl-gold-deep), var(--tl-gold-strong)); }
+
+.profile-add-btn, .profile-manage-action {
+  width: 100%;
+  margin-bottom: 10px;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border-strong);
+  color: var(--tl-gold-strong);
+  justify-content: flex-start;
+  padding: 14px 18px;
+}
+.profile-manage-delete { color: var(--color-wrong); border-color: rgba(229, 56, 77, 0.5); }
+.profile-manage-delete:disabled { opacity: 0.4; cursor: not-allowed; }
+.profile-manage-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  color: var(--tl-text-sub);
+  font-size: 0.85rem;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* ---------- プロフィール管理: 現在のプロフィールカード ---------- */
+.profile-manage-current-card {
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+.profile-manage-current-label { display: block; font-size: 0.75rem; color: var(--tl-text-sub); margin-bottom: 10px; }
+.profile-manage-current-main { display: flex; align-items: center; gap: 14px; }
+.profile-manage-flag-img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); flex-shrink: 0; }
+.profile-manage-current-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.profile-manage-name { font-size: 1.1rem; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-manage-trophy { font-size: 0.85rem; color: var(--tl-gold); }
+
+/* ---------- プロフィール新規作成・国旗変更: 共通 ---------- */
+.profile-migration-notice {
+  background: rgba(231, 196, 104, 0.12);
+  border: 1px solid rgba(231, 196, 104, 0.4);
+  color: var(--tl-gold-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+.profile-create-section { margin-bottom: 18px; }
+.profile-create-label { display: block; color: var(--tl-text); font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+.profile-create-flag-lead { color: var(--tl-text-sub); font-size: 0.78rem; margin: 0 0 10px; }
+.profile-create-name-input {
+  width: 100%;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  color: var(--tl-text);
+  font-size: 1rem;
+}
+.profile-create-name-input:focus { outline: none; border-color: var(--tl-gold); }
+.profile-create-name-error { min-height: 1.1em; color: var(--color-wrong); font-size: 0.78rem; margin: 6px 2px 0; }
+
+.profile-flag-search-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.profile-flag-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; }
+.profile-flag-search-input {
+  width: 100%;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: 999px;
+  padding: 12px 14px 12px 38px;
+  color: var(--tl-text);
+  font-size: 0.92rem;
+}
+.profile-flag-search-input:focus { outline: none; border-color: var(--tl-gold); }
+
+.profile-flag-region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.profile-flag-region-chip {
+  background: var(--tl-card-bg);
+  border: 1px solid var(--tl-border);
+  color: var(--tl-text-sub);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.profile-flag-region-chip.is-selected { background: var(--tl-gold); border-color: var(--tl-gold); color: var(--tl-bg); font-weight: 700; }
+
+.profile-flag-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+}
+.profile-flag-grid-item {
+  aspect-ratio: 4 / 3;
+  background: var(--tl-card-bg);
+  border: 2px solid var(--tl-border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-flag-grid-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.profile-flag-grid-item.is-selected { border-color: var(--tl-gold); box-shadow: 0 0 0 2px rgba(231, 196, 104, 0.35); }
+.profile-flag-grid-item.hidden { display: none; }
+
+.profile-create-submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  color: #1b1304;
+  font-weight: 800;
+}
+.profile-create-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 強制作成画面(初回起動時、プロフィール未作成): 戻るボタンを表示せず、
+   他の画面へ逃げられないようにする */
+.profile-screen.is-forced .profile-screen-back { display: none; }
+
+#profile-rename-modal .profile-create-name-input { margin-bottom: 4px; }
+
+@media (min-width: 600px) {
+  .profile-screen-inner { max-width: 560px; }
+  .profile-flag-grid { grid-template-columns: repeat(5, 1fr); max-height: 50vh; }
+}
+
 /* ==========================================================
    問題数選択
    ========================================================== */
