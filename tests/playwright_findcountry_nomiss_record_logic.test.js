@@ -385,6 +385,11 @@ async function readClearProgress(page) {
     await page.waitForSelector("#confirm-modal:not(.hidden)", { timeout: 5000 });
     await page.click("#confirm-modal-yes");
     await page.waitForTimeout(300);
+    // 全クイズモードのトロフィー獲得通知タイミング統一(2026年追加):
+    // 結果画面を経由しないこの中断経路でも、プレイ中に保留されたNo.159の
+    // 通知が消失しないよう、問題数選択画面に戻った直後にまとめて表示される。
+    // 難易度/問題数選択画面への遷移自体を確認する前に、この通知を閉じておく
+    await drainTrophyAwardScreens(page);
     const activeScreen = await page.$eval(".screen.active", (el) => el.id);
     check("テスト8: 中断すると難易度/問題数選択画面へ戻る(結果画面を経由しない)", activeScreen === "screen-findcountry-count" || activeScreen === "screen-findcountry-difficulty");
 

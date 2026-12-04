@@ -163,7 +163,12 @@ async function drainTrophyAwardScreens(page, maxIterations) {
 
   // ========================================================
   // テストA: No.172「秘境への扉」をPROモードの実タップ経路で獲得する
-  // (finalizeAnswer→evaluateFindCountryAnswer→通知→画面復帰までを確認)
+  // (finalizeAnswer→evaluateFindCountryAnswer→保留→結果画面での通知までを
+  // 確認する)。
+  // 全クイズモードのトロフィー獲得通知タイミング統一(2026年追加)により、
+  // 獲得・保存自体は従来どおり正解タップの瞬間に即時行われるが、通知は
+  // プレイ中には一切表示されず、結果画面への遷移が完了した後にまとめて
+  // 表示されるようになった
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors);
@@ -178,27 +183,44 @@ async function drainTrophyAwardScreens(page, maxIterations) {
     check("テストA: タップ前はNo.172未獲得", beforeTap === false);
 
     await tapCorrect(page);
-    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
-    const awardText = await page.textContent("#trophy-award-list");
-    check("テストA: PROモードの実タップでNo.172の獲得通知が表示される", (awardText || "").includes("秘境への扉"));
-
-    await page.click("#btn-trophy-award-continue");
-    await page.waitForTimeout(200);
-    const screenAfterContinue = await page.$eval(".screen.active", (el) => el.id);
-    check("テストA: 通知を閉じた後、クイズ画面(screen-map)へ正常に戻る", screenAfterContinue === "screen-map");
-    const stillFindcountryMode = await page.$eval("#screen-map", (el) => el.classList.contains("findcountry-mode"));
-    check("テストA: 戻った画面がfindcountry-modeのまま(ゲーム継続可能)", stillFindcountryMode === true);
+    await page.waitForTimeout(250);
+    const awardDuringPlay = await page.$(".screen.active#screen-trophy-award");
+    check("テストA: 1問目正解の直後(プレイ中)はNo.172の通知が表示されない", !awardDuringPlay);
+    const activeDuringPlay = await page.$eval(".screen.active", (el) => el.id);
+    check("テストA: 1問目正解の直後も画面はscreen-mapのまま(ゲーム継続可能)", activeDuringPlay === "screen-map");
 
     const afterTap = await page.evaluate(() => TrophyModule.isEarned("trophy_172"));
-    check("テストA: 実タップ経由でNo.172が実際に獲得される(レビュー発見のバグの再発確認)", afterTap === true);
+    check("テストA: 実タップ経由でNo.172は内部的には即時に獲得される(レビュー発見のバグの再発確認、通知のみ保留)", afterTap === true);
 
-    // 2問目以降、再度正解しても二重に通知画面が出ない(既に獲得済みのため)
+    // 2問目でも正解する(既に獲得済みのため再度の新規獲得・通知は発生しない
+    // はずだが、万一発生しても画面はscreen-mapのままであることを確認する)
     await clickNext(page);
     await page.waitForTimeout(200);
     await tapCorrect(page);
     await page.waitForTimeout(300);
     const screenAfterSecondCorrect = await page.$eval(".screen.active", (el) => el.id);
     check("テストA: 既に獲得済みのNo.172は2問目の正解で再度通知されない(重複獲得防止)", screenAfterSecondCorrect === "screen-map");
+
+    // 3問目で誤答し、PROの仕様(ライフ1)でゲームオーバーにして結果画面まで進める
+    await clickNext(page);
+    await page.waitForTimeout(200);
+    await tapWrong(page);
+    await page.waitForTimeout(250);
+    await clickNext(page); // 結果を見る
+    await page.waitForTimeout(200);
+    await proceedPastNameEntryIfShown(page);
+    await page.waitForTimeout(200);
+
+    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
+    const awardText = await page.textContent("#trophy-award-list");
+    check("テストA: 結果画面への遷移が完了した後、保留されていたNo.172の獲得通知が表示される", (awardText || "").includes("秘境への扉"));
+    const awardOccurrences = (awardText || "").split("秘境への扉").length - 1;
+    check("テストA: No.172の通知は1回だけで重複していない", awardOccurrences === 1);
+
+    await page.click("#btn-trophy-award-continue");
+    await page.waitForTimeout(200);
+    const screenAfterContinue = await page.$eval(".screen.active", (el) => el.id);
+    check("テストA: 通知を閉じた後、結果画面(screen-findcountry-result)に戻る", screenAfterContinue === "screen-findcountry-result");
 
     await page.close();
   }

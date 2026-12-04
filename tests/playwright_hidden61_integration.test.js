@@ -6,8 +6,10 @@
 //   画面停止が一切発生しない(既存トロフィーの通知経路とは完全に分離)
 // - 条件を満たした瞬間にStorageへ即時保存され、途中中断しても保持される
 // - 途中中断では最終得点系(#195〜228)が絶対に獲得されない
-// - 既存トロフィー(例: No.159の即時通知)は新61種類の追加後も変わらず
-//   通知される(既存の通知経路に影響が無いことの確認)
+// - 既存トロフィー(例: No.159)は新61種類の追加後も変わらず即時に
+//   獲得・保存される(全クイズモードのトロフィー獲得通知タイミング統一
+//   (2026年追加)により、通知自体はプレイ中には表示されず、結果画面への
+//   遷移後にまとめて表示される。既存の判定・保存経路に影響が無いことの確認)
 //
 // 実行方法: node tests/playwright_hidden61_integration.test.js
 // ==========================================================
@@ -165,8 +167,9 @@ async function warmUpGlobe(page) {
   // テストA: 隠しトロフィー#229「エンペラータイム」(3問連続1000点)を
   // 実タップ経路で達成しても、通知・ポップアップ・画面停止が一切
   // 発生しないことを確認する。同じプレイの最初の正解はNo.159(既存、
-  // 即時通知対象)にも該当するため、まずそちらの通知が正常に出ることを
-  // 確認してから閉じ、その後の3問連続1000点では通知が出ないことを見る
+  // プレイ中は即時付与されるが通知は保留される)にも該当するため、
+  // まずそちらも通知が出ないことを確認してから、その後の3問連続1000点でも
+  // 通知が出ないことを見る
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors);
@@ -175,13 +178,20 @@ async function warmUpGlobe(page) {
     check("テストA前提: #229は開始時点で未獲得", (await isEarned(page, "trophy_229")) === false);
 
     // 使い捨ての1コース分(1問目)で、既存のNo.159(「地図への第一歩」、
-    // 初めての正解)が新61種類の追加後も変わらず即時通知されることを確認する。
-    // この1問目はヘッドレスブラウザの地球儀コールドスタート分の時間を含むため
-    // 得点の速さは問わず、通知の有無だけを見る
+    // 初めての正解)が新61種類の追加後も変わらず即時に獲得・保存される
+    // ことを確認する。全クイズモードのトロフィー獲得通知タイミング統一
+    // (2026年追加)により、通知自体はプレイ中には表示されず、結果画面への
+    // 遷移が完了するまで保留される(保留中の通知は、直後のanswerCorrect
+    // AndAdvance/passAndAdvance内のdrainTrophyAwardScreens呼び出しで
+    // 結果到達後にまとめて処理される)。この1問目はヘッドレスブラウザの
+    // 地球儀コールドスタート分の時間を含むため得点の速さは問わない
     await tapCorrect(page);
-    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
-    const awardText = await page.textContent("#trophy-award-list");
-    check("テストA: 既存No.159の即時通知は新61種類の追加後も変わらず表示される", (awardText || "").includes("地図への第一歩"));
+    await page.waitForTimeout(150);
+    const awardDuringPlay = await page.$(".screen.active#screen-trophy-award");
+    check("テストA: No.159獲得直後もプレイ中は通知が表示されない(新61種類の追加後も統一仕様を維持)", !awardDuringPlay);
+    const activeAfterNo159 = await page.$eval(".screen.active", (el) => el.id);
+    check("テストA: No.159獲得直後も画面はscreen-mapのまま", activeAfterNo159 === "screen-map");
+    check("テストA: それでもNo.159は内部的には即時に獲得・保存されている", (await isEarned(page, "trophy_159")) === true);
     await drainTrophyAwardScreens(page);
     await clickNext(page);
     await proceedPastNameEntryIfShown(page);

@@ -131,6 +131,13 @@ async function lightlyWarmGlobeThenRestartSameCourse(page) {
   await page.click("#confirm-modal-yes");
   await page.waitForTimeout(200);
 
+  // 全クイズモードのトロフィー通知タイミング統一(2026年追加)により、
+  // 上記のウォームアップで獲得済みのNo.159の通知は、結果画面を経由しない
+  // この中断経路でもTrophyModule側の保留キューから消失しないよう、
+  // 問題数選択画面に戻った直後にまとめて表示される。同じコースへ進む前に
+  // この通知を閉じておく
+  await drainTrophyAwardScreens(page);
+
   // 中断すると難易度は維持されたまま問題数選択画面に戻るため、
   // 同じ問題数(5問)を選び直すだけで同じコースを再開できる
   await page.waitForSelector("#screen-findcountry-count.active");
@@ -297,8 +304,56 @@ async function readAwardScreenItems(page) {
   }
 
   // ========================================================
-  // テストD1: mid-playの既存即時通知(No.159)が今回の修正後も変わらず
-  // 表示されること(新しい合流処理が既存の即時付与経路に影響しないことの確認)
+  // テストD1: 全クイズモードのトロフィー獲得通知タイミング統一(2026年追加)。
+  // 以前はNo.159(地図への第一歩)のようにfinalizeAnswer側で即時付与される
+  // トロフィーは、獲得条件を満たした瞬間(=プレイ中)に通知も即時表示されて
+  // いた(プレイの集中を妨げるバグ)。修正後は、獲得・保存自体は変わらず
+  // 即時に行われるが、通知は結果画面への遷移が完了するまで保留される
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors);
+    await startCourse(page, base, 0, 5);
+
+    check("テストD1前提: No.159は開始時点で未獲得", (await isEarned(page, "trophy_159")) === false);
+
+    await tapCorrect(page);
+    await page.waitForTimeout(200);
+    const awardDuringPlay = await page.$(".screen.active#screen-trophy-award");
+    check("テストD1: 1問目正解の直後(プレイ中)はNo.159の通知が表示されない", !awardDuringPlay);
+    const activeDuringPlay = await page.$eval(".screen.active", (el) => el.id);
+    check("テストD1: 1問目正解の直後も画面はscreen-mapのまま", activeDuringPlay === "screen-map");
+    check("テストD1: それでもNo.159は内部的には即時に獲得・保存されている", (await isEarned(page, "trophy_159")) === true);
+
+    // 残り4問に正解してコースクリア(結果画面)まで進める
+    await clickNext(page);
+    for (let i = 0; i < 3; i++) {
+      await tapCorrect(page);
+      await page.waitForTimeout(150);
+      const activeMidPlay = await page.$eval(".screen.active", (el) => el.id);
+      check(`テストD1: ${i + 2}問目正解後もプレイ中は通知が表示されない(screen-mapのまま)`, activeMidPlay === "screen-map");
+      await clickNext(page);
+    }
+    await tapCorrect(page); // 5問目(クリア確定)
+    await page.waitForTimeout(200);
+    await clickNext(page); // 「結果を見る」
+    await proceedPastNameEntryIfShown(page);
+
+    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
+    const firstAwardItems = await readAwardScreenItems(page);
+    check("テストD1: 結果画面への遷移が完了した後、保留されていたNo.159の通知が表示される", firstAwardItems.some((it) => it.number === "No.159"));
+
+    await drainTrophyAwardScreens(page);
+    const activeAfterDrain = await page.$eval(".screen.active", (el) => el.id);
+    check("テストD1: 通知を閉じると結果画面(screen-findcountry-result)に戻る", activeAfterDrain === "screen-findcountry-result");
+
+    check("テストD1: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テストD1b: 結果画面を経由せずに中断した場合でも、保留されていた
+  // No.159の通知が消失せず、問題数選択画面に戻った直後に表示されること
   // ========================================================
   {
     consoleErrors.length = 0;
@@ -306,11 +361,25 @@ async function readAwardScreenItems(page) {
     await startCourse(page, base, 0, 5);
 
     await tapCorrect(page);
-    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
-    const firstAwardItems = await readAwardScreenItems(page);
-    check("テストD1: mid-playのNo.159即時通知が今回の修正後も変わらず表示される", firstAwardItems.some((it) => it.number === "No.159"));
+    await page.waitForTimeout(150);
+    const awardDuringPlay = await page.$(".screen.active#screen-trophy-award");
+    check("テストD1b: プレイ中は通知が表示されない", !awardDuringPlay);
 
-    check("テストD1: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.click("#findcountry-quiz-back");
+    await page.waitForSelector("#confirm-modal:not(.hidden)", { timeout: 5000 });
+    await page.click("#confirm-modal-yes");
+    await page.waitForTimeout(250);
+
+    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
+    const items = await readAwardScreenItems(page);
+    check("テストD1b: 結果画面を経由しない中断でも、戻った直後に保留中のNo.159が通知される", items.some((it) => it.number === "No.159"));
+
+    await drainTrophyAwardScreens(page);
+    const activeAfterDrain = await page.$eval(".screen.active", (el) => el.id);
+    check("テストD1b: 通知を閉じると、本来戻るはずだった問題数選択画面に戻る", activeAfterDrain === "screen-findcountry-count");
+    check("テストD1b: No.159は実際に獲得済みのまま", (await isEarned(page, "trophy_159")) === true);
+
+    check("テストD1b: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 

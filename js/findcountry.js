@@ -1030,12 +1030,21 @@ const FindCountryModule = (() => {
     // 判定・通知タイミングには一切影響しない、専用の呼び出し経路)
     evaluateHiddenTrophiesProgress();
 
-    // トロフィー刷新 第3段階: No.1「地図への第一歩」・No.14「秘境への扉」は
+    // トロフィー刷新 第3段階: No.159「地図への第一歩」・No.172「秘境への扉」は
     // 1プレイの終了を待たず、実際に正解したその瞬間に即時付与する確定仕様
     // のため、結果画面を待たずここで1回だけ判定する。他の35種は1プレイの
     // 結果が確定した時点(showResult)でまとめて判定するため、ここでは
     // 判定対象にならない(各checkがcontext.eventを見て自分の対象かどうかを
-    // 判断する。例外が起きても結果表示・ゲーム進行には影響させない)
+    // 判断する。例外が起きても結果表示・ゲーム進行には影響させない)。
+    //
+    // 全クイズモードのトロフィー通知タイミング統一(2026年追加): 獲得・保存
+    // (awardIfNew)自体はこれまでと変わらずここで即時に行うが、プレイ中に
+    // 通知・獲得演出を表示するとプレイの集中を妨げるため、通知はここでは
+    // 出さず、TrophyModule.queuePendingTrophyNotification()で保留する。
+    // 保留した通知は、結果画面への遷移が完了した直後(showResult側)か、
+    // 結果画面を経由せず終了した場合はbackToCourseSelect/backToHome側で
+    // まとめて表示する(どちらの経路でも通知が消失しないようにするための
+    // 永続化された保留キュー。詳細はjs/trophy.js側のコメント参照)
     if (result === "correct") {
       try {
         if (typeof TrophyModule !== "undefined" && typeof TrophyModule.evaluateFindCountryAnswer === "function") {
@@ -1049,10 +1058,7 @@ const FindCountryModule = (() => {
             mistakeEvents: quizState.mistakeEvents.slice(),
           });
           if (r && Array.isArray(r.awardedIds) && r.awardedIds.length) {
-            const awardedIds = r.awardedIds;
-            setTimeout(() => {
-              document.dispatchEvent(new CustomEvent("trophymodule:non-quiz-award", { detail: { ids: awardedIds } }));
-            }, 0);
+            TrophyModule.queuePendingTrophyNotification(r.awardedIds);
           }
         }
       } catch (e) {
@@ -1390,6 +1396,25 @@ const FindCountryModule = (() => {
     backToCourseSelect();
   }
 
+  // 全クイズモードのトロフィー通知タイミング統一(2026年追加): 結果画面を
+  // 経由せずにプレイを終了する経路(このファイルのbackToCourseSelect)でも、
+  // プレイ中に保留された通知(TrophyModule側の永続キュー)を消失させない
+  // ための共通処理。既存のnotifyNonQuizTrophyAward(js/app.js)にそのまま
+  // 委譲するため、表示中の演出があれば既存のキュー機構で順番に処理される。
+  // 画面遷移(showScreen)が完了した後に呼ぶことで、戻り先画面の記憶
+  // (nonQuizAwardReturnScreenId)が正しく今の画面になる
+  function flushPendingTrophyNotificationsIfAny() {
+    try {
+      if (typeof TrophyModule === "undefined" || typeof TrophyModule.drainPendingTrophyNotifications !== "function") return;
+      const ids = TrophyModule.drainPendingTrophyNotifications();
+      if (ids.length) {
+        document.dispatchEvent(new CustomEvent("trophymodule:non-quiz-award", { detail: { ids } }));
+      }
+    } catch (e) {
+      console.warn("世界の国どこかな？: 保留中トロフィー通知の表示に失敗しました", e);
+    }
+  }
+
   function backToCourseSelect() {
     leaveFindCountryMapMode();
     if (selection.difficultyId === PRO_DIFFICULTY_ID || !selection.difficultyId) {
@@ -1400,11 +1425,13 @@ const FindCountryModule = (() => {
       renderCountScreen(selection.difficultyId);
       showScreen("screen-findcountry-count");
     }
+    flushPendingTrophyNotificationsIfAny();
   }
 
   function backToHome() {
     leaveFindCountryMapMode();
     showScreen("screen-top");
+    flushPendingTrophyNotificationsIfAny();
   }
 
   // ---------- 結果画面(今回のプレイの実際の回答結果を集計して表示) ----------
@@ -1552,6 +1579,24 @@ const FindCountryModule = (() => {
     findCountryTrophyAwardedIds = Array.from(
       new Set([...findCountryTrophyAwardedIds, ...quizState.hiddenAwardedIdsThisPlay])
     );
+
+    // 全クイズモードのトロフィー通知タイミング統一(2026年追加):
+    // finalizeAnswer()でプレイ中に即時付与されたNo.159・172等(獲得・保存は
+    // 既に完了済み)は、通知だけをTrophyModule側の保留キューに積んでおいた。
+    // 結果画面へ切り替わる直前のこの時点でキューを取り出し(drainのため
+    // キューは空になる)、既存35種類・隠しトロフィーと合流して1回の通知に
+    // まとめる。重複除去は既存のSetによる合流・notifyNonQuizTrophyAward側の
+    // 両方で行われるため、二重に通知されることはない
+    try {
+      if (typeof TrophyModule !== "undefined" && typeof TrophyModule.drainPendingTrophyNotifications === "function") {
+        const pendingIds = TrophyModule.drainPendingTrophyNotifications();
+        if (pendingIds.length) {
+          findCountryTrophyAwardedIds = Array.from(new Set([...findCountryTrophyAwardedIds, ...pendingIds]));
+        }
+      }
+    } catch (e) {
+      console.warn("世界の国どこかな？: 保留中トロフィー通知の取得に失敗しました(結果には影響しません)", e);
+    }
 
     const resultCtx = {
       d, maxLives, target, answered, correctCount, rate, totalPoints, avgElapsed,

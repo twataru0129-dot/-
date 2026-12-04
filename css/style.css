@@ -940,26 +940,41 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    達した後そのまま下の「作成」ボタンまでスクロールし続けられず、操作に
    迷う原因になるため)。一覧のすぐ下に作成ボタンが続くだけの自然な
    縦1列の流れにする */
+/* 列数仕様(2026年改訂): スマートフォンは画面幅に応じて4列・5列に減らさず、
+   常に6列を維持する(iPad 8〜10列・PC 10〜12列は下記メディアクエリ参照)。
+   はみ出しの根本原因対策: grid-template-columnsを単純な1fr(=実質
+   minmax(auto,1fr)として扱われ、中身の内容サイズが列の最小幅の下限になる)
+   ではなく明示的にminmax(0,1fr)にすることで、列の最小幅を0に固定し、
+   画面が狭くても6列すべてが確実に縮小してはみ出さないようにする。
+   .profile-flag-grid-item側のmin-width:0/min-height:0も同じ理由の対策
+   (ボタン要素・画像の内容サイズがグリッドアイテムの自動最小サイズとして
+   列の縮小を妨げないようにする)。overflow-x:hiddenのような、はみ出した
+   部分を隠すだけの対策は使わない */
 .profile-flag-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
   padding: 4px;
   margin-bottom: 16px;
   border-radius: var(--radius-md);
 }
 .profile-flag-grid-item {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
   background: var(--tl-card-bg);
   border: 2px solid var(--tl-border);
   border-radius: var(--radius-sm);
-  padding: 6px;
+  padding: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.profile-flag-grid-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+/* カード自体(ボーダーを含むタップ領域)は正方形に近い比率にして6列表示
+   でも十分な高さを確保しつつ、画像自体はobject-fit:containで元の縦横比を
+   保ったまま縮小表示する(切り取り・引き伸ばしは発生しない) */
+.profile-flag-grid-item img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; border-radius: 4px; }
 .profile-flag-grid-item.is-selected { border-color: var(--tl-gold); box-shadow: 0 0 0 2px rgba(231, 196, 104, 0.35); }
 .profile-flag-grid-item.hidden { display: none; }
 
@@ -1017,8 +1032,29 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 
 @media (min-width: 600px) {
   .profile-screen-inner { max-width: 560px; }
-  .profile-flag-grid { grid-template-columns: repeat(5, 1fr); }
   .profile-create-submit-bar-inner { max-width: 560px; }
+}
+
+/* iPad相当(縦向き): 8列。コンテンツ幅自体も広げ、カードが小さくなり
+   すぎないようにする(タップ領域・視認性の確保) */
+@media (min-width: 700px) {
+  .profile-screen-inner { max-width: 720px; }
+  .profile-flag-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+  .profile-create-submit-bar-inner { max-width: 720px; }
+}
+
+/* iPad相当(横向き)〜PC下限: 10列 */
+@media (min-width: 1000px) {
+  .profile-screen-inner { max-width: 900px; }
+  .profile-flag-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .profile-create-submit-bar-inner { max-width: 900px; }
+}
+
+/* PC: 12列 */
+@media (min-width: 1280px) {
+  .profile-screen-inner { max-width: 1080px; }
+  .profile-flag-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .profile-create-submit-bar-inner { max-width: 1080px; }
 }
 
 /* ---------- 複数タブ対策: 他タブでのプロフィール更新を知らせるバナー ----------
