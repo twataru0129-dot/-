@@ -55,9 +55,23 @@ const FINDCOUNTRY_RANKING_KEY = SHARED_STORAGE_PREFIX + "findcountry_ranking";
 // 追加修正(名前入力・正解数ベースのクリア条件)でレコードの意味・出題数の
 // 数え方が変わるため、バージョンを2に上げて旧形式のデータは読み込まない
 // (テスト段階のため、互換性維持より確定仕様への統一を優先する)
-const FINDCOUNTRY_RANKING_VERSION = 2;
+// プロフィール機能 第2段階: 名前入力を廃止し、プロフィールIDで記録するように
+// 変更する(セクション6〜8)。このバージョン(3)以降は「name」(旧形式、
+// 入力された表示名をそのまま保持)と「profileId」(新形式、表示のたびに
+// 現在のプロフィール情報を参照する)のどちらか一方を持つレコードが混在
+// できる形式のため、旧バージョン(2)のデータを破棄せずそのまま読み込める
+// ようにする(loadFindCountryRankingData参照。coursesの構造自体は
+// バージョン2から変わっていないため、個々のレコードの形が違うだけで
+// 安全に共存できる)
+const FINDCOUNTRY_RANKING_VERSION = 3;
+const FINDCOUNTRY_RANKING_LOADABLE_VERSIONS = [2, 3];
 const FINDCOUNTRY_RANKING_TOP_N = 5;
 const FINDCOUNTRY_NAME_MAX_LENGTH = 12;
+// ランキング(端末内の全プロフィールで共有)への同時書き込みを、プロフィール
+// 登録簿(js/profile.jsのsaveProfileRegistryWithCAS)と同じ楽観的ロック
+// (revの一致確認)で保護する。自動登録は利用者の再試行操作を挟めないため、
+// 競合を検知した場合はここで内部的に読み直して再試行する
+const FINDCOUNTRY_RANKING_CAS_MAX_RETRIES = 5;
 
 // 「世界の国どこかな？」第5段階後半: コレクション(正解した国・地域の収集)。
 // ランキングともクイズのstate(wrongIds等)とも完全に独立した専用キーに保存する
@@ -134,19 +148,27 @@ function safeSet(key, value) {
 // プレイ日時・難易度・問題数)がすべて正しい型であることを確認する。
 // 1つでも欠けている/型が不正な記録は「破損データ」として無視し、アプリを
 // 止めない(壊れた記録のせいでランキング画面自体が表示できなくなる事故を防ぐ)
+//
+// プロフィール機能 第2段階: 「name」(旧形式。名前入力画面で入力された
+// 表示名をそのまま保持する)と「profileId」(新形式。表示のたびに
+// ProfileModuleから現在の名前・国旗を取得する)のどちらか一方を持つ
+// レコードを許可する。どちらも持たない/型が不正なレコードだけを無効として
+// 除外する。name/profileIdの意味を判定するのは呼び出し側(js/findcountry.js
+// のrenderRankingList)の責務とし、ここでは「表示に必要な識別情報を
+// 最低限持っているか」だけを見る
 function isValidFindCountryRecord(r) {
-  return !!r && typeof r === "object"
-    && Number.isFinite(r.score) && r.score >= 0
-    && Number.isFinite(r.correctCount) && r.correctCount >= 0
-    && Number.isFinite(r.answeredCount) && r.answeredCount >= 0
-    && Number.isFinite(r.avgElapsedSeconds) && r.avgElapsedSeconds >= 0
-    && Number.isFinite(r.maxStreak) && r.maxStreak >= 0
-    && typeof r.playedAt === "string" && !Number.isNaN(Date.parse(r.playedAt))
-    && typeof r.difficultyId === "string" && r.difficultyId.length > 0
-    && (r.questionCount === null || Number.isFinite(r.questionCount))
-    // 追加修正: TOP5入賞時の名前(呼び出し元が既にtrim・12文字以内・空なら
-    // 「ななし」に正規化済みの文字列を渡す。ここでは型と長さだけ再確認する)
-    && typeof r.name === "string" && r.name.length > 0 && r.name.length <= FINDCOUNTRY_NAME_MAX_LENGTH;
+  if (!r || typeof r !== "object") return false;
+  if (!Number.isFinite(r.score) || r.score < 0) return false;
+  if (!Number.isFinite(r.correctCount) || r.correctCount < 0) return false;
+  if (!Number.isFinite(r.answeredCount) || r.answeredCount < 0) return false;
+  if (!Number.isFinite(r.avgElapsedSeconds) || r.avgElapsedSeconds < 0) return false;
+  if (!Number.isFinite(r.maxStreak) || r.maxStreak < 0) return false;
+  if (typeof r.playedAt !== "string" || Number.isNaN(Date.parse(r.playedAt))) return false;
+  if (typeof r.difficultyId !== "string" || r.difficultyId.length === 0) return false;
+  if (r.questionCount !== null && !Number.isFinite(r.questionCount)) return false;
+  const hasProfileId = typeof r.profileId === "string" && r.profileId.length > 0;
+  const hasLegacyName = typeof r.name === "string" && r.name.length > 0 && r.name.length <= FINDCOUNTRY_NAME_MAX_LENGTH;
+  return hasProfileId || hasLegacyName;
 }
 
 // 得点が高い方を上位に。同点なら平均回答時間が短い方、それも同じなら
@@ -158,21 +180,28 @@ function compareFindCountryRecords(a, b) {
 }
 
 function emptyFindCountryRankingData() {
-  return { version: FINDCOUNTRY_RANKING_VERSION, courses: {} };
+  return { version: FINDCOUNTRY_RANKING_VERSION, rev: 0, courses: {} };
 }
 
-// バージョンが一致しない(未来の形式・壊れたデータ等)場合は安全側に倒して
-// 空データとして扱う。既存の保存データを誤って上書きすることはなく、
-// 次にsubmitFindCountryRecord()が呼ばれるまでstorage上のデータはそのまま残る
+// 読み込めるバージョン(2・3)のいずれでもない(未来の形式・壊れたデータ等)
+// 場合だけ安全側に倒して空データとして扱う。既存の保存データを誤って
+// 上書きすることはなく、次にsubmitFindCountryRecord()が呼ばれるまで
+// storage上のデータはそのまま残る。
+// プロフィール機能 第2段階: バージョン2(旧:名前入力方式のみ)のデータも
+// そのまま読み込む。coursesの構造(difficultyId_questionCount等のキーに
+// レコード配列を持つ)自体はバージョン2から変わっていないため、個々の
+// レコードがnameを持つかprofileIdを持つかだけが違う形でそのまま共存できる。
+// revが無い(バージョン2の既存データ、または破損)場合は0として扱う
 function loadFindCountryRankingData() {
   const raw = safeGet(FINDCOUNTRY_RANKING_KEY);
   if (!raw) return emptyFindCountryRankingData();
   try {
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || parsed.version !== FINDCOUNTRY_RANKING_VERSION
+    if (!parsed || typeof parsed !== "object" || !FINDCOUNTRY_RANKING_LOADABLE_VERSIONS.includes(parsed.version)
       || !parsed.courses || typeof parsed.courses !== "object") {
       return emptyFindCountryRankingData();
     }
+    if (!Number.isFinite(parsed.rev)) parsed.rev = 0;
     return parsed;
   } catch (e) {
     console.warn("findcountryランキングデータの読み込みに失敗しました。保存データを初期化します", e);
@@ -182,9 +211,48 @@ function loadFindCountryRankingData() {
 
 // 戻り値は保存に成功したかどうか。呼び出し元(submitFindCountryRecord)は
 // これがfalseの場合、メモリ上でのみ算出した順位を「保存できた記録の順位」
-// として扱わないようにする
+// として扱わないようにする。保存するデータのversionは常に現在の
+// FINDCOUNTRY_RANKING_VERSIONに揃える(読み込んだのがバージョン2の
+// データでも、保存時には3として書き戻す。レコードの中身自体は
+// 変更しないため、旧形式のレコードがこれで壊れることはない)
 function saveFindCountryRankingData(data) {
+  data.version = FINDCOUNTRY_RANKING_VERSION;
   return safeSet(FINDCOUNTRY_RANKING_KEY, JSON.stringify(data));
+}
+
+// 複数タブ対策(プロフィール登録簿のsaveProfileRegistryWithCASと同じ
+// 楽観的ロックの考え方): 書き込み直前に、読み込んだ時点(expectedRev)から
+// 他のタブが既にランキングを書き換えていないかを確認してから保存する。
+// 変更されていた場合は一切書き込まず、呼び出し元に競合を伝える。
+// プロフィール登録簿と異なり、ランキングへの自動登録は利用者の目に見える
+// 再試行操作を挟めないため、呼び出し元(submitFindCountryRecordWithRetry等)
+// が内部的に読み直して再試行する運用にする
+function saveFindCountryRankingDataWithCAS(data, expectedRev) {
+  const current = loadFindCountryRankingData();
+  if (current.rev !== expectedRev) {
+    return { ok: false, conflict: true };
+  }
+  data.rev = expectedRev + 1;
+  const saved = saveFindCountryRankingData(data);
+  return { ok: saved, conflict: false };
+}
+
+// 追加修正(マージ前安全性確認セクション6): 新形式(profileId保持)の
+// 記録は、保存処理側でも「そのprofileIdが実在する有効なプロフィールか」を
+// 確認する。以前はjs/findcountry.jsのshowResult()側だけがこの確認を
+// 行っており、Storage層を直接(あるいは将来の別の呼び出し元から)呼んだ
+// 場合には削除済み/存在しないプロフィールID宛ての記録が紛れ込み得た。
+// ProfileModuleはこのファイルより前に読み込まれる既存の前提(STORAGE_
+// PREFIXの算出で既に参照している、js/profile.js冒頭のコメント参照)であり、
+// ここで参照を追加しても新たな読み込み順序の制約は生じない。
+// 「保存直前のプロフィール削除との競合」に備え、この確認はsubmitFind
+// CountryRecord()内でCAS再試行のたびに(=他のタブの操作で状況が
+// 変わりうるたびに)毎回呼び直す。旧形式(name保持、profileIdを
+// 持たない)の記録にはこの確認を適用しない(プロフィールと無関係なため)
+function findCountryRecordProfileStillValid(record) {
+  if (typeof record.profileId !== "string" || !record.profileId) return true; // 旧形式は対象外
+  if (typeof ProfileModule === "undefined" || typeof ProfileModule.getProfileById !== "function") return true;
+  return !!ProfileModule.getProfileById(record.profileId);
 }
 
 // ---------- 「世界の国どこかな？」コレクション: 保存データの読み書きヘルパー ----------
@@ -614,31 +682,86 @@ const Storage = {
   // 1プレイ分の記録を該当コースのランキングに登録する。
   // record: { difficultyId, questionCount(PROはnull), score, correctCount,
   //           answeredCount, avgElapsedSeconds, maxStreak, playedAt(ISO文字列),
-  //           name(追加修正: TOP5入賞時に入力された表示名、呼び出し元で正規化済み) }
+  //           profileId(プロフィール機能第2段階: 記録したプロフィールの内部ID。
+  //           表示のたびにProfileModuleから現在の名前・国旗を取得するため、
+  //           ここにはIDだけを保存し、名前・国旗のスナップショットは持たない) }
   // 戻り値: 実際にlocalStorageへの保存まで成功し、かつTOP5にランクイン
   // していれば1〜5の順位、それ以外(ランク外、または保存自体に失敗した場合)
-  // はnull。saveFindCountryRankingData()はlocalStorage.setItem()の成否を
-  // そのまま返すため、ここで必ず確認する。確認しないと、容量超過等で
-  // 保存できていないのに(メモリ上で計算しただけの)順位を返してしまい、
-  // 結果画面に実際には記録されていない「ランクインしました」が表示される
-  // 事故につながる。保存処理自体が例外を投げてもゲームを止めないよう、
-  // ここで必ずcatchする
+  // はnull。保存処理自体が例外を投げてもゲームを止めないよう、ここで必ずcatchする。
+  //
+  // プロフィール機能 第2段階: 名前入力の廃止により、利用者が再試行操作を
+  // 挟めないまま自動登録される。端末内の全プロフィールで共有するランキングは
+  // 複数タブから同時に書き込まれ得るため、保存直前に他のタブが既に
+  // ランキングを書き換えていないかを楽観的ロック(rev)で確認し、競合を
+  // 検知した場合は最新のデータを読み直してこのプレイの記録を再度マージし、
+  // 再試行する(FINDCOUNTRY_RANKING_CAS_MAX_RETRIES回まで)。これにより、
+  // 「別のプロフィールの記録を無断で上書きする」事故を防ぎつつ、利用者の
+  // 目に見える操作なしに安全な自動登録を実現する
   submitFindCountryRecord(record) {
     try {
       if (!isValidFindCountryRecord(record)) return null;
-      const data = loadFindCountryRankingData();
+      if (!findCountryRecordProfileStillValid(record)) {
+        console.warn("findcountryランキング: 存在しない/削除済みのプロフィールID宛ての登録を拒否しました");
+        return null;
+      }
       const courseKey = this.findCountryCourseKey(record.difficultyId, record.questionCount);
-      const existing = (Array.isArray(data.courses[courseKey]) ? data.courses[courseKey] : [])
-        .filter(isValidFindCountryRecord);
-      const merged = existing.concat([record]).sort(compareFindCountryRecords).slice(0, FINDCOUNTRY_RANKING_TOP_N);
-      data.courses[courseKey] = merged;
-      const saved = saveFindCountryRankingData(data);
-      if (!saved) return null;
-      const rank = merged.indexOf(record);
-      return rank === -1 ? null : rank + 1;
+      for (let attempt = 0; attempt < FINDCOUNTRY_RANKING_CAS_MAX_RETRIES; attempt++) {
+        // 再試行のたびに再確認する(このプレイ中・この再試行ループの最中に
+        // 別のタブでプロフィールが削除された場合への対応)
+        if (!findCountryRecordProfileStillValid(record)) {
+          console.warn("findcountryランキング: 再試行中にプロフィールが削除されたため登録を中止しました");
+          return null;
+        }
+        const data = loadFindCountryRankingData();
+        const existing = (Array.isArray(data.courses[courseKey]) ? data.courses[courseKey] : [])
+          .filter(isValidFindCountryRecord);
+        const merged = existing.concat([record]).sort(compareFindCountryRecords).slice(0, FINDCOUNTRY_RANKING_TOP_N);
+        data.courses[courseKey] = merged;
+        const result = saveFindCountryRankingDataWithCAS(data, data.rev);
+        if (result.conflict) continue; // 他のタブが先に書き込んだ: 最新のデータで再試行する
+        if (!result.ok) return null; // 容量超過等、競合以外の保存失敗は再試行しても解決しないため打ち切る
+        const rank = merged.indexOf(record);
+        return rank === -1 ? null : rank + 1;
+      }
+      console.warn("findcountryランキングの保存に失敗しました(他のタブとの競合が解消しませんでした)");
+      return null;
     } catch (e) {
       console.warn("findcountryランキングの保存に失敗しました", e);
       return null;
+    }
+  },
+
+  // プロフィール削除・データリセット(セクション11)専用: 指定した
+  // プロフィールIDに紐付く新形式のランキング記録だけを、全13コースから
+  // 削除する。name(旧形式。profileIdを持たない)の記録や、他の
+  // プロフィールIDの記録には一切触れない。「名前が一致するという理由だけで
+  // 削除しない」確定仕様どおり、判定は常にprofileIdの完全一致のみで行う。
+  // 複数タブ対策として、こちらも楽観的ロックで保護し、他のタブの同時書き込みを
+  // 無断で上書きしないようにする。戻り値: 保存に成功したかどうか
+  removeFindCountryRankingRecordsForProfile(profileId) {
+    if (typeof profileId !== "string" || profileId.length === 0) return false;
+    try {
+      for (let attempt = 0; attempt < FINDCOUNTRY_RANKING_CAS_MAX_RETRIES; attempt++) {
+        const data = loadFindCountryRankingData();
+        let changed = false;
+        Object.keys(data.courses).forEach((courseKey) => {
+          const list = Array.isArray(data.courses[courseKey]) ? data.courses[courseKey] : [];
+          const filtered = list.filter((r) => !(r && r.profileId === profileId));
+          if (filtered.length !== list.length) {
+            changed = true;
+            data.courses[courseKey] = filtered;
+          }
+        });
+        if (!changed) return true; // 削除対象の記録がそもそも無い場合、何もせず成功扱いにする
+        const result = saveFindCountryRankingDataWithCAS(data, data.rev);
+        if (result.conflict) continue;
+        return result.ok;
+      }
+      console.warn("findcountryランキングのプロフィール別削除に失敗しました(他のタブとの競合が解消しませんでした)");
+      return false;
+    } catch (e) {
+      console.warn("findcountryランキングのプロフィール別削除に失敗しました", e);
+      return false;
     }
   },
 

@@ -98,9 +98,9 @@ async function clickNext(page) {
 }
 
 async function proceedPastNameEntryIfShown(page) {
-  const nameEntryActive = await page.$(".screen.active#screen-findcountry-name-entry");
+  const nameEntryActive = await page.$(".screen.active#screen-findcountry-rankin");
   if (nameEntryActive) {
-    await page.click("#findcountry-name-entry-submit");
+    await page.click("#findcountry-rankin-continue");
     await page.waitForTimeout(200);
   }
 }

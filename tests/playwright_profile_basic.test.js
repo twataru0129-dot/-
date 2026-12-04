@@ -214,7 +214,14 @@ async function newPage(browser, consoleErrors) {
     const resetText = await page.textContent("#reset-confirm-text");
     check("データリセット確認に対象プレイヤー名が明記される", resetText.includes("わたる２"));
     const resetSubtext = await page.textContent("#reset-confirm-subtext");
-    check("データリセット説明文が、共有ランキングは削除対象外であると明記している", resetSubtext.includes("共有しているランキングには影響しません"));
+    // プロフィール機能 第2段階の確定仕様変更: データリセットは現在の
+    // プロフィールに紐付く「世界の国どこかな？」ランキング記録も対象に含む
+    // ように変更されたため(他のプロフィールの記録・旧形式の記録は対象外)、
+    // 説明文もそれに合わせて更新されている。
+    // マージ前UI修正で削除対象を箇条書き(複数の子要素)に分けたため、
+    // textContentは各行が連結された文字列になる点に留意して判定する
+    check("データリセット説明文が、このプロフィールのランキング記録も削除対象に含まれると明記している", resetSubtext.includes("「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録"));
+    check("データリセット説明文が、他のプロフィールの記録・旧形式の記録には影響しないと明記している", resetSubtext.includes("他のプロフィールの記録や、名前入力方式の旧ランキング記録には影響しません"));
     await page.click("#reset-confirm-cancel");
     await page.waitForSelector("#reset-confirm-modal.hidden", { state: "attached" });
 

@@ -134,9 +134,9 @@ async function clickNext(page) {
 // 空のため、ほぼ毎回この画面を経由する。登場していれば「登録する」を押して
 // 先へ進む(名前は空欄のままでよい、既存仕様で「ななし」に正規化される)
 async function proceedPastNameEntryIfShown(page) {
-  const nameEntryActive = await page.$(".screen.active#screen-findcountry-name-entry");
+  const nameEntryActive = await page.$(".screen.active#screen-findcountry-rankin");
   if (nameEntryActive) {
-    await page.click("#findcountry-name-entry-submit");
+    await page.click("#findcountry-rankin-continue");
     await page.waitForTimeout(200);
   }
 }

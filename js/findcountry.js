@@ -324,6 +324,16 @@ const FindCountryModule = (() => {
     resultShown: false, // showResult()の処理(クリア記録・ランキング判定)を既に実行したか
     // (「結果を見る」の連打等による二重処理防止。showResult()の先頭で必ず確認する)
     lastRank: null, // 送信した記録がTOP5に入った順位(1〜5)。入らなければnull
+    // プロフィール機能 第2段階: このプレイを開始した時点でアクティブだった
+    // プロフィールのID。showResult()では必ずこの値を使い、その場で改めて
+    // ProfileModule.getActiveProfile()を呼び直さない。別タブでアクティブ
+    // プロフィールが切り替えられても、このタブのJS変数(STORAGE_PREFIX等)は
+    // ページを再読み込みするまで変化しないが、ProfileModule.getActiveProfile()
+    // はレジストリを都度読み直すため、呼び直すとそちらの変更を拾ってしまい、
+    // 実際にプレイしていない別のプロフィールにランキング記録が登録される
+    // 事故につながる。それを避けるため、開始時点のプロフィールIDをここに
+    // 固定して保持する
+    ownerProfileId: null,
     // ノーミス正式判定用: このプレイ中に一度でもライフが減ったか(handleWrongTapの
     // 不正解タップ、finalizeAnswerのパス・時間切れの両方で立てる)。再挑戦して
     // 正解してもライフは回復しないため、一度trueになったら同じプレイ中は
@@ -506,6 +516,17 @@ const FindCountryModule = (() => {
     quizState.gameOver = false;
     quizState.resultShown = false;
     quizState.lastRank = null;
+    // プロフィール機能 第2段階: プレイ開始時点のアクティブプロフィールIDを
+    // 固定して保持する(詳細はquizState.ownerProfileIdの定義コメント参照)。
+    // ProfileModuleが未定義(テストラボ等の想定外の読み込み順)の場合に
+    // 備えてtry/catchで囲み、クイズの開始自体は妨げない
+    try {
+      quizState.ownerProfileId = (typeof ProfileModule !== "undefined" && ProfileModule.getActiveProfile())
+        ? ProfileModule.getActiveProfile().id
+        : null;
+    } catch (e) {
+      quizState.ownerProfileId = null;
+    }
     quizState.lifeLostThisPlay = false;
     quizState.lifeAtOneMoment = null;
     quizState.mistakeEvents = [];
@@ -1537,10 +1558,11 @@ const FindCountryModule = (() => {
       isProComplete, isNormalClear, proUnlockJustHappened, findCountryTrophyAwardedIds,
     };
 
-    // 追加修正: 名前のためにランキング順位が変わらないよう、保存前の
-    // プレビュー(Storage.previewFindCountryRank)で「TOP5に入るか」だけを
-    // 先に判定する。入らない場合は何も保存せず(非TOP5の記録はもともと
-    // 保持しない)、そのまま結果画面を表示する
+    // プロフィール機能 第2段階: 名前入力画面を廃止し、プレイ中のプロフィール
+    // (quizState.ownerProfileId、開始時点で固定済み)で自動登録する。
+    // まず保存前のプレビュー(Storage.previewFindCountryRank)で「TOP5に
+    // 入るか」だけを先に判定する。入らない場合は何も保存せず(非TOP5の
+    // 記録はもともと保持しない)、そのまま結果画面を表示する
     const courseKey = Storage.findCountryCourseKey(
       quizState.difficultyId,
       quizState.difficultyId === PRO_DIFFICULTY_ID ? null : target
@@ -1554,32 +1576,59 @@ const FindCountryModule = (() => {
       previewRank = null;
     }
 
-    if (!previewRank) {
+    // previewRankがnull(TOP5に入らない)、またはownerProfileIdが取得できて
+    // いない(ProfileModule未定義等、想定外の状況)場合は、ランキングへの
+    // 登録を一切試みずそのまま結果画面を表示する。
+    // 複数タブ対策(セクション12「削除済みプロフィールからの登録防止」):
+    // プレイ中に別のタブでこのプロフィール自体が削除されていた場合、
+    // ProfileModule.getProfileById()がnullを返すため、ここで検知して
+    // 登録を拒否する(削除済みのプロフィールID宛てに新しい記録が
+    // 作られてしまう事故を防ぐ)
+    const ownerStillExists = typeof ProfileModule !== "undefined" && typeof ProfileModule.getProfileById === "function"
+      && !!ProfileModule.getProfileById(quizState.ownerProfileId);
+    if (!previewRank || !quizState.ownerProfileId || !ownerStillExists) {
       quizState.lastRank = null;
       renderResultScreen(resultCtx);
       return;
     }
 
-    // TOP5入賞: 名前入力画面を経由してから実際に登録する(ゲームオーバーで
-    // 終わった場合でも、途中退出でなくこの画面へ到達していれば対象になる)
-    showNameEntryScreen((name) => {
-      let rank = null;
-      try {
-        rank = Storage.submitFindCountryRecord({
-          difficultyId: quizState.difficultyId,
-          questionCount: quizState.difficultyId === PRO_DIFFICULTY_ID ? null : target,
-          score: totalPoints,
-          correctCount,
-          answeredCount: answered,
-          avgElapsedSeconds: roundedAvg,
-          maxStreak: quizState.maxStreak,
-          playedAt,
-          name,
-        });
-      } catch (e) {
-        console.warn("世界の国どこかな？: ランキング記録の保存に失敗しました", e);
-      }
-      quizState.lastRank = rank;
+    // 名前の入力を待たず、この時点で直ちに自動登録する(利用者の操作を
+    // 挟まないため、previewFindCountryRankとsubmitFindCountryRecordの間に
+    // 他の処理が割り込む余地がなく、「名前入力中に他の記録が割り込んで
+    // 順位が変わる」心配自体が無くなった)
+    let rank = null;
+    try {
+      rank = Storage.submitFindCountryRecord({
+        difficultyId: quizState.difficultyId,
+        questionCount: quizState.difficultyId === PRO_DIFFICULTY_ID ? null : target,
+        score: totalPoints,
+        correctCount,
+        answeredCount: answered,
+        avgElapsedSeconds: roundedAvg,
+        maxStreak: quizState.maxStreak,
+        playedAt,
+        profileId: quizState.ownerProfileId,
+      });
+    } catch (e) {
+      console.warn("世界の国どこかな？: ランキング記録の保存に失敗しました", e);
+    }
+    quizState.lastRank = rank;
+
+    // 保存に失敗した場合(容量超過・他タブとの競合が解消しなかった場合等)は、
+    // 「保存に成功したと表示しない」確定仕様どおり、ランクイン演出を出さずに
+    // 直接結果画面を表示する
+    if (!rank) {
+      renderResultScreen(resultCtx);
+      return;
+    }
+
+    // TOP5入賞・保存成功: ランクイン演出画面を経由してから結果画面を表示する
+    // (旧・名前入力画面と同じ画面遷移の位置。既存のトロフィー獲得演出は
+    // 従来どおり結果画面の表示後に続けて通知されるため、表示順序は変わらない)
+    const courseLabel = quizState.difficultyId === PRO_DIFFICULTY_ID
+      ? `${d.icon} ${d.label}`
+      : `${d.icon} ${d.label}・${target}問`;
+    showRankInScreen({ rank, score: totalPoints, courseLabel }, () => {
       renderResultScreen(resultCtx);
     });
   }
@@ -1674,38 +1723,73 @@ const FindCountryModule = (() => {
     }
   }
 
-  // ---------- ランキングTOP5入賞時の名前入力(追加修正) ----------
-  // 名前は任意入力。前後の空白を除去し、12文字を超える分は切り詰め、
-  // 空になった場合は「ななし」にする。表示側は必ずtextContentで差し込み、
-  // HTMLとして解釈しない(renderRankingList参照)
-  const RANKING_NAME_MAX_LENGTH = 12;
-  function sanitizeRankingName(raw) {
-    const trimmed = (typeof raw === "string" ? raw : "").trim().slice(0, RANKING_NAME_MAX_LENGTH);
-    return trimmed || "ななし";
+  // ---------- ランキングTOP5入賞時のランクイン演出(プロフィール機能第2段階) ----------
+  // 名前入力画面を廃止した代わりに、同じ画面遷移の位置(クイズ終了後・
+  // 結果画面の直前、TOP5に入った場合だけ)で、登録されたプロフィールの
+  // 名前・国旗・順位・得点・対象コースを見せる演出画面を表示する。
+  // この時点では既に保存は完了しているため、入力や再試行の余地はなく、
+  // 「結果を見る」を押すだけで結果画面へ進む
+  let rankInContinueHandler = null;
+  let rankInBusy = false; // 「結果を見る」連打によるハンドラーの二重実行を防止する
+
+  function showRankInScreen(ctx, onContinue) {
+    rankInContinueHandler = onContinue;
+    rankInBusy = false;
+
+    // quizState.ownerProfileId(プレイ開始時点で固定したプロフィールID)で
+    // 必ず引く。ProfileModule.getActiveProfile()を呼び直すと、別タブで
+    // アクティブプロフィールが切り替わっていた場合に実際にプレイしていない
+    // プロフィールの情報を表示してしまう事故につながる
+    const ownerProfile = (typeof ProfileModule !== "undefined" && typeof ProfileModule.getProfileById === "function")
+      ? ProfileModule.getProfileById(quizState.ownerProfileId)
+      : null;
+    const flagImg = $("findcountry-rankin-flag");
+    const flagNeutral = $("findcountry-rankin-flag-neutral");
+    const nameEl = $("findcountry-rankin-name");
+    if (ownerProfile) {
+      const flagEntry = (typeof ProfileModule !== "undefined" && typeof ProfileModule.flagEntry === "function")
+        ? ProfileModule.flagEntry(ownerProfile.flagId)
+        : null;
+      if (flagEntry && flagImg && flagNeutral) {
+        flagImg.src = flagEntry.flag;
+        flagImg.alt = "";
+        flagImg.classList.remove("hidden");
+        flagNeutral.classList.add("hidden");
+      } else if (flagImg && flagNeutral) {
+        flagImg.classList.add("hidden");
+        flagNeutral.classList.remove("hidden");
+      }
+      if (nameEl) nameEl.textContent = ownerProfile.name;
+    } else {
+      // プロフィールが見つからない(削除済み等、想定外の状況)場合の保険。
+      // 国旗を推測で補わず、中立的なアイコンにとどめる
+      if (flagImg && flagNeutral) {
+        flagImg.classList.add("hidden");
+        flagNeutral.classList.remove("hidden");
+      }
+      if (nameEl) nameEl.textContent = "プレイヤー";
+    }
+    $("findcountry-rankin-rank-text").textContent = `第${ctx.rank}位`;
+    $("findcountry-rankin-score").textContent = `${ctx.score}点`;
+    $("findcountry-rankin-course").textContent = ctx.courseLabel;
+    // マージ前UI修正: ランキング一覧(rank-1/2/3)と同じ金・銀・銅の
+    // 配色をランクイン演出画面にも適用する。4位・5位は特別な装飾を
+    // 付けず通常表示のままにする(既存クラスを一旦すべて外してから、
+    // 該当する順位のクラスだけを付け直す)
+    const rankinPanel = document.querySelector(".findcountry-rankin-panel");
+    if (rankinPanel) {
+      rankinPanel.classList.remove("rankin-tier-1", "rankin-tier-2", "rankin-tier-3");
+      if (ctx.rank >= 1 && ctx.rank <= 3) rankinPanel.classList.add(`rankin-tier-${ctx.rank}`);
+    }
+    showScreen("screen-findcountry-rankin");
   }
 
-  let nameEntrySubmitHandler = null;
-  let nameEntryBusy = false; // 「登録する」連打による二重登録を防止する
-
-  function showNameEntryScreen(onSubmit) {
-    nameEntrySubmitHandler = onSubmit;
-    nameEntryBusy = false;
-    $("findcountry-name-entry-input").value = "";
-    showScreen("screen-findcountry-name-entry");
-    // iOSのソフトウェアキーボードを自動で開く。showScreen直後だと要素が
-    // まだレイアウト確定前のことがあるため、次のフレームで行う
-    requestAnimationFrame(() => {
-      try { $("findcountry-name-entry-input").focus(); } catch (e) { /* noop */ }
-    });
-  }
-
-  function handleNameEntrySubmit() {
-    if (nameEntryBusy) return; // 連打防止(1回目の処理が終わるまで以降は無視)
-    nameEntryBusy = true;
-    const name = sanitizeRankingName($("findcountry-name-entry-input").value);
-    const handler = nameEntrySubmitHandler;
-    nameEntrySubmitHandler = null;
-    if (handler) handler(name);
+  function handleRankInContinue() {
+    if (rankInBusy) return; // 連打防止(1回目の処理が終わるまで以降は無視)
+    rankInBusy = true;
+    const handler = rankInContinueHandler;
+    rankInContinueHandler = null;
+    if (handler) handler();
   }
 
   // ---------- ランキング画面(第5段階前半) ----------
@@ -1779,6 +1863,40 @@ const FindCountryModule = (() => {
     return `${dt.getFullYear()}/${pad(dt.getMonth() + 1)}/${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
   }
 
+  // プロフィール機能 第2段階: 国旗が不明/未確定の記録(名前入力方式の
+  // 旧形式の記録、または何らかの理由でプロフィールが見つからない新形式の
+  // 記録)に使う、中立的なプレイヤーアイコン。国旗を推測して設定しない
+  // 確定仕様どおり、常にこの同じアイコンにする(プロフィール作成画面の
+  // 「プレイヤー名」ラベルと同じ、国・地域に依存しない人物アイコン)
+  const FINDCOUNTRY_RANK_NEUTRAL_ICON_SVG =
+    `<svg class="icon-svg findcountry-rank-flag-neutral-svg" viewBox="0 0 24 24" aria-hidden="true">` +
+    `<circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"></circle>` +
+    `<path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>` +
+    `</svg>`;
+
+  // レコードの表示用情報(現在の名前・国旗の有無)を解決する。
+  // - profileIdを持つ新形式: ProfileModuleから現在の名前・国旗を取得する
+  //   (名前変更・国旗変更が過去のランキング表示にも反映される理由)。
+  //   プロフィールが見つからない場合(想定外。削除時は本来このIDの記録も
+  //   一緒に削除されるはずのため発生しないが、万一に備えた保険)は、
+  //   国旗を推測せず中立アイコン+汎用ラベルにする
+  // - nameを持つ旧形式: 入力時の表示名をそのまま使い、国旗は常に中立アイコン
+  function resolveFindCountryRankDisplay(record) {
+    if (typeof record.profileId === "string" && record.profileId) {
+      const profile = (typeof ProfileModule !== "undefined" && typeof ProfileModule.getProfileById === "function")
+        ? ProfileModule.getProfileById(record.profileId)
+        : null;
+      if (profile) {
+        const flagEntry = (typeof ProfileModule !== "undefined" && typeof ProfileModule.flagEntry === "function")
+          ? ProfileModule.flagEntry(profile.flagId)
+          : null;
+        return { name: profile.name, flagSrc: flagEntry ? flagEntry.flag : null };
+      }
+      return { name: "(不明なプレイヤー)", flagSrc: null };
+    }
+    return { name: record.name || "ななし", flagSrc: null };
+  }
+
   function renderRankingList() {
     const d = difficultyById(rankingSelection.difficultyId);
     const courseKey = Storage.findCountryCourseKey(rankingSelection.difficultyId, rankingSelection.questionCount);
@@ -1799,24 +1917,45 @@ const FindCountryModule = (() => {
     list.innerHTML = "";
     for (let i = 0; i < FINDCOUNTRY_RANKING_TOP_N; i++) {
       const record = records[i];
+      const rankMedalClass = i === 0 ? " rank-1" : i === 1 ? " rank-2" : i === 2 ? " rank-3" : "";
       const row = document.createElement("div");
-      row.className = "findcountry-rank-row" + (i === 0 ? " rank-1" : "") + (record ? "" : " empty");
+      row.className = "findcountry-rank-row" + rankMedalClass + (record ? "" : " empty");
       if (record) {
-        // 追加修正: record.nameは利用者が入力した任意の文字列のため、
-        // innerHTMLのテンプレートには直接埋め込まず(HTMLとして解釈され得る
-        // ため)、空のプレースホルダーを用意してtextContentで安全に差し込む
+        const display = resolveFindCountryRankDisplay(record);
+        // 名前・国旗とも任意の外部データ(利用者が入力した旧形式の名前、
+        // プロフィールの名前)のため、innerHTMLのテンプレートには直接
+        // 埋め込まず、空のプレースホルダーを用意してtextContent/srcで
+        // 安全に差し込む。name-frame-wrapは将来のネームフレーム表示
+        // (プロフィールレジストリのnameFrameId)を名前の周囲に重ねる
+        // ための構造上の受け皿で、今回はフレーム画像を一切描画しない
         row.innerHTML =
           `<span class="findcountry-rank-num">${i + 1}位</span>` +
+          `<span class="findcountry-rank-flag-wrap">` +
+          `<img class="findcountry-rank-flag-img hidden" alt="">` +
+          `<span class="findcountry-rank-flag-neutral">${FINDCOUNTRY_RANK_NEUTRAL_ICON_SVG}</span>` +
+          `</span>` +
           `<div class="findcountry-rank-main">` +
-          `<span class="findcountry-rank-name"></span>` +
+          `<span class="findcountry-rank-nameframe-wrap"><span class="findcountry-rank-name"></span></span>` +
           `<span class="findcountry-rank-score">${record.score}点</span>` +
-          `<span class="findcountry-rank-meta">正解 ${record.correctCount}/${record.answeredCount}問・平均${record.avgElapsedSeconds.toFixed(2)}秒・最大連続${record.maxStreak}</span>` +
+          `<span class="findcountry-rank-meta">` +
+          `<span class="findcountry-rank-meta-item">正解 ${record.correctCount}/${record.answeredCount}問</span>` +
+          `<span class="findcountry-rank-meta-item">・平均${record.avgElapsedSeconds.toFixed(2)}秒</span>` +
+          `<span class="findcountry-rank-meta-item">・最大連続${record.maxStreak}</span>` +
+          `</span>` +
           `<span class="findcountry-rank-date">${formatRankingDate(record.playedAt)}</span>` +
           `</div>`;
-        row.querySelector(".findcountry-rank-name").textContent = record.name || "ななし";
+        row.querySelector(".findcountry-rank-name").textContent = display.name;
+        const flagImg = row.querySelector(".findcountry-rank-flag-img");
+        const flagNeutral = row.querySelector(".findcountry-rank-flag-neutral");
+        if (display.flagSrc) {
+          flagImg.src = display.flagSrc;
+          flagImg.classList.remove("hidden");
+          flagNeutral.classList.add("hidden");
+        }
       } else {
         row.innerHTML =
           `<span class="findcountry-rank-num">${i + 1}位</span>` +
+          `<span class="findcountry-rank-flag-wrap"><span class="findcountry-rank-flag-neutral">${FINDCOUNTRY_RANK_NEUTRAL_ICON_SVG}</span></span>` +
           `<div class="findcountry-rank-main">` +
           `<span class="findcountry-rank-score">—</span>` +
           `<span class="findcountry-rank-meta">記録がありません</span>` +
@@ -1959,15 +2098,8 @@ const FindCountryModule = (() => {
     // UI改善: 画面回転・リサイズ時に国名の自動縮小/折り返し判定を再計算する
     window.addEventListener("resize", handleWindowResizeForName);
 
-    // 追加修正: ランキングTOP5入賞時の名前入力画面
-    $("findcountry-name-entry-submit").addEventListener("click", handleNameEntrySubmit);
-    $("findcountry-name-entry-input").addEventListener("keydown", (e) => {
-      // スマホのソフトウェアキーボードの「完了」キーでも登録できるようにする
-      if (e.key === "Enter") {
-        e.preventDefault();
-        handleNameEntrySubmit();
-      }
-    });
+    // プロフィール機能 第2段階: ランキングTOP5入賞時のランクイン演出画面
+    $("findcountry-rankin-continue").addEventListener("click", handleRankInContinue);
 
     $("findcountry-pause-resume").addEventListener("click", hidePauseOverlay);
     $("findcountry-pause-to-select").addEventListener("click", () => {
@@ -2072,5 +2204,10 @@ const FindCountryModule = (() => {
     // ノーミスクリア/満点クリア/終了理由/ライフ1到達タイミング)を、
     // showResult()を経由した実際の処理結果のまま直接確認するためのアクセサ
     getLastPlayRecordForTest: () => lastPlayRecordForTest,
+    // プロフィール機能 第2段階: ランキング自動登録(profileId紐付け)の
+    // 検証用。quizStateの該当フィールドをそのまま読み取り専用で返すだけで、
+    // 本番コードの判定・保存ロジックには一切影響しない
+    getLastRankForTest: () => quizState.lastRank,
+    getOwnerProfileIdForTest: () => quizState.ownerProfileId,
   };
 })();

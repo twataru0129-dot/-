@@ -3383,12 +3383,41 @@ function initMemorialScreen() {
 // 「キャンセル/いいえ」ボタンを押すか、ダイアログの外側(暗い背景)を
 // タップした場合は必ず安全側(未削除)に倒す。第2段階の「はい」を押すまでは
 // いかなる保存データも削除しない
+//
+// マージ前UI修正: subtextは文字列1本(従来どおり、1つの説明文を1段落で
+// 表示)、または文字列の配列を受け付ける。配列の場合、各要素は通常の
+// 1段落として表示されるが、"• "で始まる要素は連続してひとつの箇条書き
+// (<ul>)としてまとめられる(削除対象を箇条書きで整理するため)。
+// どの要素も利用者が入力した文字列ではなく、呼び出し元がこのファイル内に
+// 直接記述した固定の案内文だけのため、textContentでの安全な差し込みのみを
+// 使う(HTMLとしては一切解釈しない)
 // ==========================================================
 function showResetConfirmStep(text, subtext, yesLabel, noLabel) {
   return new Promise((resolve) => {
     const modal = $("reset-confirm-modal");
     $("reset-confirm-text").textContent = text;
-    $("reset-confirm-subtext").textContent = subtext;
+    const subtextWrap = $("reset-confirm-subtext");
+    subtextWrap.innerHTML = "";
+    const lines = Array.isArray(subtext) ? subtext : [subtext];
+    let currentList = null;
+    lines.forEach((line) => {
+      if (typeof line === "string" && line.indexOf("• ") === 0) {
+        if (!currentList) {
+          currentList = document.createElement("ul");
+          currentList.className = "modal-subtext-list";
+          subtextWrap.appendChild(currentList);
+        }
+        const li = document.createElement("li");
+        li.textContent = line.slice(2);
+        currentList.appendChild(li);
+      } else {
+        currentList = null;
+        const p = document.createElement("p");
+        p.className = "modal-subtext-line";
+        p.textContent = line;
+        subtextWrap.appendChild(p);
+      }
+    });
     const yesBtn = $("reset-confirm-yes");
     const noBtn = $("reset-confirm-cancel");
     yesBtn.textContent = yesLabel;
@@ -3421,9 +3450,21 @@ async function handleResetDataClick() {
   try {
     const activeProfile = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
     const profileLabel = activeProfile ? `「${activeProfile.name}」の` : "";
+    // プロフィール機能 第2段階(セクション11)確定仕様: これまでは
+    // 「世界の国どこかな？」の端末内共有ランキングはデータリセットの
+    // 対象外としていたが、プロフィール連携の導入にあわせ、現在使用中の
+    // プロフィールに紐付くランキング記録(新形式のみ)もリセット対象に
+    // 含める方針に変更する。他のプロフィールの記録・名前入力方式の
+    // 旧形式の記録・端末内共有ランキングの構造自体には一切影響しない
     const step1 = await showResetConfirmStep(
       `${profileLabel}保存データをすべて削除しますか？`,
-      "称号・トロフィー・記録・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)が削除されます。他のプロフィールや、端末内で共有しているランキングには影響しません。この操作は取り消せません。",
+      [
+        "以下のデータが削除されます。",
+        "• 称号・トロフィー・記録・コレクション",
+        "• 世界図鑑の探索記録(閲覧・地図連携・復習)",
+        "• 「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録",
+        "他のプロフィールの記録や、名前入力方式の旧ランキング記録には影響しません。この操作は取り消せません。",
+      ],
       "すべて削除する",
       "キャンセル"
     );
@@ -3442,6 +3483,15 @@ async function handleResetDataClick() {
     // させない(「世界の国どこかな？」の12コースクリア記録・PRO解放状態も
     // Storage.resetAll()側に既に含めているため、ここでは何も追加しない)
     Storage.resetAll();
+    // 現在使用中のプロフィールに紐付く新形式のランキング記録だけを削除する。
+    // resetAll()とは別のキー(端末内共有)のため、ここで明示的に呼ぶ必要がある
+    if (activeProfile && typeof Storage.removeFindCountryRankingRecordsForProfile === "function") {
+      try {
+        Storage.removeFindCountryRankingRecordsForProfile(activeProfile.id);
+      } catch (e) {
+        console.warn("データリセットに伴うランキング記録の削除に失敗しました", e);
+      }
+    }
     // リセット直後、プロフィール登録簿上のトロフィー獲得数キャッシュが
     // 古い(リセット前の)値のまま残らないよう、ここで即座に補正する
     if (typeof ProfileModule !== "undefined" && typeof ProfileModule.refreshActiveProfileTrophyCache === "function") {
