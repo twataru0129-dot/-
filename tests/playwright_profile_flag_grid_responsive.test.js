@@ -194,9 +194,52 @@ async function scrollToSubmitAndSelectLast(page) {
       const last = await scrollToSubmitAndSelectLast(page);
       check("[作成] 最下段の国旗までスクロールして選択できる", last.ok);
 
+      // タップできた、だけでなく、最下段の国旗カードの矩形と下部固定ボタンの
+      // 矩形が実際に重なっていない(=誤クリックや偶然ヒットではないこと)を
+      // 座標ベースで厳密に確認する
+      const overlapCheck = await page.evaluate((id) => {
+        const item = document.querySelector(`.profile-flag-grid-item[data-id="${id}"]`);
+        const bar = document.querySelector(".profile-create-submit-bar-inner");
+        if (!item || !bar) return { ok: false, reason: "element not found" };
+        const itemRect = item.getBoundingClientRect();
+        const barRect = bar.getBoundingClientRect();
+        const verticallyOverlaps = itemRect.bottom > barRect.top && itemRect.top < barRect.bottom;
+        return { ok: !verticallyOverlaps, itemRect, barRect };
+      }, last.id);
+      check("[作成] 最下段の国旗カードが下部固定ボタンの矩形と重なっていない", overlapCheck.ok);
+
       // 固定ボタンに隠れていないか(選択後、ボタンが有効化される)
       const submitEnabled = await page.evaluate(() => !document.getElementById("profile-create-submit").disabled);
       check("[作成] 国旗選択後、作成ボタンが有効化される", submitEnabled);
+
+      await page.close();
+    }
+
+    console.log("---- 作成画面: 最下段スクロール・固定ボタン非干渉の複数幅確認(マージ前最終確認) ----");
+    for (const w of [320, 375, 430]) {
+      const page = await browser.newPage({ viewport: { width: w, height: 700 } });
+      page.on("pageerror", (e) => consoleErrors.push(`[bottom-row ${w}px] ${e}`));
+      await page.goto(base);
+      await page.waitForSelector("#screen-profile-create.active", { timeout: 5000 });
+      await page.waitForSelector("#profile-flag-grid .profile-flag-grid-item", { timeout: 5000 });
+      await page.fill("#profile-create-name-input", "テスト太郎");
+
+      const last = await scrollToSubmitAndSelectLast(page);
+      check(`[作成/${w}px] 最下段の国旗までスクロールして選択できる`, last.ok);
+
+      const overlapCheck = await page.evaluate((id) => {
+        const item = document.querySelector(`.profile-flag-grid-item[data-id="${id}"]`);
+        const bar = document.querySelector(".profile-create-submit-bar-inner");
+        if (!item || !bar) return { ok: false };
+        const itemRect = item.getBoundingClientRect();
+        const barRect = bar.getBoundingClientRect();
+        const verticallyOverlaps = itemRect.bottom > barRect.top && itemRect.top < barRect.bottom;
+        return { ok: !verticallyOverlaps };
+      }, last.id);
+      check(`[作成/${w}px] 最下段の国旗カードが下部固定ボタンと重なっていない`, overlapCheck.ok);
+
+      const submitEnabled = await page.evaluate(() => !document.getElementById("profile-create-submit").disabled);
+      check(`[作成/${w}px] 国旗選択後、作成ボタンが有効化される`, submitEnabled);
 
       await page.close();
     }
