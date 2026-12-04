@@ -148,38 +148,91 @@ function check(name, cond) {
     await tabB.waitForLoadState("load");
     await tabB.waitForSelector("#screen-top.active");
 
-    // タブA視点(削除された事実をまだ知らない)で、本番のshowResult()と
-    // 同じ判定(ProfileModule.getProfileByIdで存在確認)をそのまま検証する
+    // タブA視点(削除された事実をまだ知らない)で、ProfileModule.
+    // getProfileByIdが既に存在しないと判定することを確認する
     const ownerStillExistsInTabA = await tabA.evaluate((id) => !!ProfileModule.getProfileById(id), profileAId);
     check("削除済みプロフィールは、別タブから見てももう存在しないと判定できる", ownerStillExistsInTabA === false);
 
-    // 実際にshowResult()を経由せず直接submitFindCountryRecordを呼べば
-    // 登録自体は(profileId文字列さえ渡せば)成功してしまうため、
-    // 「削除済みプロフィールからの登録防止」は呼び出し側
-    // (js/findcountry.jsのshowResult())のガードで実現している設計であることを、
-    // 実際のコードと同じ判定式で確認する(残存リスクとして、
-    // submitFindCountryRecord自体はprofileIdの実在確認をしないため、
-    // 本番コード以外の経路から直接呼ばれた場合はこの限りではない。
-    // 完了報告の「未確認事項」に明記する)
-    const wouldSkipRegistration = !ownerStillExistsInTabA;
-    check("本番コード(showResult)と同じ判定式により、削除済みプロフィールへの登録はスキップされる設計になっている", wouldSkipRegistration === true);
+    // 追加修正(マージ前安全性確認セクション6): 以前はjs/findcountry.jsの
+    // showResult()側のガードだけに依存していたため、Storage.submit
+    // FindCountryRecord()を直接(本番のshowResult()を経由せず)呼んだ場合は
+    // 削除済みプロフィールIDでも登録できてしまっていた。保存処理側
+    // (Storage層)にも同じ確認を追加したため、タブA(削除された事実を
+    // 知らないまま)が直接Storage APIを呼んでも登録が拒否されることを
+    // 確認する
+    const rejectedResult = await tabA.evaluate((id) => Storage.submitFindCountryRecord({
+      difficultyId: "beginner", questionCount: 5, score: 100, correctCount: 1,
+      answeredCount: 5, avgElapsedSeconds: 9.0, maxStreak: 1,
+      playedAt: new Date().toISOString(), profileId: id,
+    }), profileAId);
+    check("Storage層が削除済みプロフィールID宛ての登録を直接拒否する(呼び出し元のガードに依存しない)", rejectedResult === null);
+    const listAfterRejected = await tabA.evaluate(() => Storage.getFindCountryRanking("beginner_5"));
+    check("拒否された記録はランキングに一切保存されない", !listAfterRejected.some((r) => r.score === 100));
 
     // ==================================================================
-    // C. 古いタブからの遅延書き込み: タブAは削除されたプロフィールAの
-    //    文脈のままだが、quizState.ownerProfileIdの概念どおり、タブAの
-    //    STORAGE_PREFIX等はページ再読み込みまで変化しない。削除済みの
-    //    プロフィールID宛てに直接登録しても、そのIDの記録として残り、
+    // C. 古いタブからの遅延書き込み: アクティブな(削除されていない)
+    //    プロフィールIDであれば、常に渡されたprofileIdの記録として登録され、
     //    別の(現在アクティブな)プロフィールに紛れ込まないことを確認する
     // ==================================================================
     const residualResult = await tabA.evaluate((id) => Storage.submitFindCountryRecord({
       difficultyId: "beginner", questionCount: 5, score: 100, correctCount: 1,
       answeredCount: 5, avgElapsedSeconds: 9.0, maxStreak: 1,
       playedAt: new Date().toISOString(), profileId: id,
-    }), profileAId);
+    }), profileBId);
     const listAfterResidual = await tabA.evaluate(() => Storage.getFindCountryRanking("beginner_5"));
-    const residualProfileBId = listAfterResidual.find((r) => r.score === 100);
+    const residualRecord = listAfterResidual.find((r) => r.score === 100);
     check("古いタブからの遅延書き込みも、常に渡されたprofileIdの記録として登録され、他のプロフィールと混同されない",
-      !residualProfileBId || residualProfileBId.profileId === profileAId);
+      !!residualRecord && residualRecord.profileId === profileBId);
+
+    // ==================================================================
+    // D. マージ前安全性確認セクション8: プロフィール削除とデータリセットが
+    //    同じプロフィールIDに対してほぼ同時に(タブAのデータリセットが
+    //    保存するより前に、タブBがそのプロフィール自体を削除する形で)
+    //    競合しても、削除済み記録が復活したり、他プロフィールの記録が
+    //    消失したりしないことを確認する。removeFindCountryRankingRecords
+    //    ForProfile()もCASの再試行ループで保護されているため、タブAの
+    //    「リセット」操作がタブBの「削除」操作を上書きで無効化しないはず
+    // ==================================================================
+    const profileCId = await tabB.evaluate(() => ProfileModule.createProfile({ name: "タブC選手", flagId: "it" }).profile.id);
+    await tabB.evaluate((id) => Storage.submitFindCountryRecord({
+      difficultyId: "intermediate", questionCount: 10, score: 7000, correctCount: 10,
+      answeredCount: 10, avgElapsedSeconds: 3.0, maxStreak: 10,
+      playedAt: new Date().toISOString(), profileId: id,
+    }), profileCId);
+    await tabB.evaluate((id) => Storage.submitFindCountryRecord({
+      difficultyId: "intermediate", questionCount: 10, score: 6000, correctCount: 9,
+      answeredCount: 10, avgElapsedSeconds: 4.0, maxStreak: 9,
+      playedAt: new Date().toISOString(), profileId: id,
+    }), profileBId);
+
+    // タブA視点でのデータリセット(removeFindCountryRankingRecordsForProfile)が
+    // 内部でlocalStorage.getItemを呼ぶ直前に、タブBが別のプロフィール(C)を
+    // 削除して先にランキングを書き換えてしまう状況を再現する
+    await tabA.evaluate((otherProfileId) => {
+      const origGetItem = localStorage.getItem.bind(localStorage);
+      let callCount = 0;
+      localStorage.getItem = function (key) {
+        if (key === "wfq_v1_findcountry_ranking") {
+          callCount += 1;
+          if (callCount === 1) {
+            // タブBが「プロフィールC」を削除し、Cの記録を実際に削除した後の状態を模す
+            const real = JSON.parse(origGetItem(key));
+            real.rev = (real.rev || 0) + 1;
+            real.courses.intermediate_10 = (real.courses.intermediate_10 || []).filter((r) => r.profileId !== otherProfileId);
+            const origSetItem = localStorage.setItem.bind(localStorage);
+            origSetItem(key, JSON.stringify(real));
+          }
+        }
+        return origGetItem(key);
+      };
+    }, profileCId);
+    const resetResult = await tabA.evaluate((id) => Storage.removeFindCountryRankingRecordsForProfile(id), profileBId);
+    await tabA.evaluate(() => { delete localStorage.getItem; });
+    check("データリセット(プロフィールB分)とプロフィール削除(C分)が競合しても、リセット自体は成功する", resetResult === true);
+
+    const finalList = await tabA.evaluate(() => Storage.getFindCountryRanking("intermediate_10"));
+    check("競合後も、削除済みプロフィール(C)の記録は復活していない", !finalList.some((r) => r.profileId === profileCId));
+    check("競合後も、リセット対象(B)の記録は正しく削除されている", !finalList.some((r) => r.profileId === profileBId));
 
     console.log(`\n==== RESULT: ${pass} passed, ${fail} failed ====`);
   } finally {

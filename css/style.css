@@ -1660,12 +1660,35 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   font-weight: 700;
   margin-bottom: 20px;
 }
+/* マージ前UI修正: 削除・リセット確認(#reset-confirm-modal)の説明文は、
+   見出し(.modal-text)は引き続き中央揃えのままにしつつ、本文自体は
+   左揃えにして読みやすくする。削除対象を箇条書きで整理できるよう、
+   showResetConfirmStep()が文字列の配列を受け取った場合は
+   .modal-subtext-line(通常の段落)と.modal-subtext-list(箇条書き)を
+   組み合わせてこの中に生成する(いずれもtextContentで安全に差し込む、
+   アプリ内に直書きされた固定文言のみが対象) */
 .modal-subtext {
   font-size: 0.8rem;
   color: var(--color-text-sub);
+  text-align: left;
   margin: -14px 0 20px;
 }
 .modal-subtext:empty { display: none; }
+.modal-subtext-line { margin: 0 0 8px; }
+.modal-subtext-line:last-child { margin-bottom: 0; }
+.modal-subtext-list {
+  margin: 0 0 8px;
+  padding-left: 1.3em;
+}
+.modal-subtext-list li { margin-bottom: 3px; }
+.modal-subtext-list li:last-child { margin-bottom: 0; }
+/* 削除・リセット確認モーダルは、長いプロフィール名や箇条書きの説明文が
+   増えても画面からはみ出さないよう、高さに応じてスクロールできるようにする */
+.reset-confirm-box {
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
 
 /* iOSで保存した画像を表示するモーダル */
 .image-preview-box {
@@ -1684,7 +1707,18 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   display: flex;
   gap: 10px;
 }
-.modal-buttons .btn { flex: 1; }
+/* マージ前UI修正: 「すべて削除する」「はい、削除する」等、7文字前後の
+   ボタン文字が.btnの既定の余白・文字サイズ(padding: 16px 28px; 1.05rem)
+   のままだと、幅340px(さらに小型端末では画面幅-40pxまで縮む)の
+   モーダル内で2つ並べたときに1行に収まらず不自然な改行が起きていた。
+   このモーダルのボタンに限って余白・文字サイズを少し絞り、
+   white-space: nowrapで強制的に1行に収める */
+.modal-buttons .btn {
+  flex: 1;
+  padding: 14px 6px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
 
 /* ==========================================================
    PC向け max-width 調整

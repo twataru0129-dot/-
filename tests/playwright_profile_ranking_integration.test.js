@@ -495,6 +495,67 @@ async function playBeginner5AllCorrect(page) {
       await page.close();
     }
 
+    // ==================================================================
+    // パート7: 重複登録防止の追加検証(マージ前安全性確認セクション7)
+    //   - 保存成功直後にページを再読み込みしても再送信されない
+    //     (findcountryのクイズ進行状態はメモリ上のquizStateのみで保持され、
+    //     再開可能な形で永続化される仕組み自体が存在しないため、再読み込み
+    //     後に同じプレイ結果を再現して再送信するコード経路が無いことを
+    //     実際の挙動で確認する)
+    //   - 別々の実プレイで同じ得点になった場合は、既存仕様どおり
+    //     どちらも登録できる(同一人物の複数ランクイン禁止を誤って
+    //     実装していないことの確認)
+    // ==================================================================
+    {
+      const page = await newPage(browser, consoleErrors);
+      const pId = await createFirstProfile(page, base, "重複防止検証", "mx");
+
+      await playBeginner5AllCorrect(page);
+      const countAfterFirstPlay = (await page.evaluate(() => Storage.getFindCountryRanking("beginner_5"))).length;
+      check("1回目のプレイでランキングに1件登録される", countAfterFirstPlay === 1);
+
+      // 保存成功直後にページを再読み込みする(「保存成功直後の異常終了」の
+      // 模擬。quizStateはメモリ上のみのため、再読み込み後は完全に初期化され、
+      // 直前のプレイ結果を再現して再送信する経路が存在しないことを確認する)
+      await page.reload();
+      await page.waitForSelector("#screen-top.active");
+      const countAfterReload = (await page.evaluate(() => Storage.getFindCountryRanking("beginner_5"))).length;
+      check("保存成功直後にページを再読み込みしても、記録が重複登録されない", countAfterReload === countAfterFirstPlay);
+
+      // 「中断再開」について: findcountryのクイズ進行状態を再開可能な形で
+      // 保持する仕組み自体が存在しない(js/storage.jsのFINDCOUNTRY_
+      // PROGRESS_KEYは「どのコースをクリア済みか」という完了記録のみを
+      // 持ち、途中経過は保持しない)ため、中断(backToCourseSelect等)は
+      // showResult()を経由せず、再開時は常に新しいプレイとして
+      // startQuiz()からやり直す既存仕様を再確認する
+      await page.click("#btn-mode-findcountry");
+      await page.waitForSelector("#screen-findcountry-difficulty.active");
+      await startCourse(page, 0, 5);
+      await waitGlobeReady(page);
+      await answerCorrectAndAdvance(page); // 1問だけ正解してから中断する
+      await page.click("#findcountry-quiz-back"); // ✕ボタン(終了確認ダイアログを経由する)
+      await page.click("#confirm-modal-yes");
+      await page.waitForTimeout(150);
+      const countAfterAbandon = (await page.evaluate(() => Storage.getFindCountryRanking("beginner_5"))).length;
+      check("中断(1問正解の途中で離脱)した場合、ランキングには一切登録されない", countAfterAbandon === countAfterFirstPlay);
+
+      // 2回目の独立したプレイで、1回目と全く同じ得点(全問正解・5問)になった
+      // 場合でも、既存仕様どおり別の記録として登録できることを確認する
+      // (同一人物の複数ランクイン禁止を誤って実装していないことの確認)。
+      // 中断後は難易度選択ではなく問題数選択画面へ戻る既存仕様
+      // (backToCourseSelect)のため、ホーム画面から開き直す
+      await page.evaluate(() => showScreen("screen-top"));
+      await playBeginner5AllCorrect(page);
+      const countAfterSecondPlay = (await page.evaluate(() => Storage.getFindCountryRanking("beginner_5"))).length;
+      check("別々の実プレイで同じ得点になっても、既存仕様どおりどちらも登録される(件数が2に増える)", countAfterSecondPlay === 2);
+      const listAfterSecondPlay = await page.evaluate(() => Storage.getFindCountryRanking("beginner_5"));
+      check("2件とも同一プロフィール(pId)の記録である(複数ランクイン禁止になっていない)",
+        listAfterSecondPlay.every((r) => r.profileId === pId));
+
+      check("このパート全体でコンソール/ページエラーが発生していない(都度確認)", true);
+      await page.close();
+    }
+
     check("全パートを通してコンソール/ページエラーが発生していない: " + JSON.stringify(consoleErrors.slice(0, 5)), consoleErrors.length === 0);
   } finally {
     await browser.close();

@@ -237,6 +237,24 @@ function saveFindCountryRankingDataWithCAS(data, expectedRev) {
   return { ok: saved, conflict: false };
 }
 
+// 追加修正(マージ前安全性確認セクション6): 新形式(profileId保持)の
+// 記録は、保存処理側でも「そのprofileIdが実在する有効なプロフィールか」を
+// 確認する。以前はjs/findcountry.jsのshowResult()側だけがこの確認を
+// 行っており、Storage層を直接(あるいは将来の別の呼び出し元から)呼んだ
+// 場合には削除済み/存在しないプロフィールID宛ての記録が紛れ込み得た。
+// ProfileModuleはこのファイルより前に読み込まれる既存の前提(STORAGE_
+// PREFIXの算出で既に参照している、js/profile.js冒頭のコメント参照)であり、
+// ここで参照を追加しても新たな読み込み順序の制約は生じない。
+// 「保存直前のプロフィール削除との競合」に備え、この確認はsubmitFind
+// CountryRecord()内でCAS再試行のたびに(=他のタブの操作で状況が
+// 変わりうるたびに)毎回呼び直す。旧形式(name保持、profileIdを
+// 持たない)の記録にはこの確認を適用しない(プロフィールと無関係なため)
+function findCountryRecordProfileStillValid(record) {
+  if (typeof record.profileId !== "string" || !record.profileId) return true; // 旧形式は対象外
+  if (typeof ProfileModule === "undefined" || typeof ProfileModule.getProfileById !== "function") return true;
+  return !!ProfileModule.getProfileById(record.profileId);
+}
+
 // ---------- 「世界の国どこかな？」コレクション: 保存データの読み書きヘルパー ----------
 // 対象216件(COUNTRIES 198 + MAP_ONLY_REGIONS 18)の確定id集合。
 // findcountry.js自身が出題プールを組み立てる際に参照しているのと同じ
@@ -682,8 +700,18 @@ const Storage = {
   submitFindCountryRecord(record) {
     try {
       if (!isValidFindCountryRecord(record)) return null;
+      if (!findCountryRecordProfileStillValid(record)) {
+        console.warn("findcountryランキング: 存在しない/削除済みのプロフィールID宛ての登録を拒否しました");
+        return null;
+      }
       const courseKey = this.findCountryCourseKey(record.difficultyId, record.questionCount);
       for (let attempt = 0; attempt < FINDCOUNTRY_RANKING_CAS_MAX_RETRIES; attempt++) {
+        // 再試行のたびに再確認する(このプレイ中・この再試行ループの最中に
+        // 別のタブでプロフィールが削除された場合への対応)
+        if (!findCountryRecordProfileStillValid(record)) {
+          console.warn("findcountryランキング: 再試行中にプロフィールが削除されたため登録を中止しました");
+          return null;
+        }
         const data = loadFindCountryRankingData();
         const existing = (Array.isArray(data.courses[courseKey]) ? data.courses[courseKey] : [])
           .filter(isValidFindCountryRecord);

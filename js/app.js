@@ -3383,12 +3383,41 @@ function initMemorialScreen() {
 // 「キャンセル/いいえ」ボタンを押すか、ダイアログの外側(暗い背景)を
 // タップした場合は必ず安全側(未削除)に倒す。第2段階の「はい」を押すまでは
 // いかなる保存データも削除しない
+//
+// マージ前UI修正: subtextは文字列1本(従来どおり、1つの説明文を1段落で
+// 表示)、または文字列の配列を受け付ける。配列の場合、各要素は通常の
+// 1段落として表示されるが、"• "で始まる要素は連続してひとつの箇条書き
+// (<ul>)としてまとめられる(削除対象を箇条書きで整理するため)。
+// どの要素も利用者が入力した文字列ではなく、呼び出し元がこのファイル内に
+// 直接記述した固定の案内文だけのため、textContentでの安全な差し込みのみを
+// 使う(HTMLとしては一切解釈しない)
 // ==========================================================
 function showResetConfirmStep(text, subtext, yesLabel, noLabel) {
   return new Promise((resolve) => {
     const modal = $("reset-confirm-modal");
     $("reset-confirm-text").textContent = text;
-    $("reset-confirm-subtext").textContent = subtext;
+    const subtextWrap = $("reset-confirm-subtext");
+    subtextWrap.innerHTML = "";
+    const lines = Array.isArray(subtext) ? subtext : [subtext];
+    let currentList = null;
+    lines.forEach((line) => {
+      if (typeof line === "string" && line.indexOf("• ") === 0) {
+        if (!currentList) {
+          currentList = document.createElement("ul");
+          currentList.className = "modal-subtext-list";
+          subtextWrap.appendChild(currentList);
+        }
+        const li = document.createElement("li");
+        li.textContent = line.slice(2);
+        currentList.appendChild(li);
+      } else {
+        currentList = null;
+        const p = document.createElement("p");
+        p.className = "modal-subtext-line";
+        p.textContent = line;
+        subtextWrap.appendChild(p);
+      }
+    });
     const yesBtn = $("reset-confirm-yes");
     const noBtn = $("reset-confirm-cancel");
     yesBtn.textContent = yesLabel;
@@ -3429,7 +3458,13 @@ async function handleResetDataClick() {
     // 旧形式の記録・端末内共有ランキングの構造自体には一切影響しない
     const step1 = await showResetConfirmStep(
       `${profileLabel}保存データをすべて削除しますか？`,
-      "称号・トロフィー・記録・コレクション・世界図鑑の探索記録(閲覧・地図連携・復習)に加え、「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録が削除されます。他のプロフィールの記録や、名前入力方式の旧ランキング記録には影響しません。この操作は取り消せません。",
+      [
+        "以下のデータが削除されます。",
+        "• 称号・トロフィー・記録・コレクション",
+        "• 世界図鑑の探索記録(閲覧・地図連携・復習)",
+        "• 「世界の国どこかな？」ランキングに登録されているこのプロフィールの記録",
+        "他のプロフィールの記録や、名前入力方式の旧ランキング記録には影響しません。この操作は取り消せません。",
+      ],
       "すべて削除する",
       "キャンセル"
     );

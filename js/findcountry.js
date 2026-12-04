@@ -1769,9 +1769,18 @@ const FindCountryModule = (() => {
       }
       if (nameEl) nameEl.textContent = "プレイヤー";
     }
-    $("findcountry-rankin-rank").textContent = `第${ctx.rank}位`;
+    $("findcountry-rankin-rank-text").textContent = `第${ctx.rank}位`;
     $("findcountry-rankin-score").textContent = `${ctx.score}点`;
     $("findcountry-rankin-course").textContent = ctx.courseLabel;
+    // マージ前UI修正: ランキング一覧(rank-1/2/3)と同じ金・銀・銅の
+    // 配色をランクイン演出画面にも適用する。4位・5位は特別な装飾を
+    // 付けず通常表示のままにする(既存クラスを一旦すべて外してから、
+    // 該当する順位のクラスだけを付け直す)
+    const rankinPanel = document.querySelector(".findcountry-rankin-panel");
+    if (rankinPanel) {
+      rankinPanel.classList.remove("rankin-tier-1", "rankin-tier-2", "rankin-tier-3");
+      if (ctx.rank >= 1 && ctx.rank <= 3) rankinPanel.classList.add(`rankin-tier-${ctx.rank}`);
+    }
     showScreen("screen-findcountry-rankin");
   }
 
@@ -1928,7 +1937,11 @@ const FindCountryModule = (() => {
           `<div class="findcountry-rank-main">` +
           `<span class="findcountry-rank-nameframe-wrap"><span class="findcountry-rank-name"></span></span>` +
           `<span class="findcountry-rank-score">${record.score}点</span>` +
-          `<span class="findcountry-rank-meta">正解 ${record.correctCount}/${record.answeredCount}問・平均${record.avgElapsedSeconds.toFixed(2)}秒・最大連続${record.maxStreak}</span>` +
+          `<span class="findcountry-rank-meta">` +
+          `<span class="findcountry-rank-meta-item">正解 ${record.correctCount}/${record.answeredCount}問</span>` +
+          `<span class="findcountry-rank-meta-item">・平均${record.avgElapsedSeconds.toFixed(2)}秒</span>` +
+          `<span class="findcountry-rank-meta-item">・最大連続${record.maxStreak}</span>` +
+          `</span>` +
           `<span class="findcountry-rank-date">${formatRankingDate(record.playedAt)}</span>` +
           `</div>`;
         row.querySelector(".findcountry-rank-name").textContent = display.name;

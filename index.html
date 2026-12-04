@@ -235,9 +235,14 @@
 <!-- ============ 世界の国どこかな？: ランキング画面(第5段階前半、プロフィール機能
      第2段階でネイビー×ゴールドの配色・プロフィール連携表示に刷新) ============ -->
 <section id="screen-findcountry-ranking" class="screen findcountry-ranking-screen">
-  <div class="panel findcountry-ranking-panel">
-    <button class="btn-back" data-back="screen-findcountry-difficulty" aria-label="戻る">← 戻る</button>
-    <h2 class="screen-title">🏆 ランキング</h2>
+  <div class="profile-screen-inner findcountry-ranking-panel">
+    <div class="profile-screen-banner">
+      <div class="profile-screen-header-row">
+        <button class="btn-back profile-screen-back" data-back="screen-findcountry-difficulty" aria-label="戻る">← <span class="profile-screen-back-label">戻る</span></button>
+        <h2 class="profile-screen-title">🏆 ランキング</h2>
+        <span class="profile-screen-header-spacer" aria-hidden="true"></span>
+      </div>
+    </div>
     <p class="findcountry-ranking-shared-note">📱 この端末の全プロフィールで記録を共有しています</p>
     <div id="findcountry-ranking-difficulty-tabs" class="findcountry-ranking-tabs"></div>
     <div id="findcountry-ranking-count-tabs" class="findcountry-ranking-tabs"></div>
@@ -254,8 +259,25 @@
      自動的に表示するだけで、利用者の入力は一切必要ない ============ -->
 <section id="screen-findcountry-rankin" class="screen findcountry-rankin-screen">
   <div class="panel findcountry-rankin-panel">
+    <div class="findcountry-rankin-badge-wrap" aria-hidden="true"></div>
     <h2 class="screen-title">🏆 ランクイン！</h2>
-    <p id="findcountry-rankin-rank" class="findcountry-rankin-rank">第1位</p>
+    <p id="findcountry-rankin-rank" class="findcountry-rankin-rank">
+      <svg class="trophy-hero-laurel findcountry-rankin-laurel" viewBox="0 0 40 80" aria-hidden="true">
+        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+      </svg>
+      <span id="findcountry-rankin-rank-text">第1位</span>
+      <svg class="trophy-hero-laurel trophy-hero-laurel-right findcountry-rankin-laurel" viewBox="0 0 40 80" aria-hidden="true">
+        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+      </svg>
+    </p>
     <div class="findcountry-rankin-player">
       <span class="findcountry-rank-flag-wrap findcountry-rankin-flag-wrap">
         <img id="findcountry-rankin-flag" class="findcountry-rank-flag-img hidden" alt="">
@@ -1063,9 +1085,9 @@
      一切影響しない。左ボタン=安全側(キャンセル/いいえ)・右ボタン=危険な
      実行側(赤色)の順でDOMに置き、2段階ともテキストだけをJSで差し替える -->
 <div id="reset-confirm-modal" class="modal hidden">
-  <div class="modal-box">
+  <div class="modal-box reset-confirm-box">
     <p id="reset-confirm-text" class="modal-text">保存データをすべて削除しますか？</p>
-    <p id="reset-confirm-subtext" class="modal-subtext"></p>
+    <div id="reset-confirm-subtext" class="modal-subtext"></div>
     <div class="modal-buttons">
       <button id="reset-confirm-cancel" class="btn btn-plain">キャンセル</button>
       <button id="reset-confirm-yes" class="btn btn-danger">すべて削除する</button>
