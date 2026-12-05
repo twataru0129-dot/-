@@ -2369,6 +2369,18 @@ const TrophyModule = (() => {
       maxStreakDays: 0,
       dailyClear: { date: null, flag: false, capital: false, findcountry: false }, // 三位一体用。直近の「今日」1日分だけを保持する(無制限に増えない)
       usedFlag: false, usedCapital: false, usedFindCountry: false, usedMap: false, usedEncyclopedia: false, // 四つの扉用
+      // マイプロフィール画面(第3段階)用。トロフィーの獲得判定には一切使わず、
+      // 「生涯プレイ記録」の表示専用に積み上げる値。
+      // totalPlaySeconds: 1プレイ完了ごとに、そのプレイ内の各問題の
+      // elapsedSeconds(回答までの経過秒数。QuestionTimer.pause()/resume()が
+      // 一時停止中の時間を除いて計算するため、一時停止・バックグラウンド中の
+      // 時間は元から含まれない)を合算して加算する。結果画面に到達した
+      // プレイ(ゲームオーバー含む)だけを対象とし、中断したプレイの時間は
+      // 加算しない(playCompletedCountと同じ「プレイ完了」の定義に揃える)。
+      // bestStreak: 同じタイミングで、そのプレイの最大連続正解数を記録し、
+      // これまでの最高値を上回った場合だけ更新する(剥奪しない)
+      totalPlaySeconds: { flag: 0, capital: 0, findcountry: 0 },
+      bestStreak: { flag: 0, capital: 0, findcountry: 0 },
     };
   }
 
@@ -2392,13 +2404,27 @@ const TrophyModule = (() => {
       && typeof data.usedFlag === "boolean" && typeof data.usedCapital === "boolean" && typeof data.usedFindCountry === "boolean"
       && typeof data.usedMap === "boolean" && typeof data.usedEncyclopedia === "boolean";
   }
+  // マイプロフィール画面(第3段階)で追加したtotalPlaySeconds/bestStreakは、
+  // それ以前に保存された既存データには存在しない。isValidCommonProgress()
+  // はこの2項目を必須にしていない(=無くても既存データとして有効なまま)ため、
+  // ここで欠けている場合だけ安全な初期値(0)を補う。これにより、導入前からの
+  // 既存プロフィールの他の累計値(playCompletedCount等)を一切壊さずに、
+  // 新しい集計を「今回の記録機能導入以降」から開始できる
+  function withMigratedCommonProgressDefaults(data) {
+    const base = emptyCommonProgress();
+    const isValidPlaySecondsTriple = isPlainObject(data.totalPlaySeconds)
+      && COMMON_TARGET_MODES.every((m) => isNonNegativeFiniteNumber(data.totalPlaySeconds[m]));
+    if (!isValidPlaySecondsTriple) data.totalPlaySeconds = base.totalPlaySeconds;
+    if (!isValidModeCountTriple(data.bestStreak)) data.bestStreak = base.bestStreak;
+    return data;
+  }
   function loadCommonProgress() {
     const raw = safeGet(COMMON_PROGRESS_KEY);
     if (!raw) return emptyCommonProgress();
     try {
       const parsed = JSON.parse(raw);
       if (!isValidCommonProgress(parsed)) return emptyCommonProgress();
-      return parsed;
+      return withMigratedCommonProgressDefaults(parsed);
     } catch (e) {
       console.warn("共通トロフィーの進捗データの読み込みに失敗しました。初期化します", e);
       return emptyCommonProgress();
@@ -2502,7 +2528,14 @@ const TrophyModule = (() => {
   // 完了=クリアと見なせるが、どこかな？は規定ミス数到達によるゲームオーバー
   // でもこの関数が呼ばれるため、「プレイ完了」と「クリア」を区別する必要が
   // ある。呼び出し元がopts.isClearを明示的に渡した場合はその値を使い、
-  // 省略時(国旗・首都からの呼び出し)はtrue扱いにする
+  // 省略時(国旗・首都からの呼び出し)はtrue扱いにする。
+  //
+  // マイプロフィール画面(第3段階)用: opts.playSeconds(このプレイの
+  // 合計経過秒数、既に一時停止・バックグラウンド時間を除いた値)・
+  // opts.maxStreak(このプレイの最大連続正解数)が渡された場合、累計プレイ
+  // 時間への加算・最高連続正解の更新(剥奪はしない)も同じタイミングで行う。
+  // どちらも数値として不正な場合は何もしない(トロフィー判定・既存の
+  // プレイ完了記録には一切影響しない)
   function recordCommonPlayCompletion(mode, opts) {
     try {
       const data = loadCommonProgress();
@@ -2510,6 +2543,12 @@ const TrophyModule = (() => {
       if (opts && opts.perfect30) data.perfect30Achieved[mode] = true;
       if (opts && opts.clear198 && (mode === "flag" || mode === "capital")) data.clear198Achieved[mode] = true;
       if (opts && opts.clearAdvanced30) data.clearAdvanced30Achieved = true;
+      if (opts && isNonNegativeFiniteNumber(opts.playSeconds)) {
+        data.totalPlaySeconds[mode] = (data.totalPlaySeconds[mode] || 0) + opts.playSeconds;
+      }
+      if (opts && isNonNegativeInteger(opts.maxStreak) && opts.maxStreak > (data.bestStreak[mode] || 0)) {
+        data.bestStreak[mode] = opts.maxStreak;
+      }
       recordCommonDatePlayed(data);
       const isClear = !(opts && opts.isClear === false);
       if (isClear) recordCommonDailyClear(data, mode);
@@ -3442,6 +3481,12 @@ const TrophyModule = (() => {
     return Number.isInteger(v) && v >= 0;
   }
 
+  // マイプロフィール画面用の累計プレイ秒数(端数を含む)のような、整数に
+  // 限らない非負の数値を検証するための緩いチェック
+  function isNonNegativeFiniteNumber(v) {
+    return typeof v === "number" && Number.isFinite(v) && v >= 0;
+  }
+
   // 国idがjs/countries.jsのCOUNTRIES(198件)に実在するかどうか。
   // countryRegionById()が既に持つキャッシュをそのまま再利用し(#62用に
   // Stage Bで追加済み)、同じ探索をもう一つ作らない
@@ -3736,6 +3781,119 @@ const TrophyModule = (() => {
     return { earnedCount, totalCount };
   }
 
+  // マイプロフィール画面(第3段階)のコレクターランク専用。既存の
+  // getProgressSummary()(国旗・首都分割カードをそれぞれ独立した枠として
+  // 数え、452枠を分母にする既存のトロフィー一覧画面用の集計)とは別に、
+  // 「420種類」を分母にした集計が必要なため新設する。分割カード(32種類)は、
+  // 国旗・首都の両方を達成して初めてその「種類」が達成されたものとして
+  // 数える(どちらか一方だけでは、まだその種類を完全制覇していないため)。
+  // #396〜402(累計獲得数8種類、commonTrophy型)自身の獲得判定・しきい値
+  // (CUMULATIVE_HUNTER_THRESHOLDS)は一切変更せず、表示用の分母・分子だけを
+  // このために計算し直す
+  function getTypeProgressSummary() {
+    const earned = getEarned();
+    let earnedCount = 0;
+    let totalCount = 0;
+    TROPHIES.forEach((t) => {
+      if (!t.confirmed) return;
+      totalCount += 1;
+      const entry = earned[t.id];
+      if (isDualSplitCardNumber(t.number)) {
+        if (entry && entry.flag && entry.capital) earnedCount += 1;
+      } else if (entry) {
+        earnedCount += 1;
+      }
+    });
+    return { earnedCount, totalCount };
+  }
+
+  // #396〜402の正式名称("〜ハンター")から、コレクターランクバッジ用の
+  // 短い表示名だけを取り出したもの(企画書のモックアップの表記に合わせる)。
+  // 獲得条件・しきい値はCUMULATIVE_HUNTER_THRESHOLDS(既存)をそのまま使い、
+  // ここでは表示名を重複定義しない
+  const COLLECTOR_RANK_SHORT_NAMES = {
+    396: "駆け出し", 397: "シングル", 398: "ダブル", 399: "トリプル",
+    400: "エピック", 401: "レジェンド", 402: "ミシック",
+  };
+  const COLLECTOR_RANK_NUMBERS_ASC = [396, 397, 398, 399, 400, 401, 402];
+
+  // マイプロフィール画面のコレクターランク表示用。現在のランク(未到達なら
+  // null)・次のランク名・次のランクまでの残り数を算出する。
+  //
+  // 【重要】現在のランク(currentRankName/currentRankTrophyNumber)は、
+  // 420種類基準の獲得数(earnedCount)としきい値を比較し直すのではなく、
+  // #396〜402自身が実際に獲得済みかどうか(isEarned、既存の452ユニット
+  // 基準の判定結果そのもの)で決める。理由: #396〜402の実際の獲得判定は
+  // 既存仕様のまま452ユニット基準(分割カードの片面だけでも1ユニットと
+  // 数える)で行われるため、国旗クイズ・首都クイズの一方に偏ったプレイを
+  // した場合、420種類基準のearnedCountだけでは「実際にはもう#396を獲得
+  // 済みなのに、マイプロフィール画面ではまだ駆け出しランク未到達と表示
+  // される」という実データでの不整合が発生し得る(検証済み)。ランクバッジ
+  // は常にトロフィー一覧画面の実際の獲得状況と一致させる必要があるため、
+  // currentRankNumberの判定はisEarnedを直接参照する。420種類基準の
+  // earnedCount/totalCountは、企画書どおり「獲得数/420」の表示・進捗バー
+  // にのみ用い、ランクの判定そのものには使わない。
+  // 420種類すべて獲得済み(ミシック)の場合はnextRankName/remainingToNextを
+  // 出さず、isMaxRank:trueだけを返す
+  function getCollectorRankInfo() {
+    const { earnedCount, totalCount } = getTypeProgressSummary();
+    const earned = getEarned();
+    let currentNumber = null;
+    let nextNumber = null;
+    for (let i = 0; i < COLLECTOR_RANK_NUMBERS_ASC.length; i++) {
+      const n = COLLECTOR_RANK_NUMBERS_ASC[i];
+      if (earned[`trophy_${n}`]) {
+        currentNumber = n;
+      } else {
+        nextNumber = n;
+        break;
+      }
+    }
+    // 次のランクまでの残り数は、420種類基準のearnedCountからの逆算ではなく、
+    // 次のランクトロフィー自身の実際の獲得判定が使う452ユニット基準の
+    // カウント(countEarnedUnitsInSnapshot+getValidUnitsExcludingNumbers、
+    // #396〜402自身の既存check関数と全く同じ計算)でそのまま算出する。
+    // 420種類基準と452ユニット基準は、分割カードの片面だけ獲得している
+    // 間はずれ得るため(現在ランクの判定根拠と同じ理由)、ここだけ
+    // 420種類基準の数値を流用すると「あと◯個」が実際の残り数と
+    // 食い違うおそれがある。既存のランク獲得条件・しきい値
+    // (CUMULATIVE_HUNTER_THRESHOLDS)自体は変更していない
+    let remainingToNext = 0;
+    if (nextNumber) {
+      const realUnitsForNext = countEarnedUnitsInSnapshot(getValidUnitsExcludingNumbers([nextNumber]), earned);
+      remainingToNext = Math.max(0, CUMULATIVE_HUNTER_THRESHOLDS[nextNumber] - realUnitsForNext);
+    }
+    return {
+      earnedCount,
+      totalCount,
+      currentRankName: currentNumber ? COLLECTOR_RANK_SHORT_NAMES[currentNumber] : null,
+      currentRankTrophyNumber: currentNumber,
+      nextRankName: nextNumber ? COLLECTOR_RANK_SHORT_NAMES[nextNumber] : null,
+      remainingToNext,
+      isMaxRank: !nextNumber,
+    };
+  }
+
+  // マイプロフィール画面「生涯プレイ記録」用。既存の共通トロフィー進捗
+  // データ(loadCommonProgress、#407〜417等が既に使っている累計値)から、
+  // トロフィーの獲得判定には一切使わない表示専用の値をまとめて返す。
+  // firstPlayDate/totalDaysPlayedは、既存のplayedDates(プレイを完了した日の
+  // 集合、三位一体用の連続日数判定と同じ記録)からそのまま導出するため、
+  // 新しい保存領域を追加する必要がない(プレイ開始日=記録されている最も
+  // 古い日付、プレイ日数=記録されている日付の件数)
+  function getLifetimeStats() {
+    const p = loadCommonProgress();
+    const playedDateKeys = Object.keys(p.playedDates).sort();
+    return {
+      totalPlays: sumCommonModeValues(p.playCompletedCount),
+      totalCorrect: sumCommonModeValues(p.correctCount),
+      totalPlaySeconds: sumCommonModeValues(p.totalPlaySeconds),
+      bestStreak: Math.max(p.bestStreak.flag, p.bestStreak.capital, p.bestStreak.findcountry),
+      firstPlayDate: playedDateKeys.length ? playedDateKeys[0] : null,
+      totalDaysPlayed: playedDateKeys.length,
+    };
+  }
+
   // 達成率(%)の表示用に、小数点第1位で「切り捨て」た数値を返す純粋関数。
   // 四捨五入ではなく切り捨てにすることで、実際の達成率より高い値を
   // 表示することは絶対にない(獲得済み件数が同じまま見かけ上の%だけが
@@ -3900,6 +4058,29 @@ const TrophyModule = (() => {
     return { awardedIds, hiddenAwardedIds };
   }
 
+  // マイプロフィール画面(第3段階)用: 1プレイ分の問題別タイミング配列
+  // (elapsedSeconds・correctを持つオブジェクトの配列。国旗・首都クイズの
+  // answerTimings、どこかな？のresultsのどちらにも使える共通の形)から、
+  // 「累計プレイ時間」に加算すべき合計経過秒数と、「最高連続正解」用の
+  // このプレイ内の最大連続正解数を計算する純粋関数。トロフィーの獲得判定
+  // には一切使わない(表示専用の集計)
+  function computePlaySecondsAndStreakFromTimings(entries) {
+    if (!Array.isArray(entries)) return { playSeconds: 0, maxStreak: 0 };
+    let playSeconds = 0;
+    let maxStreak = 0;
+    let currentStreak = 0;
+    entries.forEach((e) => {
+      if (e && isNonNegativeFiniteNumber(e.elapsedSeconds)) playSeconds += e.elapsedSeconds;
+      if (e && e.correct === true) {
+        currentStreak += 1;
+        if (currentStreak > maxStreak) maxStreak = currentStreak;
+      } else {
+        currentStreak = 0;
+      }
+    });
+    return { playSeconds, maxStreak };
+  }
+
   // 国旗クイズ・首都クイズ(js/app.jsのfinishQuiz())からの呼び出し専用。
   // context: { mode("flag"|"capital"), total, correct, rate, perfect,
   //            wrongIds(配列), correctIds(配列), questionIds(配列) }
@@ -3911,9 +4092,15 @@ const TrophyModule = (() => {
     // クリア/失敗の判定が無いため、198問を完了したこと自体をクリアとみなす)
     try {
       if (context && (context.mode === "flag" || context.mode === "capital")) {
+        // マイプロフィール画面(第3段階): answerTimings(回答ごとの
+        // elapsedSeconds・correct、既存のStage C記録用データをそのまま再利用)
+        // から、このプレイの合計プレイ時間・最大連続正解数を計算して渡す
+        const { playSeconds, maxStreak } = computePlaySecondsAndStreakFromTimings(context.answerTimings);
         recordCommonPlayCompletion(context.mode, {
           perfect30: context.total === 30 && context.correct === context.total,
           clear198: context.total === 198,
+          playSeconds,
+          maxStreak,
         });
       }
     } catch (e) {
@@ -3952,10 +4139,18 @@ const TrophyModule = (() => {
     // "gameover"になり、isClear===falseとなってdailyClearを更新しない)
     try {
       if (context) {
+        // マイプロフィール画面(第3段階): results[].elapsedSecondsの合計を
+        // プレイ時間に加算する。最大連続正解はこのプレイ専用にmaxStreakが
+        // 既に算出・提供されているため、そのまま使う(results単独からの
+        // 再計算はしない。再挑戦の扱い等、既存の算出ロジックと重複・
+        // 不整合が生じるのを避けるため)
+        const { playSeconds } = computePlaySecondsAndStreakFromTimings(context.results);
         recordCommonPlayCompletion("findcountry", {
           perfect30: context.target === 30 && context.difficultyId !== "pro" && !!context.isNormalClear && !!context.noMistakes,
           clearAdvanced30: context.difficultyId === "advanced" && context.target === 30 && !!context.isNormalClear,
           isClear: context.endReason === "clear",
+          playSeconds,
+          maxStreak: context.maxStreak,
         });
       }
     } catch (e) {
@@ -4156,6 +4351,9 @@ const TrophyModule = (() => {
     isEarned,
     awardIfNew,
     getProgressSummary,
+    getTypeProgressSummary,
+    getCollectorRankInfo,
+    getLifetimeStats,
     isDualSplitCardNumber,
     getStats,
     recordQuizStats,

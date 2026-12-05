@@ -1,0 +1,342 @@
+// ==========================================================
+// マイプロフィール画面(第3段階: デザイン・基盤実装)。
+//
+// 添付モックアップに準拠した、プレイヤー自身の実績を見せるための新しい
+// 画面(screen-profile-myprofile)。既存の以下の仕組みをそのまま再利用し、
+// 同じデータを重複して管理しない。
+// - ProfileModule: アクティブなプロフィール情報(名前・国旗・
+//   nameFrameId/backgroundId/favoriteTrophyIds/titleTrophyId、いずれも
+//   プロフィールごとに独立して保存される既存のレジストリ)
+// - TrophyModule: トロフィー定義・獲得状況(getDefinition/isEarned)、
+//   420種類ベースのコレクターランク集計(getCollectorRankInfo、第3段階で
+//   新設)、生涯プレイ記録(getLifetimeStats、同じく第3段階で新設)
+// - js/app.jsのtrophyImageKey/trophyHeroImageHtml: 既存のトロフィー画像
+//   (128/256/512px、srcset付き)をそのまま使う。新しい画像は一切生成しない
+//
+// 称号(titleTrophyId)・ネームフレーム(nameFrameId)・背景(backgroundId)・
+// お気に入り(favoriteTrophyIds)の「選択UI」は今回実装しない(後続の
+// カスタマイズ機能で追加)。今回はこれらのデータを読み取って表示する
+// 基盤と、未設定時の自然な初期表示だけを用意する。
+// ==========================================================
+
+const MyProfileModule = (() => {
+  // 国旗クイズ/首都クイズの最小プレイ時間などと同じ単位(秒)。
+  // 1時間=3600秒未満はまだ「時間」表示にすると0時間になってしまうため、
+  // 分単位フォールバックを用意する(ごく短い累計プレイ時間でも0時間と
+  // 表示されたままにしないため)
+  function formatPlaySeconds(totalSeconds) {
+    const totalMinutes = totalSeconds / 60;
+    if (totalMinutes < 60) {
+      return { value: Math.max(0, Math.round(totalMinutes)), unit: "分" };
+    }
+    const hours = totalMinutes / 60;
+    // 小数点以下は切り捨てる(保有時間を実際より多く見せないため、他の
+    // 累計値と同じ「切り捨て」方針に揃える)
+    return { value: Math.floor(hours), unit: "時間" };
+  }
+
+  // 既存のjs/app.jsのformatCompactDate(YYYY.MM.DD)と同じ表示形式を、
+  // トロフィー獲得日時のようなISO文字列ではなく、getLifetimeStats()が返す
+  // "YYYY-MM-DD"形式の日付文字列から作る(タイムゾーン変換を行わず、
+  // そのまま区切り文字だけを変える安全な文字列処理)
+  function formatStatDateString(yyyyMmDd) {
+    if (typeof yyyyMmDd !== "string") return "-";
+    const m = yyyyMmDd.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "-";
+    return `${m[1]}.${m[2]}.${m[3]}`;
+  }
+
+  // お気に入り/称号として参照されたtrophyIdが、万一不正(存在しない・
+  // 未獲得)だった場合に備えた安全な解決。未獲得のトロフィーを称号や
+  // お気に入りとして表示しない(「未獲得の隠しトロフィー情報を公開しない」
+  // 要件にも合致する: 不正なidを渡されても、常にisEarned()を経由するため
+  // 未獲得トロフィーの名称が漏れることはない)
+  // isEarned(id)(mode省略)は、国旗・首都分割カード(mode:"both")側の
+  // entry.flag/entry.capitalを見ないため、分割カードは両側未獲得として
+  // 扱われてしまう。称号・お気に入りの対象としては、分割カードも片側だけ
+  // 獲得していれば正当な実績として選べるべきのため、flag/capitalのどちらか
+  // (または通常のmode省略判定)のいずれかで獲得済みならtrueとして扱う
+  function isEarnedForDisplay(trophyId) {
+    if (typeof TrophyModule === "undefined") return false;
+    return TrophyModule.isEarned(trophyId) || TrophyModule.isEarned(trophyId, "flag") || TrophyModule.isEarned(trophyId, "capital");
+  }
+
+  function resolveEarnedTrophyDefinition(trophyId) {
+    if (!trophyId || typeof TrophyModule === "undefined") return null;
+    if (!isEarnedForDisplay(trophyId)) return null;
+    const def = TrophyModule.getDefinition(trophyId);
+    return def || null;
+  }
+
+  // 国旗・首都分割カード(mode:"both")の正式画像は、trophy_<番号>ではなく
+  // trophy_<番号>_flag / trophy_<番号>_capitalという片面ごとのキーで
+  // 登録されている(既存のTROPHY_IMAGE_ASSETS、js/app.js参照)。称号・
+  // お気に入りはトロフィーIDのみを保持し片面の区別を持たないため、実際に
+  // 獲得している側(flagのみ獲得ならflag、capitalのみならcapital、
+  // 両方獲得していればflagを優先)を判定し、trophyImageKeyに渡す正しい
+  // sideを決める。これを省略すると、分割カードの画像キーが解決できず
+  // 常に絵文字フォールバック表示になってしまう(第3段階マージ前の
+  // 最終確認で発見・修正)
+  function resolveTrophyImageSide(def) {
+    if (!def || typeof TrophyModule === "undefined" || typeof TrophyModule.isDualSplitCardNumber !== "function") return undefined;
+    if (!TrophyModule.isDualSplitCardNumber(def.number)) return undefined;
+    if (TrophyModule.isEarned(def.id, "flag")) return "flag";
+    if (TrophyModule.isEarned(def.id, "capital")) return "capital";
+    return "flag";
+  }
+
+  function renderProfileCardBackground() {
+    const bg = $("myprofile-card-bg");
+    if (!bg) return;
+    // 第3段階では富士山・桜等の専用背景画像をまだ追加しないため、
+    // 既存のホーム画面ヒーロー画像(ネイビー×ゴールド×世界地図、既存素材)を
+    // 既定の背景として再利用する。backgroundIdが指定された場合に専用画像へ
+    // 差し替えられるよう、キー→画像URLのテーブルだけここに用意しておく
+    // (今回はnameFrameId/backgroundIdが常にnullのため、既定値のみ使われる)
+    const BACKGROUND_IMAGES = {
+      default: "./assets/home/hero-background.webp",
+    };
+    const active = ProfileModule.getActiveProfile();
+    const key = (active && active.backgroundId) || "default";
+    const url = BACKGROUND_IMAGES[key] || BACKGROUND_IMAGES.default;
+    bg.style.backgroundImage = `url("${url}")`;
+  }
+
+  // 長いプレイヤー名(最大12文字)でも可能な限り省略せず全文を見せるため、
+  // 1行に収まるまでフォントサイズを段階的に縮小する。既存の最大文字数
+  // (PROFILE_NAME_MAX_LENGTH、js/profile.js)自体は変更しない。最小サイズ
+  // まで縮めてもなお収まらない場合だけ、最後の手段として2行への折り返しを
+  // 許可する(省略記号(…)で名前の一部を隠すよりも全文表示を優先する)
+  function fitNameText(el) {
+    if (!el) return;
+    // CSSのブレークポイント(max-width:360px / min-width:700px)と揃えた
+    // 既定の最大フォントサイズから縮小を始める(狭い端末でいきなり大きい
+    // サイズを試して無駄な再計算をしないため)
+    const width = window.innerWidth || document.documentElement.clientWidth || 390;
+    const maxFontRem = width >= 700 ? 1.75 : (width <= 360 ? 1.22 : 1.55);
+    const minFontRem = 0.95;
+    const stepRem = 0.05;
+    el.classList.remove("myprofile-name-wrap");
+    let size = maxFontRem;
+    el.style.fontSize = `${size}rem`;
+    while (el.scrollWidth > el.clientWidth && size > minFontRem) {
+      size = Math.round((size - stepRem) * 100) / 100;
+      el.style.fontSize = `${size}rem`;
+    }
+    if (el.scrollWidth > el.clientWidth) {
+      el.classList.add("myprofile-name-wrap");
+    }
+  }
+
+  function renderIdentity() {
+    const active = ProfileModule.getActiveProfile();
+    if (!active) return;
+    const flagEl = $("myprofile-flag-img");
+    const nameEl = $("myprofile-name");
+    const titleEl = $("myprofile-title");
+    if (flagEl) {
+      const flag = ProfileModule.flagEntry(active.flagId);
+      flagEl.src = flag ? flag.flag : "";
+      flagEl.alt = "";
+    }
+    if (nameEl) {
+      nameEl.textContent = active.name;
+      nameEl.style.fontSize = "";
+      fitNameText(nameEl);
+    }
+
+    // ネームフレーム(nameFrameId)は今回は常に未設定のため、既定の枠の
+    // ままにする(将来、専用画像を差し替え可能にするためのクラスだけ
+    // 付け外しできるようにしておく)
+    const frameEl = $("myprofile-name-frame");
+    if (frameEl) {
+      frameEl.classList.toggle("has-custom-frame", !!active.nameFrameId);
+    }
+
+    if (titleEl) {
+      const def = resolveEarnedTrophyDefinition(active.titleTrophyId);
+      titleEl.textContent = def ? def.name : "称号未設定";
+      titleEl.classList.toggle("is-unset", !def);
+    }
+  }
+
+  // コレクターランクの7段階(駆け出し〜ミシック)の正式トロフィー画像を、
+  // 既存のtrophyHeroImageHtml/trophyImageKey(js/app.js、新しい画像を
+  // 一切生成しない)でそのまま表示する。ランク未到達(50個未満)の間は、
+  // まだ獲得していないトロフィーの画像を表示しないため、汎用のメダル
+  // アイコン(SVG)だけを表示する
+  function renderCollectorRank() {
+    if (typeof TrophyModule === "undefined" || typeof TrophyModule.getCollectorRankInfo !== "function") return;
+    const info = TrophyModule.getCollectorRankInfo();
+
+    const badgeWrap = $("myprofile-rank-badge-wrap");
+    if (badgeWrap) {
+      if (info.currentRankTrophyNumber && typeof trophyHeroImageHtml === "function" && typeof trophyImageKey === "function") {
+        const fallback = `<span class="myprofile-rank-badge-fallback">🏅</span>`;
+        badgeWrap.innerHTML = trophyHeroImageHtml(
+          trophyImageKey(info.currentRankTrophyNumber), info.currentRankTrophyNumber, fallback, "72px"
+        );
+      } else {
+        badgeWrap.innerHTML = `<span class="myprofile-rank-badge-fallback myprofile-rank-badge-fallback-unranked">🏅</span>`;
+      }
+    }
+
+    const labelEl = $("myprofile-rank-label");
+    if (labelEl) labelEl.textContent = info.currentRankName ? info.currentRankName : "ランク未認定";
+
+    const earnedEl = $("myprofile-rank-earned");
+    const totalEl = $("myprofile-rank-total");
+    if (earnedEl) earnedEl.textContent = String(info.earnedCount);
+    if (totalEl) totalEl.textContent = String(info.totalCount);
+
+    const nextWrap = $("myprofile-rank-next-wrap");
+    const nextNameEl = $("myprofile-rank-next-name");
+    const remainingEl = $("myprofile-rank-remaining");
+    if (info.isMaxRank) {
+      if (nextWrap) nextWrap.classList.add("hidden");
+      if (remainingEl) {
+        // 「全420種類をすべて獲得」と断定すると、獲得数表示(420種類基準)と
+        // 矛盾する可能性がある: ミシックランク自体の実際の獲得条件(既存仕様、
+        // 変更禁止)は452ユニット基準のため、理論上は420種類に満たない状態で
+        // 到達することもあり得る(国旗・首都の一方に大きく偏ったプレイ等)。
+        // 数値の断定を避け、ランク到達そのものを伝える文言にする
+        remainingEl.textContent = "ミシックランクに到達しました！トロフィーハンターの頂点です。";
+        remainingEl.classList.add("is-complete");
+      }
+    } else {
+      if (nextWrap) nextWrap.classList.remove("hidden");
+      if (nextNameEl) nextNameEl.textContent = info.nextRankName || "";
+      if (remainingEl) {
+        remainingEl.textContent = `あと${info.remainingToNext}個`;
+        remainingEl.classList.remove("is-complete");
+      }
+    }
+
+    const barFill = $("myprofile-rank-bar-fill");
+    if (barFill && typeof TrophyModule.truncatedPercent === "function") {
+      const percent = TrophyModule.truncatedPercent(info.earnedCount, info.totalCount);
+      barFill.style.width = `${Math.min(100, percent)}%`;
+    }
+  }
+
+  // お気に入りトロフィー3枠。favoriteTrophyIds未設定(null)の場合も、
+  // 一部だけ設定されている場合も、常に3つのスロットを描画し、空きは
+  // 自然な「未設定」カードにする(後続のカスタマイズ機能実装時に、この
+  // スロットへの選択・解除UIを追加する前提の構造)
+  function renderFavorites() {
+    const grid = $("myprofile-favorites-grid");
+    if (!grid) return;
+    const active = ProfileModule.getActiveProfile();
+    const ids = (active && Array.isArray(active.favoriteTrophyIds)) ? active.favoriteTrophyIds.slice(0, 3) : [];
+    grid.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const id = ids[i];
+      const def = resolveEarnedTrophyDefinition(id);
+      const slot = document.createElement("div");
+      slot.className = "myprofile-favorite-slot" + (def ? "" : " is-empty");
+      if (def && typeof trophyHeroImageHtml === "function" && typeof trophyImageKey === "function") {
+        const fallback = `<span class="myprofile-favorite-fallback">🏆</span>`;
+        const side = resolveTrophyImageSide(def);
+        slot.innerHTML = `
+          <div class="myprofile-favorite-image">${trophyHeroImageHtml(trophyImageKey(def.number, side), def.number, fallback, "148px")}</div>
+          <p class="myprofile-favorite-name">${def.name}</p>`;
+      } else {
+        slot.innerHTML = `
+          <div class="myprofile-favorite-image myprofile-favorite-empty-icon" aria-hidden="true">+</div>
+          <p class="myprofile-favorite-name myprofile-favorite-name-empty">未設定</p>`;
+      }
+      grid.appendChild(slot);
+    }
+  }
+
+  // 生涯プレイ記録6項目。getLifetimeStats()(js/trophy.js、第3段階で新設)が
+  // 既存の共通トロフィー進捗データ(累計プレイ回数・正解数・プレイ日の集合)
+  // から算出した値と、新設した累計プレイ時間・最高連続正解をそのまま表示する
+  function renderLifetimeStats() {
+    if (typeof TrophyModule === "undefined" || typeof TrophyModule.getLifetimeStats !== "function") return;
+    const stats = TrophyModule.getLifetimeStats();
+
+    const playsEl = $("myprofile-stat-plays");
+    if (playsEl) playsEl.textContent = stats.totalPlays.toLocaleString("ja-JP");
+
+    const correctEl = $("myprofile-stat-correct");
+    if (correctEl) correctEl.textContent = stats.totalCorrect.toLocaleString("ja-JP");
+
+    const playtime = formatPlaySeconds(stats.totalPlaySeconds);
+    const playtimeEl = $("myprofile-stat-playtime");
+    const playtimeUnitEl = $("myprofile-stat-playtime-unit");
+    if (playtimeEl) playtimeEl.textContent = playtime.value.toLocaleString("ja-JP");
+    if (playtimeUnitEl) playtimeUnitEl.textContent = playtime.unit;
+
+    const streakEl = $("myprofile-stat-streak");
+    if (streakEl) streakEl.textContent = stats.bestStreak.toLocaleString("ja-JP");
+
+    const startDateEl = $("myprofile-stat-startdate");
+    if (startDateEl) startDateEl.textContent = formatStatDateString(stats.firstPlayDate);
+
+    const daysPlayedEl = $("myprofile-stat-daysplayed");
+    if (daysPlayedEl) daysPlayedEl.textContent = stats.totalDaysPlayed.toLocaleString("ja-JP");
+
+    // 累計正解数・総プレイ回数などは既存データから正しく遡って集計できるが、
+    // 累計プレイ時間・最高連続正解は今回新設した値のため、導入前のプレイは
+    // 反映されない。totalPlaysが既に記録されているのにtotalPlaySecondsが
+        // 0のままのプロフィール(=今回の機能追加より前からプレイしている
+    // 既存プロフィール)にだけ、記録範囲についての補足を表示する
+    const note = $("myprofile-stats-note");
+    if (note) {
+      const isLegacyProfileWithoutTiming = stats.totalPlays > 0 && stats.totalPlaySeconds === 0 && stats.bestStreak === 0;
+      note.classList.toggle("hidden", !isLegacyProfileWithoutTiming);
+    }
+  }
+
+  function render() {
+    renderProfileCardBackground();
+    renderIdentity();
+    renderCollectorRank();
+    renderFavorites();
+    renderLifetimeStats();
+  }
+
+  function open() {
+    // fitNameText()はclientWidthを使って1行に収まるか判定するため、
+    // 画面がまだ非表示(display:none)のままrender()を呼ぶと幅が0になり
+    // 正しく計算できない。showScreen()を先に呼び、画面を表示状態にして
+    // からrender()する(同じ同期処理内のため、見た目のちらつきは発生しない)
+    showScreen("screen-profile-myprofile");
+    render();
+  }
+
+  function initUI() {
+    const editBtn = $("btn-myprofile-edit");
+    if (editBtn) {
+      editBtn.addEventListener("click", () => {
+        if (typeof ProfileModule !== "undefined" && typeof ProfileModule.openManageScreen === "function") {
+          ProfileModule.openManageScreen();
+        }
+      });
+    }
+    // シェア機能は後続の工程で実装する。ボタン自体はモックアップどおり
+    // 配置するが、disabled属性で無効状態にしており、クリックしても
+    // 何も起きない(動作しないボタンを有効状態のまま放置しない)
+    const switchBtn = $("btn-myprofile-switch");
+    if (switchBtn) {
+      switchBtn.addEventListener("click", () => {
+        if (typeof ProfileModule !== "undefined" && typeof ProfileModule.openSelectScreen === "function") {
+          ProfileModule.openSelectScreen();
+        }
+      });
+    }
+
+    // iPadの縦横回転等、この画面を表示したままビューポート幅が変わった
+    // 場合に、プレイヤー名のフォントサイズ(fitNameText)を再計算する
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      const screenEl = $("screen-profile-myprofile");
+      if (!screenEl || !screenEl.classList.contains("active")) return;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => fitNameText($("myprofile-name")), 150);
+    });
+  }
+
+  return { initUI, open, render };
+})();
