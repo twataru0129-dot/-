@@ -3818,16 +3818,31 @@ const TrophyModule = (() => {
   const COLLECTOR_RANK_NUMBERS_ASC = [396, 397, 398, 399, 400, 401, 402];
 
   // マイプロフィール画面のコレクターランク表示用。現在のランク(未到達なら
-  // null)・次のランク名・次のランクまでの残り数を、420種類を分母にした
-  // 実際の獲得数から算出する。420種類すべて獲得済み(ミシック)の場合は
-  // nextRankName/remainingToNextを出さず、isMaxRank:trueだけを返す
+  // null)・次のランク名・次のランクまでの残り数を算出する。
+  //
+  // 【重要】現在のランク(currentRankName/currentRankTrophyNumber)は、
+  // 420種類基準の獲得数(earnedCount)としきい値を比較し直すのではなく、
+  // #396〜402自身が実際に獲得済みかどうか(isEarned、既存の452ユニット
+  // 基準の判定結果そのもの)で決める。理由: #396〜402の実際の獲得判定は
+  // 既存仕様のまま452ユニット基準(分割カードの片面だけでも1ユニットと
+  // 数える)で行われるため、国旗クイズ・首都クイズの一方に偏ったプレイを
+  // した場合、420種類基準のearnedCountだけでは「実際にはもう#396を獲得
+  // 済みなのに、マイプロフィール画面ではまだ駆け出しランク未到達と表示
+  // される」という実データでの不整合が発生し得る(検証済み)。ランクバッジ
+  // は常にトロフィー一覧画面の実際の獲得状況と一致させる必要があるため、
+  // currentRankNumberの判定はisEarnedを直接参照する。420種類基準の
+  // earnedCount/totalCountは、企画書どおり「獲得数/420」の表示・進捗バー
+  // にのみ用い、ランクの判定そのものには使わない。
+  // 420種類すべて獲得済み(ミシック)の場合はnextRankName/remainingToNextを
+  // 出さず、isMaxRank:trueだけを返す
   function getCollectorRankInfo() {
     const { earnedCount, totalCount } = getTypeProgressSummary();
+    const earned = getEarned();
     let currentNumber = null;
     let nextNumber = null;
     for (let i = 0; i < COLLECTOR_RANK_NUMBERS_ASC.length; i++) {
       const n = COLLECTOR_RANK_NUMBERS_ASC[i];
-      if (earnedCount >= CUMULATIVE_HUNTER_THRESHOLDS[n]) {
+      if (earned[`trophy_${n}`]) {
         currentNumber = n;
       } else {
         nextNumber = n;
@@ -3840,7 +3855,7 @@ const TrophyModule = (() => {
       currentRankName: currentNumber ? COLLECTOR_RANK_SHORT_NAMES[currentNumber] : null,
       currentRankTrophyNumber: currentNumber,
       nextRankName: nextNumber ? COLLECTOR_RANK_SHORT_NAMES[nextNumber] : null,
-      remainingToNext: nextNumber ? (CUMULATIVE_HUNTER_THRESHOLDS[nextNumber] - earnedCount) : 0,
+      remainingToNext: nextNumber ? Math.max(0, CUMULATIVE_HUNTER_THRESHOLDS[nextNumber] - earnedCount) : 0,
       isMaxRank: !nextNumber,
     };
   }

@@ -148,7 +148,12 @@ const MyProfileModule = (() => {
     if (info.isMaxRank) {
       if (nextWrap) nextWrap.classList.add("hidden");
       if (remainingEl) {
-        remainingEl.textContent = "全420種類のトロフィーをすべて獲得しました！";
+        // 「全420種類をすべて獲得」と断定すると、獲得数表示(420種類基準)と
+        // 矛盾する可能性がある: ミシックランク自体の実際の獲得条件(既存仕様、
+        // 変更禁止)は452ユニット基準のため、理論上は420種類に満たない状態で
+        // 到達することもあり得る(国旗・首都の一方に大きく偏ったプレイ等)。
+        // 数値の断定を避け、ランク到達そのものを伝える文言にする
+        remainingEl.textContent = "ミシックランクに到達しました！トロフィーハンターの頂点です。";
         remainingEl.classList.add("is-complete");
       }
     } else {
