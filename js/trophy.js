@@ -3849,13 +3849,27 @@ const TrophyModule = (() => {
         break;
       }
     }
+    // 次のランクまでの残り数は、420種類基準のearnedCountからの逆算ではなく、
+    // 次のランクトロフィー自身の実際の獲得判定が使う452ユニット基準の
+    // カウント(countEarnedUnitsInSnapshot+getValidUnitsExcludingNumbers、
+    // #396〜402自身の既存check関数と全く同じ計算)でそのまま算出する。
+    // 420種類基準と452ユニット基準は、分割カードの片面だけ獲得している
+    // 間はずれ得るため(現在ランクの判定根拠と同じ理由)、ここだけ
+    // 420種類基準の数値を流用すると「あと◯個」が実際の残り数と
+    // 食い違うおそれがある。既存のランク獲得条件・しきい値
+    // (CUMULATIVE_HUNTER_THRESHOLDS)自体は変更していない
+    let remainingToNext = 0;
+    if (nextNumber) {
+      const realUnitsForNext = countEarnedUnitsInSnapshot(getValidUnitsExcludingNumbers([nextNumber]), earned);
+      remainingToNext = Math.max(0, CUMULATIVE_HUNTER_THRESHOLDS[nextNumber] - realUnitsForNext);
+    }
     return {
       earnedCount,
       totalCount,
       currentRankName: currentNumber ? COLLECTOR_RANK_SHORT_NAMES[currentNumber] : null,
       currentRankTrophyNumber: currentNumber,
       nextRankName: nextNumber ? COLLECTOR_RANK_SHORT_NAMES[nextNumber] : null,
-      remainingToNext: nextNumber ? Math.max(0, CUMULATIVE_HUNTER_THRESHOLDS[nextNumber] - earnedCount) : 0,
+      remainingToNext,
       isMaxRank: !nextNumber,
     };
   }

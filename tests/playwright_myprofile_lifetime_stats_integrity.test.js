@@ -62,7 +62,16 @@ async function getLifetime(page) {
   return page.evaluate(() => TrophyModule.getLifetimeStats());
 }
 
+// 国旗画像の読み込み完了(=回答ボタンが有効化される)を待ってから正解を
+// クリックする。回線状況によっては1問ごとの画像読み込みに時間がかかり、
+// 固定のwaitForTimeoutだけでは次のクリックのタイミングを逃すことがある
+// ため、state.answered===falseかつボタンが有効になるまで待機してから
+// 確実にクリックする
 async function clickCorrectAnswer(page) {
+  await page.waitForFunction(() => {
+    const btn = document.querySelector("#choices-grid .choice-btn");
+    return !state.answered && btn && !btn.disabled;
+  }, { timeout: 10000 });
   const correctId = await page.evaluate(() => state.questions[state.currentQuestionIndex].id);
   await page.evaluate((id) => {
     document.querySelector(`#choices-grid .choice-btn[data-id="${id}"]`).click();

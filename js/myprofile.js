@@ -68,6 +68,23 @@ const MyProfileModule = (() => {
     return def || null;
   }
 
+  // 国旗・首都分割カード(mode:"both")の正式画像は、trophy_<番号>ではなく
+  // trophy_<番号>_flag / trophy_<番号>_capitalという片面ごとのキーで
+  // 登録されている(既存のTROPHY_IMAGE_ASSETS、js/app.js参照)。称号・
+  // お気に入りはトロフィーIDのみを保持し片面の区別を持たないため、実際に
+  // 獲得している側(flagのみ獲得ならflag、capitalのみならcapital、
+  // 両方獲得していればflagを優先)を判定し、trophyImageKeyに渡す正しい
+  // sideを決める。これを省略すると、分割カードの画像キーが解決できず
+  // 常に絵文字フォールバック表示になってしまう(第3段階マージ前の
+  // 最終確認で発見・修正)
+  function resolveTrophyImageSide(def) {
+    if (!def || typeof TrophyModule === "undefined" || typeof TrophyModule.isDualSplitCardNumber !== "function") return undefined;
+    if (!TrophyModule.isDualSplitCardNumber(def.number)) return undefined;
+    if (TrophyModule.isEarned(def.id, "flag")) return "flag";
+    if (TrophyModule.isEarned(def.id, "capital")) return "capital";
+    return "flag";
+  }
+
   function renderProfileCardBackground() {
     const bg = $("myprofile-card-bg");
     if (!bg) return;
@@ -85,6 +102,32 @@ const MyProfileModule = (() => {
     bg.style.backgroundImage = `url("${url}")`;
   }
 
+  // 長いプレイヤー名(最大12文字)でも可能な限り省略せず全文を見せるため、
+  // 1行に収まるまでフォントサイズを段階的に縮小する。既存の最大文字数
+  // (PROFILE_NAME_MAX_LENGTH、js/profile.js)自体は変更しない。最小サイズ
+  // まで縮めてもなお収まらない場合だけ、最後の手段として2行への折り返しを
+  // 許可する(省略記号(…)で名前の一部を隠すよりも全文表示を優先する)
+  function fitNameText(el) {
+    if (!el) return;
+    // CSSのブレークポイント(max-width:360px / min-width:700px)と揃えた
+    // 既定の最大フォントサイズから縮小を始める(狭い端末でいきなり大きい
+    // サイズを試して無駄な再計算をしないため)
+    const width = window.innerWidth || document.documentElement.clientWidth || 390;
+    const maxFontRem = width >= 700 ? 1.75 : (width <= 360 ? 1.22 : 1.55);
+    const minFontRem = 0.95;
+    const stepRem = 0.05;
+    el.classList.remove("myprofile-name-wrap");
+    let size = maxFontRem;
+    el.style.fontSize = `${size}rem`;
+    while (el.scrollWidth > el.clientWidth && size > minFontRem) {
+      size = Math.round((size - stepRem) * 100) / 100;
+      el.style.fontSize = `${size}rem`;
+    }
+    if (el.scrollWidth > el.clientWidth) {
+      el.classList.add("myprofile-name-wrap");
+    }
+  }
+
   function renderIdentity() {
     const active = ProfileModule.getActiveProfile();
     if (!active) return;
@@ -96,7 +139,11 @@ const MyProfileModule = (() => {
       flagEl.src = flag ? flag.flag : "";
       flagEl.alt = "";
     }
-    if (nameEl) nameEl.textContent = active.name;
+    if (nameEl) {
+      nameEl.textContent = active.name;
+      nameEl.style.fontSize = "";
+      fitNameText(nameEl);
+    }
 
     // ネームフレーム(nameFrameId)は今回は常に未設定のため、既定の枠の
     // ままにする(将来、専用画像を差し替え可能にするためのクラスだけ
@@ -189,8 +236,9 @@ const MyProfileModule = (() => {
       slot.className = "myprofile-favorite-slot" + (def ? "" : " is-empty");
       if (def && typeof trophyHeroImageHtml === "function" && typeof trophyImageKey === "function") {
         const fallback = `<span class="myprofile-favorite-fallback">🏆</span>`;
+        const side = resolveTrophyImageSide(def);
         slot.innerHTML = `
-          <div class="myprofile-favorite-image">${trophyHeroImageHtml(trophyImageKey(def.number), def.number, fallback, "96px")}</div>
+          <div class="myprofile-favorite-image">${trophyHeroImageHtml(trophyImageKey(def.number, side), def.number, fallback, "148px")}</div>
           <p class="myprofile-favorite-name">${def.name}</p>`;
       } else {
         slot.innerHTML = `
@@ -250,8 +298,12 @@ const MyProfileModule = (() => {
   }
 
   function open() {
-    render();
+    // fitNameText()はclientWidthを使って1行に収まるか判定するため、
+    // 画面がまだ非表示(display:none)のままrender()を呼ぶと幅が0になり
+    // 正しく計算できない。showScreen()を先に呼び、画面を表示状態にして
+    // からrender()する(同じ同期処理内のため、見た目のちらつきは発生しない)
     showScreen("screen-profile-myprofile");
+    render();
   }
 
   function initUI() {
@@ -274,6 +326,16 @@ const MyProfileModule = (() => {
         }
       });
     }
+
+    // iPadの縦横回転等、この画面を表示したままビューポート幅が変わった
+    // 場合に、プレイヤー名のフォントサイズ(fitNameText)を再計算する
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      const screenEl = $("screen-profile-myprofile");
+      if (!screenEl || !screenEl.classList.contains("active")) return;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => fitNameText($("myprofile-name")), 150);
+    });
   }
 
   return { initUI, open, render };
