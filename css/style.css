@@ -1057,6 +1057,287 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   .profile-create-submit-bar-inner { max-width: 1080px; }
 }
 
+/* ==========================================================
+   マイプロフィール画面(第3段階)。既存の.profile-screen-banner等の
+   ヘッダーはそのまま再利用し、ここでは専用のカード・ランク・お気に入り・
+   生涯プレイ記録のレイアウトだけを追加する。ダークネイビー×ゴールドの
+   既存トーン(--tl-*)を踏襲する
+   ========================================================== */
+.myprofile-inner { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+
+/* ---------- プロフィールカード(この画面の主役。他セクションより大きく) ---------- */
+.myprofile-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  min-height: 260px;
+  box-shadow: 0 10px 28px rgba(2, 5, 15, 0.5);
+  border: 1px solid rgba(231, 196, 104, 0.3);
+}
+.myprofile-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--tl-bg);
+}
+.myprofile-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 13, 28, 0.25) 0%, rgba(8, 13, 28, 0.55) 55%, rgba(6, 10, 22, 0.94) 100%);
+}
+.myprofile-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 18px 14px;
+}
+.myprofile-flag-wrap {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1c2748, #0c1226);
+  border: 3px solid var(--tl-gold);
+  box-shadow: 0 0 0 3px rgba(231, 196, 104, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px;
+}
+.myprofile-flag-img { width: 100%; height: 100%; object-fit: contain; }
+.myprofile-identity { flex: 1; min-width: 0; padding-top: 6px; }
+.myprofile-name-frame {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(231, 196, 104, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(231, 196, 104, 0.16), rgba(10, 15, 30, 0.3));
+}
+.myprofile-name-frame.has-custom-frame { border-color: var(--tl-gold-strong); }
+.myprofile-name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myprofile-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-left: 4px;
+  color: var(--tl-gold-strong);
+}
+.myprofile-title-icon { width: 17px; height: 17px; flex-shrink: 0; }
+.myprofile-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myprofile-title.is-unset { color: var(--tl-text-sub); font-weight: 600; }
+.myprofile-card-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 20px;
+}
+.myprofile-edit-btn, .myprofile-share-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  padding: 11px 6px;
+  white-space: nowrap;
+}
+.myprofile-edit-btn {
+  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  color: #1b1304;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
+}
+.myprofile-share-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.myprofile-share-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.myprofile-switch-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  color: var(--tl-text-sub);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 0 16px;
+  cursor: pointer;
+}
+
+/* ---------- 共通セクションカード(コレクターランク/お気に入り/生涯記録) ---------- */
+.myprofile-section-card {
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.myprofile-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--tl-gold-strong);
+}
+.myprofile-section-title .icon-svg { width: 18px; height: 18px; }
+
+/* ---------- コレクターランク ---------- */
+.myprofile-rank-row { display: flex; align-items: center; gap: 12px; }
+.myprofile-rank-badge-wrap {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.myprofile-rank-badge-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.myprofile-rank-badge-fallback { font-size: 2.1rem; filter: grayscale(0.1); }
+.myprofile-rank-badge-fallback-unranked { opacity: 0.45; }
+.myprofile-rank-mid { flex: 1; min-width: 0; }
+.myprofile-rank-label { font-size: 1.05rem; font-weight: 800; color: var(--tl-text); margin-bottom: 4px; }
+.myprofile-rank-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: var(--tl-text-sub);
+}
+.myprofile-rank-count .icon-svg { width: 14px; height: 14px; color: var(--tl-gold); }
+.myprofile-rank-count span { color: var(--tl-gold-strong); font-weight: 800; }
+.myprofile-rank-next { flex-shrink: 0; text-align: right; }
+.myprofile-rank-next-label { display: block; font-size: 0.68rem; color: var(--tl-text-sub); }
+.myprofile-rank-next-name { display: block; font-size: 0.9rem; font-weight: 800; color: var(--tl-gold-strong); }
+.myprofile-rank-bar-wrap {
+  margin-top: 14px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.myprofile-rank-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  transition: width 0.6s ease;
+}
+.myprofile-rank-remaining { margin: 8px 0 0; text-align: right; font-size: 0.78rem; color: var(--tl-text-sub); }
+.myprofile-rank-remaining.is-complete { color: var(--tl-gold-strong); font-weight: 700; }
+
+/* ---------- お気に入りトロフィー: 常に横3列 ---------- */
+.myprofile-favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.myprofile-favorite-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px dashed rgba(231, 196, 104, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px 8px;
+  text-align: center;
+}
+.myprofile-favorite-slot:not(.is-empty) { border-style: solid; border-color: var(--tl-border); background: rgba(231, 196, 104, 0.06); }
+.myprofile-favorite-image {
+  width: 100%;
+  max-width: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.myprofile-favorite-image img { width: 100%; height: 100%; object-fit: contain; }
+.myprofile-favorite-empty-icon {
+  font-size: 1.6rem;
+  color: rgba(231, 196, 104, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+.myprofile-favorite-name {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--tl-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myprofile-favorite-name-empty { color: var(--tl-text-sub); font-weight: 500; }
+
+/* ---------- 生涯プレイ記録: 常に横2列×縦3段 ---------- */
+.myprofile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.myprofile-stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.myprofile-stat-icon { color: var(--tl-gold); width: 18px; height: 18px; }
+.myprofile-stat-label { font-size: 0.72rem; color: var(--tl-text-sub); font-weight: 600; }
+.myprofile-stat-value { font-size: 1.3rem; font-weight: 800; color: var(--tl-text); }
+.myprofile-stat-value-date { font-size: 1.02rem; letter-spacing: 0.01em; }
+.myprofile-stat-unit { font-size: 0.72rem; font-weight: 700; color: var(--tl-text-sub); margin-left: 3px; }
+.myprofile-stats-note { margin: 10px 0 0; font-size: 0.7rem; color: var(--tl-text-sub); text-align: center; }
+
+/* 画面幅が特に狭い端末では、カード内の余白・文字サイズを少し抑えて
+   不必要な余白を作らず、1画面に収まりやすくする */
+@media (max-width: 360px) {
+  .myprofile-flag-wrap { width: 72px; height: 72px; }
+  .myprofile-name { font-size: 1.08rem; }
+  .myprofile-card-content { padding: 18px 14px 12px; gap: 10px; }
+  .myprofile-stat-value { font-size: 1.12rem; }
+}
+
+/* iPad・PC: 背景画像の魅力を見せつつ、カードが不自然に伸びないよう
+   既存のprofile-screen-innerの幅拡張(国旗選択グリッドと同じ
+   ブレークポイント)に乗せる。グリッド自体の列数はここでは変更しない
+   (お気に入り3列・生涯記録2列は添付モックアップの指定どおり画面幅に
+   関わらず維持する) */
+@media (min-width: 700px) {
+  .myprofile-card { min-height: 300px; }
+  .myprofile-flag-wrap { width: 100px; height: 100px; }
+}
+
 /* ---------- 複数タブ対策: 他タブでのプロフィール更新を知らせるバナー ----------
    どの画面の上にも出せるよう画面最上部に固定表示する、全画面共通の
    独立した要素(既存のレイアウトには一切手を加えない) */

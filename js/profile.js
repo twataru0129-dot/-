@@ -345,6 +345,11 @@ const ProfileModule = {
       nameFrameId: null,
       backgroundId: null,
       favoriteTrophyIds: null,
+      // マイプロフィール画面(第3段階)用。獲得済みトロフィーの中から選んだ
+      // 称号のトロフィーidを保持する(未設定はnull)。表示名は常に
+      // TrophyModule側の正式名称をそのまま使うため、ここには名前を複製しない。
+      // 選択UI自体は後続のカスタマイズ機能実装時に追加する
+      titleTrophyId: null,
       trophyEarnedCount: 0,
       trophyTotalCount,
     };
@@ -478,8 +483,16 @@ const ProfileModule = {
     const btn = $("btn-profile-open");
     if (!btn) return;
     renderHomeProfileButton();
+    // マイプロフィール画面(第3段階)導入後は、自分の名前・国旗をタップした
+    // 際の主要な行き先を「マイプロフィール」に変更する(既存のプロフィール
+    // 切り替え機能(openSelectScreen)自体は削除せず、マイプロフィール画面
+    // 側に設けた「プロフィールを切り替える」リンクから引き続き呼べる)
     btn.addEventListener("click", () => {
-      openSelectScreen();
+      if (typeof MyProfileModule !== "undefined" && typeof MyProfileModule.open === "function") {
+        MyProfileModule.open();
+      } else {
+        openSelectScreen();
+      }
     });
   }
 

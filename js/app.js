@@ -161,6 +161,7 @@ function initTopScreen() {
   $("btn-reset-data").addEventListener("click", handleResetDataClick);
 
   if (typeof ProfileModule !== "undefined") ProfileModule.initUI();
+  if (typeof MyProfileModule !== "undefined") MyProfileModule.initUI();
 
   document.querySelectorAll("[data-back]").forEach((btn) => {
     btn.addEventListener("click", () => {
