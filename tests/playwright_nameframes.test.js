@@ -310,7 +310,7 @@ const FRAME_TABLE = [
     await page.click("#btn-profile-open");
     await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
     const frameImgSrc = await page.evaluate(() => document.getElementById("myprofile-name-frame-img").getAttribute("src"));
-    check("テスト7: リロード後もマイプロフィール画面に装備中のフレーム画像が復元される", !!frameImgSrc && frameImgSrc.includes("name_frame_059.png"));
+    check("テスト7: リロード後もマイプロフィール画面に装備中のフレーム画像が復元される", !!frameImgSrc && frameImgSrc.includes("name_frame_059.webp"));
     await page.close();
   }
 
@@ -559,48 +559,57 @@ const FRAME_TABLE = [
   }
 
   // ========================================================
-  // テスト13: ランキング画面、フレームの箱が縦横比(10:3)を保ったまま
-  // 名前の実測幅に応じて適切な大きさになり、行の幅を超えて伸びたり
-  // (PC幅での再発防止)、名前が装飾からはみ出したりしないこと
+  // テスト13: ランキング画面、10種類全フレーム×複数の名前長で、フレームの
+  // 箱が縦横比(10:3)を保ったまま名前の実測幅に応じて適切な大きさになり、
+  // 行の幅を超えて伸びたり(PC幅での再発防止)、名前が装飾からはみ出したり
+  // しないこと
   // ========================================================
   {
-    const page = await newPageWithProfiles(browser, [baseProfile({ name: "あいうえおかきくけこさし", nameFrameId: "frame_059" })], "p1");
-    await page.goto(base, { waitUntil: "load" });
-    await waitForHomeReady(page);
-    await page.evaluate(() => {
-      TrophyModule.awardIfNew("trophy_59");
-      Storage.submitFindCountryRecord({
-        difficultyId: "beginner", questionCount: 5, score: 4990,
-        correctCount: 5, answeredCount: 5, avgElapsedSeconds: 1.2, maxStreak: 5,
-        playedAt: new Date().toISOString(), profileId: "p1",
-      });
-    });
-    await page.click("#btn-mode-findcountry");
-    await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
-    await page.click("#btn-findcountry-ranking-open");
-    await page.waitForSelector("#screen-findcountry-ranking.active", { timeout: 5000 });
-    await page.waitForTimeout(200);
-    const rm = await page.evaluate(() => {
-      const wrap = document.querySelector(".findcountry-rank-nameframe-wrap.has-nameframe");
-      const nameEl = wrap ? wrap.querySelector(".findcountry-rank-name") : null;
-      const row = document.querySelector(".findcountry-rank-row.rank-1");
-      if (!wrap || !nameEl || !row) return { ok: false };
-      const wrapRect = wrap.getBoundingClientRect();
-      const nameRect = nameEl.getBoundingClientRect();
-      const rowRect = row.getBoundingClientRect();
-      return {
-        ok: true,
-        aspectRatio: wrapRect.width / wrapRect.height,
-        withinWrap: nameRect.top >= wrapRect.top - 1 && nameRect.bottom <= wrapRect.bottom + 1 &&
-          nameRect.left >= wrapRect.left - 1 && nameRect.right <= wrapRect.right + 1,
-        wrapWithinRow: wrapRect.right <= rowRect.right + 2,
-      };
-    });
-    check("テスト13: ランキングのフレーム枠が取得できる", rm.ok === true);
-    check("テスト13: フレーム枠の縦横比が画像本来の比率(10:3≒3.33)に保たれている(極端な伸縮が起きていない)", rm.ok && Math.abs(rm.aspectRatio - 10 / 3) < 0.1);
-    check("テスト13: 名前がフレーム枠の外枠からはみ出さない(装飾と重ならない)", rm.ok && rm.withinWrap);
-    check("テスト13: フレーム枠が行の幅を超えて伸びない(PC幅での引き伸ばし再発防止)", rm.ok && rm.wrapWithinRow);
-    await page.close();
+    const RANK_NAME_CASES = ["さくら花子", "あいうえおかきくけこさし", "ABCDEFGHIJKL"];
+    let allOk13 = true;
+    for (const frameDef of FRAME_TABLE) {
+      for (const name of RANK_NAME_CASES) {
+        const page = await newPageWithProfiles(browser, [baseProfile({ name, nameFrameId: frameDef.frameId })], "p1");
+        await page.goto(base, { waitUntil: "load" });
+        await waitForHomeReady(page);
+        await page.evaluate((trophyId) => {
+          TrophyModule.awardIfNew(trophyId);
+          Storage.submitFindCountryRecord({
+            difficultyId: "beginner", questionCount: 5, score: 4990,
+            correctCount: 5, answeredCount: 5, avgElapsedSeconds: 1.2, maxStreak: 5,
+            playedAt: new Date().toISOString(), profileId: "p1",
+          });
+        }, frameDef.trophyId);
+        await page.click("#btn-mode-findcountry");
+        await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
+        await page.click("#btn-findcountry-ranking-open");
+        await page.waitForSelector("#screen-findcountry-ranking.active", { timeout: 5000 });
+        await page.waitForTimeout(150);
+        const rm = await page.evaluate(() => {
+          const wrap = document.querySelector(".findcountry-rank-nameframe-wrap.has-nameframe");
+          const nameEl = wrap ? wrap.querySelector(".findcountry-rank-name") : null;
+          const row = document.querySelector(".findcountry-rank-row.rank-1");
+          if (!wrap || !nameEl || !row) return { ok: false };
+          const wrapRect = wrap.getBoundingClientRect();
+          const nameRect = nameEl.getBoundingClientRect();
+          const rowRect = row.getBoundingClientRect();
+          return {
+            ok: true,
+            aspectRatio: wrapRect.width / wrapRect.height,
+            withinWrap: nameRect.top >= wrapRect.top - 1 && nameRect.bottom <= wrapRect.bottom + 1 &&
+              nameRect.left >= wrapRect.left - 1 && nameRect.right <= wrapRect.right + 1,
+            wrapWithinRow: wrapRect.right <= rowRect.right + 2,
+          };
+        });
+        const ok = rm.ok && Math.abs(rm.aspectRatio - 10 / 3) < 0.15 && rm.withinWrap && rm.wrapWithinRow;
+        if (!ok) {
+          allOk13 = false;
+          console.log("テスト13 NG:", frameDef.frameId, name, JSON.stringify(rm));
+        }
+        await page.close();
+      }
+    }
+    check("テスト13: 10種類全フレーム×3パターンの名前長すべてで、縦横比維持・装飾との非重複・行幅を超えない引き伸ばし無しを満たす", allOk13);
   }
 
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);

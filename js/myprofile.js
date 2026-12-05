@@ -128,7 +128,6 @@ const MyProfileModule = (() => {
   // 解放済みの正式なフレームが選べている場合だけ、画像を表示し、そのフレーム
   // 専用の安全な表示領域(NameFrameModule.getTextArea)に名前を重ねる
   function renderNameFrame(active) {
-    const cardContent = $("myprofile-card-content");
     const frameEl = $("myprofile-name-frame");
     const imgEl = $("myprofile-name-frame-img");
     if (!frameEl) return;
@@ -137,10 +136,6 @@ const MyProfileModule = (() => {
       ? NameFrameModule.getDefinition(frameId)
       : null;
     frameEl.classList.toggle("has-custom-frame", !!def);
-    // カード上部のグリッドレイアウトも切り替える(専用フレーム装備時は
-    // 国旗の横幅に縛られず、称号の下・カード全幅に名前フレームを配置する。
-    // css/style.cssの.myprofile-card-content.has-nameframe-layout参照)
-    if (cardContent) cardContent.classList.toggle("has-nameframe-layout", !!def);
     if (def && imgEl) {
       imgEl.src = def.image;
       imgEl.alt = "";

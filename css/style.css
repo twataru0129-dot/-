@@ -1092,31 +1092,26 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   background: linear-gradient(180deg, rgba(8, 13, 28, 0.12) 0%, rgba(8, 13, 28, 0.32) 45%, rgba(6, 10, 22, 0.72) 100%);
 }
 /* プロフィールカード上部(国旗・名前フレーム・称号)のレイアウト。
-   標準フレーム(未装備時)は従来どおり国旗の右側に名前・称号を縦に並べる
-   だけなので、2列×2行のグリッドで「flag frame / flag title」とし、flagを
-   両方の行にまたがらせる。専用ネームフレーム装備時だけ.has-nameframe-layout
-   を付与し、名前フレームを「称号の下・カード全幅」に配置し直す(国旗の
-   横幅に制約されず、名前表示領域を広く確保するため)。標準フレーム側の
-   見た目・DOM順序はどちらのモードでも変更しない */
+   当初の構成(左に国旗、右上にプレイヤー名+ネームフレーム、名前の直下に
+   称号)どおり、国旗は左に固定、名前フレーム・称号は右側の.myprofile-
+   identity内に縦に並べる。専用フレーム装備時もこの基本配置・DOM順序は
+   一切変えない。国旗のサイズだけ、既存の狭幅ブレークポイント(360px以下
+   =84px)で採用済みの大きさに近い92pxへわずかに縮小し(標準フレーム・
+   専用フレームの両方に同じサイズを適用)、名前表示領域(フレームの幅)を
+   実用的な範囲で確保している。これ以上の縮小は国旗の視認性・既存の
+   デザインを損なうため行わない */
 .myprofile-card-content {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "flag frame" "flag title";
-  column-gap: 16px;
-  row-gap: 6px;
+  display: flex;
   align-items: center;
+  gap: 16px;
   padding: 24px 16px 16px;
 }
-.myprofile-card-content.has-nameframe-layout {
-  grid-template-areas: "flag title" "frame frame";
-}
 .myprofile-flag-wrap {
-  grid-area: flag;
   flex-shrink: 0;
-  width: 108px;
-  height: 108px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #1c2748, #0c1226);
   border: 3px solid var(--tl-gold);
@@ -1125,12 +1120,11 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 11px;
+  padding: 10px;
 }
 .myprofile-flag-img { width: 100%; height: 100%; object-fit: contain; }
-.myprofile-identity { grid-area: title; min-width: 0; }
+.myprofile-identity { flex: 1; min-width: 0; }
 .myprofile-name-frame {
-  grid-area: frame;
   position: relative;
   display: inline-block;
   max-width: 100%;
@@ -1143,15 +1137,15 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 /* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は
    不要になる(フレーム画像自体が装飾を持つため)。コンテナを画像と同じ
    縦横比(720:216 = 10:3)の箱にし、画像を敷いて中央にプレイヤー名を
-   重ねる。名前の位置・最大幅は各フレーム画像ごとに安全な表示領域が
-   異なるため、JS側でCSS変数(--frame-text-*)として個別に設定する。
-   max-widthは、国旗の横幅に縛られず名前表示領域を十分に確保できるよう
-   (最大12文字の名前でも1行表示・文字サイズを必要以上に縮小せずに済む
-   よう)標準フレーム時より大きく、かつPC幅で間延びしすぎない値にする */
+   重ねる。名前の位置・安全領域は各フレーム画像ごとに異なるため、JS側で
+   CSS変数(--frame-text-*)として個別に設定する。widthは.myprofile-
+   identity(flex:1)の実際の幅いっぱいに広がり、max-widthはPC等の
+   横幅が広い画面で間延びしすぎないための上限にすぎない(基本配置自体は
+   標準フレームと同じく国旗の右側のまま変えない) */
 .myprofile-name-frame.has-custom-frame {
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: 420px;
   aspect-ratio: 10 / 3;
   padding: 0;
   border: none;
@@ -1177,6 +1171,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   align-items: center;
   justify-content: center;
   text-align: center;
+  /* 背景画像の色味(明るい虹色・暗い紺色等)に関わらず名前を読みやすく
+     するため、白文字の周囲全方向に濃い縁取りを作る(単純な影1つだけでは
+     明るい背景に負けて読みにくくなる組み合わせがあるため) */
+  text-shadow:
+    -1px -1px 2px rgba(0, 0, 0, 0.85), 1px -1px 2px rgba(0, 0, 0, 0.85),
+    -1px 1px 2px rgba(0, 0, 0, 0.85), 1px 1px 2px rgba(0, 0, 0, 0.85),
+    0 2px 5px rgba(0, 0, 0, 0.6);
 }
 .myprofile-name {
   display: block;

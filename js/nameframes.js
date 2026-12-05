@@ -42,32 +42,35 @@ const NameFrameModule = (() => {
   // 上下に広げて不透明ピクセルに当たらない最大の矩形を探索)、装飾と
   // 重ならないことをピクセル単位で検証したうえで、アンチエイリアスの
   // 縁に対する安全マージン(上下左右とも1.5ポイント)を内側に加えた値。
-  // 探索はdisplayName・装飾のバランスを考慮し、幅と高さのどちらかに
-  // 極端に偏らないよう「幅/基準文字数6」と「高さ×0.25」が釣り合う
-  // 窓を選んでいる(詳細は再調整時のスクリプトを参照)
+  // マイプロフィール画面のフレーム表示は国旗アイコンの右側(横幅が
+  // 限られる)に収まる箱のため、同じ箱幅では「幅」より「高さ」が
+  // フォントサイズの主な制約になりやすい。そのため探索は、5文字程度の
+  // 典型的な名前が実用上十分な幅(34%以上)を確保できることを満たした
+  // 上で、縦方向の帯をできるだけ広く取るようにしている(幅を必要以上に
+  // 犠牲にしない範囲で、短い名前をより大きく表示できるようにするため)
   const NAME_FRAME_DEFINITIONS = [
-    { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.png",
+    { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.webp",
       textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 } },
-    { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.png",
-      textArea: { left: 31.9, right: 31.9, top: 37.5, bottom: 33.5 } },
-    { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.png",
-      textArea: { left: 32.7, right: 32.7, top: 48.5, bottom: 29.5 } },
-    { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.png",
-      textArea: { left: 31.2, right: 31.2, top: 40.5, bottom: 34.5 } },
-    { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.png",
-      textArea: { left: 31.4, right: 31.4, top: 34.5, bottom: 36.5 } },
-    { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.png",
-      textArea: { left: 30.2, right: 30.3, top: 43.5, bottom: 35.5 } },
+    { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.webp",
+      textArea: { left: 33.3, right: 33.3, top: 35.5, bottom: 33.5 } },
+    { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.webp",
+      textArea: { left: 33.4, right: 33.4, top: 45.5, bottom: 29.5 } },
+    { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.webp",
+      textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 } },
+    { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.webp",
+      textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 } },
+    { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.webp",
+      textArea: { left: 34.4, right: 34.4, top: 41.5, bottom: 35.5 } },
     // frame_059は意匠上の制約(上部の地球儀が中央下部まで張り出し、下部中央
     // にも星の装飾がある)により、安全に使える縦方向の帯が他より狭い。
     // その分横方向には比較的余裕があるため、幅を優先して確保している
-    { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.png",
+    { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.webp",
       textArea: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 } },
-    { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.png",
-      textArea: { left: 32.7, right: 32.7, top: 44.5, bottom: 30.5 } },
-    { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.png",
-      textArea: { left: 30.9, right: 30.9, top: 38.5, bottom: 37.5 } },
-    { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.png",
+    { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
+      textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 } },
+    { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
+      textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 } },
+    { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
       textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 } },
   ];
 
@@ -151,7 +154,7 @@ const NameFrameModule = (() => {
   // ことの回避を優先する)
   function fitBoxToMaxWidth(name, frameId, maxWidthPx, opts) {
     const o = opts || {};
-    const targetFontPx = o.targetFontPx || 17;
+    const targetFontPx = o.targetFontPx || 20;
     const minFontPx = o.minFontPx || 10;
 
     let fontPx = targetFontPx;

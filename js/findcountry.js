@@ -1971,7 +1971,7 @@ const FindCountryModule = (() => {
     const area = NameFrameModule.getTextArea(frameId);
     const name = nameEl.textContent;
     const fontFamily = getComputedStyle(nameEl).fontFamily;
-    const hardCapWidthPx = 300; // 行幅が広いPCでも間延びしすぎない上限
+    const hardCapWidthPx = 320; // 行幅が広いPCでも間延びしすぎない上限
     const effectiveMax = Math.min(maxWidthPx || hardCapWidthPx, hardCapWidthPx);
 
     // 箱の大きさ・フォントサイズの計算自体は、マイプロフィール画面と
