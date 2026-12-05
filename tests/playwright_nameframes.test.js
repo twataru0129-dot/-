@@ -367,6 +367,7 @@ const FRAME_TABLE = [
       const nameRect = name.getBoundingClientRect();
       return {
         hasCustomFrame: frame.classList.contains("has-custom-frame"),
+        hasWrap: name.classList.contains("myprofile-name-wrap"),
         nameOverflowX: name.scrollWidth - name.clientWidth,
         withinFrameTop: nameRect.top >= frameRect.top - 1,
         withinFrameBottom: nameRect.bottom <= frameRect.bottom + 1,
@@ -377,10 +378,15 @@ const FRAME_TABLE = [
     check("テスト9: フレーム装備時にhas-custom-frameクラスが付与される", metrics.hasCustomFrame === true);
     check("テスト9: 名前表示がフレームの横幅からはみ出さない", metrics.nameOverflowX <= 1);
     check("テスト9: 名前表示がフレーム画像の外枠(上下左右)からはみ出さない", metrics.withinFrameTop && metrics.withinFrameBottom && metrics.withinFrameLeft && metrics.withinFrameRight);
+    check("テスト9: 短い名前では改行(myprofile-name-wrap)が付かず1行表示", metrics.hasWrap !== true);
 
-    // 長い名前でも同様にはみ出さないこと
+    // 長い名前(既存の最大文字数12文字ちょうど)でも改行せず1行に収まること。
+    // renameProfile()自体はUIの再描画を伴わないため、MyProfileModule.render()
+    // を明示的に呼んで再描画してから検証する(呼ばないと直前の短い名前の
+    // まま判定してしまい、本来の目的を検証できない)
     await page.evaluate(() => {
-      ProfileModule.renameProfile("p1", "とても長いプレイヤー名前テスト");
+      ProfileModule.renameProfile("p1", "あいうえおかきくけこさし"); // 12文字(PROFILE_NAME_MAX_LENGTH)
+      MyProfileModule.render();
     });
     await page.waitForTimeout(200);
     const longMetrics = await page.evaluate(() => {
@@ -389,13 +395,23 @@ const FRAME_TABLE = [
       const frameRect = frame.getBoundingClientRect();
       const nameRect = name.getBoundingClientRect();
       return {
+        text: name.textContent,
+        hasWrap: name.classList.contains("myprofile-name-wrap"),
         overflowX: name.scrollWidth - name.clientWidth,
+        overflowY: name.scrollHeight - name.clientHeight,
         withinFrame: nameRect.top >= frameRect.top - 1 && nameRect.bottom <= frameRect.bottom + 1 &&
           nameRect.left >= frameRect.left - 1 && nameRect.right <= frameRect.right + 1,
       };
     });
-    check("テスト9: 長い名前でも横にはみ出さない", longMetrics.overflowX <= 1);
-    check("テスト9: 長い名前でもフレーム画像の外枠からはみ出さない(縮小・折り返しで収まる)", longMetrics.withinFrame);
+    check("テスト9: 12文字(最大文字数)の名前に実際に変わっている(再描画の確認)", longMetrics.text === "あいうえおかきくけこさし");
+    check("テスト9: 最大文字数の名前でも改行せず1行表示のまま(myprofile-name-wrapが付かない)", longMetrics.hasWrap !== true);
+    check("テスト9: 最大文字数の名前でも横にはみ出さない", longMetrics.overflowX <= 1);
+    // 縦方向はCJKグリフの行メトリクス(ascent/descent)がline-heightの
+    // 指定値よりわずかに大きくなることがあり、内側テキストボックスの
+    // clientHeightをわずかに超えること自体はflexboxでcenter配置される
+    // ため視覚的には無害(実測検証済み)。実際に装飾と重ならないかは、
+    // 直後のwithinFrame(フレーム画像全体の外枠)でのみ判定する
+    check("テスト9: 最大文字数の名前でもフレーム画像の外枠からはみ出さない", longMetrics.withinFrame);
 
     await page.close();
   }
@@ -485,6 +501,105 @@ const FRAME_TABLE = [
     check("テスト11: フレーム背景画像にframe_059の画像が使われている", !!rankMetrics.bgImage && rankMetrics.bgImage.includes("name_frame_059"));
     check("テスト11: フレーム背景が付いてもプレイヤー名は引き続き視認できる(テキストとして表示)", rankMetrics.nameVisible === true);
 
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト12: マイプロフィール画面、10種類全フレーム×複数の名前長での
+  // 1行表示・フレーム内収まり確認(短い名前・5文字・最大12文字・
+  // 英数字12文字)。ユーザー指摘(PR #134レビュー)を踏まえた修正の
+  // 網羅確認
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      [5, 6, 7, 29, 39, 49, 59, 62, 64, 65].forEach((n) => TrophyModule.awardIfNew("trophy_" + n));
+    });
+    const NAME_CASES = [
+      { label: "短い名前(2文字)", name: "愛" },
+      { label: "5文字程度の日本語名", name: "さくら花子" },
+      { label: "最大文字数(12文字)の日本語名", name: "あいうえおかきくけこさし" },
+      { label: "最大文字数(12文字)の英数字名", name: "ABCDEFGHIJKL" },
+    ];
+    let allOk = true;
+    for (const frameDef of FRAME_TABLE) {
+      for (const { label, name } of NAME_CASES) {
+        await page.evaluate(({ frameId, name }) => {
+          ProfileModule.renameProfile("p1", name);
+          ProfileModule.changeProfileNameFrame("p1", frameId);
+        }, { frameId: frameDef.frameId, name });
+        await page.click("#btn-profile-open");
+        await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+        await page.waitForTimeout(100);
+        const m = await page.evaluate(() => {
+          const frame = document.getElementById("myprofile-name-frame");
+          const nameEl = document.getElementById("myprofile-name");
+          const frameRect = frame.getBoundingClientRect();
+          const nameRect = nameEl.getBoundingClientRect();
+          return {
+            hasWrap: nameEl.classList.contains("myprofile-name-wrap"),
+            overflowX: nameEl.scrollWidth - nameEl.clientWidth,
+            withinFrame: nameRect.top >= frameRect.top - 1 && nameRect.bottom <= frameRect.bottom + 1 &&
+              nameRect.left >= frameRect.left - 1 && nameRect.right <= frameRect.right + 1,
+          };
+        });
+        const ok = m.hasWrap !== true && m.overflowX <= 1 && m.withinFrame;
+        if (!ok) {
+          allOk = false;
+          console.log("テスト12 NG:", frameDef.frameId, label, JSON.stringify(m));
+        }
+        await page.click("#screen-profile-myprofile .btn-back.profile-screen-back");
+        await waitForHomeReady(page);
+      }
+    }
+    check("テスト12: 10種類全フレーム×4種類の名前長(短い名前・5文字・最大12文字日本語・最大12文字英数字)すべてで、改行せず1行表示・フレーム外枠からはみ出さない", allOk);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト13: ランキング画面、フレームの箱が縦横比(10:3)を保ったまま
+  // 名前の実測幅に応じて適切な大きさになり、行の幅を超えて伸びたり
+  // (PC幅での再発防止)、名前が装飾からはみ出したりしないこと
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "あいうえおかきくけこさし", nameFrameId: "frame_059" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      TrophyModule.awardIfNew("trophy_59");
+      Storage.submitFindCountryRecord({
+        difficultyId: "beginner", questionCount: 5, score: 4990,
+        correctCount: 5, answeredCount: 5, avgElapsedSeconds: 1.2, maxStreak: 5,
+        playedAt: new Date().toISOString(), profileId: "p1",
+      });
+    });
+    await page.click("#btn-mode-findcountry");
+    await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
+    await page.click("#btn-findcountry-ranking-open");
+    await page.waitForSelector("#screen-findcountry-ranking.active", { timeout: 5000 });
+    await page.waitForTimeout(200);
+    const rm = await page.evaluate(() => {
+      const wrap = document.querySelector(".findcountry-rank-nameframe-wrap.has-nameframe");
+      const nameEl = wrap ? wrap.querySelector(".findcountry-rank-name") : null;
+      const row = document.querySelector(".findcountry-rank-row.rank-1");
+      if (!wrap || !nameEl || !row) return { ok: false };
+      const wrapRect = wrap.getBoundingClientRect();
+      const nameRect = nameEl.getBoundingClientRect();
+      const rowRect = row.getBoundingClientRect();
+      return {
+        ok: true,
+        aspectRatio: wrapRect.width / wrapRect.height,
+        withinWrap: nameRect.top >= wrapRect.top - 1 && nameRect.bottom <= wrapRect.bottom + 1 &&
+          nameRect.left >= wrapRect.left - 1 && nameRect.right <= wrapRect.right + 1,
+        wrapWithinRow: wrapRect.right <= rowRect.right + 2,
+      };
+    });
+    check("テスト13: ランキングのフレーム枠が取得できる", rm.ok === true);
+    check("テスト13: フレーム枠の縦横比が画像本来の比率(10:3≒3.33)に保たれている(極端な伸縮が起きていない)", rm.ok && Math.abs(rm.aspectRatio - 10 / 3) < 0.1);
+    check("テスト13: 名前がフレーム枠の外枠からはみ出さない(装飾と重ならない)", rm.ok && rm.withinWrap);
+    check("テスト13: フレーム枠が行の幅を超えて伸びない(PC幅での引き伸ばし再発防止)", rm.ok && rm.wrapWithinRow);
     await page.close();
   }
 

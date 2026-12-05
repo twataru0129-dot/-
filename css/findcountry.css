@@ -305,38 +305,45 @@
   flex-direction: column;
   gap: 2px;
 }
-/* 将来のネームフレーム表示(プロフィールレジストリのnameFrameId)用の
-   受け皿。フレームは国旗アイコンを囲むものではなく、名前の周囲に
-   重ねて表示する想定のため、国旗とは別にこの名前専用のラップで囲む。
-   現時点ではフレーム画像を描画しないため、見た目は中の.findcountry-rank-nameと
-   変わらない */
+/* ネームフレーム表示(プロフィールレジストリのnameFrameId)用の受け皿。
+   フレームは国旗アイコンを囲むものではなく、名前の周囲に重ねて表示する
+   想定のため、国旗とは別にこの名前専用のラップで囲む。未装備時は
+   .has-nameframeが付かず、見た目は中の.findcountry-rank-nameと変わらない */
 .findcountry-rank-nameframe-wrap {
   display: block;
   max-width: 100%;
 }
-/* ネームフレーム装備時(第4段階): ランキングの行は幅が限られる縮小表示
-   のため、マイプロフィール画面のような安全な名前表示領域の個別計算は
-   行わず、名前のテキストボックスにフレーム画像をそのまま敷く簡易表示に
-   する(縦横比の多少の伸縮は許容する。1行に収まる名前であれば伸縮は
-   ごくわずかで、見た目への影響は小さい)。既存の折り返し(最大2行)・
-   順位や得点のレイアウトには一切影響しない */
+/* ネームフレーム装備時(第4段階、マイプロフィール画面と共通の表示方式に
+   統一): フレーム画像の縦横比(10:3)を保ったまま、名前の実測幅に応じて
+   箱の大きさ自体をJS側(js/findcountry.js, applyRankingNameFrameSizing)
+   で決める。名前はCSS変数(--frame-text-*、マイプロフィール画面と同じ
+   NameFrameModule.getTextAreaの値)で位置決めした安全領域内に、改行せず
+   1行で中央揃え表示する(改行してしまうと装飾と重なるおそれがあるため)。
+   .findcountry-rank-mainの既定のalign-items:stretchによりクロス軸
+   (横幅)いっぱいに引き伸ばされるのを防ぐため、align-self:flex-startで
+   内容に応じた幅(=JSが設定したwidth)に固定する。既存の折り返し運用
+   (フレーム未装備時の.findcountry-rank-name、最大2行)・順位や得点の
+   レイアウトには一切影響しない */
 .findcountry-rank-nameframe-wrap.has-nameframe {
-  /* .findcountry-rank-mainはdisplay:flex; flex-direction:columnのため、
-     既定のalign-items:stretchによりクロス軸(=横幅)いっぱいに引き伸ば
-     される。display:inline-blockを指定しただけではこの引き伸ばしは
-     防げず、名前が短い場合でも行全体の幅までフレーム画像が横に伸びて
-     しまう(特に横幅の広いPC画面で顕著)。align-self:flex-startで
-     クロス軸の引き伸ばしを無効化し、内容(名前テキスト)に応じた幅に
-     収める */
   align-self: flex-start;
-  display: inline-block;
-  max-width: 100%;
+  position: relative;
+  display: block;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  padding: 3px 16px;
-  border-radius: 6px;
 }
 .findcountry-rank-nameframe-wrap.has-nameframe .findcountry-rank-name {
+  position: absolute;
+  left: var(--frame-text-left, 32%);
+  right: var(--frame-text-right, 32%);
+  top: var(--frame-text-top, 38%);
+  bottom: var(--frame-text-bottom, 32%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  max-height: none;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }

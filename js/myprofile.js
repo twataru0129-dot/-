@@ -107,7 +107,7 @@ const MyProfileModule = (() => {
     // サイズを試して無駄な再計算をしないため)
     const width = window.innerWidth || document.documentElement.clientWidth || 390;
     const maxFontRem = width >= 700 ? 1.75 : (width <= 360 ? 1.22 : 1.55);
-    const minFontRem = 0.85;
+    const minFontRem = 0.95;
     const stepRem = 0.05;
     el.classList.remove("myprofile-name-wrap");
     let size = maxFontRem;
@@ -128,6 +128,7 @@ const MyProfileModule = (() => {
   // 解放済みの正式なフレームが選べている場合だけ、画像を表示し、そのフレーム
   // 専用の安全な表示領域(NameFrameModule.getTextArea)に名前を重ねる
   function renderNameFrame(active) {
+    const cardContent = $("myprofile-card-content");
     const frameEl = $("myprofile-name-frame");
     const imgEl = $("myprofile-name-frame-img");
     if (!frameEl) return;
@@ -136,6 +137,10 @@ const MyProfileModule = (() => {
       ? NameFrameModule.getDefinition(frameId)
       : null;
     frameEl.classList.toggle("has-custom-frame", !!def);
+    // カード上部のグリッドレイアウトも切り替える(専用フレーム装備時は
+    // 国旗の横幅に縛られず、称号の下・カード全幅に名前フレームを配置する。
+    // css/style.cssの.myprofile-card-content.has-nameframe-layout参照)
+    if (cardContent) cardContent.classList.toggle("has-nameframe-layout", !!def);
     if (def && imgEl) {
       imgEl.src = def.image;
       imgEl.alt = "";
@@ -147,6 +152,42 @@ const MyProfileModule = (() => {
     } else if (imgEl) {
       imgEl.src = "";
       imgEl.alt = "";
+    }
+  }
+
+  // 専用ネームフレーム装備時の名前表示。既存のfitNameText(標準フレーム用、
+  // 2行折り返しを最終手段として許容する)とは異なり、フレーム画像の装飾と
+  // 重ならないよう、改行は一切行わず1行のままフォントサイズだけを調整する
+  // (NameFrameModule.fitSingleLineFontPxに委譲。ランキング画面と同じ
+  // 共通ロジックを使う)
+  function fitNameTextForFrame(nameEl, frameEl, frameId) {
+    nameEl.classList.remove("myprofile-name-wrap");
+    const boxWidth = frameEl.clientWidth;
+    const boxHeight = frameEl.clientHeight;
+    if (!boxWidth || !boxHeight || typeof NameFrameModule === "undefined") {
+      nameEl.style.fontSize = "";
+      return;
+    }
+    const fontPx = NameFrameModule.fitSingleLineFontPx(nameEl.textContent, frameId, boxWidth, boxHeight, {
+      fontWeight: 800,
+      fontFamily: getComputedStyle(nameEl).fontFamily,
+    });
+    nameEl.style.fontSize = `${fontPx}px`;
+  }
+
+  // renderIdentity()・リサイズ時の両方から呼ぶ、名前フォント再計算の
+  // 共通入口。専用フレーム装備中かどうかで、上記2つの調整方法を切り替える
+  function refreshNameFit() {
+    const nameEl = $("myprofile-name");
+    const frameEl = $("myprofile-name-frame");
+    if (!nameEl || !frameEl) return;
+    const active = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
+    const frameId = active && active.nameFrameId;
+    const usingCustomFrame = !!(frameId && typeof NameFrameModule !== "undefined" && NameFrameModule.isUnlocked(frameId));
+    if (usingCustomFrame) {
+      fitNameTextForFrame(nameEl, frameEl, frameId);
+    } else {
+      fitNameText(nameEl);
     }
   }
 
@@ -167,7 +208,7 @@ const MyProfileModule = (() => {
     if (nameEl) {
       nameEl.textContent = active.name;
       nameEl.style.fontSize = "";
-      fitNameText(nameEl);
+      refreshNameFit();
     }
 
     if (titleEl) {
@@ -351,7 +392,7 @@ const MyProfileModule = (() => {
       const screenEl = $("screen-profile-myprofile");
       if (!screenEl || !screenEl.classList.contains("active")) return;
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => fitNameText($("myprofile-name")), 150);
+      resizeTimer = setTimeout(() => refreshNameFit(), 150);
     });
   }
 

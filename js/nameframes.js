@@ -38,40 +38,130 @@ const NameFrameModule = (() => {
   // ことを確認した値を個別に設定している。省略した場合はrenderNameFrame側の
   // 既定値にフォールバックする(【8.今後の追加実装】要件: 必要な場合だけ
   // 個別設定すればよく、全フレームに必須ではない)
+  // textAreaは、各画像のアルファチャンネルを実際に走査し(中心から左右・
+  // 上下に広げて不透明ピクセルに当たらない最大の矩形を探索)、装飾と
+  // 重ならないことをピクセル単位で検証したうえで、アンチエイリアスの
+  // 縁に対する安全マージン(上下左右とも1.5ポイント)を内側に加えた値。
+  // 探索はdisplayName・装飾のバランスを考慮し、幅と高さのどちらかに
+  // 極端に偏らないよう「幅/基準文字数6」と「高さ×0.25」が釣り合う
+  // 窓を選んでいる(詳細は再調整時のスクリプトを参照)
   const NAME_FRAME_DEFINITIONS = [
     { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.png",
-      textArea: { left: 31.4, right: 25.3, top: 36.1, bottom: 34.3 } },
+      textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 } },
     { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.png",
-      textArea: { left: 30.6, right: 27.8, top: 36.1, bottom: 34.3 } },
+      textArea: { left: 31.9, right: 31.9, top: 37.5, bottom: 33.5 } },
     { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.png",
-      textArea: { left: 33.9, right: 31.1, top: 41.7, bottom: 28.7 } },
+      textArea: { left: 32.7, right: 32.7, top: 48.5, bottom: 29.5 } },
     { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.png",
-      textArea: { left: 28.9, right: 32.8, top: 40.3, bottom: 30.1 } },
+      textArea: { left: 31.2, right: 31.2, top: 40.5, bottom: 34.5 } },
     { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.png",
-      textArea: { left: 30.6, right: 24.4, top: 34.7, bottom: 35.6 } },
-    // frame_049・frame_059は、意匠上の制約(049:左右の世界遺産イラストが
-    // 中央に張り出している/059:上部の地球儀が中央下部まで張り出している)
-    // により、他の8種類と比べて安全な表示幅が狭い。最小文字サイズでも
-    // 5文字程度の名前は1行に収まらない場合があるが、その場合はCSS側の
-    // 2行折り返しフォールバックで対応する(意匠を優先し、文字を画像の上に
-    // はみ出させない)
+      textArea: { left: 31.4, right: 31.4, top: 34.5, bottom: 36.5 } },
     { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.png",
-      textArea: { left: 38.1, right: 36.9, top: 33.3, bottom: 37.0 } },
+      textArea: { left: 30.2, right: 30.3, top: 43.5, bottom: 35.5 } },
+    // frame_059は意匠上の制約(上部の地球儀が中央下部まで張り出し、下部中央
+    // にも星の装飾がある)により、安全に使える縦方向の帯が他より狭い。
+    // その分横方向には比較的余裕があるため、幅を優先して確保している
     { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.png",
-      textArea: { left: 24.7, right: 53.6, top: 48.6, bottom: 21.8 } },
+      textArea: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 } },
     { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.png",
-      textArea: { left: 32.2, right: 31.1, top: 40.3, bottom: 30.1 } },
+      textArea: { left: 32.7, right: 32.7, top: 44.5, bottom: 30.5 } },
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.png",
-      textArea: { left: 24.7, right: 33.6, top: 37.5, bottom: 32.9 } },
+      textArea: { left: 30.9, right: 30.9, top: 38.5, bottom: 37.5 } },
     { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.png",
-      textArea: { left: 23.1, right: 26.9, top: 33.3, bottom: 37.0 } },
+      textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 } },
   ];
 
-  const DEFAULT_TEXT_AREA = { left: 34, right: 34, top: 36, bottom: 36 };
+  const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
 
   function getTextArea(frameId) {
     const def = getDefinition(frameId);
     return (def && def.textArea) ? def.textArea : DEFAULT_TEXT_AREA;
+  }
+
+  // ---------- 名前の表示処理(共通化): マイプロフィール画面・ランキング
+  // 画面の両方から使う、フレーム上に重ねるプレイヤー名のフォントサイズ
+  // 計算ロジック。プロフィール名は最大12文字(PROFILE_NAME_MAX_LENGTH、
+  // js/profile.js)まで許可されるため、その上限まで1行表示(改行しない)
+  // を維持できるよう、実測した文字幅から必要なフォントサイズを逆算する。
+  // DOM要素のscrollWidth等に頼らずcanvasで直接文字幅を測るため、画面に
+  // 挿入する前(ランキングの動的な枠サイズ決定など)でも使える
+  let measureCanvas = null;
+  function measureTextWidthPx(text, fontPx, fontWeight, fontFamily) {
+    if (!measureCanvas) measureCanvas = document.createElement("canvas");
+    const ctx = measureCanvas.getContext("2d");
+    ctx.font = `${fontWeight || 800} ${fontPx}px ${fontFamily || "sans-serif"}`;
+    return ctx.measureText(text || "").width;
+  }
+
+  // 全フレーム画像共通の縦横比(720:216 = 10:3 → height = width×0.3)。
+  // マイプロフィール画面(固定サイズの箱に収まるフォントサイズを逆算)・
+  // ランキング画面(フォントサイズに収まる箱の大きさを逆算)の両方で同じ
+  // 定数を使うことで、画像サイズの仕様(【2.画像処理】項)を一箇所にまとめる
+  const FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+
+  // 名前(1行)が指定フォントサイズで収まるために必要な最小ボックス幅(px)を
+  // 返す、両画面共通の下請け計算。横方向(実測した文字幅をtextAreaの横幅
+  // 比率で割り戻す)・縦方向(行の高さをtextAreaの縦幅比率で割り戻し、
+  // フレームの縦横比から対応する幅に換算する)の両方の制約を満たす幅のうち
+  // 大きい方を返す(どちらか一方だけでは不十分なため)
+  function requiredBoxWidthForFont(name, frameId, fontPx, opts) {
+    const o = opts || {};
+    const area = getTextArea(frameId);
+    const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
+    const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
+    const lineHeightFactor = o.lineHeightFactor || 1.15;
+    const fontWeight = o.fontWeight || 800;
+    const fontFamily = o.fontFamily || "sans-serif";
+
+    const textW = measureTextWidthPx(name, fontPx, fontWeight, fontFamily);
+    const neededByWidth = textW / horizFrac;
+    const lineH = fontPx * lineHeightFactor;
+    const neededByHeight = (lineH / vertFrac) / FRAME_ASPECT_HEIGHT_RATIO;
+    return Math.max(neededByWidth, neededByHeight);
+  }
+
+  // 指定したボックスサイズ(boxWidthPx×boxHeightPx、フレーム画像の表示
+  // サイズそのもの)とフレームのtextArea(安全表示領域)に対して、名前が
+  // 改行せず1行に収まる最大のフォントサイズ(px)を返す(マイプロフィール
+  // 画面用: 箱のサイズは固定し、フォントサイズ側を解く)。どれだけ縮小
+  // しても収まらない極端なケース(非常に長い名前×非常に狭いフレーム)では、
+  // 最後まで縮小した結果をそのまま返す(呼び出し側で改行フォールバックを
+  // 行わないことを前提に、装飾の外側にはみ出さない範囲で可能な限り小さくする)
+  function fitSingleLineFontPx(name, frameId, boxWidthPx, boxHeightPx, opts) {
+    const o = opts || {};
+    const minFontPx = o.minFontPx || 7;
+    let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
+    if (fontPx < 1) fontPx = 1;
+
+    while (fontPx > minFontPx && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+      fontPx -= 1;
+    }
+    while (fontPx > 1 && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+      fontPx -= 1;
+    }
+    return fontPx;
+  }
+
+  // 指定したフォントサイズの範囲(target→min)の中で、名前が利用可能幅
+  // (maxWidthPx)に収まる最大のフォントサイズと、そのときに必要な
+  // ボックスの大きさ(縦横比はFRAME_ASPECT_HEIGHT_RATIOで固定)を返す
+  // (ランキング画面用: フォントサイズ側を先に決め、箱のサイズを解く)。
+  // 改行は行わない前提のため、下限まで縮めても収まらない場合は
+  // maxWidthPxぴったりの箱で返す(装飾との重なりより、行の幅を超える
+  // ことの回避を優先する)
+  function fitBoxToMaxWidth(name, frameId, maxWidthPx, opts) {
+    const o = opts || {};
+    const targetFontPx = o.targetFontPx || 17;
+    const minFontPx = o.minFontPx || 10;
+
+    let fontPx = targetFontPx;
+    let boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+    while (boxWidth > maxWidthPx && fontPx > minFontPx) {
+      fontPx -= 1;
+      boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+    }
+    boxWidth = Math.min(boxWidth, maxWidthPx);
+    return { fontPx, boxWidth, boxHeight: boxWidth * FRAME_ASPECT_HEIGHT_RATIO };
   }
 
   function getAllDefinitions() {
@@ -195,5 +285,6 @@ const NameFrameModule = (() => {
   return {
     getAllDefinitions, getDefinition, getTextArea, isUnlocked, getUnlockedDefinitions,
     openSelectScreen, renderSelectScreen, initUI,
+    measureTextWidthPx, fitSingleLineFontPx, fitBoxToMaxWidth,
   };
 })();
