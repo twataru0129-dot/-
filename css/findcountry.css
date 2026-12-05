@@ -305,14 +305,52 @@
   flex-direction: column;
   gap: 2px;
 }
-/* 将来のネームフレーム表示(プロフィールレジストリのnameFrameId)用の
-   受け皿。フレームは国旗アイコンを囲むものではなく、名前の周囲に
-   重ねて表示する想定のため、国旗とは別にこの名前専用のラップで囲む。
-   現時点ではフレーム画像を描画しないため、見た目は中の.findcountry-rank-nameと
-   変わらない */
+/* ネームフレーム表示(プロフィールレジストリのnameFrameId)用の受け皿。
+   フレームは国旗アイコンを囲むものではなく、名前の周囲に重ねて表示する
+   想定のため、国旗とは別にこの名前専用のラップで囲む。未装備時は
+   .has-nameframeが付かず、見た目は中の.findcountry-rank-nameと変わらない */
 .findcountry-rank-nameframe-wrap {
   display: block;
   max-width: 100%;
+}
+/* ネームフレーム装備時(第4段階、マイプロフィール画面と共通の表示方式に
+   統一): フレーム画像の縦横比(10:3)を保ったまま、名前の実測幅に応じて
+   箱の大きさ自体をJS側(js/findcountry.js, applyRankingNameFrameSizing)
+   で決める。名前はCSS変数(--frame-text-*、マイプロフィール画面と同じ
+   NameFrameModule.getTextAreaの値)で位置決めした安全領域内に、改行せず
+   1行で中央揃え表示する(改行してしまうと装飾と重なるおそれがあるため)。
+   .findcountry-rank-mainの既定のalign-items:stretchによりクロス軸
+   (横幅)いっぱいに引き伸ばされるのを防ぐため、align-self:flex-startで
+   内容に応じた幅(=JSが設定したwidth)に固定する。既存の折り返し運用
+   (フレーム未装備時の.findcountry-rank-name、最大2行)・順位や得点の
+   レイアウトには一切影響しない */
+.findcountry-rank-nameframe-wrap.has-nameframe {
+  align-self: flex-start;
+  position: relative;
+  display: block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.findcountry-rank-nameframe-wrap.has-nameframe .findcountry-rank-name {
+  position: absolute;
+  left: var(--frame-text-left, 32%);
+  right: var(--frame-text-right, 32%);
+  top: var(--frame-text-top, 38%);
+  bottom: var(--frame-text-bottom, 32%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  max-height: none;
+  color: #fff;
+  /* マイプロフィール画面と同じ考え方: 背景画像の色味(明るい虹色・
+     暗い紺色等)に関わらず読みやすいよう、白文字の周囲に濃い縁取りを作る */
+  text-shadow:
+    -1px -1px 2px rgba(0, 0, 0, 0.85), 1px -1px 2px rgba(0, 0, 0, 0.85),
+    -1px 1px 2px rgba(0, 0, 0, 0.85), 1px 1px 2px rgba(0, 0, 0, 0.85),
+    0 1px 4px rgba(0, 0, 0, 0.6);
 }
 .findcountry-rank-score {
   font-weight: 800;

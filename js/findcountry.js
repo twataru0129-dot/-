@@ -1849,8 +1849,13 @@ const FindCountryModule = (() => {
       rankingSelection.difficultyId = difficultyId;
       rankingSelection.questionCount = difficultyId === PRO_DIFFICULTY_ID ? null : questionCount;
     }
-    renderRankingScreen();
+    // ネームフレーム(第4段階)の箱サイズ計算(applyRankingNameFrameSizing)が
+    // 行の実際の幅(clientWidth)を使うため、画面がまだ非表示(display:none)の
+    // ままrenderRankingScreen()を呼ぶと幅が0になり正しく計算できない
+    // (js/myprofile.js MyProfileModule.open()と同じ理由の修正)。
+    // showScreen()を先に呼んでから描画する
     showScreen("screen-findcountry-ranking");
+    renderRankingScreen();
   }
 
   function renderRankingScreen() {
@@ -1935,11 +1940,54 @@ const FindCountryModule = (() => {
         const flagEntry = (typeof ProfileModule !== "undefined" && typeof ProfileModule.flagEntry === "function")
           ? ProfileModule.flagEntry(profile.flagId)
           : null;
-        return { name: profile.name, flagSrc: flagEntry ? flagEntry.flag : null };
+        // ネームフレーム(第4段階): recordにフレームIDを保存するのではなく、
+        // 表示のたびに「そのプロフィールが現在装備しているフレーム」を
+        // ここで都度解決する。装備を変更した後にランキングの過去の記録にも
+        // 最新のフレームが反映されるようにするため(要件どおり)。保存済みの
+        // フレームが万一不正・未解放になっていても(プロフィール間の
+        // 使い回し等は起きない設計だが、念のため)、解放済みの場合だけ使う
+        const frameDef = (profile.nameFrameId && typeof NameFrameModule !== "undefined" && NameFrameModule.isUnlocked(profile.nameFrameId))
+          ? NameFrameModule.getDefinition(profile.nameFrameId)
+          : null;
+        return {
+          name: profile.name, flagSrc: flagEntry ? flagEntry.flag : null,
+          frameImage: frameDef ? frameDef.image : null, frameId: frameDef ? frameDef.frameId : null,
+        };
       }
-      return { name: "(不明なプレイヤー)", flagSrc: null };
+      return { name: "(不明なプレイヤー)", flagSrc: null, frameImage: null, frameId: null };
     }
-    return { name: record.name || "ななし", flagSrc: null };
+    return { name: record.name || "ななし", flagSrc: null, frameImage: null, frameId: null };
+  }
+
+  // ネームフレーム(第4段階)のランキング行への反映。マイプロフィール画面
+  // (renderNameFrame/fitNameTextForFrame、js/myprofile.js)と同じ考え方
+  // (NameFrameModule.getTextArea・fitSingleLineFontPxの共通ロジック)で、
+  // フレーム画像の縦横比(10:3)を保ったまま、名前の実測幅に収まる最小限の
+  // 箱の大きさを決める。箱は行の空き幅(maxWidthPx)を超えないようにし、
+  // 超える場合だけフォントサイズを縮めて箱を縮小する(改行はしない)。
+  // 呼び出し元でrow(DOM上に追加済み)のサイズが確定してから呼ぶこと
+  function applyRankingNameFrameSizing(wrapEl, nameEl, frameId, maxWidthPx) {
+    if (!wrapEl || !nameEl || typeof NameFrameModule === "undefined") return;
+    const area = NameFrameModule.getTextArea(frameId);
+    const name = nameEl.textContent;
+    const fontFamily = getComputedStyle(nameEl).fontFamily;
+    const hardCapWidthPx = 320; // 行幅が広いPCでも間延びしすぎない上限
+    const effectiveMax = Math.min(maxWidthPx || hardCapWidthPx, hardCapWidthPx);
+
+    // 箱の大きさ・フォントサイズの計算自体は、マイプロフィール画面と
+    // 共通のNameFrameModule.fitBoxToMaxWidth(js/nameframes.js)に委譲する
+    // (【3.共通表示処理】要件: 画面ごとに計算式を重複させない)
+    const { fontPx, boxWidth, boxHeight } = NameFrameModule.fitBoxToMaxWidth(name, frameId, effectiveMax, {
+      fontWeight: 800, fontFamily,
+    });
+
+    wrapEl.style.width = `${boxWidth}px`;
+    wrapEl.style.height = `${boxHeight}px`;
+    wrapEl.style.setProperty("--frame-text-left", `${area.left}%`);
+    wrapEl.style.setProperty("--frame-text-right", `${area.right}%`);
+    wrapEl.style.setProperty("--frame-text-top", `${area.top}%`);
+    wrapEl.style.setProperty("--frame-text-bottom", `${area.bottom}%`);
+    nameEl.style.fontSize = `${fontPx}px`;
   }
 
   function renderRankingList() {
@@ -1960,6 +2008,11 @@ const FindCountryModule = (() => {
 
     const list = $("findcountry-ranking-list");
     list.innerHTML = "";
+    // ネームフレームの箱サイズ計算(applyRankingNameFrameSizing)は実際の
+    // 行幅(clientWidth)を使うため、DOM挿入(list.appendChild)より前には
+    // 呼べない。該当する行だけここに集め、全行挿入が終わってからまとめて
+    // サイズを確定する
+    const pendingNameFrameRows = [];
     for (let i = 0; i < FINDCOUNTRY_RANKING_TOP_N; i++) {
       const record = records[i];
       const rankMedalClass = i === 0 ? " rank-1" : i === 1 ? " rank-2" : i === 2 ? " rank-3" : "";
@@ -1997,6 +2050,17 @@ const FindCountryModule = (() => {
           flagImg.classList.remove("hidden");
           flagNeutral.classList.add("hidden");
         }
+        // ネームフレーム(第4段階): 装備中の場合だけ、名前の周りの受け皿
+        // (findcountry-rank-nameframe-wrap、既存の構造)に正式画像を背景として
+        // 敷く。箱の大きさ・フォントサイズの確定(applyRankingNameFrameSizing)
+        // はDOM挿入後にまとめて行う。既存のレイアウト(順位・得点・正解数等)
+        // には一切手を加えない
+        const nameFrameWrap = row.querySelector(".findcountry-rank-nameframe-wrap");
+        if (nameFrameWrap && display.frameImage && display.frameId) {
+          nameFrameWrap.classList.add("has-nameframe");
+          nameFrameWrap.style.backgroundImage = `url("${display.frameImage}")`;
+          pendingNameFrameRows.push({ row, frameId: display.frameId });
+        }
       } else {
         row.innerHTML =
           `<span class="findcountry-rank-num">${i + 1}位</span>` +
@@ -2008,6 +2072,13 @@ const FindCountryModule = (() => {
       }
       list.appendChild(row);
     }
+    pendingNameFrameRows.forEach(({ row, frameId }) => {
+      const wrapEl = row.querySelector(".findcountry-rank-nameframe-wrap");
+      const nameEl = row.querySelector(".findcountry-rank-name");
+      const mainEl = row.querySelector(".findcountry-rank-main");
+      const maxWidthPx = mainEl ? mainEl.clientWidth : 0;
+      applyRankingNameFrameSizing(wrapEl, nameEl, frameId, maxWidthPx);
+    });
   }
 
   // ---------- コレクション画面(第5段階後半) ----------

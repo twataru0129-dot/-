@@ -395,6 +395,27 @@ const ProfileModule = {
     return { ok: true, profile: target };
   },
 
+  // ネームフレームの装備変更(第4段階)。frameIdはnull(標準フレームに戻す)
+  // か、NameFrameModule.isUnlockedがtrueを返す解放済みフレームIDのみ許可
+  // する。未解放フレームを強制的に装備させない(改ざん・不正なデータの
+  // 両方からこのメソッド自身が防御する。呼び出し元のUI側でも未解放フレーム
+  // を選択不可にしているが、ここでも二重に検証する)
+  changeProfileNameFrame(profileId, frameId) {
+    if (frameId !== null) {
+      if (typeof NameFrameModule === "undefined" || !NameFrameModule.isUnlocked(frameId)) {
+        return { ok: false, error: "このネームフレームはまだ解放されていません" };
+      }
+    }
+    const reg = loadProfileRegistry();
+    const target = reg.profiles.find((p) => p.id === profileId);
+    if (!target) return { ok: false, error: "プロフィールが見つかりません" };
+    target.nameFrameId = frameId;
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
+    return { ok: true, profile: target };
+  },
+
   // 他プロフィールへの切り替え。保存データの名前空間(STORAGE_PREFIX)が
   // 変わるため、進行中の非同期処理・タイマー・メモリ上のキャッシュが
   // 新しいプロフィールの文脈に混ざらないよう、必ずページを再読み込みする

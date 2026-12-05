@@ -3724,6 +3724,16 @@ const TrophyModule = (() => {
     return !!entry.earnedAt;
   }
 
+  // 称号・お気に入り・ネームフレーム等、「獲得済みの実績を1件選ぶ」系の
+  // 機能で共通して使う判定。isEarned(id)(mode省略)は、国旗・首都分割
+  // カード(mode:"both")側のentry.flag/entry.capitalを見ないため、分割
+  // カードは両側未獲得として扱われてしまう。これらの機能では分割カードも
+  // 片側だけ獲得していれば正当な実績として選べるべきのため、flag/capital
+  // のどちらか(または通常のmode省略判定)のいずれかで獲得済みならtrueとする
+  function isEarnedAnySide(id) {
+    return isEarned(id) || isEarned(id, "flag") || isEarned(id, "capital");
+  }
+
   // 新規獲得として記録する。戻り値: 実際に新規記録できればtrue。
   // 不正なid・参照型id(#101〜112、二重保存を防ぐため常に拒否)・
   // 既に獲得済み・保存失敗のいずれでもfalseを返し、何も変えない
@@ -4349,6 +4359,7 @@ const TrophyModule = (() => {
     getCategories,
     getEarned,
     isEarned,
+    isEarnedAnySide,
     awardIfNew,
     getProgressSummary,
     getTypeProgressSummary,

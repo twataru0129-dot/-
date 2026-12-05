@@ -1,0 +1,293 @@
+// ==========================================================
+// ネームフレーム機能(第4段階: 第1弾、10種類)。
+//
+// 既存のプロフィール管理(ProfileModule、nameFrameId)・トロフィー管理
+// (TrophyModule、isEarned/isEarnedAnySide)をそのまま再利用し、同じ
+// データを重複して管理しない。このファイルが持つのは「フレームの定義
+// (どの画像がどのトロフィーに対応するか)」と「解放判定」だけで、
+// 獲得状況そのものの保存はすべて既存のTrophyModuleに委譲する。
+//
+// 第2弾以降の追加方法: NAME_FRAME_DEFINITIONSに定義を追記し、対応する
+// 画像をassets/nameframes/に追加するだけでよい。解放判定・表示処理・
+// 選択画面はすべてこの一覧を介して動くため、個別実装は不要
+// (【8. 今後の追加実装を考慮した設計】要件)。
+// ==========================================================
+
+const NameFrameModule = (() => {
+  // フレームID・対応トロフィーの内部番号/ID・表示名称・画像アセットを
+  // 一元管理する。trophyNumberは内部番号(js/trophy.jsのTROPHIES配列の
+  // キーそのもの)であり、一覧画面等に表示される番号(displayNumber、
+  // 欠番調整で内部番号とずれている場合がある)とは別概念。displayNumberは
+  // ここでは保持せず、表示が必要な場面ではTrophyModule.getDefinition()
+  // から都度取得する(重複管理しない)。
+  //
+  // 【第1弾(今回、No.5・6・7・29・39・49・59・62・64・65)】
+  // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+  // TROPHIES定義と1件ずつ照合済み。すべて一致したが、1件だけ注意点が
+  // ある: 内部番号59「世界の伝説」は、トロフィー一覧画面等に表示される
+  // displayNumber(欠番調整後の表示上の番号)は55であり、「No.59」としては
+  // 表示されない(表示上のNo.56〜59は、将来の新規トロフィー追加に備えた
+  // 予約欠番として空けてあるため)。依頼文中の「No.59 世界の伝説」は
+  // 内部番号としては正しく実在するトロフィーと一致するため、本バッチでは
+  // 内部番号59のまま採用している。表示上の番号をご希望の場合はご連絡ください。
+  // textArea: 画像内でプレイヤー名を重ねても装飾と重ならない安全領域を、
+  // 画像サイズに対するinset(上下左右)の%で指定する。フレームごとに
+  // 透過(中抜き)部分の形・位置が異なるため(例: frame_059は上部に地球儀が
+  // 張り出しているため中心がそのままでは使えない)、各画像を実際に解析し
+  // (アルファチャンネルの非透過領域を避ける安全な矩形を計算)、重ならない
+  // ことを確認した値を個別に設定している。省略した場合はrenderNameFrame側の
+  // 既定値にフォールバックする(【8.今後の追加実装】要件: 必要な場合だけ
+  // 個別設定すればよく、全フレームに必須ではない)
+  // textAreaは、各画像のアルファチャンネルを実際に走査し(中心から左右・
+  // 上下に広げて不透明ピクセルに当たらない最大の矩形を探索)、装飾と
+  // 重ならないことをピクセル単位で検証したうえで、アンチエイリアスの
+  // 縁に対する安全マージン(上下左右とも1.5ポイント)を内側に加えた値。
+  // マイプロフィール画面のフレーム表示は国旗アイコンの右側(横幅が
+  // 限られる)に収まる箱のため、同じ箱幅では「幅」より「高さ」が
+  // フォントサイズの主な制約になりやすい。そのため探索は、5文字程度の
+  // 典型的な名前が実用上十分な幅(34%以上)を確保できることを満たした
+  // 上で、縦方向の帯をできるだけ広く取るようにしている(幅を必要以上に
+  // 犠牲にしない範囲で、短い名前をより大きく表示できるようにするため)
+  const NAME_FRAME_DEFINITIONS = [
+    { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.webp",
+      textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 } },
+    { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.webp",
+      textArea: { left: 33.3, right: 33.3, top: 35.5, bottom: 33.5 } },
+    { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.webp",
+      textArea: { left: 33.4, right: 33.4, top: 45.5, bottom: 29.5 } },
+    { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.webp",
+      textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 } },
+    { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.webp",
+      textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 } },
+    { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.webp",
+      textArea: { left: 34.4, right: 34.4, top: 41.5, bottom: 35.5 } },
+    // frame_059は意匠上の制約(上部の地球儀が中央下部まで張り出し、下部中央
+    // にも星の装飾がある)により、安全に使える縦方向の帯が他より狭い。
+    // その分横方向には比較的余裕があるため、幅を優先して確保している
+    { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.webp",
+      textArea: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 } },
+    { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
+      textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 } },
+    { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
+      textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 } },
+    { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
+      textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 } },
+  ];
+
+  const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
+
+  function getTextArea(frameId) {
+    const def = getDefinition(frameId);
+    return (def && def.textArea) ? def.textArea : DEFAULT_TEXT_AREA;
+  }
+
+  // ---------- 名前の表示処理(共通化): マイプロフィール画面・ランキング
+  // 画面の両方から使う、フレーム上に重ねるプレイヤー名のフォントサイズ
+  // 計算ロジック。プロフィール名は最大12文字(PROFILE_NAME_MAX_LENGTH、
+  // js/profile.js)まで許可されるため、その上限まで1行表示(改行しない)
+  // を維持できるよう、実測した文字幅から必要なフォントサイズを逆算する。
+  // DOM要素のscrollWidth等に頼らずcanvasで直接文字幅を測るため、画面に
+  // 挿入する前(ランキングの動的な枠サイズ決定など)でも使える
+  let measureCanvas = null;
+  function measureTextWidthPx(text, fontPx, fontWeight, fontFamily) {
+    if (!measureCanvas) measureCanvas = document.createElement("canvas");
+    const ctx = measureCanvas.getContext("2d");
+    ctx.font = `${fontWeight || 800} ${fontPx}px ${fontFamily || "sans-serif"}`;
+    return ctx.measureText(text || "").width;
+  }
+
+  // 全フレーム画像共通の縦横比(720:216 = 10:3 → height = width×0.3)。
+  // マイプロフィール画面(固定サイズの箱に収まるフォントサイズを逆算)・
+  // ランキング画面(フォントサイズに収まる箱の大きさを逆算)の両方で同じ
+  // 定数を使うことで、画像サイズの仕様(【2.画像処理】項)を一箇所にまとめる
+  const FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+
+  // 名前(1行)が指定フォントサイズで収まるために必要な最小ボックス幅(px)を
+  // 返す、両画面共通の下請け計算。横方向(実測した文字幅をtextAreaの横幅
+  // 比率で割り戻す)・縦方向(行の高さをtextAreaの縦幅比率で割り戻し、
+  // フレームの縦横比から対応する幅に換算する)の両方の制約を満たす幅のうち
+  // 大きい方を返す(どちらか一方だけでは不十分なため)
+  function requiredBoxWidthForFont(name, frameId, fontPx, opts) {
+    const o = opts || {};
+    const area = getTextArea(frameId);
+    const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
+    const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
+    const lineHeightFactor = o.lineHeightFactor || 1.15;
+    const fontWeight = o.fontWeight || 800;
+    const fontFamily = o.fontFamily || "sans-serif";
+
+    const textW = measureTextWidthPx(name, fontPx, fontWeight, fontFamily);
+    const neededByWidth = textW / horizFrac;
+    const lineH = fontPx * lineHeightFactor;
+    const neededByHeight = (lineH / vertFrac) / FRAME_ASPECT_HEIGHT_RATIO;
+    return Math.max(neededByWidth, neededByHeight);
+  }
+
+  // 指定したボックスサイズ(boxWidthPx×boxHeightPx、フレーム画像の表示
+  // サイズそのもの)とフレームのtextArea(安全表示領域)に対して、名前が
+  // 改行せず1行に収まる最大のフォントサイズ(px)を返す(マイプロフィール
+  // 画面用: 箱のサイズは固定し、フォントサイズ側を解く)。どれだけ縮小
+  // しても収まらない極端なケース(非常に長い名前×非常に狭いフレーム)では、
+  // 最後まで縮小した結果をそのまま返す(呼び出し側で改行フォールバックを
+  // 行わないことを前提に、装飾の外側にはみ出さない範囲で可能な限り小さくする)
+  function fitSingleLineFontPx(name, frameId, boxWidthPx, boxHeightPx, opts) {
+    const o = opts || {};
+    const minFontPx = o.minFontPx || 7;
+    let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
+    if (fontPx < 1) fontPx = 1;
+
+    while (fontPx > minFontPx && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+      fontPx -= 1;
+    }
+    while (fontPx > 1 && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+      fontPx -= 1;
+    }
+    return fontPx;
+  }
+
+  // 指定したフォントサイズの範囲(target→min)の中で、名前が利用可能幅
+  // (maxWidthPx)に収まる最大のフォントサイズと、そのときに必要な
+  // ボックスの大きさ(縦横比はFRAME_ASPECT_HEIGHT_RATIOで固定)を返す
+  // (ランキング画面用: フォントサイズ側を先に決め、箱のサイズを解く)。
+  // 改行は行わない前提のため、下限まで縮めても収まらない場合は
+  // maxWidthPxぴったりの箱で返す(装飾との重なりより、行の幅を超える
+  // ことの回避を優先する)
+  function fitBoxToMaxWidth(name, frameId, maxWidthPx, opts) {
+    const o = opts || {};
+    const targetFontPx = o.targetFontPx || 20;
+    const minFontPx = o.minFontPx || 10;
+
+    let fontPx = targetFontPx;
+    let boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+    while (boxWidth > maxWidthPx && fontPx > minFontPx) {
+      fontPx -= 1;
+      boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+    }
+    boxWidth = Math.min(boxWidth, maxWidthPx);
+    return { fontPx, boxWidth, boxHeight: boxWidth * FRAME_ASPECT_HEIGHT_RATIO };
+  }
+
+  function getAllDefinitions() {
+    return NAME_FRAME_DEFINITIONS.slice();
+  }
+
+  function getDefinition(frameId) {
+    return NAME_FRAME_DEFINITIONS.find((f) => f.frameId === frameId) || null;
+  }
+
+  // 解放判定: 対応トロフィーが現在のプロフィール(＝現在ロード中の
+  // TrophyModule、STORAGE_PREFIXが切り替わっているため常に「現在選択中の
+  // プロフィール」のデータを見る)で獲得済みかどうかだけで決まる。国旗・
+  // 首都で獲得状況が分かれるトロフィー(mode:"both")は、どちらか一方の
+  // 獲得で解放する(TrophyModule.isEarnedAnySide、称号・お気に入りと同じ
+  // 共通ロジック)。これ以外の解放条件(フレーム専用の達成・課金等)は
+  // 存在せず、フレームの解放によって新たにトロフィーが付与されることもない
+  function isUnlocked(frameId) {
+    const def = getDefinition(frameId);
+    if (!def || typeof TrophyModule === "undefined" || typeof TrophyModule.isEarnedAnySide !== "function") return false;
+    return TrophyModule.isEarnedAnySide(def.trophyId);
+  }
+
+  function getUnlockedDefinitions() {
+    return NAME_FRAME_DEFINITIONS.filter((f) => isUnlocked(f.frameId));
+  }
+
+  // ---------- ネームフレーム選択画面 ----------
+  // 100種類まで増える前提のため、縦一列のスクロールリストにする(グリッドで
+  // 列数を増減させる必要がなく、件数が増えても操作性が変わらない)。
+  // 隠しトロフィー(def.hidden)に対応するフレームは、未解放の間は既存の
+  // トロフィー一覧画面と同じ「？？？？？？」表記で名称・獲得条件を伏せる
+  // (第1弾の10種類はすべて非隠しトロフィーのため実際には発動しないが、
+  // 今後のバッチで隠しトロフィー対応フレームを追加した場合に備える)
+  function buildStandardOption(currentFrameId) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "nameframe-option" + (currentFrameId === null ? " is-equipped" : "");
+    card.setAttribute("role", "option");
+    card.setAttribute("aria-selected", String(currentFrameId === null));
+    card.innerHTML =
+      `<span class="nameframe-option-preview nameframe-option-preview-standard" aria-hidden="true">標準</span>` +
+      `<span class="nameframe-option-info">` +
+      `<span class="nameframe-option-name">標準フレーム</span>` +
+      `<span class="nameframe-option-status">${currentFrameId === null ? "装備中" : "枠線のみの標準デザイン"}</span>` +
+      `</span>`;
+    card.addEventListener("click", () => equipFrame(null));
+    return card;
+  }
+
+  function buildFrameOption(def, currentFrameId) {
+    const unlocked = isUnlocked(def.frameId);
+    const trophyDef = (typeof TrophyModule !== "undefined" && typeof TrophyModule.getDefinition === "function")
+      ? TrophyModule.getDefinition(def.trophyId) : null;
+    const isSecretHidden = !unlocked && trophyDef && trophyDef.hidden;
+    const equipped = currentFrameId === def.frameId;
+    const displayName = isSecretHidden ? "？？？？？？" : def.displayName;
+    const condition = isSecretHidden ? "" : (trophyDef ? trophyDef.condition : "");
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "nameframe-option" + (equipped ? " is-equipped" : "") + (unlocked ? "" : " is-locked");
+    card.disabled = !unlocked;
+    card.setAttribute("role", "option");
+    card.setAttribute("aria-selected", String(equipped));
+
+    const previewHtml = unlocked
+      ? `<img src="${def.image}" alt="" class="nameframe-option-img">`
+      : `<span class="nameframe-option-locked-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>`;
+
+    const statusHtml = equipped
+      ? `<span class="nameframe-option-status">装備中</span>`
+      : (unlocked ? "" : `<span class="nameframe-option-condition">${condition}</span>`);
+
+    card.innerHTML =
+      `<span class="nameframe-option-preview${unlocked ? "" : " is-locked"}">${previewHtml}</span>` +
+      `<span class="nameframe-option-info">` +
+      `<span class="nameframe-option-name">${displayName}</span>` +
+      statusHtml +
+      `</span>`;
+
+    if (unlocked) card.addEventListener("click", () => equipFrame(def.frameId));
+    return card;
+  }
+
+  function equipFrame(frameId) {
+    if (typeof ProfileModule === "undefined") return;
+    const active = ProfileModule.getActiveProfile();
+    if (!active) return;
+    const result = ProfileModule.changeProfileNameFrame(active.id, frameId);
+    if (!result.ok) {
+      alert(result.error || "ネームフレームの変更に失敗しました");
+      return;
+    }
+    renderSelectScreen();
+    if (typeof MyProfileModule !== "undefined") MyProfileModule.render();
+  }
+
+  function renderSelectScreen() {
+    const list = document.getElementById("nameframe-select-list");
+    if (!list || typeof ProfileModule === "undefined") return;
+    const active = ProfileModule.getActiveProfile();
+    const currentFrameId = active ? (active.nameFrameId || null) : null;
+    list.innerHTML = "";
+    list.appendChild(buildStandardOption(currentFrameId));
+    NAME_FRAME_DEFINITIONS.forEach((def) => {
+      list.appendChild(buildFrameOption(def, currentFrameId));
+    });
+  }
+
+  function openSelectScreen() {
+    renderSelectScreen();
+    if (typeof showScreen === "function") showScreen("screen-nameframe-select");
+  }
+
+  function initUI() {
+    const btn = document.getElementById("btn-profile-change-nameframe");
+    if (btn) btn.addEventListener("click", openSelectScreen);
+  }
+
+  return {
+    getAllDefinitions, getDefinition, getTextArea, isUnlocked, getUnlockedDefinitions,
+    openSelectScreen, renderSelectScreen, initUI,
+    measureTextWidthPx, fitSingleLineFontPx, fitBoxToMaxWidth,
+  };
+})();
