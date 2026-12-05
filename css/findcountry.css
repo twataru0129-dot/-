@@ -314,6 +314,32 @@
   display: block;
   max-width: 100%;
 }
+/* ネームフレーム装備時(第4段階): ランキングの行は幅が限られる縮小表示
+   のため、マイプロフィール画面のような安全な名前表示領域の個別計算は
+   行わず、名前のテキストボックスにフレーム画像をそのまま敷く簡易表示に
+   する(縦横比の多少の伸縮は許容する。1行に収まる名前であれば伸縮は
+   ごくわずかで、見た目への影響は小さい)。既存の折り返し(最大2行)・
+   順位や得点のレイアウトには一切影響しない */
+.findcountry-rank-nameframe-wrap.has-nameframe {
+  /* .findcountry-rank-mainはdisplay:flex; flex-direction:columnのため、
+     既定のalign-items:stretchによりクロス軸(=横幅)いっぱいに引き伸ば
+     される。display:inline-blockを指定しただけではこの引き伸ばしは
+     防げず、名前が短い場合でも行全体の幅までフレーム画像が横に伸びて
+     しまう(特に横幅の広いPC画面で顕著)。align-self:flex-startで
+     クロス軸の引き伸ばしを無効化し、内容(名前テキスト)に応じた幅に
+     収める */
+  align-self: flex-start;
+  display: inline-block;
+  max-width: 100%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 3px 16px;
+  border-radius: 6px;
+}
+.findcountry-rank-nameframe-wrap.has-nameframe .findcountry-rank-name {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
 .findcountry-rank-score {
   font-weight: 800;
   font-size: 1.1rem;

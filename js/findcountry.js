@@ -1935,11 +1935,20 @@ const FindCountryModule = (() => {
         const flagEntry = (typeof ProfileModule !== "undefined" && typeof ProfileModule.flagEntry === "function")
           ? ProfileModule.flagEntry(profile.flagId)
           : null;
-        return { name: profile.name, flagSrc: flagEntry ? flagEntry.flag : null };
+        // ネームフレーム(第4段階): recordにフレームIDを保存するのではなく、
+        // 表示のたびに「そのプロフィールが現在装備しているフレーム」を
+        // ここで都度解決する。装備を変更した後にランキングの過去の記録にも
+        // 最新のフレームが反映されるようにするため(要件どおり)。保存済みの
+        // フレームが万一不正・未解放になっていても(プロフィール間の
+        // 使い回し等は起きない設計だが、念のため)、解放済みの場合だけ使う
+        const frameDef = (profile.nameFrameId && typeof NameFrameModule !== "undefined" && NameFrameModule.isUnlocked(profile.nameFrameId))
+          ? NameFrameModule.getDefinition(profile.nameFrameId)
+          : null;
+        return { name: profile.name, flagSrc: flagEntry ? flagEntry.flag : null, frameImage: frameDef ? frameDef.image : null };
       }
-      return { name: "(不明なプレイヤー)", flagSrc: null };
+      return { name: "(不明なプレイヤー)", flagSrc: null, frameImage: null };
     }
-    return { name: record.name || "ななし", flagSrc: null };
+    return { name: record.name || "ななし", flagSrc: null, frameImage: null };
   }
 
   function renderRankingList() {
@@ -1996,6 +2005,14 @@ const FindCountryModule = (() => {
           flagImg.src = display.flagSrc;
           flagImg.classList.remove("hidden");
           flagNeutral.classList.add("hidden");
+        }
+        // ネームフレーム(第4段階): 装備中の場合だけ、名前の周りの受け皿
+        // (findcountry-rank-nameframe-wrap、既存の構造)に正式画像を背景として
+        // 敷く。既存のレイアウト(順位・得点・正解数等)には一切手を加えない
+        const nameFrameWrap = row.querySelector(".findcountry-rank-nameframe-wrap");
+        if (nameFrameWrap && display.frameImage) {
+          nameFrameWrap.classList.add("has-nameframe");
+          nameFrameWrap.style.backgroundImage = `url("${display.frameImage}")`;
         }
       } else {
         row.innerHTML =

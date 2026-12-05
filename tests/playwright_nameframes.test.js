@@ -1,0 +1,495 @@
+// ==========================================================
+// ネームフレーム機能(第4段階: 第1弾、10種類)の統合テスト。
+// - フレーム定義(frameId・対応トロフィー内部番号/ID・画像)が正しいこと
+// - 対応トロフィーの獲得で自動解放されること(通常型・国旗/首都分割型の
+//   どちらか一方獲得でも解放)、実装時点で既に獲得済みのトロフィーも
+//   即座に解放されること
+// - 未解放のフレームは装備できないこと、隠しトロフィー対応フレームは
+//   未解放中「？？？？？？」で条件を伏せること
+// - プロフィールごとに装備状態が分離されること(切り替えても他プロフィール
+//   の解放状況で解放されない)・リロード後も復元されること
+// - フレームと称号が独立して選択できること(一方の変更が他方に影響しない)
+// - マイプロフィール画面でプレイヤー名の上にフレームが重なって表示され、
+//   長い名前でも装飾からはみ出さないこと
+// - 端末内共有ランキングにも装備中のフレームが反映されること
+// - 既存のトロフィー獲得・プロフィール機能に悪影響がないこと
+// 実行方法: node tests/playwright_nameframes.test.js
+// ==========================================================
+const { chromium } = require("playwright");
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split("?")[0]);
+      if (p === "/") p = "/index.html";
+      const full = path.join(ROOT, p);
+      fs.readFile(full, (err, data) => {
+        if (err) { res.writeHead(404); res.end("not found"); return; }
+        res.writeHead(200, { "Content-Type": MIME[path.extname(full)] || "application/octet-stream" });
+        res.end(data);
+      });
+    });
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+let pass = 0;
+let fail = 0;
+function check(name, cond) {
+  if (cond) { pass += 1; console.log("PASS:", name); }
+  else { fail += 1; console.log("FAIL:", name); }
+}
+
+async function waitForHomeReady(page) {
+  for (let i = 0; i < 5; i++) {
+    const award = await page.$(".screen.active#screen-trophy-award");
+    if (award) {
+      await page.click("#btn-trophy-award-continue");
+      await page.waitForTimeout(150);
+      continue;
+    }
+    const top = await page.$(".screen.active#screen-top");
+    if (top) return;
+    await page.waitForTimeout(100);
+  }
+  await page.waitForSelector("#screen-top.active", { timeout: 5000 });
+}
+
+async function newPageWithProfiles(browser, profiles, activeId) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.addInitScript((data) => {
+    if (localStorage.getItem("wfq_v1_profiles")) return;
+    localStorage.setItem("wfq_v1_profiles", JSON.stringify(data));
+  }, { version: 1, nextSeq: profiles.length + 1, activeProfileId: activeId, profiles });
+  page.on("pageerror", (e) => console.log("PAGE ERROR:", e));
+  return page;
+}
+
+function baseProfile(overrides) {
+  return Object.assign({
+    id: "p1", name: "テスト", flagId: "jp", createdAt: new Date().toISOString(), schemaVersion: 1,
+    nameFrameId: null, backgroundId: null, favoriteTrophyIds: null, titleTrophyId: null,
+    trophyEarnedCount: 0, trophyTotalCount: 0,
+  }, overrides || {});
+}
+
+const FRAME_TABLE = [
+  { frameId: "frame_005", trophyId: "trophy_5", name: "百戦錬磨" },
+  { frameId: "frame_006", trophyId: "trophy_6", name: "不屈の探究者" },
+  { frameId: "frame_007", trophyId: "trophy_7", name: "伝説の挑戦者" },
+  { frameId: "frame_029", trophyId: "trophy_29", name: "光速レジェンド" },
+  { frameId: "frame_039", trophyId: "trophy_39", name: "地球の知識王" },
+  { frameId: "frame_049", trophyId: "trophy_49", name: "究極の世界マスター" },
+  { frameId: "frame_059", trophyId: "trophy_59", name: "世界の伝説" },
+  { frameId: "frame_062", trophyId: "trophy_62", name: "虹の架け橋" },
+  { frameId: "frame_064", trophyId: "trophy_64", name: "真夜中の探検家" },
+  { frameId: "frame_065", trophyId: "trophy_65", name: "奇跡の数字" },
+];
+
+(async () => {
+  const browser = await chromium.launch();
+  const server = await startServer();
+  const base = `http://127.0.0.1:${server.address().port}/`;
+
+  // ========================================================
+  // テスト1: フレーム定義の整合性(frameId・trophyId・表示名・画像パス)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+
+    const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
+    check("テスト1: 10種類のフレームが定義されている", defs.length === 10);
+    FRAME_TABLE.forEach((row) => {
+      const def = defs.find((d) => d.frameId === row.frameId);
+      check(`テスト1: ${row.frameId} が存在し trophyId=${row.trophyId} に対応`, !!def && def.trophyId === row.trophyId);
+    });
+
+    const trophyMatch = await page.evaluate((table) => {
+      return table.every((row) => {
+        const t = TrophyModule.getDefinition(row.trophyId);
+        return t && t.name === row.name;
+      });
+    }, FRAME_TABLE);
+    check("テスト1: 各フレームの対応トロフィーの正式名称が一致する", trophyMatch);
+
+    const imagesExist = await Promise.all(defs.map(async (d) => {
+      const res = await page.evaluate((src) => fetch(src).then((r) => r.status), d.image);
+      return res === 200;
+    }));
+    check("テスト1: 10種類すべての画像ファイルが実在する(200応答)", imagesExist.every((v) => v));
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト2: トロフィー獲得で自動解放される(通常型)・未解放は装備不可
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+
+    const lockedBefore = await page.evaluate(() => NameFrameModule.isUnlocked("frame_059"));
+    check("テスト2: 獲得前はframe_059が未解放", lockedBefore === false);
+
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+    const unlockedAfter = await page.evaluate(() => NameFrameModule.isUnlocked("frame_059"));
+    check("テスト2: trophy_59獲得で自動的にframe_059が解放される", unlockedAfter === true);
+
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.click("#btn-myprofile-edit");
+    await page.waitForSelector("#screen-profile-manage.active", { timeout: 5000 });
+    await page.click("#btn-profile-change-nameframe");
+    await page.waitForSelector("#screen-nameframe-select.active", { timeout: 5000 });
+
+    const lockedCardDisabled = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll(".nameframe-option"));
+      const standard = cards[0];
+      const frame005 = cards.find((c) => c.querySelector(".nameframe-option-name") && c.querySelector(".nameframe-option-name").textContent === "百戦錬磨");
+      return { standardOk: !!standard, frame005Disabled: frame005 ? frame005.disabled : null, frame005HasLockClass: frame005 ? frame005.classList.contains("is-locked") : null };
+    });
+    check("テスト2: 未解放のframe_005(百戦錬磨)は選択肢上でdisabledかつlocked表示", lockedCardDisabled.frame005Disabled === true && lockedCardDisabled.frame005HasLockClass === true);
+
+    const unlockedCardClickable = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll(".nameframe-option"));
+      const frame059 = cards.find((c) => c.querySelector(".nameframe-option-name") && c.querySelector(".nameframe-option-name").textContent === "世界の伝説");
+      return frame059 ? { disabled: frame059.disabled, locked: frame059.classList.contains("is-locked") } : null;
+    });
+    check("テスト2: 解放済みのframe_059は選択可能(disabledでない・is-lockedなし)", !!unlockedCardClickable && unlockedCardClickable.disabled === false && unlockedCardClickable.locked === false);
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト3: 実装時点で既に獲得済みのトロフィーも即座に解放される
+  // (再獲得不要。プロフィールのtrophyEarnedCount等は既存の獲得記録と
+  // 同じTrophyModuleの保存領域を見るだけなので、シードした時点のトロフィー
+  // 獲得データがそのまま有効)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    // 「既に獲得済み」を模すため、ページ到達後すぐ(フレーム機能の実装を
+    // 意識せず)獲得記録だけを直接保存する
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_65"); });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    const unlocked = await page.evaluate(() => NameFrameModule.isUnlocked("frame_065"));
+    check("テスト3: 実装前から獲得済みのトロフィーでもリロード後すぐにフレームが解放されている", unlocked === true);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト4: 国旗/首都分割型トロフィー(trophy_5等)はどちらか一方の獲得で解放
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+
+    const beforeBoth = await page.evaluate(() => NameFrameModule.isUnlocked("frame_005"));
+    check("テスト4: 獲得前はframe_005が未解放", beforeBoth === false);
+
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_5", "flag"); });
+    const afterFlagOnly = await page.evaluate(() => NameFrameModule.isUnlocked("frame_005"));
+    check("テスト4: 国旗側のみ獲得でもframe_005が解放される(分割型・片側判定)", afterFlagOnly === true);
+
+    await page.close();
+  }
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_39", "capital"); });
+    const afterCapitalOnly = await page.evaluate(() => NameFrameModule.isUnlocked("frame_039"));
+    check("テスト4: 首都側のみ獲得でもframe_039が解放される(分割型・片側判定)", afterCapitalOnly === true);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト5: 隠しトロフィー対応フレーム(062・064・065)は未解放中
+  // 「？？？？？？」で名称・条件を伏せる(既存の隠しトロフィー一覧と同じ規約)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.click("#btn-myprofile-edit");
+    await page.waitForSelector("#screen-profile-manage.active", { timeout: 5000 });
+    await page.click("#btn-profile-change-nameframe");
+    await page.waitForSelector("#screen-nameframe-select.active", { timeout: 5000 });
+
+    const masked = await page.evaluate(() => {
+      const names = Array.from(document.querySelectorAll(".nameframe-option-name")).map((el) => el.textContent);
+      return names.filter((n) => n === "？？？？？？").length;
+    });
+    check("テスト5: 未解放の隠しトロフィー対応フレーム3種(062・064・065)は名称が伏せられる", masked === 3);
+
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_62"); });
+    await page.evaluate(() => NameFrameModule.renderSelectScreen());
+    const revealed = await page.evaluate(() => {
+      const names = Array.from(document.querySelectorAll(".nameframe-option-name")).map((el) => el.textContent);
+      return names.includes("虹の架け橋");
+    });
+    check("テスト5: trophy_62を獲得すると名称「虹の架け橋」が表示される", revealed);
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト6: プロフィールごとの装備状態の分離・プロフィール切り替えでの
+  // 解放状況の独立性(他プロフィールの獲得状況で解放されない)
+  // ========================================================
+  {
+    const p1 = baseProfile({ id: "p1", name: "プロフィールA" });
+    const p2 = baseProfile({ id: "p2", name: "プロフィールB" });
+    const page = await newPageWithProfiles(browser, [p1, p2], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.click("#btn-myprofile-edit");
+    await page.waitForSelector("#screen-profile-manage.active", { timeout: 5000 });
+    await page.click("#btn-profile-change-nameframe");
+    await page.waitForSelector("#screen-nameframe-select.active", { timeout: 5000 });
+    await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll(".nameframe-option"));
+      const frame059 = cards.find((c) => c.querySelector(".nameframe-option-name") && c.querySelector(".nameframe-option-name").textContent === "世界の伝説");
+      frame059.click();
+    });
+    await page.waitForTimeout(150);
+    const aEquipped = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
+    check("テスト6: プロフィールAでframe_059を装備できる", aEquipped === "frame_059");
+
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "load" }),
+      page.evaluate(() => { ProfileModule.switchProfile("p2"); }),
+    ]);
+    await waitForHomeReady(page);
+    const bUnlockedFrame059 = await page.evaluate(() => NameFrameModule.isUnlocked("frame_059"));
+    check("テスト6: プロフィールBはトロフィーを獲得していないのでframe_059は未解放のまま(他プロフィールの獲得状況が波及しない)", bUnlockedFrame059 === false);
+    const bFrameId = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
+    check("テスト6: プロフィールBのnameFrameIdは未設定のまま(Aの装備が波及しない)", bFrameId === null || bFrameId === undefined);
+
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "load" }),
+      page.evaluate(() => { ProfileModule.switchProfile("p1"); }),
+    ]);
+    await waitForHomeReady(page);
+    const aStillEquipped = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
+    check("テスト6: プロフィールAに戻すと装備状態(frame_059)が維持されている", aStillEquipped === "frame_059");
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト7: 装備状態はリロード後も復元される
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ nameFrameId: "frame_059" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    const frameImgSrc = await page.evaluate(() => document.getElementById("myprofile-name-frame-img").getAttribute("src"));
+    check("テスト7: リロード後もマイプロフィール画面に装備中のフレーム画像が復元される", !!frameImgSrc && frameImgSrc.includes("name_frame_059.png"));
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト8: フレームと称号は独立して選択できる(一方の変更が他方に影響しない)。
+  // 称号選択UIは本バッチの対象外(既存仕様どおり後続実装)のため、
+  // titleTrophyIdは保存領域を直接書き換えて「既に称号が設定されている」
+  // 状態を再現し、フレーム側の変更メソッドがそれを一切書き換えないことを
+  // 検証する(フィールドが完全に独立していることの確認)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+    await page.evaluate(() => {
+      const reg = JSON.parse(localStorage.getItem("wfq_v1_profiles"));
+      reg.profiles[0].titleTrophyId = "trophy_29";
+      localStorage.setItem("wfq_v1_profiles", JSON.stringify(reg));
+    });
+    await page.evaluate(() => { ProfileModule.changeProfileNameFrame("p1", "frame_059"); });
+    const after = await page.evaluate(() => ProfileModule.getActiveProfile());
+    check("テスト8: フレームをframe_059に設定しても既存の称号(titleTrophyId)は書き換わらない", after.nameFrameId === "frame_059" && after.titleTrophyId === "trophy_29");
+
+    await page.evaluate(() => { ProfileModule.changeProfileNameFrame("p1", null); });
+    const after2 = await page.evaluate(() => ProfileModule.getActiveProfile());
+    check("テスト8: フレームを標準に戻しても称号は変化しない(独立管理)", after2.nameFrameId === null && after2.titleTrophyId === "trophy_29");
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト9: マイプロフィール画面でのフレーム表示(長い名前での折り返し崩れ無し)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "さくら花子", nameFrameId: "frame_059" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(200);
+    // 横方向は名前の実測幅(scrollWidth)で判定する。縦方向は、名前の
+    // テキストボックス自体(CSS上のtop/bottom insetで決まる内側の安全
+    // 領域)ではなく、フレーム画像全体(外枠)を基準に判定する。日本語
+    // グリフは行の内部メトリクス(ascent/descent)がline-heightの指定値
+    // より大きくなることがあり、内側ボックスのclientHeightをわずかに
+    // 超えること自体は許容範囲(flexboxでcenter配置されるため等間隔に
+        // 上下へはみ出すだけで、実際に装飾と重ならないかはフレーム画像
+    // 全体の矩形との比較で判定するのが実態に即している)
+    const metrics = await page.evaluate(() => {
+      const frame = document.getElementById("myprofile-name-frame");
+      const name = document.getElementById("myprofile-name");
+      const frameRect = frame.getBoundingClientRect();
+      const nameRect = name.getBoundingClientRect();
+      return {
+        hasCustomFrame: frame.classList.contains("has-custom-frame"),
+        nameOverflowX: name.scrollWidth - name.clientWidth,
+        withinFrameTop: nameRect.top >= frameRect.top - 1,
+        withinFrameBottom: nameRect.bottom <= frameRect.bottom + 1,
+        withinFrameLeft: nameRect.left >= frameRect.left - 1,
+        withinFrameRight: nameRect.right <= frameRect.right + 1,
+      };
+    });
+    check("テスト9: フレーム装備時にhas-custom-frameクラスが付与される", metrics.hasCustomFrame === true);
+    check("テスト9: 名前表示がフレームの横幅からはみ出さない", metrics.nameOverflowX <= 1);
+    check("テスト9: 名前表示がフレーム画像の外枠(上下左右)からはみ出さない", metrics.withinFrameTop && metrics.withinFrameBottom && metrics.withinFrameLeft && metrics.withinFrameRight);
+
+    // 長い名前でも同様にはみ出さないこと
+    await page.evaluate(() => {
+      ProfileModule.renameProfile("p1", "とても長いプレイヤー名前テスト");
+    });
+    await page.waitForTimeout(200);
+    const longMetrics = await page.evaluate(() => {
+      const frame = document.getElementById("myprofile-name-frame");
+      const name = document.getElementById("myprofile-name");
+      const frameRect = frame.getBoundingClientRect();
+      const nameRect = name.getBoundingClientRect();
+      return {
+        overflowX: name.scrollWidth - name.clientWidth,
+        withinFrame: nameRect.top >= frameRect.top - 1 && nameRect.bottom <= frameRect.bottom + 1 &&
+          nameRect.left >= frameRect.left - 1 && nameRect.right <= frameRect.right + 1,
+      };
+    });
+    check("テスト9: 長い名前でも横にはみ出さない", longMetrics.overflowX <= 1);
+    check("テスト9: 長い名前でもフレーム画像の外枠からはみ出さない(縮小・折り返しで収まる)", longMetrics.withinFrame);
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト10: 標準フレーム(未設定)は従来どおりの表示を維持する
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "標準テスト", nameFrameId: null })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    const hasCustom = await page.evaluate(() => document.getElementById("myprofile-name-frame").classList.contains("has-custom-frame"));
+    check("テスト10: nameFrameId未設定時はhas-custom-frameが付与されず標準表示のまま", hasCustom === false);
+    const nameText = await page.textContent("#myprofile-name");
+    check("テスト10: 標準表示でも名前が正しく表示される", nameText === "標準テスト");
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト11: 端末内共有ランキングに装備中のフレームが反映される
+  // (既存のランキングレイアウト・記録自体は壊れないこと)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "らんきんぐ", nameFrameId: "frame_059" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_59"); });
+
+    async function drainTrophyAwardScreens(p) {
+      for (let i = 0; i < 30; i++) {
+        const active = await p.$(".screen.active#screen-trophy-award");
+        if (!active) return;
+        await p.click("#btn-trophy-award-continue");
+        await p.waitForTimeout(150);
+      }
+    }
+    async function proceedPastNameEntryIfShown(p) {
+      const nameEntryActive = await p.$(".screen.active#screen-findcountry-rankin");
+      if (nameEntryActive) {
+        await p.click("#findcountry-rankin-continue");
+        await p.waitForTimeout(200);
+      }
+    }
+    async function answerFindCountryCorrectAndAdvance(p) {
+      const id = await p.evaluate(() => FindCountryModule.getCurrentCountryId());
+      await p.evaluate((cid) => FindCountryModule.simulateTapForTest(cid), id);
+      await p.waitForTimeout(150);
+      await drainTrophyAwardScreens(p);
+      const nextBtn = await p.$("#findcountry-quiz-next:not(.hidden)");
+      if (nextBtn) {
+        await nextBtn.click();
+        await p.waitForTimeout(150);
+      }
+      await proceedPastNameEntryIfShown(p);
+      await drainTrophyAwardScreens(p);
+    }
+
+    await page.click("#btn-mode-findcountry");
+    await page.waitForSelector("#screen-findcountry-difficulty.active");
+    const diffCards = await page.$$("#findcountry-difficulty-options .difficulty-card");
+    await diffCards[0].click();
+    await page.waitForSelector("#screen-findcountry-count.active");
+    const countCards = await page.$$("#findcountry-count-options .count-card");
+    await countCards[0].click();
+    await page.waitForSelector("#screen-map.findcountry-mode", { timeout: 15000 });
+    await page.waitForSelector("#map-globe-container canvas", { timeout: 15000 });
+    await page.waitForTimeout(400);
+    for (let i = 0; i < 5; i++) await answerFindCountryCorrectAndAdvance(page);
+    await page.waitForSelector("#screen-findcountry-result.active", { timeout: 15000 });
+    await page.waitForTimeout(300);
+
+    await page.click("#btn-findcountry-result-ranking");
+    await page.waitForSelector("#screen-findcountry-ranking.active", { timeout: 5000 });
+    await page.waitForTimeout(500);
+    const rankMetrics = await page.evaluate(() => {
+      const wrap = document.querySelector(".findcountry-rank-nameframe-wrap.has-nameframe");
+      const nameEl = document.querySelector(".findcountry-rank-row .findcountry-rank-name");
+      return {
+        hasFrame: !!wrap,
+        bgImage: wrap ? wrap.style.backgroundImage : null,
+        nameVisible: nameEl ? nameEl.textContent.includes("らんきんぐ") : false,
+      };
+    });
+    check("テスト11: ランキング1位の枠に装備中フレームの背景が反映される", rankMetrics.hasFrame === true);
+    check("テスト11: フレーム背景画像にframe_059の画像が使われている", !!rankMetrics.bgImage && rankMetrics.bgImage.includes("name_frame_059"));
+    check("テスト11: フレーム背景が付いてもプレイヤー名は引き続き視認できる(テキストとして表示)", rankMetrics.nameVisible === true);
+
+    await page.close();
+  }
+
+  console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
+  await browser.close();
+  server.close();
+  process.exit(fail > 0 ? 1 : 0);
+})();

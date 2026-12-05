@@ -1116,6 +1116,7 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 .myprofile-flag-img { width: 100%; height: 100%; object-fit: contain; }
 .myprofile-identity { flex: 1; min-width: 0; }
 .myprofile-name-frame {
+  position: relative;
   display: inline-block;
   max-width: 100%;
   padding: 9px 18px;
@@ -1123,7 +1124,42 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(231, 196, 104, 0.16), rgba(10, 15, 30, 0.3));
 }
-.myprofile-name-frame.has-custom-frame { border-color: var(--tl-gold-strong); }
+.myprofile-name-frame-img { display: none; }
+/* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は
+   不要になる(フレーム画像自体が装飾を持つため)。コンテナを画像と同じ
+   縦横比(720:216 = 10:3)の箱にし、画像を敷いて中央にプレイヤー名を
+   重ねる。名前の位置・最大幅は各フレーム画像ごとに安全な表示領域が
+   異なるため、JS側でCSS変数(--frame-text-*)として個別に設定する */
+.myprofile-name-frame.has-custom-frame {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 10 / 3;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+.myprofile-name-frame.has-custom-frame .myprofile-name-frame-img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.myprofile-name-frame.has-custom-frame .myprofile-name {
+  position: absolute;
+  left: var(--frame-text-left, 30%);
+  right: var(--frame-text-right, 30%);
+  top: var(--frame-text-top, 36%);
+  bottom: var(--frame-text-bottom, 36%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 .myprofile-name {
   display: block;
   font-size: 1.55rem;
@@ -3617,4 +3653,66 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 .trophy-scroll-btn:active { transform: scale(0.94); }
 @media (max-width: 420px) {
   .trophy-scroll-buttons { right: max(8px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+
+/* ==========================================================
+   ネームフレーム選択画面(第4段階)。100種類まで増える前提のため、
+   グリッドではなく縦一列のスクロールリストにし、件数が増えても操作性が
+   落ちないようにする。既存の.profile-screen-*のネイビー×ゴールドの
+   世界観をそのまま使う
+   ========================================================== */
+.nameframe-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+.nameframe-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.nameframe-option.is-equipped { border-color: var(--tl-gold-strong); background: linear-gradient(145deg, rgba(231, 196, 104, 0.12), var(--tl-card-bg)); }
+.nameframe-option.is-locked { cursor: not-allowed; opacity: 0.6; }
+.nameframe-option:disabled { cursor: not-allowed; }
+.nameframe-option-preview {
+  flex-shrink: 0;
+  width: 108px;
+  aspect-ratio: 10 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+.nameframe-option-preview-standard {
+  border: 1.5px dashed rgba(231, 196, 104, 0.4);
+  color: var(--tl-text-sub);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.nameframe-option-img { width: 100%; height: 100%; object-fit: contain; }
+.nameframe-option-preview.is-locked { background: rgba(255, 255, 255, 0.02); }
+.nameframe-option-locked-icon { width: 28px; height: 28px; color: var(--tl-text-sub); }
+.nameframe-option-locked-icon .icon-svg { width: 100%; height: 100%; }
+.nameframe-option-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nameframe-option-name { font-size: 0.95rem; font-weight: 700; color: var(--tl-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nameframe-option.is-locked .nameframe-option-name { color: var(--tl-text-sub); }
+.nameframe-option-condition { font-size: 0.74rem; color: var(--tl-text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nameframe-option-status { font-size: 0.74rem; color: var(--tl-gold-strong); font-weight: 700; }
+
+/* iPad・PC: 国旗選択グリッドと同じ既存のブレークポイントに乗せ、1列の
+   幅を不自然に広げすぎない */
+@media (min-width: 700px) {
+  .nameframe-option-preview { width: 150px; }
 }

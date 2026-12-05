@@ -49,21 +49,14 @@ const MyProfileModule = (() => {
   // お気に入り/称号として参照されたtrophyIdが、万一不正(存在しない・
   // 未獲得)だった場合に備えた安全な解決。未獲得のトロフィーを称号や
   // お気に入りとして表示しない(「未獲得の隠しトロフィー情報を公開しない」
-  // 要件にも合致する: 不正なidを渡されても、常にisEarned()を経由するため
-  // 未獲得トロフィーの名称が漏れることはない)
-  // isEarned(id)(mode省略)は、国旗・首都分割カード(mode:"both")側の
-  // entry.flag/entry.capitalを見ないため、分割カードは両側未獲得として
-  // 扱われてしまう。称号・お気に入りの対象としては、分割カードも片側だけ
-  // 獲得していれば正当な実績として選べるべきのため、flag/capitalのどちらか
-  // (または通常のmode省略判定)のいずれかで獲得済みならtrueとして扱う
-  function isEarnedForDisplay(trophyId) {
-    if (typeof TrophyModule === "undefined") return false;
-    return TrophyModule.isEarned(trophyId) || TrophyModule.isEarned(trophyId, "flag") || TrophyModule.isEarned(trophyId, "capital");
-  }
-
+  // 要件にも合致する: 不正なidを渡されても、常にisEarnedAnySideを経由する
+  // ため未獲得トロフィーの名称が漏れることはない)。分割カード(mode:"both")
+  // の片側だけ獲得していれば選べるようにする判定自体は、ネームフレーム
+  // (js/nameframes.js、第4段階)でも全く同じ要件のため、
+  // TrophyModule.isEarnedAnySideとして共通化している(第4段階で移設)
   function resolveEarnedTrophyDefinition(trophyId) {
     if (!trophyId || typeof TrophyModule === "undefined") return null;
-    if (!isEarnedForDisplay(trophyId)) return null;
+    if (!TrophyModule.isEarnedAnySide(trophyId)) return null;
     const def = TrophyModule.getDefinition(trophyId);
     return def || null;
   }
@@ -114,7 +107,7 @@ const MyProfileModule = (() => {
     // サイズを試して無駄な再計算をしないため)
     const width = window.innerWidth || document.documentElement.clientWidth || 390;
     const maxFontRem = width >= 700 ? 1.75 : (width <= 360 ? 1.22 : 1.55);
-    const minFontRem = 0.95;
+    const minFontRem = 0.85;
     const stepRem = 0.05;
     el.classList.remove("myprofile-name-wrap");
     let size = maxFontRem;
@@ -125,6 +118,35 @@ const MyProfileModule = (() => {
     }
     if (el.scrollWidth > el.clientWidth) {
       el.classList.add("myprofile-name-wrap");
+    }
+  }
+
+  // ネームフレーム(nameFrameId、第4段階)の表示。未設定、またはフレームIDが
+  // 不正・未解放(万一の不整合・改ざん対策。通常は装備時点でProfileModule.
+  // changeProfileNameFrameが解放済みフレームしか許可しないため起きない)の
+  // 場合は、既存の標準フレーム(枠線+背景のみ、画像なし)にフォールバックする。
+  // 解放済みの正式なフレームが選べている場合だけ、画像を表示し、そのフレーム
+  // 専用の安全な表示領域(NameFrameModule.getTextArea)に名前を重ねる
+  function renderNameFrame(active) {
+    const frameEl = $("myprofile-name-frame");
+    const imgEl = $("myprofile-name-frame-img");
+    if (!frameEl) return;
+    const frameId = active && active.nameFrameId;
+    const def = (frameId && typeof NameFrameModule !== "undefined" && NameFrameModule.isUnlocked(frameId))
+      ? NameFrameModule.getDefinition(frameId)
+      : null;
+    frameEl.classList.toggle("has-custom-frame", !!def);
+    if (def && imgEl) {
+      imgEl.src = def.image;
+      imgEl.alt = "";
+      const area = NameFrameModule.getTextArea(frameId);
+      frameEl.style.setProperty("--frame-text-left", `${area.left}%`);
+      frameEl.style.setProperty("--frame-text-right", `${area.right}%`);
+      frameEl.style.setProperty("--frame-text-top", `${area.top}%`);
+      frameEl.style.setProperty("--frame-text-bottom", `${area.bottom}%`);
+    } else if (imgEl) {
+      imgEl.src = "";
+      imgEl.alt = "";
     }
   }
 
@@ -139,18 +161,13 @@ const MyProfileModule = (() => {
       flagEl.src = flag ? flag.flag : "";
       flagEl.alt = "";
     }
+
+    renderNameFrame(active);
+
     if (nameEl) {
       nameEl.textContent = active.name;
       nameEl.style.fontSize = "";
       fitNameText(nameEl);
-    }
-
-    // ネームフレーム(nameFrameId)は今回は常に未設定のため、既定の枠の
-    // ままにする(将来、専用画像を差し替え可能にするためのクラスだけ
-    // 付け外しできるようにしておく)
-    const frameEl = $("myprofile-name-frame");
-    if (frameEl) {
-      frameEl.classList.toggle("has-custom-frame", !!active.nameFrameId);
     }
 
     if (titleEl) {
