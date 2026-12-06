@@ -72,6 +72,41 @@ const NameFrameModule = (() => {
       textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 } },
     { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
       textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 } },
+
+    // 【第2弾(今回、No.70・71・74・78・79・87・106・112・130・142)】
+    // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+    // TROPHIES定義と1件ずつ照合済み。10件すべて内部番号=表示番号で一致し、
+    // 依頼文の正式名称とも完全に一致したため、本バッチでは番号・名称の
+    // 不一致はなし。trophy_106(国旗レジェンド)とtrophy_112(首都レジェンド)
+    // は、第1弾のtrophy_5等とは異なり国旗/首都の分割型トロフィーではなく、
+    // それぞれ独立した単一のトロフィー(198問完全制覇の国旗版/首都版)
+    // であるため、解放判定(isUnlocked)に特別な分岐は不要で、既存の
+    // isEarnedAnySide呼び出しがそのまま使える。
+    { frameId: "frame_070", trophyNumber: 70, trophyId: "trophy_70", displayName: "早朝の探検家", image: "assets/nameframes/name_frame_070.webp",
+      textArea: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 } },
+    { frameId: "frame_071", trophyNumber: 71, trophyId: "trophy_71", displayName: "太陽と月の出会い", image: "assets/nameframes/name_frame_071.webp",
+      textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 } },
+    // frame_074は中央上部の星型メダリオンの軸と、中央下部の菱形装飾が
+    // どちらも水平中心のごく近くまで張り出しており、安全に使える縦方向の
+    // 帯が今回・前回を通じて最も狭い(高さ約10%)。横方向にはある程度余裕が
+    // あるが、構造上それ以上縦を広げられないため、狭いままとしている
+    // (詳細は実装報告書を参照)
+    { frameId: "frame_074", trophyNumber: 74, trophyId: "trophy_74", displayName: "南十字星のきずな", image: "assets/nameframes/name_frame_074.webp",
+      textArea: { left: 28, right: 28, top: 54.3, bottom: 35.3 } },
+    { frameId: "frame_078", trophyNumber: 78, trophyId: "trophy_78", displayName: "ピラミッドの謎", image: "assets/nameframes/name_frame_078.webp",
+      textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 } },
+    { frameId: "frame_079", trophyNumber: 79, trophyId: "trophy_79", displayName: "火山の国を巡る", image: "assets/nameframes/name_frame_079.webp",
+      textArea: { left: 34.5, right: 34.5, top: 35.8, bottom: 38.1 } },
+    { frameId: "frame_087", trophyNumber: 87, trophyId: "trophy_87", displayName: "国旗の動物園", image: "assets/nameframes/name_frame_087.webp",
+      textArea: { left: 28.5, right: 28.5, top: 49.6, bottom: 29.7 } },
+    { frameId: "frame_106", trophyNumber: 106, trophyId: "trophy_106", displayName: "国旗レジェンド", image: "assets/nameframes/name_frame_106.webp",
+      textArea: { left: 28, right: 28, top: 50.1, bottom: 28.8 } },
+    { frameId: "frame_112", trophyNumber: 112, trophyId: "trophy_112", displayName: "首都レジェンド", image: "assets/nameframes/name_frame_112.webp",
+      textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 } },
+    { frameId: "frame_130", trophyNumber: 130, trophyId: "trophy_130", displayName: "北極への扉", image: "assets/nameframes/name_frame_130.webp",
+      textArea: { left: 28.5, right: 28.5, top: 52.4, bottom: 30.7 } },
+    { frameId: "frame_142", trophyNumber: 142, trophyId: "trophy_142", displayName: "都の神話", image: "assets/nameframes/name_frame_142.webp",
+      textArea: { left: 28, right: 28, top: 45, bottom: 35.3 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
