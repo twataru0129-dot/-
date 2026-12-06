@@ -274,8 +274,9 @@ const MyProfileModule = (() => {
 
   // お気に入りトロフィー3枠。favoriteTrophyIds未設定(null)の場合も、
   // 一部だけ設定されている場合も、常に3つのスロットを描画し、空きは
-  // 自然な「未設定」カードにする(後続のカスタマイズ機能実装時に、この
-  // スロットへの選択・解除UIを追加する前提の構造)
+  // 自然な「未設定」カードにする。各枠はタップ可能にし、空き枠は新規設定、
+  // 設定済みの枠は変更・解除のためFavoriteSelectModule.open(slotIndex)を開く
+  // (選択・保存のロジック自体はこのファイルでは持たず、専用モジュールに委譲する)
   function renderFavorites() {
     const grid = $("myprofile-favorites-grid");
     if (!grid) return;
@@ -285,8 +286,10 @@ const MyProfileModule = (() => {
     for (let i = 0; i < 3; i++) {
       const id = ids[i];
       const def = resolveEarnedTrophyDefinition(id);
-      const slot = document.createElement("div");
+      const slot = document.createElement("button");
+      slot.type = "button";
       slot.className = "myprofile-favorite-slot" + (def ? "" : " is-empty");
+      slot.setAttribute("aria-label", def ? `${def.name}(タップして変更・解除)` : "お気に入りトロフィーを設定");
       if (def && typeof trophyHeroImageHtml === "function" && typeof trophyImageKey === "function") {
         const fallback = `<span class="myprofile-favorite-fallback">🏆</span>`;
         const side = resolveTrophyImageSide(def);
@@ -298,6 +301,12 @@ const MyProfileModule = (() => {
           <div class="myprofile-favorite-image myprofile-favorite-empty-icon" aria-hidden="true">+</div>
           <p class="myprofile-favorite-name myprofile-favorite-name-empty">未設定</p>`;
       }
+      const slotIndex = i;
+      slot.addEventListener("click", () => {
+        if (typeof FavoriteSelectModule !== "undefined" && typeof FavoriteSelectModule.open === "function") {
+          FavoriteSelectModule.open(slotIndex);
+        }
+      });
       grid.appendChild(slot);
     }
   }

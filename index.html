@@ -217,6 +217,47 @@
   </div>
 </section>
 
+<!-- ============ お気に入りトロフィー選択画面(第5段階) ============
+     マイプロフィール画面の3枠のうち、編集対象の1枠に設定するトロフィーを
+     選ぶ画面。一覧には獲得済みのトロフィーのみを表示し(未獲得・未解放の
+     トロフィーは一切出さない)、既存のトロフィー一覧画面の8分類
+     (js/app.jsのTOP_BUCKETS)をそのまま再利用して絞り込む。保存は
+     「このトロフィーを設定する」を押した時点でのみ行い、キャンセルや
+     閉じるでは一切保存しない ============ -->
+<section id="screen-favorite-select" class="screen profile-screen favorite-select-screen">
+  <div class="profile-screen-inner">
+    <div class="profile-screen-banner">
+      <div class="profile-screen-header-row">
+        <button id="btn-favorite-select-cancel" class="btn-back profile-screen-back" aria-label="キャンセルして戻る">← <span class="profile-screen-back-label">キャンセル</span></button>
+        <h2 class="profile-screen-title">お気に入りトロフィー</h2>
+        <span class="profile-screen-header-spacer" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="profile-screen-lead">獲得済みのトロフィーから、最大3個までお気に入りに設定できます。</p>
+
+    <div class="favorite-select-slots" id="favorite-select-slots" role="group" aria-label="現在の3枠"></div>
+    <p id="favorite-select-earned-count" class="favorite-select-earned-count"></p>
+
+    <div class="favorite-select-bucket-grid" id="favorite-select-bucket-grid" role="group" aria-label="カテゴリーで絞り込み"></div>
+
+    <div class="favorite-select-search-wrap">
+      <span class="trophy-search-icon" aria-hidden="true">🔍</span>
+      <input id="favorite-select-search-input" class="trophy-search-input" type="search" placeholder="トロフィー名で検索" autocomplete="off" aria-label="トロフィー名で検索">
+    </div>
+
+    <p id="favorite-select-result-count" class="favorite-select-result-count"></p>
+    <div id="favorite-select-grid" class="favorite-select-grid"></div>
+    <p id="favorite-select-empty-message" class="favorite-select-empty-message hidden"></p>
+  </div>
+
+  <div class="favorite-select-action-bar">
+    <p id="favorite-select-status" class="favorite-select-status" role="status" aria-live="polite"></p>
+    <button id="btn-favorite-select-clear" class="btn btn-plain favorite-select-clear-btn hidden">設定を解除する</button>
+    <button id="btn-favorite-select-confirm" class="btn btn-primary favorite-select-confirm-btn" disabled>このトロフィーを設定する</button>
+    <button id="btn-favorite-select-cancel-bottom" class="btn btn-plain favorite-select-cancel-btn">キャンセル</button>
+  </div>
+</section>
+
 <!-- ============ マイプロフィール画面(第3段階) ============
      添付モックアップに準拠。既存のscreen-profile-*と同じ
      .profile-screen-banner/.profile-screen-back/.profile-screen-titleを
@@ -1370,6 +1411,7 @@
 <script src="./js/profile.js"></script>
 <script src="./js/nameframes.js"></script>
 <script src="./js/myprofile.js"></script>
+<script src="./js/favoriteselect.js"></script>
 <!-- js/puzzle-questions.js(謎解き問題データ)は、js/trophy.jsが起動時に
      読み込んで謎解きトロフィー(#256〜)を自動生成するため、js/trophy.jsより
      前に読み込む必要がある(以前はjs/findcountry.jsの後にあった) -->

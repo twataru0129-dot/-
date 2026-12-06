@@ -1336,6 +1336,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   gap: 8px;
 }
 .myprofile-favorite-slot {
+  /* お気に入り選択機能: <div>から<button>に変更したため、ブラウザ既定の
+     ボタン外観(フォント・色・枠線等)を打ち消し、従来の見た目を維持する */
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  cursor: pointer;
   background: rgba(255, 255, 255, 0.03);
   border: 1.5px dashed rgba(231, 196, 104, 0.25);
   border-radius: var(--radius-sm);
@@ -1343,6 +1350,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   text-align: center;
 }
 .myprofile-favorite-slot:not(.is-empty) { border-style: solid; border-color: var(--tl-border-strong); background: rgba(231, 196, 104, 0.08); }
+.myprofile-favorite-slot:hover { border-color: var(--tl-gold-strong); }
+.myprofile-favorite-slot:active { transform: scale(0.98); }
 .myprofile-favorite-image {
   width: 100%;
   max-width: 148px;
@@ -3847,4 +3856,124 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    幅を不自然に広げすぎない */
 @media (min-width: 700px) {
   .nameframe-option-preview { width: 150px; }
+}
+
+/* ==========================================================
+   お気に入りトロフィー選択画面(第5段階)
+   既存のマイプロフィール/トロフィー一覧画面と同じ濃紺・ゴールド基調。
+   下部の固定アクションバーを除き、画面本体は.profile-screen-inner/
+   .profile-screen-banner等、既存のプロフィール系画面の慣例をそのまま使う
+   ========================================================== */
+.favorite-select-screen { padding-bottom: 96px; }
+
+.favorite-select-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.favorite-select-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px dashed rgba(231, 196, 104, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px 4px 6px;
+  text-align: center;
+}
+.favorite-select-slot:not(.is-empty) { border-style: solid; border-color: var(--tl-border-strong); background: rgba(231, 196, 104, 0.08); }
+.favorite-select-slot.is-editing { border-color: var(--tl-gold-strong); box-shadow: 0 0 0 2px rgba(255, 215, 106, 0.35); }
+.favorite-select-slot-image { width: 100%; max-width: 72px; margin: 0 auto 4px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.favorite-select-slot-image img { width: 100%; height: 100%; object-fit: contain; }
+.favorite-select-slot-empty-icon { font-size: 1.3rem; color: rgba(231, 196, 104, 0.35); border-radius: 50%; background: rgba(255, 255, 255, 0.03); }
+.favorite-select-slot-name { margin: 0; font-size: 0.72rem; color: var(--tl-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.favorite-select-slot-name-empty { color: var(--tl-text-sub); }
+
+.favorite-select-earned-count { text-align: center; font-size: 0.8rem; color: var(--tl-text-sub); margin: 0 0 14px; }
+
+.favorite-select-bucket-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.favorite-select-bucket-chip {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tl-text);
+  border: 1.5px solid var(--tl-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.favorite-select-bucket-chip.is-active { border-color: var(--tl-gold-strong); background: rgba(231, 196, 104, 0.16); color: var(--tl-gold-strong); font-weight: 700; }
+.favorite-select-bucket-count { opacity: 0.7; font-size: 0.72rem; }
+
+.favorite-select-search-wrap { position: relative; margin-bottom: 8px; }
+.favorite-select-search-wrap .trophy-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.6; }
+
+.favorite-select-result-count { font-size: 0.78rem; color: var(--tl-text-sub); margin: 0 0 8px; }
+
+.favorite-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.favorite-select-grid.hidden { display: none; }
+.favorite-select-card {
+  position: relative;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--tl-card-bg);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px 8px;
+  text-align: center;
+}
+.favorite-select-card:not(:disabled):hover { border-color: var(--tl-gold-strong); }
+.favorite-select-card.is-selected { border-color: var(--tl-gold-strong); box-shadow: 0 0 0 2px rgba(255, 215, 106, 0.35); background: rgba(231, 196, 104, 0.1); }
+.favorite-select-card.is-taken { opacity: 0.45; cursor: not-allowed; }
+.favorite-select-card:disabled { cursor: not-allowed; }
+.favorite-select-card-image { width: 100%; max-width: 88px; margin: 0 auto 6px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.favorite-select-card-image img { width: 100%; height: 100%; object-fit: contain; }
+.favorite-select-card-name { margin: 0; font-size: 0.78rem; color: var(--tl-text); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.favorite-select-card-check {
+  position: absolute; top: 6px; right: 6px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--tl-gold-strong); color: #1b1304;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800;
+}
+.favorite-select-card-taken-badge {
+  position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55); color: var(--tl-gold-strong);
+  font-size: 0.64rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.favorite-select-fallback { font-size: 1.8rem; }
+
+.favorite-select-empty-message { text-align: center; color: var(--tl-text-sub); padding: 32px 12px; }
+
+.favorite-select-action-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(10, 15, 32, 0), rgba(10, 15, 32, 0.96) 30%);
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.favorite-select-status { margin: 0; text-align: center; font-size: 0.8rem; color: #ff8c8c; min-height: 1em; }
+.favorite-select-status:empty { display: none; }
+/* 「このトロフィーを設定する」は未選択時disabledになるが、既存の.btn-primary
+   には無効時の見た目が定義されていないため、ここだけ見た目でも
+   操作不可であることが分かるようにする(機能面は既にdisabled属性で防止済み) */
+.favorite-select-confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.4); }
+
+@media (min-width: 560px) {
+  .favorite-select-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 900px) {
+  .favorite-select-grid { grid-template-columns: repeat(6, 1fr); }
+  .favorite-select-slots { max-width: 480px; margin-left: auto; margin-right: auto; }
 }
