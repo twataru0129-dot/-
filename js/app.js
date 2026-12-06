@@ -166,6 +166,7 @@ function initTopScreen() {
   if (typeof ProfileShareModule !== "undefined") ProfileShareModule.initUI();
   if (typeof GameShareModule !== "undefined") GameShareModule.initUI();
   if (typeof FavoriteSelectModule !== "undefined") FavoriteSelectModule.initUI();
+  if (typeof TitleSelectModule !== "undefined") TitleSelectModule.initUI();
 
   document.querySelectorAll("[data-back]").forEach((btn) => {
     btn.addEventListener("click", () => {
