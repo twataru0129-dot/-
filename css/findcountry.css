@@ -362,6 +362,26 @@
   font-weight: 700;
   color: var(--tl-text-sub);
 }
+/* ランキングシェア(第2弾): 自分自身の記録にだけ表示する小さな
+   シェアアイコン。他プロフィールの記録・旧形式(所有者不明)の記録には
+   そもそもこの要素自体が生成されないため、CSSでの出し分けは不要 */
+.findcountry-rank-share-btn {
+  flex-shrink: 0;
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(231, 196, 104, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--tl-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.findcountry-rank-share-btn .icon-svg { width: 16px; height: 16px; }
+.findcountry-rank-share-btn:active { background: rgba(231, 196, 104, 0.18); }
 /* マージ前UI修正: プロフィール名(最大12文字)が「…」で省略されて
    読めなくなる問題を解消する。1行の幅に収まらない場合は折り返し、
    最大2行までは全文表示を優先する(12文字なら通常の画面幅で2行あれば

@@ -19,13 +19,21 @@
 // カードは別PRで追加する前提で、カード生成処理は「データオブジェクトを
 // 受け取ってcanvasを返す」形に素直に分けてあるが、過剰な抽象化(プラグイン化等)は
 // 行っていない。
+//
+// 第2弾(ゲーム結果・ランキングシェア、js/gameshare.js)の追加に伴い、
+// 3機能で重複していたゲームURL・画像読み込み・描画ユーティリティ
+// (roundRectPath/drawCover/drawContain/fitTextSize)・モーダル制御
+// (ローディング/準備完了/エラー、共有/保存/URLコピー、二重生成防止)を
+// js/sharecore.js(共通基盤)へ切り出した。このファイル自身が生成する
+// カードの見た目・データの扱い・公開API(initUI/generateCanvas/
+// getGameShareUrl)は一切変更していない
 // ==========================================================
 
 const ProfileShareModule = (() => {
   const CARD_W = 1080;
   const CARD_H = 1350;
-  const CATCHPHRASE = "世界は広い。君はどこまで知っている？";
-  const FONT_JP = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif';
+  const CATCHPHRASE = ShareCore.CATCHPHRASE;
+  const FONT_JP = ShareCore.FONT_JP;
 
   // マイプロフィール画面(js/myprofile.js renderProfileCardBackground)と
   // 全く同じキー→画像URLのテーブル。backgroundIdが正式実装された際も
@@ -34,134 +42,12 @@ const ProfileShareModule = (() => {
     default: "./assets/home/hero-background.webp",
   };
 
-  let generating = false;
-  let currentCanvas = null;
-
-  // ---------- ゲームURL ----------
-  // このリポジトリにはog:url等の公式な公開URL設定が存在しないため、
-  // 実際に配信されている現在のorigin+pathをそのまま使う(開発環境で
-  // 動かしていれば開発環境のURLに、本番で動かしていれば本番URLに、
-  // 常に自動的に一致する。ハードコードした推測のドメインを埋め込まない)
-  function getGameShareUrl() {
-    try {
-      let path = location.pathname || "/";
-      if (!path.endsWith("/")) {
-        const idx = path.lastIndexOf("/");
-        path = idx >= 0 ? path.slice(0, idx + 1) : "/";
-      }
-      return `${location.origin}${path}`;
-    } catch (e) {
-      return location.href;
-    }
-  }
-
-  // ---------- 画像読み込み ----------
-  // 読み込んだ画像を、必ず専用の真っさらなcanvasへ等倍でラスタライズしてから
-  // 返す(戻り値はHTMLImageElementではなくHTMLCanvasElementになるが、
-  // drawImage/drawCoverはどちらも同じように扱えるため呼び出し側の変更は不要)。
-  // 検証の結果、この環境では「大きな画像(背景)を描画した直後に、SVG画像を
-  // 部分ソース矩形(cover切り抜き)で描画する」と、SVGの一部の要素(背景色の
-  // みなど)しか描画されない現象が再現した。各画像を単独のcanvasで先に
-  // ラスタライズしておけば、本番canvasへは常にラスタ画像(キャンバス)からの
-  // 単純なコピーになり、この現象を避けられる
-  function loadImage(src) {
-    return new Promise((resolve) => {
-      if (!src) { resolve(null); return; }
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onerror = () => resolve(null);
-      img.onload = () => {
-        const finish = () => {
-          try {
-            const raster = document.createElement("canvas");
-            raster.width = img.naturalWidth || img.width || 1;
-            raster.height = img.naturalHeight || img.height || 1;
-            raster.getContext("2d").drawImage(img, 0, 0, raster.width, raster.height);
-            resolve(raster);
-          } catch (e) {
-            resolve(img);
-          }
-        };
-        if (typeof img.decode === "function") {
-          img.decode().then(finish).catch(finish);
-        } else {
-          finish();
-        }
-      };
-      img.src = src;
-    });
-  }
-
-  // ---------- 描画ユーティリティ ----------
-  function roundRectPath(ctx, x, y, w, h, r) {
-    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
-    ctx.beginPath();
-    ctx.moveTo(x + rr, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rr);
-    ctx.arcTo(x + w, y + h, x, y + h, rr);
-    ctx.arcTo(x, y + h, x, y, rr);
-    ctx.arcTo(x, y, x + w, y, rr);
-    ctx.closePath();
-  }
-
-  // object-fit: cover相当の描画(アスペクト比を保ったまま指定枠を埋める)
-  function drawCover(ctx, img, x, y, w, h) {
-    if (!img || !img.width || !img.height) return false;
-    const ir = img.width / img.height;
-    const r = w / h;
-    let sx, sy, sw, sh;
-    if (ir > r) {
-      sh = img.height;
-      sw = sh * r;
-      sx = (img.width - sw) / 2;
-      sy = 0;
-    } else {
-      sw = img.width;
-      sh = sw / r;
-      sx = 0;
-      sy = (img.height - sh) / 2;
-    }
-    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-    return true;
-  }
-
-  // object-fit: contain相当の描画(アスペクト比を保ったまま、画像全体を
-  // 指定枠内に収める。はみ出す部分を切り抜かない)。ネパール(縦長の
-  // 吹き流し形)・スイス/バチカン(正方形)など4:3以外の比率の国旗でも
-  // 欠けさせないよう、国旗の描画だけはdrawCoverではなくこちらを使う
-  // (マイプロフィール画面の.myprofile-flag-imgがobject-fit:containなのと同じ)
-  function drawContain(ctx, img, x, y, w, h) {
-    if (!img || !img.width || !img.height) return false;
-    const ir = img.width / img.height;
-    const r = w / h;
-    let dw, dh;
-    if (ir > r) {
-      dw = w;
-      dh = w / ir;
-    } else {
-      dh = h;
-      dw = h * ir;
-    }
-    const dx = x + (w - dw) / 2;
-    const dy = y + (h - dh) / 2;
-    ctx.drawImage(img, dx, dy, dw, dh);
-    return true;
-  }
-
-  // 指定した最大幅に収まるまでフォントサイズを縮小する(certificate.jsの
-  // fitTextと同じ考え方。プレイヤー名・称号・トロフィー名が長くても
-  // 文字切れ・はみ出しが起きないようにする)
-  function fitTextSize(ctx, text, maxWidth, baseSize, fontWeight, minSize) {
-    let size = baseSize;
-    const weight = fontWeight || 700;
-    const min = minSize || 12;
-    ctx.font = `${weight} ${size}px ${FONT_JP}`;
-    while (ctx.measureText(text || "").width > maxWidth && size > min) {
-      size -= 1;
-      ctx.font = `${weight} ${size}px ${FONT_JP}`;
-    }
-    return size;
-  }
+  const getGameShareUrl = ShareCore.getGameShareUrl;
+  const loadImage = ShareCore.loadImage;
+  const roundRectPath = ShareCore.roundRectPath;
+  const drawCover = ShareCore.drawCover;
+  const drawContain = ShareCore.drawContain;
+  const fitTextSize = ShareCore.fitTextSize;
 
   // ---------- 現在のプロフィールから安全にデータを集める ----------
   // マイプロフィール画面(js/myprofile.js)のresolveEarnedTrophyDefinitionと
@@ -641,176 +527,42 @@ const ProfileShareModule = (() => {
     return renderShareCanvas(data);
   }
 
+
   // ---------- UI(プレビューモーダル) ----------
-  function setModalView(view) {
-    const loading = $("profile-share-loading");
-    const ready = $("profile-share-ready");
-    const error = $("profile-share-error");
-    if (loading) loading.classList.toggle("hidden", view !== "loading");
-    if (ready) ready.classList.toggle("hidden", view !== "ready");
-    if (error) error.classList.toggle("hidden", view !== "error");
-  }
-
-  function setStatus(text) {
-    const el = $("profile-share-status");
-    if (el) el.textContent = text || "";
-  }
-
-  async function openSharePreview() {
-    const modal = $("profile-share-modal");
-    if (!modal) return;
-    modal.classList.remove("hidden");
-    setStatus("");
-    setModalView("loading");
-
-    if (generating) return; // 二重生成防止(連続タップ対策)
-    generating = true;
-    try {
-      const canvas = await generateProfileShareCanvas();
-      currentCanvas = canvas;
-      const img = $("profile-share-img");
-      if (img) img.src = canvas.toDataURL("image/png");
-      const iosHint = $("profile-share-ios-hint");
-      if (iosHint) iosHint.classList.toggle("hidden", !(typeof isIOSDevice === "function" && isIOSDevice()));
-      setModalView("ready");
-    } catch (e) {
-      console.error("シェア画像の生成に失敗しました", e);
-      const errText = $("profile-share-error-text");
-      if (errText) errText.textContent = "シェア画像の生成に失敗しました。もう一度お試しください。";
-      setModalView("error");
-    } finally {
-      generating = false;
-    }
-  }
-
-  function closeSharePreview() {
-    const modal = $("profile-share-modal");
-    if (modal) modal.classList.add("hidden");
-    currentCanvas = null;
-  }
-
-  function canvasToFile(canvas) {
-    return new Promise((resolve) => {
-      canvas.toBlob((blob) => {
-        if (!blob) { resolve(null); return; }
-        try {
-          resolve(new File([blob], "world-flag-quiz_profile.png", { type: "image/png" }));
-        } catch (e) {
-          // 古い環境でFileコンストラクタが使えない場合はBlobのまま返す
-          resolve(blob);
-        }
-      }, "image/png");
-    });
-  }
-
-  async function handleShareClick() {
-    if (!currentCanvas) return;
-    const canShareFiles = (typeof navigator.share === "function" && typeof navigator.canShare === "function");
-    if (canShareFiles) {
-      try {
-        const file = await canvasToFile(currentCanvas);
-        if (file && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "世界の国旗クイズ",
-            text: `${CATCHPHRASE}\n${getGameShareUrl()}`,
-          });
-          setStatus("シェアしました");
-          return;
-        }
-      } catch (e) {
-        if (e && e.name === "AbortError") {
-          // ユーザーによるキャンセルは正常な操作。エラー表示しない
-          return;
-        }
-        console.error("シェアに失敗しました", e);
-        setStatus("シェアに失敗しました。「画像を保存」をお試しください。");
-        return;
-      }
-    }
-    // 非対応環境(navigator.share自体がない、画像ファイル共有に非対応等)は
-    // 画像保存にフォールバックする
-    setStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
-    handleSaveClick();
-  }
-
-  function handleSaveClick() {
-    if (!currentCanvas) return;
-    try {
-      const result = (typeof saveCanvasAsPNG === "function")
-        ? saveCanvasAsPNG(currentCanvas, "world-flag-quiz_profile.png")
-        : { status: "error" };
-      if (result.status === "ios") {
-        const iosHint = $("profile-share-ios-hint");
-        if (iosHint) iosHint.classList.remove("hidden");
-        setStatus("画像を長押しして保存してください");
-      } else if (result.status === "download") {
-        setStatus("画像を保存しました");
-      } else {
-        setStatus("画像の保存に失敗しました。もう一度お試しください。");
-      }
-    } catch (e) {
-      console.error("画像の保存に失敗しました", e);
-      setStatus("画像の保存に失敗しました。もう一度お試しください。");
-    }
-  }
-
-  async function handleCopyUrlClick() {
-    const url = getGameShareUrl();
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(url);
-        setStatus("URLをコピーしました");
-        return;
-      }
-      throw new Error("Clipboard API unavailable");
-    } catch (e) {
-      // Clipboard APIが使えない環境向けのフォールバック
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = url;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        setStatus(ok ? "URLをコピーしました" : "URLのコピーに失敗しました");
-      } catch (e2) {
-        console.error("URLのコピーに失敗しました", e2);
-        setStatus("URLのコピーに失敗しました");
-      }
-    }
-  }
-
-  function initUI() {
-    const shareBtn = $("btn-myprofile-share");
-    if (shareBtn) {
-      shareBtn.addEventListener("click", () => { openSharePreview(); });
-    }
-
-    const closeX = $("profile-share-close-x");
-    if (closeX) closeX.addEventListener("click", closeSharePreview);
-    const closeBtn = $("btn-profile-share-close");
-    if (closeBtn) closeBtn.addEventListener("click", closeSharePreview);
-    const errorCloseBtn = $("btn-profile-share-error-close");
-    if (errorCloseBtn) errorCloseBtn.addEventListener("click", closeSharePreview);
-
-    const retryBtn = $("btn-profile-share-retry");
-    if (retryBtn) retryBtn.addEventListener("click", () => { openSharePreview(); });
-
-    const sendBtn = $("btn-profile-share-send");
-    if (sendBtn) sendBtn.addEventListener("click", handleShareClick);
-    const saveBtn = $("btn-profile-share-save");
-    if (saveBtn) saveBtn.addEventListener("click", handleSaveClick);
-    const copyBtn = $("btn-profile-share-copy");
-    if (copyBtn) copyBtn.addEventListener("click", handleCopyUrlClick);
-  }
+  // モーダル制御(ローディング/準備完了/エラー、共有/保存/URLコピー、
+  // 二重生成防止)は、ゲーム結果・ランキングシェアと共通のため
+  // ShareCore.createShareController(第2弾で新設)に委譲する。DOM要素の
+  // idや見た目・挙動は一切変えていない(既存のPlaywrightテストが
+  // そのまま通ることで確認済み)
+  const shareController = ShareCore.createShareController({
+    ids: {
+      modal: "profile-share-modal",
+      loading: "profile-share-loading",
+      ready: "profile-share-ready",
+      error: "profile-share-error",
+      img: "profile-share-img",
+      iosHint: "profile-share-ios-hint",
+      status: "profile-share-status",
+      errorText: "profile-share-error-text",
+      openBtn: "btn-myprofile-share",
+      closeX: "profile-share-close-x",
+      closeBtn: "btn-profile-share-close",
+      errorCloseBtn: "btn-profile-share-error-close",
+      retryBtn: "btn-profile-share-retry",
+      sendBtn: "btn-profile-share-send",
+      saveBtn: "btn-profile-share-save",
+      copyBtn: "btn-profile-share-copy",
+    },
+    generate: generateProfileShareCanvas,
+    filename: "world-flag-quiz_profile.png",
+    shareTitle: "世界の国旗クイズ",
+    buildShareText: () => `${CATCHPHRASE}\n${getGameShareUrl()}`,
+  });
 
   return {
-    initUI,
+    initUI: shareController.initUI,
     generateCanvas: generateProfileShareCanvas,
     getGameShareUrl,
   };
 })();
+
