@@ -448,6 +448,29 @@ const ProfileModule = {
     return { ok: true, profile: target };
   },
 
+  // 称号(titleTrophyId)の設定・解除。changeProfileFavoriteと全く同じ
+  // 「保存直前にTrophyModule.isEarnedAnySide()で実際の獲得状態を再検証する」
+  // 二重防御の方式を踏襲する(選択画面を開いた時点の情報を信用しない)。
+  // お気に入り(favoriteTrophyIds)とは完全に独立したフィールドのため、
+  // 重複チェックは行わない(同じトロフィーを称号とお気に入りの両方に
+  // 設定できる、既存の仕様どおり)
+  changeProfileTitle(profileId, trophyId) {
+    if (trophyId !== null) {
+      if (typeof trophyId !== "string" || !trophyId) return { ok: false, error: "不正なトロフィーIDです" };
+      if (typeof TrophyModule === "undefined" || !TrophyModule.isEarnedAnySide(trophyId)) {
+        return { ok: false, error: "このトロフィーはまだ獲得していません" };
+      }
+    }
+    const reg = loadProfileRegistry();
+    const target = reg.profiles.find((p) => p.id === profileId);
+    if (!target) return { ok: false, error: "プロフィールが見つかりません" };
+    target.titleTrophyId = trophyId;
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
+    return { ok: true, profile: target };
+  },
+
   // 他プロフィールへの切り替え。保存データの名前空間(STORAGE_PREFIX)が
   // 変わるため、進行中の非同期処理・タイマー・メモリ上のキャッシュが
   // 新しいプロフィールの文脈に混ざらないよう、必ずページを再読み込みする

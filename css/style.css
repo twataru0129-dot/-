@@ -1204,16 +1204,32 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   margin-top: 11px;
   padding-left: 4px;
   color: var(--tl-gold-strong);
+  /* 称号選択機能の実装により、divからbuttonに変更(タップで称号選択
+     画面を開く)。ボタンの既定見た目をリセットし、元のdivと同じ配色・
+     配置を維持する */
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding-top: 0;
+  padding-right: 4px;
+  padding-bottom: 0;
+  width: 100%;
+  text-align: left;
 }
 .myprofile-title-icon { width: 20px; height: 20px; flex-shrink: 0; }
 .myprofile-title {
   font-size: 1.05rem;
   font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* 称号は長いトロフィー名がそのまま入るため、省略せず折り返して全文を
+     表示する(ネームフレーム行とは別の行のため、折り返しても重ならない) */
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .myprofile-title.is-unset { color: var(--tl-text-sub); font-weight: 600; }
+.myprofile-title-edit-icon { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.6; margin-left: 2px; }
+.myprofile-title-row:active .myprofile-title-edit-icon { opacity: 0.9; }
 .myprofile-card-actions {
   position: relative;
   z-index: 1;
@@ -3988,4 +4004,67 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 @media (min-width: 900px) {
   .favorite-select-grid { grid-template-columns: repeat(6, 1fr); }
   .favorite-select-slots { max-width: 480px; margin-left: auto; margin-right: auto; }
+}
+
+/* ==========================================================
+   称号選択画面(第6段階)
+   お気に入りトロフィー選択画面(.favorite-select-*)と同じ濃紺・ゴールド
+   基調・同じ検索/カテゴリー/下部固定フッターの仕組みをそのまま使う。
+   下部固定フッターは、お気に入り選択画面のレビュー後修正(不透明な
+   背景+十分な下余白)をそのまま踏襲し、同じ透過問題を再発させない。
+   一覧だけは正式名称の文字切れを防ぐため、グリッドではなく横長の
+   1行リスト形式にしている
+   ========================================================== */
+.title-select-screen { padding-bottom: calc(280px + env(safe-area-inset-bottom)); }
+
+.title-select-current {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tl-gold-strong);
+  margin: 0 0 4px;
+}
+.title-select-current.is-unset { color: var(--tl-text-sub); font-weight: 600; }
+
+.title-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.title-select-list.hidden { display: none; }
+.title-select-row {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid var(--tl-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--tl-text);
+}
+.title-select-row.is-selected { border-color: var(--tl-gold-strong); background: rgba(231, 196, 104, 0.12); box-shadow: 0 0 0 2px rgba(255, 215, 106, 0.3); }
+.title-select-row-image { width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.title-select-row-image img { width: 100%; height: 100%; object-fit: contain; }
+.title-select-row-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  /* 正式名称が称号そのものになるため、ここは省略せず折り返して
+     全文を表示する(お気に入り選択画面のカードは逆に1行省略だが、
+     こちらは称号選択画面としての意図的な違い) */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.title-select-row-check { flex-shrink: 0; color: var(--tl-gold-strong); font-weight: 700; font-size: 1.1rem; }
+
+@media (min-width: 900px) {
+  .title-select-list { max-width: 640px; margin-left: auto; margin-right: auto; }
 }
