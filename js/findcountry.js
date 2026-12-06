@@ -373,6 +373,10 @@ const FindCountryModule = (() => {
   // テスト専用(本番コードからは一切呼ばれない): showResult()が最後に計算した
   // ノーミス/ノーミスクリア/満点クリア等の判定結果のスナップショット
   let lastPlayRecordForTest = null;
+  // ゲーム結果シェア(第2弾)用。showResult()が最後に計算した、今回の
+  // プレイ結果のスナップショット(過去の自己ベストや他のプレイとは
+  // 混同しない)
+  let lastPlayResultForShare = null;
 
   // 一時停止オーバーレイの表示中・再挑戦待ちのどちらかであればタイマーを
   // 一時停止し、両方とも解消していれば再開する。呼び出し元がどちらの状態を
@@ -541,6 +545,7 @@ const FindCountryModule = (() => {
     // ため、ここでクリアしておかないと、途中中断後にgetLastPlayRecordForTest()
     // を呼んだ際、前回のプレイの結果が今回の結果と誤認されてしまう
     lastPlayRecordForTest = null;
+    lastPlayResultForShare = null;
     // トロフィーNo.190「迷いなき一撃」用のズーム操作リセットは、問題ごとに
     // renderQuestion()で行う(この関数の末尾で必ずrenderQuestion()を呼ぶため、
     // 最初の問題もそこでリセットされる。ここで別途リセットする必要はない)
@@ -1515,6 +1520,24 @@ const FindCountryModule = (() => {
       results: quizState.results.slice(),
       hiddenAwardedIdsThisPlay: quizState.hiddenAwardedIdsThisPlay.slice(),
     };
+    // ゲーム結果シェア(第2弾、js/gameshare.js)用のスナップショット。
+    // ランキング登録(Storage.submitFindCountryRecord)に渡す値と同じ
+    // 計算結果をそのまま使い、シェア専用の別計算は持ち込まない。
+    // 中断(backToCourseSelect/backToHome)はshowResult()自体を呼ばないため、
+    // このスナップショットも中断時には作られない(シェアボタンのある
+    // 結果画面自体に到達しないため、既存仕様どおり未クリアをクリアとして
+    // シェアすることはできない)
+    lastPlayResultForShare = {
+      difficultyId: quizState.difficultyId,
+      questionCount: quizState.difficultyId === PRO_DIFFICULTY_ID ? null : target,
+      score: totalPoints,
+      correctCount,
+      answeredCount: answered,
+      avgElapsedSeconds: round2(avgElapsed),
+      maxStreak: quizState.maxStreak,
+      perfectClear, endReason, isProComplete,
+      playedAt: new Date().toISOString(),
+    };
     if (isNormalClear) {
       try {
         const courseKey = Storage.findCountryCourseKey(quizState.difficultyId, target);
@@ -2061,6 +2084,35 @@ const FindCountryModule = (() => {
           nameFrameWrap.style.backgroundImage = `url("${display.frameImage}")`;
           pendingNameFrameRows.push({ row, frameId: display.frameId });
         }
+        // ランキングシェア(第2弾): 自分自身の記録にだけ、小さなシェア
+        // アイコンを追加する。所有者判定は名前ではなく必ずprofileIdの
+        // 完全一致で行い、profileIdを持たない旧形式の記録(所有者を
+        // 特定できない)は安全のため対象外とする(他プロフィールの記録には
+        // 一切ボタンを出さない)
+        const activeProfile = (typeof ProfileModule !== "undefined" && typeof ProfileModule.getActiveProfile === "function")
+          ? ProfileModule.getActiveProfile()
+          : null;
+        const isOwnRecord = !!(activeProfile && typeof record.profileId === "string" && record.profileId.length > 0
+          && record.profileId === activeProfile.id);
+        if (isOwnRecord) {
+          const shareBtn = document.createElement("button");
+          shareBtn.type = "button";
+          shareBtn.className = "findcountry-rank-share-btn";
+          shareBtn.setAttribute("aria-label", "この記録をシェア");
+          shareBtn.innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4l-3.5 3.5M12 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+          const rankForShare = i + 1;
+          // 既存のランキング画面上部の表記(findcountry-ranking-course-label)と
+          // 全く同じ組み立て方のラベルをそのまま使う(二重に組み立てない)
+          const courseLabelForShare = rankingSelection.difficultyId === PRO_DIFFICULTY_ID
+            ? `${d.icon} ${d.label}(${d.count}問固定)`
+            : `${d.icon} ${d.label}・${rankingSelection.questionCount}問`;
+          shareBtn.addEventListener("click", () => {
+            if (typeof GameShareModule !== "undefined") {
+              GameShareModule.openRankingShare(record, rankForShare, courseLabelForShare);
+            }
+          });
+          row.appendChild(shareBtn);
+        }
       } else {
         row.innerHTML =
           `<span class="findcountry-rank-num">${i + 1}位</span>` +
@@ -2325,5 +2377,8 @@ const FindCountryModule = (() => {
     // 本番コードの判定・保存ロジックには一切影響しない
     getLastRankForTest: () => quizState.lastRank,
     getOwnerProfileIdForTest: () => quizState.ownerProfileId,
+    // ゲーム結果シェア(第2弾、js/gameshare.js)用。本番コードから使われる
+    // 唯一の公開アクセサ(上記の*ForTestはテスト専用で本番からは呼ばない)
+    getLastPlayResultForShare: () => lastPlayResultForShare,
   };
 })();
