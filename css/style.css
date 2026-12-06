@@ -3864,7 +3864,12 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    下部の固定アクションバーを除き、画面本体は.profile-screen-inner/
    .profile-screen-banner等、既存のプロフィール系画面の慣例をそのまま使う
    ========================================================== */
-.favorite-select-screen { padding-bottom: 96px; }
+/* レビュー後修正: 下部固定フッター(最大で状態メッセージ+ボタン3個=
+   「設定を解除する」「このトロフィーを設定する」「キャンセル」が並ぶ)の
+   実際の高さを十分に上回る値を確保し、一覧最下段のカードがフッターの
+   裏に隠れないようにする(フッター自体の高さはボタン3個分+余白+
+   safe-areaで計算: 概算約230px。余裕を持たせて280pxを確保する) */
+.favorite-select-screen { padding-bottom: calc(280px + env(safe-area-inset-bottom)); }
 
 .favorite-select-slots {
   display: grid;
@@ -3957,7 +3962,14 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, rgba(10, 15, 32, 0), rgba(10, 15, 32, 0.96) 30%);
+  /* レビュー後修正: 以前はtop(0%)が完全透明のグラデーションだったため、
+     フッターの上側で背面のトロフィーカード・文字が透けて見えてしまって
+     いた。背面コンテンツが読めない程度にしっかり遮るよう、不透明に近い
+     単色の背景(濃紺)+上端の縁取り・影で、スクロール領域との境界を
+     分かりやすくする */
+  background: #0a0e20;
+  border-top: 1px solid rgba(231, 196, 104, 0.3);
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.5);
   padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
