@@ -416,6 +416,38 @@ const ProfileModule = {
     return { ok: true, profile: target };
   },
 
+  // お気に入りトロフィー(第5段階: 選択UI)。slotIndexは0〜2の3枠固定。
+  // favoriteTrophyIdsは常に3要素の配列として保持し、未設定の枠はnullのまま
+  // 残す(詰めない)ことで、枠の位置・順序を維持する(中間の枠だけ解除する
+  // 操作にも対応する既存要件のため)。trophyId===nullはその枠の解除。
+  // 設定時は、changeProfileNameFrameと同じ二重防御の考え方で、保存直前にも
+  // 必ずTrophyModule.isEarnedAnySide()で実際の獲得状態を再検証する(選択画面を
+  // 開いた時点の情報を信用しない。改ざん・多重タブでの状態変化の両方に対応)。
+  // 同じトロフィーを他の枠と重複して設定することも、ここで最終防御する
+  changeProfileFavorite(profileId, slotIndex, trophyId) {
+    if (![0, 1, 2].includes(slotIndex)) return { ok: false, error: "不正な枠番号です" };
+    if (trophyId !== null) {
+      if (typeof trophyId !== "string" || !trophyId) return { ok: false, error: "不正なトロフィーIDです" };
+      if (typeof TrophyModule === "undefined" || !TrophyModule.isEarnedAnySide(trophyId)) {
+        return { ok: false, error: "このトロフィーはまだ獲得していません" };
+      }
+    }
+    const reg = loadProfileRegistry();
+    const target = reg.profiles.find((p) => p.id === profileId);
+    if (!target) return { ok: false, error: "プロフィールが見つかりません" };
+    const current = Array.isArray(target.favoriteTrophyIds) ? target.favoriteTrophyIds.slice(0, 3) : [];
+    while (current.length < 3) current.push(null);
+    if (trophyId !== null && current.some((id, i) => i !== slotIndex && id === trophyId)) {
+      return { ok: false, error: "このトロフィーは既に他の枠に設定されています" };
+    }
+    current[slotIndex] = trophyId;
+    target.favoriteTrophyIds = current;
+    const result = saveProfileRegistryWithCAS(reg, reg.rev);
+    if (result.conflict) return { ok: false, error: PROFILE_CONFLICT_ERROR, conflict: true };
+    if (!result.ok) return { ok: false, error: "保存に失敗しました" };
+    return { ok: true, profile: target };
+  },
+
   // 他プロフィールへの切り替え。保存データの名前空間(STORAGE_PREFIX)が
   // 変わるため、進行中の非同期処理・タイマー・メモリ上のキャッシュが
   // 新しいプロフィールの文脈に混ざらないよう、必ずページを再読み込みする
