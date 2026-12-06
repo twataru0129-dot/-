@@ -1,5 +1,5 @@
 // ==========================================================
-// ネームフレーム機能(第4段階: 第1弾、10種類)の統合テスト。
+// ネームフレーム機能(第4段階: 第1弾10種類+第2弾10種類、計20種類)の統合テスト。
 // - フレーム定義(frameId・対応トロフィー内部番号/ID・画像)が正しいこと
 // - 対応トロフィーの獲得で自動解放されること(通常型・国旗/首都分割型の
 //   どちらか一方獲得でも解放)、実装時点で既に獲得済みのトロフィーも
@@ -91,7 +91,39 @@ const FRAME_TABLE = [
   { frameId: "frame_062", trophyId: "trophy_62", name: "虹の架け橋" },
   { frameId: "frame_064", trophyId: "trophy_64", name: "真夜中の探検家" },
   { frameId: "frame_065", trophyId: "trophy_65", name: "奇跡の数字" },
+  { frameId: "frame_070", trophyId: "trophy_70", name: "早朝の探検家" },
+  { frameId: "frame_071", trophyId: "trophy_71", name: "太陽と月の出会い" },
+  { frameId: "frame_074", trophyId: "trophy_74", name: "南十字星のきずな" },
+  { frameId: "frame_078", trophyId: "trophy_78", name: "ピラミッドの謎" },
+  { frameId: "frame_079", trophyId: "trophy_79", name: "火山の国を巡る" },
+  { frameId: "frame_087", trophyId: "trophy_87", name: "国旗の動物園" },
+  { frameId: "frame_106", trophyId: "trophy_106", name: "国旗レジェンド" },
+  { frameId: "frame_112", trophyId: "trophy_112", name: "首都レジェンド" },
+  { frameId: "frame_130", trophyId: "trophy_130", name: "北極への扉" },
+  { frameId: "frame_142", trophyId: "trophy_142", name: "都の神話" },
 ];
+
+const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78, 79, 87, 106, 112, 130, 142];
+
+// trophy_106(国旗レジェンド)・trophy_112(首都レジェンド)は#101〜112の
+// 「参照型」トロフィーで、TrophyModule.awardIfNew()では(二重保存防止のため
+// 常に)獲得できず、既存の称号システム(Storage.awardTitleIfNew)経由でしか
+// 獲得できない。テストから汎用的に「対応トロフィーを獲得させる」ための
+// 共通ヘルパーとして、この2件だけ特別扱いする
+const REFERENCE_TITLE_AWARD = {
+  trophy_106: { titleId: "legend", mode: "flag" },
+  trophy_112: { titleId: "cap_legend", mode: "capital" },
+};
+// pageのコンテキスト内でtrophyIdに対応する獲得操作を行う(参照型なら
+// Storage.awardTitleIfNew、それ以外は通常どおりTrophyModule.awardIfNew)
+async function awardTrophyForTest(page, trophyId) {
+  const ref = REFERENCE_TITLE_AWARD[trophyId];
+  if (ref) {
+    await page.evaluate(({ titleId, mode }) => { Storage.awardTitleIfNew(titleId, mode); }, ref);
+  } else {
+    await page.evaluate((id) => { TrophyModule.awardIfNew(id); }, trophyId);
+  }
+}
 
 (async () => {
   const browser = await chromium.launch();
@@ -107,7 +139,7 @@ const FRAME_TABLE = [
     await waitForHomeReady(page);
 
     const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
-    check("テスト1: 10種類のフレームが定義されている", defs.length === 10);
+    check("テスト1: 20種類のフレームが定義されている(第1弾10種類+第2弾10種類)", defs.length === 20);
     FRAME_TABLE.forEach((row) => {
       const def = defs.find((d) => d.frameId === row.frameId);
       check(`テスト1: ${row.frameId} が存在し trophyId=${row.trophyId} に対応`, !!def && def.trophyId === row.trophyId);
@@ -125,7 +157,7 @@ const FRAME_TABLE = [
       const res = await page.evaluate((src) => fetch(src).then((r) => r.status), d.image);
       return res === 200;
     }));
-    check("テスト1: 10種類すべての画像ファイルが実在する(200応答)", imagesExist.every((v) => v));
+    check("テスト1: 20種類すべての画像ファイルが実在する(200応答)", imagesExist.every((v) => v));
 
     await page.close();
   }
@@ -218,8 +250,9 @@ const FRAME_TABLE = [
   }
 
   // ========================================================
-  // テスト5: 隠しトロフィー対応フレーム(062・064・065)は未解放中
-  // 「？？？？？？」で名称・条件を伏せる(既存の隠しトロフィー一覧と同じ規約)
+  // テスト5: 隠しトロフィー対応フレーム(第1弾062・064・065+第2弾070・087・142の
+  // 計6種類)は未解放中「？？？？？？」で名称・条件を伏せる
+  // (既存の隠しトロフィー一覧と同じ規約)
   // ========================================================
   {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
@@ -236,7 +269,7 @@ const FRAME_TABLE = [
       const names = Array.from(document.querySelectorAll(".nameframe-option-name")).map((el) => el.textContent);
       return names.filter((n) => n === "？？？？？？").length;
     });
-    check("テスト5: 未解放の隠しトロフィー対応フレーム3種(062・064・065)は名称が伏せられる", masked === 3);
+    check("テスト5: 未解放の隠しトロフィー対応フレーム6種(062・064・065・070・087・142)は名称が伏せられる", masked === 6);
 
     await page.evaluate(() => { TrophyModule.awardIfNew("trophy_62"); });
     await page.evaluate(() => NameFrameModule.renderSelectScreen());
@@ -245,6 +278,37 @@ const FRAME_TABLE = [
       return names.includes("虹の架け橋");
     });
     check("テスト5: trophy_62を獲得すると名称「虹の架け橋」が表示される", revealed);
+
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_87"); });
+    await page.evaluate(() => NameFrameModule.renderSelectScreen());
+    const revealed87 = await page.evaluate(() => {
+      const names = Array.from(document.querySelectorAll(".nameframe-option-name")).map((el) => el.textContent);
+      return names.includes("国旗の動物園");
+    });
+    check("テスト5: 第2弾の隠しトロフィーtrophy_87を獲得すると名称「国旗の動物園」が表示される", revealed87);
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト5b: 第2弾の隠しトロフィー(70・142)も同様に、既に獲得済みの場合は
+  // 実装直後から即座に解放される(テスト3と同じ観点を第2弾分でも確認)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_70"); });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    const unlocked70 = await page.evaluate(() => NameFrameModule.isUnlocked("frame_070"));
+    check("テスト5b: 第2弾の隠しトロフィー(trophy_70)も既獲得ならリロード後すぐフレームが解放されている", unlocked70 === true);
+
+    const lockedBefore142 = await page.evaluate(() => NameFrameModule.isUnlocked("frame_142"));
+    check("テスト5b: 未獲得の第2弾隠しトロフィー(trophy_142)に対応するframe_142は未解放のまま", lockedBefore142 === false);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_142"); });
+    const unlocked142 = await page.evaluate(() => NameFrameModule.isUnlocked("frame_142"));
+    check("テスト5b: trophy_142獲得でframe_142が自動的に解放される", unlocked142 === true);
 
     await page.close();
   }
@@ -514,9 +578,9 @@ const FRAME_TABLE = [
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
-    await page.evaluate(() => {
-      [5, 6, 7, 29, 39, 49, 59, 62, 64, 65].forEach((n) => TrophyModule.awardIfNew("trophy_" + n));
-    });
+    for (const n of ALL_TROPHY_NUMBERS) {
+      await awardTrophyForTest(page, "trophy_" + n);
+    }
     const NAME_CASES = [
       { label: "短い名前(2文字)", name: "愛" },
       { label: "5文字程度の日本語名", name: "さくら花子" },
@@ -526,16 +590,17 @@ const FRAME_TABLE = [
     let allOk = true;
     for (const frameDef of FRAME_TABLE) {
       for (const { label, name } of NAME_CASES) {
-        await page.evaluate(({ frameId, name }) => {
+        const changeResult = await page.evaluate(({ frameId, name }) => {
           ProfileModule.renameProfile("p1", name);
-          ProfileModule.changeProfileNameFrame("p1", frameId);
+          return ProfileModule.changeProfileNameFrame("p1", frameId);
         }, { frameId: frameDef.frameId, name });
         await page.click("#btn-profile-open");
         await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
         await page.waitForTimeout(100);
-        const m = await page.evaluate(() => {
+        const m = await page.evaluate((expectedImage) => {
           const frame = document.getElementById("myprofile-name-frame");
           const nameEl = document.getElementById("myprofile-name");
+          const frameImg = document.getElementById("myprofile-name-frame-img");
           const frameRect = frame.getBoundingClientRect();
           const nameRect = nameEl.getBoundingClientRect();
           return {
@@ -543,18 +608,22 @@ const FRAME_TABLE = [
             overflowX: nameEl.scrollWidth - nameEl.clientWidth,
             withinFrame: nameRect.top >= frameRect.top - 1 && nameRect.bottom <= frameRect.bottom + 1 &&
               nameRect.left >= frameRect.left - 1 && nameRect.right <= frameRect.right + 1,
+            imageMatches: (frameImg.getAttribute("src") || "").includes(expectedImage),
           };
-        });
-        const ok = m.hasWrap !== true && m.overflowX <= 1 && m.withinFrame;
+        }, frameDef.frameId.replace("frame_", "name_frame_"));
+        // changeProfileNameFrame自体が成功し(isUnlockedの判定を通過)、かつ
+        // 実際に表示されている画像が期待どおりframeDef自身のものであることを
+        // 確認する(前の周回のフレームのまま誤って判定してしまう取りこぼしを防ぐ)
+        const ok = changeResult.ok === true && m.imageMatches && m.hasWrap !== true && m.overflowX <= 1 && m.withinFrame;
         if (!ok) {
           allOk = false;
-          console.log("テスト12 NG:", frameDef.frameId, label, JSON.stringify(m));
+          console.log("テスト12 NG:", frameDef.frameId, label, JSON.stringify({ changeResult, ...m }));
         }
         await page.click("#screen-profile-myprofile .btn-back.profile-screen-back");
         await waitForHomeReady(page);
       }
     }
-    check("テスト12: 10種類全フレーム×4種類の名前長(短い名前・5文字・最大12文字日本語・最大12文字英数字)すべてで、改行せず1行表示・フレーム外枠からはみ出さない", allOk);
+    check(`テスト12: ${FRAME_TABLE.length}種類全フレーム×4種類の名前長(短い名前・5文字・最大12文字日本語・最大12文字英数字)すべてで、改行せず1行表示・フレーム外枠からはみ出さない`, allOk);
     await page.close();
   }
 
@@ -572,14 +641,14 @@ const FRAME_TABLE = [
         const page = await newPageWithProfiles(browser, [baseProfile({ name, nameFrameId: frameDef.frameId })], "p1");
         await page.goto(base, { waitUntil: "load" });
         await waitForHomeReady(page);
-        await page.evaluate((trophyId) => {
-          TrophyModule.awardIfNew(trophyId);
+        await awardTrophyForTest(page, frameDef.trophyId);
+        await page.evaluate(() => {
           Storage.submitFindCountryRecord({
             difficultyId: "beginner", questionCount: 5, score: 4990,
             correctCount: 5, answeredCount: 5, avgElapsedSeconds: 1.2, maxStreak: 5,
             playedAt: new Date().toISOString(), profileId: "p1",
           });
-        }, frameDef.trophyId);
+        });
         await page.click("#btn-mode-findcountry");
         await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
         await page.click("#btn-findcountry-ranking-open");
@@ -609,7 +678,36 @@ const FRAME_TABLE = [
         await page.close();
       }
     }
-    check("テスト13: 10種類全フレーム×3パターンの名前長すべてで、縦横比維持・装飾との非重複・行幅を超えない引き伸ばし無しを満たす", allOk13);
+    check(`テスト13: ${FRAME_TABLE.length}種類全フレーム×3パターンの名前長すべてで、縦横比維持・装飾との非重複・行幅を超えない引き伸ばし無しを満たす`, allOk13);
+  }
+
+  // ========================================================
+  // テスト14: trophy_106(国旗レジェンド)・trophy_112(首都レジェンド)は
+  // 第1弾のtrophy_5等とは異なり国旗/首都の分割型ではなく独立した単一の
+  // トロフィーであるため、一方を獲得してももう一方には影響しないこと。
+  // また、標準フレームを除いて合計20種類のトロフィー連動フレームが
+  // 存在することを最終確認する
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+
+    await awardTrophyForTest(page, "trophy_106");
+    const after106 = await page.evaluate(() => ({
+      frame106: NameFrameModule.isUnlocked("frame_106"),
+      frame112: NameFrameModule.isUnlocked("frame_112"),
+    }));
+    check("テスト14: trophy_106獲得でframe_106のみ解放され、frame_112は未解放のまま(独立した単一トロフィーであり分割型ではない)", after106.frame106 === true && after106.frame112 === false);
+
+    await awardTrophyForTest(page, "trophy_112");
+    const after112 = await page.evaluate(() => NameFrameModule.isUnlocked("frame_112"));
+    check("テスト14: trophy_112を別途獲得するとframe_112も解放される", after112 === true);
+
+    const totalCount = await page.evaluate(() => NameFrameModule.getAllDefinitions().length);
+    check("テスト14: 標準フレームを除いてトロフィー連動のネームフレームが合計20種類になっている(第1弾10+第2弾10)", totalCount === 20);
+
+    await page.close();
   }
 
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
