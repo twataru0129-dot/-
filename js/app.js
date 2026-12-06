@@ -163,6 +163,7 @@ function initTopScreen() {
   if (typeof ProfileModule !== "undefined") ProfileModule.initUI();
   if (typeof NameFrameModule !== "undefined") NameFrameModule.initUI();
   if (typeof MyProfileModule !== "undefined") MyProfileModule.initUI();
+  if (typeof ProfileShareModule !== "undefined") ProfileShareModule.initUI();
 
   document.querySelectorAll("[data-back]").forEach((btn) => {
     btn.addEventListener("click", () => {
