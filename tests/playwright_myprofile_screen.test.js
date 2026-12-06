@@ -126,8 +126,13 @@ function baseProfile(overrides) {
     await page.waitForSelector("#screen-profile-manage.active", { timeout: 5000 });
     check("テスト1: 「プロフィール編集」で既存のプロフィール管理画面を開ける", true);
 
+    // プロフィールシェア機能(第1弾)の実装により、シェアボタンは有効化
+    // されている(動作しないボタンを無効状態のまま放置しない、という
+    // 元のテストの意図は、機能実装後は「有効かつ正しく動作する」ことの
+    // 確認に引き継がれる。詳細な動作確認はplaywright_profile_share.
+    // test.jsで行う)
     const shareDisabled = await page.evaluate(() => document.getElementById("btn-myprofile-share").disabled);
-    check("テスト1: シェアボタンは無効状態で表示される(未実装機能の放置防止)", shareDisabled === true);
+    check("テスト1: シェアボタンが有効化されている(プロフィールシェア機能実装済み)", shareDisabled === false);
 
     await page.close();
   }
