@@ -125,6 +125,29 @@ const ProfileShareModule = (() => {
     return true;
   }
 
+  // object-fit: contain相当の描画(アスペクト比を保ったまま、画像全体を
+  // 指定枠内に収める。はみ出す部分を切り抜かない)。ネパール(縦長の
+  // 吹き流し形)・スイス/バチカン(正方形)など4:3以外の比率の国旗でも
+  // 欠けさせないよう、国旗の描画だけはdrawCoverではなくこちらを使う
+  // (マイプロフィール画面の.myprofile-flag-imgがobject-fit:containなのと同じ)
+  function drawContain(ctx, img, x, y, w, h) {
+    if (!img || !img.width || !img.height) return false;
+    const ir = img.width / img.height;
+    const r = w / h;
+    let dw, dh;
+    if (ir > r) {
+      dw = w;
+      dh = w / ir;
+    } else {
+      dh = h;
+      dw = h * ir;
+    }
+    const dx = x + (w - dw) / 2;
+    const dy = y + (h - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    return true;
+  }
+
   // 指定した最大幅に収まるまでフォントサイズを縮小する(certificate.jsの
   // fitTextと同じ考え方。プレイヤー名・称号・トロフィー名が長くても
   // 文字切れ・はみ出しが起きないようにする)
@@ -195,6 +218,14 @@ const ProfileShareModule = (() => {
     const bgKey = active.backgroundId || "default";
     const bgUrl = BACKGROUND_IMAGES[bgKey] || BACKGROUND_IMAGES.default;
 
+    // お気に入りトロフィーが0件の場合、同じ枠に生涯プレイ記録(2×2)を
+    // 表示する。マイプロフィール画面のrenderLifetimeStats()と全く同じ
+    // データソース(TrophyModule.getLifetimeStats())を再利用し、
+    // 固定値・別計算を持ち込まない
+    const lifetimeStats = (typeof TrophyModule !== "undefined" && typeof TrophyModule.getLifetimeStats === "function")
+      ? TrophyModule.getLifetimeStats()
+      : null;
+
     return {
       name: active.name || "",
       flagUrl: flag ? flag.flag : null,
@@ -203,6 +234,7 @@ const ProfileShareModule = (() => {
       rankInfo,
       favorites,
       bgUrl,
+      lifetimeStats,
     };
   }
 
@@ -280,14 +312,31 @@ const ProfileShareModule = (() => {
     ctx.stroke();
 
     const flagCX = panelX + 148, flagCY = panelY + panelH / 2, flagR = 92;
+    // 円形の金枠バッジは.myprofile-flag-wrapと同じ配色・構造(radial-gradient
+    // の濃紺円+ゴールドリング)。中の国旗はdrawCover(切り抜き)ではなく
+    // drawContain(.myprofile-flag-imgのobject-fit:containと同じ)で描画し、
+    // ネパール(縦長の吹き流し形)・スイス/バチカン(正方形)等、4:3以外の
+    // 比率の国旗でも全体をトリミングせず表示する
+    const flagGrad = ctx.createRadialGradient(
+      flagCX - flagR * 0.3, flagCY - flagR * 0.4, flagR * 0.1,
+      flagCX, flagCY, flagR
+    );
+    flagGrad.addColorStop(0, "#1c2748");
+    flagGrad.addColorStop(1, "#0c1226");
     ctx.save();
     ctx.beginPath();
     ctx.arc(flagCX, flagCY, flagR, 0, Math.PI * 2);
     ctx.closePath();
+    ctx.fillStyle = flagGrad;
+    ctx.fill();
     ctx.clip();
-    ctx.fillStyle = "#1c2733";
-    ctx.fillRect(flagCX - flagR, flagCY - flagR, flagR * 2, flagR * 2);
-    if (!drawCover(ctx, flagImg, flagCX - flagR, flagCY - flagR, flagR * 2, flagR * 2)) {
+    const flagPad = flagR * (10 / 92); // .myprofile-flag-wrap(92px径, 10pxパディング)と同じ比率
+    const hasFlagImage = drawContain(
+      ctx, flagImg,
+      flagCX - flagR + flagPad, flagCY - flagR + flagPad,
+      (flagR - flagPad) * 2, (flagR - flagPad) * 2
+    );
+    if (!hasFlagImage) {
       ctx.fillStyle = "rgba(255,255,255,0.65)";
       ctx.font = `${Math.floor(flagR)}px system-ui, sans-serif`;
       ctx.textAlign = "center";
@@ -340,7 +389,14 @@ const ProfileShareModule = (() => {
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const fontPx = fitTextSize(ctx, data.name, frameBoxW - 56, Math.floor(frameBoxH * 0.5), 800, 16);
+      // 標準フレーム(未装備)はframeBoxHの半分(84px相当)まで素直に大きく
+      // できてしまい、専用フレーム装備時(NameFrameModule.fitSingleLineFontPx、
+      // この画像サイズでは短い名前でもおおむね36〜46px程度)と並べたときに
+      // 差が大きくなりすぎていた。装飾のない標準フレームでも、専用フレーム
+      // 装備時の一般的な上限に近い値を上限として採用し、両モードの見た目を
+      // 近づける(長い名前は従来どおりmaxWidthで自動的に縮小される)
+      const standardFontCap = 44;
+      const fontPx = fitTextSize(ctx, data.name, frameBoxW - 56, Math.min(standardFontCap, Math.floor(frameBoxH * 0.5)), 800, 16);
       ctx.font = `800 ${fontPx}px ${FONT_JP}`;
       ctx.fillStyle = "#ffffff";
       ctx.fillText(data.name, frameBoxX + frameBoxW / 2, frameBoxY + frameBoxH / 2 + 2);
@@ -421,19 +477,24 @@ const ProfileShareModule = (() => {
     roundRectPath(ctx, barX, barY, barW, barH, barH / 2);
     ctx.fill();
     const percent = total > 0 ? Math.max(0, Math.min(100, Math.floor((earned / total) * 100))) : 0;
-    const fillW = Math.max(barH, (barW * percent) / 100);
-    const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
-    barGrad.addColorStop(0, "#ffe89a");
-    barGrad.addColorStop(1, "#d4a017");
-    ctx.fillStyle = barGrad;
-    roundRectPath(ctx, barX, barY, fillW, barH, barH / 2);
-    ctx.fill();
+    // 獲得数0件の場合は、最小幅(barH)の塗りつぶし(丸い点に見える)すら
+    // 描画しない。1件以上獲得している場合のみ、従来どおり最小幅を保証する
+    if (earned > 0) {
+      const fillW = Math.max(barH, (barW * percent) / 100);
+      const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      barGrad.addColorStop(0, "#ffe89a");
+      barGrad.addColorStop(1, "#d4a017");
+      ctx.fillStyle = barGrad;
+      roundRectPath(ctx, barX, barY, fillW, barH, barH / 2);
+      ctx.fill();
+    }
 
     cursorY += rankPanelH;
 
-    // ---- お気に入りトロフィー(0〜3件。未設定が目立たないよう、
-    // 件数0の場合はこのセクション自体を描画せず、キャッチコピーの位置を
-    // 詰めずそのまま下部固定にすることで不自然な空白を避ける) ----
+    // ---- お気に入りトロフィー(1〜3件)、または0件時は同じ枠に
+    // 生涯プレイ記録(2×2)を表示する。いずれの場合も同じ高さの
+    // パネルを描画するため、キャッチコピーの位置は上のセクション量に
+    // 関わらず変わらない ----
     if (data.favorites.length > 0) {
       cursorY += 36;
       const favPanelH = 254;
@@ -489,6 +550,62 @@ const ProfileShareModule = (() => {
         ctx.fillText(def.name, cx, cy + iconR + 34);
       }
       cursorY += favPanelH;
+    } else {
+      // お気に入り0件時は、生涯プレイ記録(2×2)を同じ枠に表示する。
+      // TrophyModule.getLifetimeStats()は、マイプロフィール画面の
+      // 「生涯プレイ記録」パネル(renderLifetimeStats)と全く同じ
+      // データソースで、固定値や別計算を持ち込まない
+      cursorY += 36;
+      const statsPanelH = 254;
+      ctx.fillStyle = "rgba(8,14,30,0.55)";
+      roundRectPath(ctx, panelX, cursorY, panelW, statsPanelH, 24);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(231,196,104,0.4)";
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, panelX, cursorY, panelW, statsPanelH, 24);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.font = `600 20px ${FONT_JP}`;
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.fillText("生涯プレイ記録", panelX + panelW / 2, cursorY + 40);
+
+      const stats = data.lifetimeStats || { totalPlays: 0, totalCorrect: 0, bestStreak: 0, totalDaysPlayed: 0 };
+      const statCells = [
+        { label: "総プレイ回数", value: stats.totalPlays, unit: "回" },
+        { label: "累計正解数", value: stats.totalCorrect, unit: "問" },
+        { label: "最高連続正解", value: stats.bestStreak, unit: "問" },
+        { label: "プレイ日数", value: stats.totalDaysPlayed, unit: "日" },
+      ];
+      const gridX = panelX + 28, gridY = cursorY + 60, gridW = panelW - 56, gridH = statsPanelH - 84;
+      const cellGap = 16;
+      const cellW = (gridW - cellGap) / 2;
+      const cellH = (gridH - cellGap) / 2;
+      statCells.forEach((cell, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const cx = gridX + col * (cellW + cellGap);
+        const cy = gridY + row * (cellH + cellGap);
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        roundRectPath(ctx, cx, cy, cellW, cellH, 14);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(231,196,104,0.25)";
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, cx, cy, cellW, cellH, 14);
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `600 16px ${FONT_JP}`;
+        ctx.fillStyle = "rgba(255,255,255,0.7)";
+        ctx.fillText(cell.label, cx + cellW / 2, cy + 30);
+
+        ctx.font = `800 30px ${FONT_JP}`;
+        ctx.fillStyle = "#e7c468";
+        const valueText = `${(cell.value || 0).toLocaleString("ja-JP")}${cell.unit}`;
+        ctx.fillText(valueText, cx + cellW / 2, cy + cellH - 18);
+      });
+
+      cursorY += statsPanelH;
     }
 
     // ---- キャッチコピー(下部固定。上のセクション量に関わらず同じ位置) ----

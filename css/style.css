@@ -2173,6 +2173,55 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   padding: 24px 4px 4px;
   text-align: center;
 }
+/* レビュー後修正: プレビューモーダルを、他のモーダルの共通クラス
+   (.modal-box/.btn/.btn-primary/.btn-plain)には手を加えず、
+   .profile-share-box配下だけをスコープした上書きで、マイプロフィール
+   画面と同じ濃紺・ゴールド基調に統一する(他のモーダルへの影響なし) */
+.profile-share-box {
+  background: radial-gradient(circle at 30% 18%, #1c2748, #080c1a 72%);
+  border: 1.5px solid rgba(231, 196, 104, 0.55);
+  box-shadow: 0 0 0 1px rgba(231, 196, 104, 0.15), 0 12px 40px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+.profile-share-box .modal-text {
+  color: var(--tl-gold);
+  font-size: 1.15rem;
+}
+.profile-share-close-x {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+.profile-share-loading { color: rgba(255, 255, 255, 0.78); }
+.profile-share-spinner {
+  border-color: rgba(255, 255, 255, 0.18);
+  border-top-color: var(--tl-gold);
+}
+.profile-share-status { color: rgba(255, 255, 255, 0.78); }
+.profile-share-error p { color: rgba(255, 255, 255, 0.85); }
+/* シェアするボタン・もう一度試すボタン: マイプロフィール画面の
+   「プロフィール編集」ボタン(.myprofile-edit-btn)と同系統のゴールド */
+.profile-share-box #btn-profile-share-send,
+.profile-share-box #btn-profile-share-retry {
+  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  color: #1b1304;
+  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.4);
+}
+.profile-share-box #btn-profile-share-send:active,
+.profile-share-box #btn-profile-share-retry:active {
+  box-shadow: 0 2px 8px rgba(184, 134, 11, 0.4);
+}
+/* 画像を保存・ゲームのURLをコピー: 濃紺背景+控えめなゴールド枠 */
+.profile-share-box #btn-profile-share-save,
+.profile-share-box #btn-profile-share-copy {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1.5px solid rgba(231, 196, 104, 0.45);
+}
+/* 閉じるボタン: 控えめなデザイン */
+.profile-share-box .btn-plain {
+  color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.25);
+}
 .modal-buttons {
   display: flex;
   gap: 10px;
