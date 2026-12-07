@@ -78,21 +78,39 @@ const MyProfileModule = (() => {
     return "flag";
   }
 
+  // 国別背景(全198か国・地域、assets/profile-backgrounds/<code>.webp)。
+  // 専用の背景選択UIやbackgroundId保存値は追加せず、既存のflagId(国旗)に
+  // 完全連動させる。現在装備中の1枚だけを都度解決するだけなので、198枚を
+  // 事前読み込みしたり、JSにBase64で埋め込んだりはしない(既存の<img>/
+  // background-image:url()と同じ、ブラウザの通常HTTPキャッシュに任せる
+  // 方式)。flagIdが解決できない異常系や、画像読み込みに失敗した場合に
+  // 備え、第3段階から使っていた既定の地球背景(hero-background.webp)を
+  // フォールバックとして残す
+  const DEFAULT_PROFILE_BG = "./assets/home/hero-background.webp";
+  function resolveCountryBackgroundUrl(flagId) {
+    // ProfileModule.flagEntry()はプロフィール用に絞ったフィールド
+    // (id/name/region/regionJa/flag/aliases)しか持たずcodeを含まないため、
+    // 既存のjs/app.js(COUNTRIES.find((entry) => entry.id === id))と同じ
+    // 方式で、国データ本体(js/countries.js、既存のグローバル定数)から
+    // 直接codeを引く
+    const entry = (typeof COUNTRIES !== "undefined") ? COUNTRIES.find((c) => c.id === flagId) : null;
+    if (!entry || !entry.code) return DEFAULT_PROFILE_BG;
+    return `./assets/profile-backgrounds/${entry.code}.webp`;
+  }
+
   function renderProfileCardBackground() {
     const bg = $("myprofile-card-bg");
     if (!bg) return;
-    // 第3段階では富士山・桜等の専用背景画像をまだ追加しないため、
-    // 既存のホーム画面ヒーロー画像(ネイビー×ゴールド×世界地図、既存素材)を
-    // 既定の背景として再利用する。backgroundIdが指定された場合に専用画像へ
-    // 差し替えられるよう、キー→画像URLのテーブルだけここに用意しておく
-    // (今回はnameFrameId/backgroundIdが常にnullのため、既定値のみ使われる)
-    const BACKGROUND_IMAGES = {
-      default: "./assets/home/hero-background.webp",
-    };
     const active = ProfileModule.getActiveProfile();
-    const key = (active && active.backgroundId) || "default";
-    const url = BACKGROUND_IMAGES[key] || BACKGROUND_IMAGES.default;
-    bg.style.backgroundImage = `url("${url}")`;
+    const url = active ? resolveCountryBackgroundUrl(active.flagId) : DEFAULT_PROFILE_BG;
+    // style.backgroundImageへの直接代入はブラウザの画像読み込みに委ねる
+    // ため、JS側で非同期のPromiseチェーンを持たない。そのため「素早く
+    // 国旗を変更した場合に古い画像が後から上書きしてしまう」競合は
+    // そもそも発生しない(preloadしてから差し替える方式ではないため)。
+    // 読み込み自体が失敗した場合は、背景が透過のままになるだけで(カード
+    // 自体のbackground-colorがフォールバックとして効く)、画面やボタンの
+    // 動作には影響しない
+    bg.style.backgroundImage = `url("${url}"), url("${DEFAULT_PROFILE_BG}")`;
   }
 
   // 長いプレイヤー名(最大12文字)でも可能な限り省略せず全文を見せるため、
