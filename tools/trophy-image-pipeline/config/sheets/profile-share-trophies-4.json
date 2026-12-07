@@ -1,0 +1,12 @@
+{
+  "sheet": "input/profile-share-trophies-4.png",
+  "rows": 2,
+  "cols": 2,
+  "lightThreshold": 245,
+  "cells": [
+    { "number": 426, "key": "trophy_426", "name": "自分だけの証" },
+    { "number": 427, "key": "trophy_427", "name": "栄光のショーケース" },
+    { "number": 428, "key": "trophy_428", "name": "世界への名刺" },
+    { "number": 429, "key": "trophy_429", "name": "栄光の瞬間" }
+  ]
+}

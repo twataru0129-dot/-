@@ -2138,6 +2138,10 @@ const TROPHY_IMAGE_ASSETS = {
   trophy_423: { 128: "assets/trophies/128/trophy_423.webp", 256: "assets/trophies/256/trophy_423.webp", 512: "assets/trophies/512/trophy_423.webp" },
   trophy_424: { 128: "assets/trophies/128/trophy_424.webp", 256: "assets/trophies/256/trophy_424.webp", 512: "assets/trophies/512/trophy_424.webp" },
   trophy_425: { 128: "assets/trophies/128/trophy_425.webp", 256: "assets/trophies/256/trophy_425.webp", 512: "assets/trophies/512/trophy_425.webp" },
+  trophy_426: { 128: "assets/trophies/128/trophy_426.webp", 256: "assets/trophies/256/trophy_426.webp", 512: "assets/trophies/512/trophy_426.webp" },
+  trophy_427: { 128: "assets/trophies/128/trophy_427.webp", 256: "assets/trophies/256/trophy_427.webp", 512: "assets/trophies/512/trophy_427.webp" },
+  trophy_428: { 128: "assets/trophies/128/trophy_428.webp", 256: "assets/trophies/256/trophy_428.webp", 512: "assets/trophies/512/trophy_428.webp" },
+  trophy_429: { 128: "assets/trophies/128/trophy_429.webp", 256: "assets/trophies/256/trophy_429.webp", 512: "assets/trophies/512/trophy_429.webp" },
 };
 
 // 国旗/首都で独立に獲得する32種類は、side("flag"|"capital")を渡すと
