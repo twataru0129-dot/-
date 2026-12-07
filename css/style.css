@@ -1108,19 +1108,30 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   gap: 16px;
   padding: 24px 16px 16px;
 }
+/* 国旗以外(濃紺の円形背景・金色の円枠・影)を透明化し、国旗そのものだけを
+   表示する。<button>化したことで付くブラウザ既定のボタン見た目を打ち消し
+   つつ、サイズ・位置・パディングは従来の円形バッジと完全に同じ値のまま
+   維持する(国旗本体の大きさ・位置を変えないため)。overflow:hidden と
+   border-radius:50% も円形マスク専用だったため併せて外す(ネパール等、
+   長方形以外の国旗が円に切り取られていた問題も自然に解消する) */
 .myprofile-flag-wrap {
   flex-shrink: 0;
   width: 92px;
   height: 92px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #1c2748, #0c1226);
-  border: 3px solid var(--tl-gold);
-  box-shadow: 0 0 0 3px rgba(231, 196, 104, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+  padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 10px;
+  appearance: none;
+  background: none;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.myprofile-flag-wrap:focus-visible {
+  outline: 2px solid var(--tl-gold);
+  outline-offset: 2px;
+  border-radius: 12px;
 }
 .myprofile-flag-img { width: 100%; height: 100%; object-fit: contain; }
 .myprofile-identity { flex: 1; min-width: 0; }

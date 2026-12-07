@@ -391,7 +391,7 @@ const MyProfileModule = (() => {
     if (editBtn) {
       editBtn.addEventListener("click", () => {
         if (typeof ProfileModule !== "undefined" && typeof ProfileModule.openManageScreen === "function") {
-          ProfileModule.openManageScreen();
+          ProfileModule.openManageScreen({ returnTo: "screen-profile-myprofile" });
         }
       });
     }
@@ -402,7 +402,19 @@ const MyProfileModule = (() => {
     if (switchBtn) {
       switchBtn.addEventListener("click", () => {
         if (typeof ProfileModule !== "undefined" && typeof ProfileModule.openSelectScreen === "function") {
-          ProfileModule.openSelectScreen();
+          ProfileModule.openSelectScreen({ returnTo: "screen-profile-myprofile" });
+        }
+      });
+    }
+
+    // 国旗アイコンをタップすると、既存の国旗選択画面(プロフィール管理から
+    // 「国旗を変更」した時と同じ画面・同じchangeFlag経路)を直接開く。
+    // 新しい選択UIは作らず、戻り先だけマイプロフィール自身を指定する
+    const flagWrap = $("myprofile-flag-wrap");
+    if (flagWrap) {
+      flagWrap.addEventListener("click", () => {
+        if (typeof ProfileModule !== "undefined" && typeof ProfileModule.openCreateScreen === "function") {
+          ProfileModule.openCreateScreen({ mode: "changeFlag", returnTo: "screen-profile-myprofile" });
         }
       });
     }
