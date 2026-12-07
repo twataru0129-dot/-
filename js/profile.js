@@ -567,7 +567,7 @@ const ProfileModule = {
       if (typeof MyProfileModule !== "undefined" && typeof MyProfileModule.open === "function") {
         MyProfileModule.open();
       } else {
-        openSelectScreen();
+        openSelectScreen({ returnTo: "screen-top" });
       }
     });
   }
@@ -640,8 +640,18 @@ const ProfileModule = {
     });
   }
 
-  function openSelectScreen() {
+  // 戻り先の記憶(マイプロフィール画面からの「プロフィール切替」導線が
+  // 追加されたことで、この画面は複数の入口を持つようになった)。
+  // 新規の入口(ホーム・マイプロフィール)は必ずreturnToを明示して呼び出し、
+  // 「プロフィールを追加」のキャンセルや削除後の戻りなど、この画面内から
+  // 一時的に離れて戻ってくるだけの呼び出しは引数なしで呼び、直前の値を
+  // 保持する
+  let selectScreenReturnTo = "screen-top";
+  function openSelectScreen(opts) {
+    if (opts && opts.returnTo) selectScreenReturnTo = opts.returnTo;
     renderProfileSelectList();
+    const backBtn = $("screen-profile-select") && $("screen-profile-select").querySelector(".profile-screen-back");
+    if (backBtn) backBtn.dataset.back = selectScreenReturnTo;
     showScreen("screen-profile-select");
   }
 
@@ -742,6 +752,9 @@ const ProfileModule = {
   // ---------- プロフィール新規作成 / 国旗変更画面(同じ画面を共有) ----------
   let profileCreateMode = "create"; // "create" | "changeFlag"
   let profileCreateForced = false;
+  // changeFlagモードでこの画面を閉じた際の戻り先("screen-profile-manage"
+  // または"screen-profile-myprofile")。"create"モードでは未使用(nullのまま)
+  let profileCreateReturnTo = null;
 
   function updateCreateSubmitState() {
     const submitBtn = $("profile-create-submit");
@@ -782,7 +795,7 @@ const ProfileModule = {
       backBtn.addEventListener("click", () => {
         if (profileCreateForced) return; // 強制作成中は戻れない
         if (profileCreateMode === "changeFlag") {
-          openManageScreen();
+          returnFromChangeFlag();
         } else {
           openSelectScreen();
         }
@@ -801,7 +814,7 @@ const ProfileModule = {
             if (!active || !flagPickerSelectedId) return;
             const result = ProfileModule.changeProfileFlag(active.id, flagPickerSelectedId);
             if (result.ok) {
-              openManageScreen();
+              returnFromChangeFlag();
             } else {
               alert(result.error || "国旗の変更に失敗しました");
             }
@@ -827,10 +840,30 @@ const ProfileModule = {
     }
   }
 
+  // changeFlagモードの画面(キャンセル・決定どちらでも)を閉じる際に、
+  // profileCreateReturnToに記憶しておいた入口へ戻る。マイプロフィール
+  // からの入口の場合はMyProfileModule.open()を呼ぶことで、render()が
+  // ProfileModule.getActiveProfile()から国旗・背景を改めて計算し直し、
+  // 国旗アイコンと国別背景画像が同時に切り替わるようにする(showScreen()を
+  // 直接呼ぶだけでは、画面に残っている古いDOMの国旗画像・背景が更新
+  // されないまま表示されてしまう)
+  function returnFromChangeFlag() {
+    if (profileCreateReturnTo === "screen-profile-myprofile" && typeof MyProfileModule !== "undefined" && typeof MyProfileModule.open === "function") {
+      MyProfileModule.open();
+    } else {
+      openManageScreen();
+    }
+  }
+
   function openCreateScreen(opts) {
     const options = opts || {};
     profileCreateMode = options.mode === "changeFlag" ? "changeFlag" : "create";
     profileCreateForced = !!options.forced;
+    // changeFlagモードの戻り先(この画面を閉じた時にどこへ戻るか)。
+    // 呼び出しのたびに新規に決め直す(この画面自体には「直前の値を保持した
+    // まま再度開く」という使われ方が無いため、manage/select画面のような
+    // 記憶の仕組みは不要)
+    profileCreateReturnTo = (profileCreateMode === "changeFlag") ? (options.returnTo || "screen-profile-manage") : null;
 
     buildFlagGridOnce();
     initCreateScreenEventsOnce();
@@ -902,8 +935,17 @@ const ProfileModule = {
     if (disabledNote) disabledNote.classList.toggle("hidden", !isLastProfile);
   }
 
-  function openManageScreen() {
+  // 戻り先の記憶(マイプロフィール画面からもこの画面を開けるようになった
+  // ため、従来のプロフィール選択画面からの入口と合わせて2つの入口を持つ。
+  // 新規の入口は必ずreturnToを明示して呼び出し、国旗変更画面からこの画面へ
+  // 戻ってくるだけの呼び出し(returnFromChangeFlag)は引数なしで呼び、
+  // 直前に記憶した入口を保持する)
+  let manageScreenReturnTo = "screen-profile-select";
+  function openManageScreen(opts) {
+    if (opts && opts.returnTo) manageScreenReturnTo = opts.returnTo;
     renderManageScreen();
+    const backBtn = $("screen-profile-manage") && $("screen-profile-manage").querySelector(".profile-screen-back");
+    if (backBtn) backBtn.dataset.back = manageScreenReturnTo;
     showScreen("screen-profile-manage");
   }
 
@@ -1031,10 +1073,11 @@ const ProfileModule = {
     const addBtn = $("btn-profile-add");
     if (addBtn) addBtn.addEventListener("click", () => openCreateScreen({ mode: "create" }));
     const manageOpenBtn = $("btn-profile-manage-open");
-    if (manageOpenBtn) manageOpenBtn.addEventListener("click", openManageScreen);
+    if (manageOpenBtn) manageOpenBtn.addEventListener("click", () => openManageScreen({ returnTo: "screen-profile-select" }));
   };
   ProfileModule.openSelectScreen = openSelectScreen;
   ProfileModule.openManageScreen = openManageScreen;
+  ProfileModule.openCreateScreen = openCreateScreen;
   ProfileModule.showForcedCreateScreen = showForcedCreateScreen;
   ProfileModule.renderHomeProfileButton = renderHomeProfileButton;
 })();

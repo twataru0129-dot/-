@@ -209,25 +209,15 @@ const ProfileShareModule = (() => {
     ctx.stroke();
 
     const flagCX = panelX + 148, flagCY = panelY + panelH / 2, flagR = 92;
-    // 円形の金枠バッジは.myprofile-flag-wrapと同じ配色・構造(radial-gradient
-    // の濃紺円+ゴールドリング)。中の国旗はdrawCover(切り抜き)ではなく
-    // drawContain(.myprofile-flag-imgのobject-fit:containと同じ)で描画し、
-    // ネパール(縦長の吹き流し形)・スイス/バチカン(正方形)等、4:3以外の
-    // 比率の国旗でも全体をトリミングせず表示する
-    const flagGrad = ctx.createRadialGradient(
-      flagCX - flagR * 0.3, flagCY - flagR * 0.4, flagR * 0.1,
-      flagCX, flagCY, flagR
-    );
-    flagGrad.addColorStop(0, "#1c2748");
-    flagGrad.addColorStop(1, "#0c1226");
+    // マイプロフィール画面の.myprofile-flag-wrapと同じく、国旗以外
+    // (濃紺円の背景・ゴールドリング)は描画しない。国旗はdrawCover
+    // (切り抜き)ではなくdrawContain(.myprofile-flag-imgのobject-fit:
+    // containと同じ)で描画し、ネパール(縦長の吹き流し形)・スイス/
+    // バチカン(正方形)等、4:3以外の比率の国旗でも全体をトリミングせず
+    // 表示する。位置・サイズ(flagCX/flagCY/flagR/flagPad)は円形バッジが
+    // あった頃と完全に同じ値のまま変えていない
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(flagCX, flagCY, flagR, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.fillStyle = flagGrad;
-    ctx.fill();
-    ctx.clip();
-    const flagPad = flagR * (10 / 92); // .myprofile-flag-wrap(92px径, 10pxパディング)と同じ比率
+    const flagPad = flagR * (10 / 92); // 旧.myprofile-flag-wrap(92px径, 10pxパディング)と同じ比率
     const hasFlagImage = drawContain(
       ctx, flagImg,
       flagCX - flagR + flagPad, flagCY - flagR + flagPad,
@@ -241,11 +231,6 @@ const ProfileShareModule = (() => {
       ctx.fillText("🌐", flagCX, flagCY + 4);
     }
     ctx.restore();
-    ctx.strokeStyle = "rgba(231,196,104,0.85)";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(flagCX, flagCY, flagR, 0, Math.PI * 2);
-    ctx.stroke();
 
     const nameAreaX = flagCX + flagR + 42;
     const frameBoxW = Math.min(panelX + panelW - 40 - nameAreaX, 560);
