@@ -1218,7 +1218,14 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   width: 100%;
   text-align: left;
 }
-.myprofile-title-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.myprofile-title-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  /* 国別の写真背景(明暗・色味が様々)に負けないよう、ゴールドの色味は
+     変えずドロップシャドウだけで縁取りを作る */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
 .myprofile-title {
   font-size: 1.05rem;
   font-weight: 700;
@@ -1226,53 +1233,87 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
      表示する(ネームフレーム行とは別の行のため、折り返しても重ならない) */
   overflow-wrap: break-word;
   word-break: break-word;
+  /* 国別背景画像の導入で、明るい写真の上では文字が同化しやすくなった
+     ため、プレイヤー名(.myprofile-name)と同種の縁取りを追加する。
+     設定済み(ゴールド)・未設定(下記.is-unset)どちらの色でも効く
+     よう、色自体はここでは変更しない */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
 }
-.myprofile-title.is-unset { color: var(--tl-text-sub); font-weight: 600; }
-.myprofile-title-edit-icon { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.6; margin-left: 2px; }
-.myprofile-title-row:active .myprofile-title-edit-icon { opacity: 0.9; }
+/* 「称号未設定」は、従来の青みがかったグレー(--tl-text-sub)だと
+   国別の写真背景(特に明るい空・海等)に同化して読みにくかったため、
+   明るい白系の色に変更する。設定済み称号側のゴールドはそのまま維持 */
+.myprofile-title.is-unset {
+  color: #eef1fb;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.myprofile-title-edit-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  margin-left: 2px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+.myprofile-title-row:active .myprofile-title-edit-icon { opacity: 1; }
+/* プロフィール編集・プロフィール切替ボタンを撤去した分、カードの操作は
+   シェアのみに絞り、中央の控えめなコンパクトなピルボタンにする(背景の
+   写真をできるだけ隠さないため)。見た目は小さくても、タップ領域は
+   44px以上を確保する(min-height) */
 .myprofile-card-actions {
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 10px;
-  padding: 10px 16px 20px;
+  justify-content: center;
+  padding: 8px 16px 18px;
 }
-.myprofile-edit-btn, .myprofile-share-btn {
-  flex: 1;
-  display: flex;
+.myprofile-share-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 0.78rem;
-  padding: 11px 6px;
+  min-height: 44px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
-}
-.myprofile-edit-btn {
-  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
-  color: #1b1304;
-  font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
-}
-.myprofile-share-btn {
   background: rgba(255, 255, 255, 0.08);
   border: 1.5px solid rgba(255, 255, 255, 0.25);
   color: #fff;
 }
+.myprofile-share-btn .icon-svg { width: 15px; height: 15px; }
 .myprofile-share-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.myprofile-switch-link {
-  display: block;
-  width: 100%;
-  text-align: center;
+/* カード直下: 従来の単独の「プロフィールを切り替える」リンクの位置を、
+   「プロフィール編集 ｜ プロフィール切替」の中央揃え横並びに置き換える。
+   カード内の目立つゴールドボタンだった編集ボタンをここへ移設し、
+   既存のswitch-linkと同じ控えめな色調(--tl-text-sub)に揃えることで、
+   カードの主役を国別背景の写真に譲る */
+.myprofile-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 16px 14px;
+}
+.myprofile-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 4px 6px;
   background: none;
   border: none;
   color: var(--tl-text-sub);
-  font-size: 0.78rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 4px 0 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
+.myprofile-link-btn:active { color: var(--tl-gold); }
+.myprofile-link-icon { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85; }
+.myprofile-link-sep { color: var(--tl-border-strong); font-size: 0.78rem; user-select: none; }
 
 /* ---------- 共通セクションカード(コレクターランク/お気に入り/生涯記録) ---------- */
 .myprofile-section-card {
@@ -1436,6 +1477,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   .myprofile-stat-value { font-size: 1.22rem; }
   .myprofile-stat-label { font-size: 0.68rem; }
   .myprofile-favorite-image { max-width: 100px; }
+  .myprofile-link-row { gap: 6px; }
+  .myprofile-link-btn { font-size: 0.74rem; padding: 4px 3px; }
 }
 
 /* iPad・PC: 背景画像の魅力を見せつつ、カードが不自然に伸びないよう
