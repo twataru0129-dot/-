@@ -96,7 +96,9 @@ function trophyIdByQuestionId(Trophy, questionId) {
   check("シナリオC(No.03追加): 新規No.03はtrophy_263になる", trophyIdByQuestionId(Trophy, "puzzle-03") === "trophy_263");
   check("シナリオC: 自己検証のassertFailuresが0件", assertFailures.length === 0);
   const total = Trophy.getAllDefinitions().length;
-  check("シナリオC: トロフィー総数が289件(254+4問+共通トロフィー31件)になっている", total === 289);
+  // プロフィール・シェア関連トロフィー4種類(category:common)の追加により
+  // 共通トロフィーが31→35件になったため、254+4+35=293に変わった
+  check("シナリオC: トロフィー総数が293件(254+4問+共通トロフィー35件)になっている", total === 293);
 }
 
 // ---- シナリオD: trophyNumberの重複は自己検証で検出される ----
@@ -125,7 +127,9 @@ function trophyIdByQuestionId(Trophy, questionId) {
 // ---- シナリオG: 問題が1件も無い場合(PUZZLE_QUESTIONS未読込相当)は謎解きトロフィー0件 ----
 {
   const { assertFailures, Trophy } = buildSandbox("");
-  check("シナリオG(0件): 謎解きトロフィーが0件でも既存254件(世界図鑑追加分込み)+共通トロフィー31件は壊れない", Trophy.getAllDefinitions().length === 285);
+  // プロフィール・シェア関連トロフィー4種類(category:common)の追加により
+  // 共通トロフィーが31→35件になったため、254+35=289に変わった
+  check("シナリオG(0件): 謎解きトロフィーが0件でも既存254件(世界図鑑追加分込み)+共通トロフィー35件は壊れない", Trophy.getAllDefinitions().length === 289);
   check("シナリオG: 自己検証のassertFailuresが0件", assertFailures.length === 0);
 }
 

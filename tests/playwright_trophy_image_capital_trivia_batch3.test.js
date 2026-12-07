@@ -131,7 +131,7 @@ function check(name, cond) {
     check("特別チャレンジ(legend)は1種類", fullCoverage.legendCount === 1);
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま", total === 452);
+    check("総数456件のまま", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -159,7 +159,7 @@ function check(name, cond) {
     }, TRIVIA_ONLY);
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     for (const n of TRIVIA_ONLY) {
       const info = await page.evaluate((num) => {

@@ -153,27 +153,30 @@ async function closeModal(page) {
   }
 
   // ========================================================
-  // テスト4: 全体452件・上位8分類の件数は従来どおり(表示専用の
+  // テスト4: 全体456件・上位8分類の件数は従来どおり(表示専用の
   // 再構成が集計ロジックに影響していないことの回帰確認)
+  // プロフィール・シェア関連トロフィー4種類(No.56〜59、category:common)の
+  // 追加により、全体は452→456、「共通」分類だけが65→69になる
+  // (他の分類が新規4種類を含まないことを確認済み)
   // ========================================================
   {
     consoleErrors.length = 0;
     const page = await newPage(browser, consoleErrors);
     await openTrophyList(page, base);
     const totalCount = await page.$$eval("#trophy-grid .trophy-card", (els) => els.length);
-    check("テスト4: トロフィー総数452件", totalCount === 452);
+    check("テスト4: トロフィー総数456件", totalCount === 456);
     const counts = {};
     for (const b of ["all", "flag", "capital", "findcountry", "encyclopedia", "puzzle", "sevenWonders", "common"]) {
       counts[b] = await page.$eval(`#trophy-bucket-grid [data-bucket="${b}"] .trophy-category-chip-count`, (el) => el.textContent.trim());
     }
-    check("テスト4: すべて=0 / 452", counts.all === "0 / 452");
+    check("テスト4: すべて=0 / 456", counts.all === "0 / 456");
     check("テスト4: 国旗=0 / 67", counts.flag === "0 / 67");
     check("テスト4: 首都=0 / 68", counts.capital === "0 / 68");
     check("テスト4: どこかな？=0 / 97", counts.findcountry === "0 / 97");
     check("テスト4: 世界図鑑=0 / 20", counts.encyclopedia === "0 / 20");
     check("テスト4: 謎解き=0 / 127", counts.puzzle === "0 / 127");
     check("テスト4: 世界7不思議=0 / 8", counts.sevenWonders === "0 / 8");
-    check("テスト4: 共通=0 / 65", counts.common === "0 / 65");
+    check("テスト4: 共通=0 / 69(新規4種類を含む)", counts.common === "0 / 69");
     check("テスト4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }

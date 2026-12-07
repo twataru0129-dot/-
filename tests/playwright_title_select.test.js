@@ -66,6 +66,15 @@ async function seedPage(page, profiles, activeProfileId) {
 }
 
 async function openMyProfile(page) {
+  // 本PR(プロフィール・シェア関連トロフィー4種類)の追加により、初めて
+  // 有効な称号を設定するとNo.56の獲得演出(screen-trophy-award)が表示される
+  // ようになった。このテストファイルは称号設定自体の動作を繰り返し検証する
+  // ため、途中で初めて成立した時点の演出が残っていれば閉じてから進む
+  const award = await page.$(".screen.active#screen-trophy-award");
+  if (award) {
+    await page.click("#btn-trophy-award-continue");
+    await page.waitForTimeout(150);
+  }
   const already = await page.$(".screen.active#screen-profile-myprofile");
   if (already) return;
   await page.click("#btn-profile-open");
@@ -93,6 +102,16 @@ async function clickRowByName(page, name) {
 async function confirmTitle(page) {
   await page.click("#btn-title-select-confirm");
   await page.waitForTimeout(200);
+  // 本PR(プロフィール・シェア関連トロフィー4種類)の追加により、初めて
+  // 有効な称号を設定するとNo.56の獲得演出(screen-trophy-award)がこの
+  // confirmクリックの結果として表示されることがある。この演出はマイ
+  // プロフィール画面の上に表示され、以降の操作(次のopenTitleSelect等)を
+  // 妨げるため、表示されていれば「続ける」で閉じてから制御を返す
+  const award = await page.$(".screen.active#screen-trophy-award");
+  if (award) {
+    await page.click("#btn-trophy-award-continue");
+    await page.waitForTimeout(150);
+  }
 }
 
 async function clearTitle(page) {

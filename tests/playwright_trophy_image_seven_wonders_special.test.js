@@ -109,7 +109,7 @@ async function openTrophyList(page, baseUrl) {
     check("謎解き第1〜7弾代表に影響なし", registry.puzzleBatch1to7Spot === true);
 
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま(画像追加のみ、定義数は変化しない)", totalBefore === 452);
+    check("総数456件のまま(画像追加のみ、定義数は変化しない)", totalBefore === 456);
 
     // ---- 未解放時: 世界7不思議7問はロック表示(鍵アイコン)で、固有画像は
     // 一切表示されない ----
@@ -222,7 +222,7 @@ async function openTrophyList(page, baseUrl) {
     await page.click("#btn-seven-wonders-omniscient-continue");
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     // ---- 一覧: 386〜394すべて獲得後、正しい画像・横長表示になっている ----
     await openTrophyList(page, baseUrl);

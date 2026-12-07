@@ -78,12 +78,14 @@ const EXPECTED = {
   100: { name: "太平洋の島々", hidden: false, category: "trivia", mode: "flag_only" },
 };
 
-// ---- 基本構造: 自己検証0件・総数420・452件 ----
+// ---- 基本構造: 自己検証0件・総数424・456件 ----
+// プロフィール・シェア関連トロフィー4種類(内部番号426〜429)の追加により
+// 420→424、452→456になった(今回のリナンバリング対象16件自体には無関係)
 {
   const { Trophy, assertFailures } = freshSandbox();
   check("trophy.js自己検証(console.assert)が0件", assertFailures.length === 0);
-  check("トロフィー定義総数が420件のまま", Trophy.getAllDefinitions().length === 420);
-  check("一覧の集計総数が452件のまま", Trophy.getProgressSummary().totalCount === 452);
+  check("トロフィー定義総数が424件のまま", Trophy.getAllDefinitions().length === 424);
+  check("一覧の集計総数が456件のまま", Trophy.getProgressSummary().totalCount === 456);
 }
 
 // ---- 対象16件(第1段階6件+第2段階10件): 表示番号・内部番号・名称・
@@ -105,14 +107,22 @@ const EXPECTED = {
   });
 }
 
-// ---- 表示番号の欠番が56・57・58・59・100の5件であること・重複が無いこと ----
+// ---- 表示番号の欠番は100の1件だけであること・重複が無いこと ----
+// 表示番号56〜59は、本テスト作成時点では将来の拡張用に予約された欠番
+// だったが、プロフィール・シェア関連トロフィー4種類(内部番号426〜429)の
+// 追加によってこの枠に割り当てられ、欠番ではなくなった(予約枠を使い切る
+// という当初の設計どおりの変化であり、100だけが引き続き予約欠番として残る)
 {
   const { Trophy } = freshSandbox();
   const displayNumbers = Trophy.getAllDefinitions().map((d) => d.displayNumber);
   check("displayNumberに重複が無い", new Set(displayNumbers).size === displayNumbers.length);
-  [56, 57, 58, 59, 100].forEach((n) => {
+  [100].forEach((n) => {
     check(`表示番号No.${n}は欠番(どのトロフィーにも使われていない)`, !displayNumbers.includes(n));
   });
+  check("表示番号No.56は内部No.426(自分だけの証)が担う(予約枠を使用)", Trophy.getAllDefinitions().find((d) => d.displayNumber === 56).number === 426);
+  check("表示番号No.57は内部No.427(栄光のショーケース)が担う(予約枠を使用)", Trophy.getAllDefinitions().find((d) => d.displayNumber === 57).number === 427);
+  check("表示番号No.58は内部No.428(世界への名刺)が担う(予約枠を使用)", Trophy.getAllDefinitions().find((d) => d.displayNumber === 58).number === 428);
+  check("表示番号No.59は内部No.429(栄光の瞬間)が担う(予約枠を使用)", Trophy.getAllDefinitions().find((d) => d.displayNumber === 59).number === 429);
   // 旧来の内部欠番(50・55・90)は、移動により該当するdisplayNumberの
   // 持ち主が存在するようになったことを確認する(50→内部51、55→内部59、90→内部91)
   check("表示番号No.50は内部No.51が担う", Trophy.getAllDefinitions().find((d) => d.displayNumber === 50).number === 51);
@@ -198,7 +208,7 @@ function dropUnits(sb, howMany) {
   const sb = freshSandbox();
   seedTrophyData(sb, {});
   const summary = sb.Trophy.getProgressSummary();
-  check("P1未獲得: earnedCount=0 totalCount=452", summary.earnedCount === 0 && summary.totalCount === 452);
+  check("P1未獲得: earnedCount=0 totalCount=456", summary.earnedCount === 0 && summary.totalCount === 456);
   Object.keys(MOVE_TABLE).forEach((n) => check(`P1未獲得: trophy_${n}が未獲得`, sb.Trophy.isEarned(`trophy_${n}`) === false));
 }
 
@@ -249,19 +259,22 @@ Object.keys(STAGE2_MOVE_TABLE).forEach((numStr) => {
   Object.keys(earnedMap).forEach((id) => check(`P5(16件全獲得) ${id}のearnedAtが保存値と一致`, earned[id].earnedAt === earnedMap[id].earnedAt));
 }
 
-// プロファイル6/7/8: 90%(407件)・95%(430件)・452/452完全制覇
+// プロファイル6/7/8: 90%(411件)・95%(434件)・456/456完全制覇
+// プロファイル・シェア関連トロフィー4種類の追加で基準値が452→456に増えた
+// ため、90%/95%の必要件数もMath.ceil(456*0.9)=411、Math.ceil(456*0.95)=434
+// に動的に変わる(#423/#424のcheck関数自体はコード変更していない)
 {
   const sbFull = freshSandbox();
   fullConquer(sbFull);
   const fullSummary = sbFull.Trophy.getProgressSummary();
-  check("P8(452/452完全制覇) earnedCount===totalCount===452", fullSummary.earnedCount === 452 && fullSummary.totalCount === 452);
+  check("P8(456/456完全制覇) earnedCount===totalCount===456", fullSummary.earnedCount === 456 && fullSummary.totalCount === 456);
   check("P8 完全制覇: truncatedPercent=100.0", sbFull.Trophy.truncatedPercent(fullSummary.earnedCount, fullSummary.totalCount) === 100);
   Object.keys(MOVE_TABLE).forEach((n) => check(`P8 完全制覇: trophy_${n}が獲得済み`, sbFull.Trophy.isEarned(`trophy_${n}`) === true));
 
-  [["P6", 90, 407], ["P7", 95, 430]].forEach(([label, pct, targetCount]) => {
+  [["P6", 90, 411], ["P7", 95, 434]].forEach(([label, pct, targetCount]) => {
     const sb = freshSandbox();
     fullConquer(sb);
-    dropUnits(sb, 452 - targetCount);
+    dropUnits(sb, 456 - targetCount);
     const summary = sb.Trophy.getProgressSummary();
     check(`${label}(${pct}%=${targetCount}件) 実測件数が${targetCount}`, summary.earnedCount === targetCount);
   });

@@ -115,7 +115,7 @@ async function resetAndGoto(page, baseUrl) {
 
     // ---- 3. 452件集計が変化していないことを確認 ----
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得前: 総数452件のまま", totalBefore === 452);
+    check("獲得前: 総数456件のまま", totalBefore === 456);
 
     // ---- 4. No.71・No.87・No.88・No.75を獲得済みにして再描画 ----
     await page.evaluate(() => {
@@ -127,7 +127,7 @@ async function resetAndGoto(page, baseUrl) {
     });
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後: 総数452件のまま(集計に変化なし)", totalAfter === 452);
+    check("獲得後: 総数456件のまま(集計に変化なし)", totalAfter === 456);
 
     for (const n of [71, 87, 88, 75]) {
       const info = await page.evaluate((num) => {

@@ -114,7 +114,7 @@ function check(name, cond) {
     check("第13弾(No.49等)に影響なし", registry.batch13StillPresent === true);
 
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま(画像登録数とトロフィー定義総数は別概念)", totalBefore === 452);
+    check("総数456件のまま(画像登録数とトロフィー定義総数は別概念)", totalBefore === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -153,7 +153,7 @@ function check(name, cond) {
     }, ALL_NUMBERS);
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     // ---- 獲得後: 一覧カードで固有画像・正式名称が表示される ----
     const afterCheck = await page.evaluate((numToName) => {

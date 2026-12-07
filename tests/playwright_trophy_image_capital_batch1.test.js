@@ -92,7 +92,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     check("国旗トリビア29種類が引き続きすべて登録されている", registry.triviaKeysPresent === true);
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま", total === 452);
+    check("総数456件のまま", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -123,7 +123,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     }, NEW_NUMBERS);
 
     const totalAfterCapital = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("首都版獲得後も総数452件のまま", totalAfterCapital === 452);
+    check("首都版獲得後も総数456件のまま", totalAfterCapital === 456);
 
     for (const n of NEW_NUMBERS) {
       const info = await page.evaluate(({ flagSel, capSel }) => {

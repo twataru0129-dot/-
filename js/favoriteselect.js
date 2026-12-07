@@ -224,7 +224,26 @@ const FavoriteSelectModule = (() => {
       renderGrid();
       return;
     }
+    // closeToMyProfile()でマイプロフィール画面へ戻った後に評価・通知する
+    // (showScreen()は表示中の画面を問答無用で切り替えるため、これより前に
+    // 通知のshowScreen("screen-trophy-award")を呼んでしまうと、直後の
+    // closeToMyProfile()自身のshowScreen()に即座に上書きされ、獲得演出が
+    // ユーザーに一切見えないまま消えてしまう)
     closeToMyProfile();
+    // No.57「栄光のショーケース」: 保存成功後に既存の共通トロフィー連鎖判定を
+    // 呼ぶ。条件(3枠すべて非null・重複なし・全獲得済み)を満たしていない間は
+    // 何も起きない(trophyIdがnull=解除操作でも安全に呼べる)。判定ロジック
+    // 自体はjs/trophy.jsのcheck関数側に1箇所だけ存在し、ここでは重複させない
+    if (typeof TrophyModule !== "undefined" && typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
+      try {
+        const newlyAwarded = TrophyModule.evaluateCommonTrophiesCatchUp();
+        if (Array.isArray(newlyAwarded) && newlyAwarded.length && typeof notifyNonQuizTrophyAward === "function") {
+          notifyNonQuizTrophyAward(newlyAwarded);
+        }
+      } catch (e) {
+        console.warn("お気に入り設定後のトロフィー評価に失敗しました", e);
+      }
+    }
   }
 
   function open(slotIndex) {

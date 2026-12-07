@@ -100,7 +100,16 @@ async function clickCardByName(page, name) {
 
 async function confirm(page) {
   await page.click("#btn-favorite-select-confirm");
-  await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+  // 本PR(プロフィール・シェア関連トロフィー4種類)の追加により、お気に入り
+  // 3枠すべてが獲得済み・重複なしの状態で揃うとNo.57の獲得演出
+  // (screen-trophy-award)がマイプロフィール画面の代わりに表示される
+  // ことがあるため、どちらかが表示されるまで待ち、演出なら閉じてから進む
+  await page.waitForSelector("#screen-profile-myprofile.active, #screen-trophy-award.active", { timeout: 5000 });
+  const award = await page.$(".screen.active#screen-trophy-award");
+  if (award) {
+    await page.click("#btn-trophy-award-continue");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+  }
   await page.waitForTimeout(100);
 }
 

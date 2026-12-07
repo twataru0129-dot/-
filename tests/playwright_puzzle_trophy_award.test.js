@@ -272,10 +272,11 @@ async function getPuzzleCardInfo(page, questionId) {
     await openTrophyList(page, base);
 
     const totalCards = await page.$$eval("#trophy-grid .trophy-card", (els) => els.length);
-    check("テスト6: トロフィー総数が452件になっている(既存286件+謎解き126件+世界7不思議9件+共通トロフィー31件)", totalCards === 452);
+    // プロフィール・シェア関連トロフィー4種類(No.56〜59)の追加により452→456件
+    check("テスト6: トロフィー総数が456件になっている(既存286件+謎解き126件+世界7不思議9件+共通トロフィー31件+プロフィール・シェア関連4件)", totalCards === 456);
 
     const summary = await page.evaluate(() => TrophyModule.getProgressSummary());
-    check("テスト6: getProgressSummary().totalCountが452になっている", summary.totalCount === 452);
+    check("テスト6: getProgressSummary().totalCountが456になっている", summary.totalCount === 456);
 
     const puzzleCardCount = await page.$$eval("#trophy-grid .trophy-card-puzzle", (els) => els.length);
     check("テスト6: 謎解きトロフィーのカードが126件描画される(既存3件+謎解き118件+高難度5件)", puzzleCardCount === 126);

@@ -272,6 +272,10 @@ const TrophyModule = (() => {
   const DISPLAY_NUMBER_OVERRIDES = {
     51: 50, 52: 51, 53: 52, 54: 53, 58: 54, 59: 55, // 第1段階(PR #126)
     91: 90, 92: 91, 93: 92, 94: 93, 95: 94, 96: 95, 97: 96, 98: 97, 99: 98, 100: 99, // 第2段階
+    // 欠番対応 第3段階: プロフィール・シェア関連トロフィー4種類を、上で
+    // 空けておいた表示上の予約枠56〜59に割り当てる。内部番号は426〜429
+    // (既存のどの内部番号・画像キー・分割型集合とも衝突しない新規番号)
+    426: 56, 427: 57, 428: 58, 429: 59,
   };
   // 首都トリビア29件(#113〜141)の追加により、通し番号の上限が112から141に
   // 拡張された(欠番は追加されていない。112-5+29=136件)。
@@ -353,7 +357,10 @@ const TrophyModule = (() => {
   // 共通トロフィー31種類(#395〜425)。PR #87時点の最大番号(#394、世界7不思議
   // 隠し特別2種を含む)の直後に、企画書(共通トロフィー最終確定版)どおり
   // 連番で割り振る。既存の欠番(50・55・56・57・90)は再利用しない
-  const COMMON_TROPHY_NUMBERS = Array.from({ length: 31 }, (_, i) => 395 + i);
+  // プロフィール・シェア関連トロフィー4種類(表示No.56〜59、内部番号426〜429)
+  // の追加により31→35件に拡張。既存の395〜425の内部番号・id・画像キー・
+  // カテゴリー・隠し属性は一切変更しない(配列の末尾に追加しているだけ)
+  const COMMON_TROPHY_NUMBERS = Array.from({ length: 35 }, (_, i) => 395 + i);
 
   const MAX_TROPHY_NUMBER = Math.max(PUZZLE_OWN_MAX_NUMBER, ...ENCYCLOPEDIA4_NUMBERS, ...SEVEN_WONDERS_ALL_NUMBERS, ...COMMON_TROPHY_NUMBERS);
 
@@ -2764,6 +2771,52 @@ const TrophyModule = (() => {
     425: { name: "世界の真理 ～アカシック・レコード～", condition: "このトロフィーを除く、すべてのトロフィーを獲得する。", mode: "commonTrophy",
       description: "すべての知識、すべての記憶、すべての謎。その先にある世界の真理へ、あなたはたどり着いた。",
       check: (s) => { const u = getValidUnitsExcludingNumbers([425]); return countEarnedUnitsInSnapshot(u, s) === u.length; } },
+
+    // ---- プロフィール・シェア関連トロフィー4種類(表示No.56〜59、内部番号
+    // 426〜429)。426・427は「現在のプロフィール状態」を条件とするため、
+    // 既存の共通トロフィー連鎖判定(evaluateCommonTrophiesChain/
+    // evaluateCommonTrophiesCatchUp)にそのまま乗せられる通常のcheck関数で
+    // 表現する(称号・お気に入りの保存成功後、および毎回のアプリ起動時に
+    // 自動的に再評価される。既存プレイヤーへの救済付与もこの仕組みだけで
+    // 成立し、新しい移行フラグ・保存領域は不要)。428・429は「シェア/保存の
+    // 成功」という、トロフィー獲得スナップショットからは判定できない
+    // 一度きりの操作をトリガーとするため、#101〜112と同様にcheckを持たない
+    // (chainによる自動評価の対象外とし、js/profileshare.js・js/gameshare.js
+    // から成功確定時にawardIfNew()を直接呼ぶ) ----
+    426: { name: "自分だけの証", condition: "初めて有効な称号を設定する。", mode: "commonTrophy",
+      description: "自分の歩みを示す、たった一つの称号。それは誰のものでもない、あなただけの証。",
+      check: () => {
+        if (typeof ProfileModule === "undefined") return false;
+        const p = ProfileModule.getActiveProfile();
+        return !!(p && typeof p.titleTrophyId === "string" && p.titleTrophyId && isEarnedAnySide(p.titleTrophyId));
+      } },
+    427: { name: "栄光のショーケース", condition: "獲得済みの異なるトロフィーをお気に入りに3個設定する。", mode: "commonTrophy",
+      description: "選び抜かれた3つの栄光。これまでの歩みを飾る、誇りの陳列棚。",
+      check: () => {
+        if (typeof ProfileModule === "undefined") return false;
+        const p = ProfileModule.getActiveProfile();
+        if (!p || !Array.isArray(p.favoriteTrophyIds)) return false;
+        const ids = p.favoriteTrophyIds.slice(0, 3);
+        if (ids.length < 3 || ids.some((id) => typeof id !== "string" || !id)) return false;
+        if (new Set(ids).size !== 3) return false; // 重複IDは対象外
+        return ids.every((id) => isValidTrophyId(id) && isEarnedAnySide(id));
+      } },
+    // No.428・429は「シェア成功」という、スナップショットからは遡及判定
+    // できない一度性のイベントが条件のため、checkは常にfalseを返す
+    // ダミー関数とする(共通トロフィーカテゴリーは全件checkが関数で
+    // あることを既存の自己検証(validateTrophyDefinitions)が要求しており、
+    // checkをnull/未設定にすると検証に失敗するため)。実際の付与は
+    // evaluateCommonTrophiesChain/Catchupを経由せず、js/profileshare.js・
+    // js/gameshare.jsのシェア成功コールバックからTrophyModule.awardIfNew()
+    // を直接呼ぶ一方通行の経路のみで行う(#101〜112の参照型とは異なる
+    // 仕組みだが、「アプリ起動時の救済付与・連鎖判定では絶対に自動付与
+    // されない」という挙動は同じになる)
+    428: { name: "世界への名刺", condition: "初めてプロフィールをシェア、またはシェア画像を保存する。", mode: "commonTrophy",
+      description: "世界に差し出す、あなただけの一枚。その歩みを誰かに伝える第一歩となった。",
+      check: () => false },
+    429: { name: "栄光の瞬間", condition: "初めてゲーム結果またはランキング記録をシェア、あるいはその画像を保存する。", mode: "commonTrophy",
+      description: "積み重ねた挑戦が結んだ、たった一度の輝き。その瞬間を、世界と分かち合った。",
+      check: () => false },
   };
 
   // 共通トロフィー31種類専用の連鎖判定。1件の獲得が別の共通トロフィーの
@@ -3050,13 +3103,13 @@ const TrophyModule = (() => {
     SKIPPED_NUMBERS.forEach((n) => {
       console.assert(!numbers.has(n), `欠番(${n})がトロフィー定義に含まれています`);
     });
-    // 欠番対応第1・2段階: 表示番号(displayNumber)の自己検証。内部番号の欠番
+    // 欠番対応第1・2・3段階: 表示番号(displayNumber)の自己検証。内部番号の欠番
     // (上のSKIPPED_NUMBERSチェック、50・55・56・57・90)とは別に、画面表示用の
-    // 欠番が意図どおり56・57・58・59・100の5件になっていること・displayNumberに
-    // 重複が無いことを確認する(将来No.56〜59・100へ新規トロフィーを追加する際の
-    // 衝突防止チェックとしてそのまま使える)。第2段階で内部欠番90を解消した
-    // ため、表示番号側の欠番からは90が外れ、代わりに100が加わっている
-    const DISPLAY_SKIPPED_NUMBERS = [56, 57, 58, 59, 100];
+    // 欠番がdisplayNumberに含まれていないこと・displayNumberに重複が無いことを
+    // 確認する。第3段階でプロフィール・シェア関連トロフィー4種類(内部番号
+    // 426〜429)を表示番号56〜59へ割り当てたため、表示用の欠番として残るのは
+    // 将来の特別記念トロフィー用に予約しているNo.100のみ
+    const DISPLAY_SKIPPED_NUMBERS = [100];
     const displayNumbers = new Set(TROPHIES.map((t) => t.displayNumber));
     console.assert(displayNumbers.size === TROPHIES.length, "表示番号(displayNumber)に重複があります");
     DISPLAY_SKIPPED_NUMBERS.forEach((n) => {
