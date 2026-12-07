@@ -59,13 +59,16 @@ const NameFrameModule = (() => {
       textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 } },
     { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.webp",
       textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 } },
+    // 2026-12改修: 画像を視認性改善版に差し替え、textAreaはこの新しい画像の
+    // アルファチャンネルを実際に再解析して算出し直した値(旧: left/right
+    // 34.4, top 41.5, bottom 35.5 → 安全領域が大幅に拡大)
     { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.webp",
-      textArea: { left: 34.4, right: 34.4, top: 41.5, bottom: 35.5 } },
-    // frame_059は意匠上の制約(上部の地球儀が中央下部まで張り出し、下部中央
-    // にも星の装飾がある)により、安全に使える縦方向の帯が他より狭い。
-    // その分横方向には比較的余裕があるため、幅を優先して確保している
+      textArea: { left: 20.9, right: 20.9, top: 37.1, bottom: 21.4 } },
+    // 2026-12改修: 画像を視認性改善版に差し替え、textAreaを再解析(旧: left/right
+    // 23.2, top 55.5, bottom 29.5 → 縦方向の帯も拡大)。装飾(上部の地球儀)が
+    // なお中央寄りのため、他フレームに比べると高さはやや控えめ
     { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.webp",
-      textArea: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 } },
+      textArea: { left: 16.5, right: 16.5, top: 46.4, bottom: 24.2 } },
     { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
       textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 } },
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
@@ -86,13 +89,14 @@ const NameFrameModule = (() => {
       textArea: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 } },
     { frameId: "frame_071", trophyNumber: 71, trophyId: "trophy_71", displayName: "太陽と月の出会い", image: "assets/nameframes/name_frame_071.webp",
       textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 } },
-    // frame_074は中央上部の星型メダリオンの軸と、中央下部の菱形装飾が
-    // どちらも水平中心のごく近くまで張り出しており、安全に使える縦方向の
-    // 帯が今回・前回を通じて最も狭い(高さ約10%)。横方向にはある程度余裕が
-    // あるが、構造上それ以上縦を広げられないため、狭いままとしている
-    // (詳細は実装報告書を参照)
+    // 2026-12改修: 旧画像は中央上部の星型メダリオン・下部の菱形装飾が水平
+    // 中心近くまで張り出し、安全な縦方向の帯が全フレーム中最も狭かった
+    // (高さ約10.4%、短い名前でもフォントが約5〜6pxまで縮小する問題が
+    // あった)。装飾配置を見直した改善版画像に差し替え、textAreaを再解析
+    // (旧: left/right 28, top 54.3, bottom 35.3 → 高さ約44%まで拡大、
+    // 本バッチ内でも最も改善幅が大きい)
     { frameId: "frame_074", trophyNumber: 74, trophyId: "trophy_74", displayName: "南十字星のきずな", image: "assets/nameframes/name_frame_074.webp",
-      textArea: { left: 28, right: 28, top: 54.3, bottom: 35.3 } },
+      textArea: { left: 21.5, right: 21.5, top: 37.1, bottom: 18.6 } },
     { frameId: "frame_078", trophyNumber: 78, trophyId: "trophy_78", displayName: "ピラミッドの謎", image: "assets/nameframes/name_frame_078.webp",
       textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 } },
     { frameId: "frame_079", trophyNumber: 79, trophyId: "trophy_79", displayName: "火山の国を巡る", image: "assets/nameframes/name_frame_079.webp",
@@ -103,8 +107,10 @@ const NameFrameModule = (() => {
       textArea: { left: 28, right: 28, top: 50.1, bottom: 28.8 } },
     { frameId: "frame_112", trophyNumber: 112, trophyId: "trophy_112", displayName: "首都レジェンド", image: "assets/nameframes/name_frame_112.webp",
       textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 } },
+    // 2026-12改修: 画像を視認性改善版に差し替え、textAreaを再解析(旧: left/right
+    // 28.5, top 52.4, bottom 30.7 → 縦方向の帯を約2倍に拡大)
     { frameId: "frame_130", trophyNumber: 130, trophyId: "trophy_130", displayName: "北極への扉", image: "assets/nameframes/name_frame_130.webp",
-      textArea: { left: 28.5, right: 28.5, top: 52.4, bottom: 30.7 } },
+      textArea: { left: 27.3, right: 27.3, top: 30.2, bottom: 33.4 } },
     { frameId: "frame_142", trophyNumber: 142, trophyId: "trophy_142", displayName: "都の神話", image: "assets/nameframes/name_frame_142.webp",
       textArea: { left: 28, right: 28, top: 45, bottom: 35.3 } },
   ];
