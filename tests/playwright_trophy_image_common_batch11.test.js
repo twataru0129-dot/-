@@ -120,7 +120,7 @@ function check(name, cond) {
     // 撤去した(撤去判断の経緯はPR参照)。
 
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま", totalBefore === 452);
+    check("総数456件のまま", totalBefore === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -154,7 +154,7 @@ function check(name, cond) {
     }, ALL_NUMBERS);
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     // ---- 獲得後: 一覧カードで固有画像が表示される。通常9種類は丸型
     // (trophy-mark-landscapeなし)、特別6種類は横長(trophy-mark-landscape
@@ -323,10 +323,18 @@ function check(name, cond) {
     // 「(100%)」ではなく、実際の集計(getProgressSummary())から計算した
     // 値になっていることを確認する。この時点ではまだ15件しか獲得して
     // いないため、正しく計算されていれば100%にはならないはず ----
+    // 本番側(renderLegendAwardScreen)はTrophyModule.truncatedPercent()
+    // (四捨五入ではなく切り捨て)で%を計算している。このテストはこれまで
+    // toFixed(1)(四捨五入)で期待値を計算していたが、分母が452→456に
+    // 変わったことで15/452(切り捨てと四捨五入が偶然一致)から15/456
+    // (3.289...%、切り捨て=3.2・四捨五入=3.3で不一致)に変わり、
+    // テスト側の計算方法が本番の仕様(切り捨て)と食い違っていたことが
+    // 露呈した。本番の仕様に合わせてtruncatedPercent()で期待値を
+    // 計算するよう修正する(本番コード自体は変更していない)
     const truthPercentInfo = await page.evaluate(() => {
       const text = document.getElementById("trophy-legend-description").textContent;
       const summary = TrophyModule.getProgressSummary();
-      const expectedPercent = ((summary.earnedCount / summary.totalCount) * 100).toFixed(1);
+      const expectedPercent = TrophyModule.truncatedPercent(summary.earnedCount, summary.totalCount).toFixed(1);
       return { text, earnedCount: summary.earnedCount, totalCount: summary.totalCount, expectedPercent };
     });
     check(

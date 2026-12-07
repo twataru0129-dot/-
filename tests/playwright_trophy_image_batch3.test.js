@@ -92,9 +92,10 @@ async function resetAndGoto(page, baseUrl) {
       check(`No.${n} 未獲得時: 画像は表示されない`, info.hasImage === false);
     }
 
-    // ---- 2. 452件集計が変化していないことを確認 ----
+    // ---- 2. 456件集計が変化していないことを確認(プロフィール・シェア関連
+    //      トロフィー4種類の追加により基準値は452→456に変わっている) ----
     const totalBefore = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得前: 総数452件のまま", totalBefore === 452);
+    check("獲得前: 総数456件のまま", totalBefore === 456);
 
     // ---- 3. 新規9種類+既存13種類すべてを獲得済みにして再描画 ----
     const allNumbers = NEW_NUMBERS.concat(EXISTING_NUMBERS);
@@ -105,7 +106,7 @@ async function resetAndGoto(page, baseUrl) {
     }, allNumbers);
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後: 総数452件のまま(集計に変化なし)", totalAfter === 452);
+    check("獲得後: 総数456件のまま(集計に変化なし)", totalAfter === 456);
 
     for (const n of allNumbers) {
       const info = await page.evaluate((num) => {

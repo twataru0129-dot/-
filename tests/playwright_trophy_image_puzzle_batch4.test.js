@@ -116,7 +116,7 @@ function check(name, cond) {
     // なったこのチェックは撤去した(撤去判断の経緯はPR参照)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま(画像登録数とトロフィー定義総数は別概念、No.308〜323は定義済みで今回は画像追加のみ)", total === 452);
+    check("総数456件のまま(画像登録数とトロフィー定義総数は別概念、No.308〜323は定義済みで今回は画像追加のみ)", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -204,7 +204,7 @@ function check(name, cond) {
     NEW_NUMBERS.filter((n) => n !== 308).forEach((n) => check(`No.${n}: 本物の判定エンジン経由で正しく獲得される`, awardedSet.has(`trophy_${n}`)));
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     // ---- 獲得後: 一覧カードで固有画像・正式名称が表示される ----
     const puzzleCardsAfter = await page.evaluate((numberToQid) => {

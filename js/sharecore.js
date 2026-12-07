@@ -239,6 +239,15 @@ const ShareCore = (() => {
               text: opts.buildShareText ? opts.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`,
             });
             setStatus("シェアしました");
+            // navigator.share()が例外を投げずに解決したことは、OSの共有
+            // シートが呼び出されエラー・キャンセルが起きなかったことのみを
+            // 意味する(実際にSNSへ投稿が完了したかどうかまでは保証しない)。
+            // 呼び出し元(プロフィール/ゲーム結果/ランキングの各シェア)が
+            // この範囲内でのみトロフィー付与等の判定を行えるよう、必要最小限の
+            // 成功通知だけをここから行う(判定ロジック自体はここに持ち込まない)
+            if (typeof opts.onShareSuccess === "function") {
+              try { opts.onShareSuccess("share"); } catch (e) { console.warn("onShareSuccessコールバックでエラーが発生しました", e); }
+            }
             return;
           }
         } catch (e) {
@@ -267,8 +276,21 @@ const ShareCore = (() => {
           const iosHint = $(ids.iosHint);
           if (iosHint) iosHint.classList.remove("hidden");
           setStatus("画像を長押しして保存してください");
+          // iOS Safariでは「長押しして実際に保存を完了したか」をブラウザ側
+          // から検知する手段が無い。この分岐は「保存用の画像を正しく表示
+          // できた」ことまでを保証する(それ以上は検知できない旨、呼び出し
+          // 元のトロフィー判定コメントにも明記する)
+          if (typeof opts.onShareSuccess === "function") {
+            try { opts.onShareSuccess("save"); } catch (e) { console.warn("onShareSuccessコールバックでエラーが発生しました", e); }
+          }
         } else if (result.status === "download") {
           setStatus("画像を保存しました");
+          // PC等のダウンロード方式は、実際のファイル書き込み完了まではブラウザ
+          // から検知できないため、「有効な画像が生成され、既存のダウンロード
+          // 処理が正常に開始されたこと」までを成功とみなす
+          if (typeof opts.onShareSuccess === "function") {
+            try { opts.onShareSuccess("save"); } catch (e) { console.warn("onShareSuccessコールバックでエラーが発生しました", e); }
+          }
         } else {
           setStatus("画像の保存に失敗しました。もう一度お試しください。");
         }

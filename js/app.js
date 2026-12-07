@@ -2946,7 +2946,13 @@ function renderTrophyGrid() {
   // 隠しトロフィー61種類(#195〜255)は、既存の隠しトロフィー(def.hidden)と
   // 同じ表示仕様(buildTrophyCardElement内のsecretLocked処理)で一覧に表示する。
   // 未獲得時は正式名称・条件を伏せ、獲得後は通常のトロフィーと同じ表示になる
-  const defs = TrophyModule.getAllDefinitions();
+  // 表示順は内部番号(def.number)の昇順ではなく、表示番号(displayNumber)の
+  // 昇順で描画する。既存420種類は内部番号の昇順=表示番号の昇順が一致して
+  // いたため従来は違いが出なかったが、プロフィール・シェア関連トロフィー
+  // 4種類(内部番号426〜429、表示番号56〜59)は欠番だった表示枠に割り当てた
+  // ため、内部番号順のままだと一覧の末尾に表示されてしまう
+  // (displayNumberの一意性はvalidateTrophyDefinitions()の自己検証で保証済み)
+  const defs = TrophyModule.getAllDefinitions().slice().sort((a, b) => a.displayNumber - b.displayNumber);
   const earned = TrophyModule.getEarned();
   defs.forEach((def) => {
     // 世界7不思議 隠し特別2種(ミステリーハンター・全知全能の神、

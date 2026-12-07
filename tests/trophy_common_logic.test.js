@@ -104,11 +104,13 @@ function check(name, cond) { if (cond) { pass += 1; } else { fail += 1; console.
 {
   const { Trophy } = freshSandbox();
   const defs = Trophy.getAllDefinitions();
-  check("TROPHIES.length === 420 (389+31)", defs.length === 420);
-  check("getProgressSummary().totalCount === 452 (421+31)", Trophy.getProgressSummary().totalCount === 452);
+  // プロフィール・シェア関連トロフィー4種類(内部番号426〜429、表示No.56〜59)
+  // の追加により、420→424(389+31+4)・452→456(421+31+4)になった
+  check("TROPHIES.length === 424 (389+31+4)", defs.length === 424);
+  check("getProgressSummary().totalCount === 456 (421+31+4)", Trophy.getProgressSummary().totalCount === 456);
   const commonDefs = defs.filter((d) => d.category === "common");
-  check("共通トロフィーは31件", commonDefs.length === 31);
-  check("共通トロフィーの番号は395〜425", JSON.stringify(commonDefs.map((d) => d.number).sort((a, b) => a - b)) === JSON.stringify(Array.from({ length: 31 }, (_, i) => 395 + i)));
+  check("共通トロフィーは35件(31+プロフィール・シェア関連4)", commonDefs.length === 35);
+  check("共通トロフィーの番号は395〜429", JSON.stringify(commonDefs.map((d) => d.number).sort((a, b) => a - b)) === JSON.stringify(Array.from({ length: 35 }, (_, i) => 395 + i)));
   check("共通トロフィーはすべてhidden:false(未獲得でも名称・条件を表示)", commonDefs.every((d) => d.hidden === false));
   check("共通トロフィーはすべてconfirmed:trueかつcheck関数を持つ", commonDefs.every((d) => d.confirmed === true && typeof d.check === "function"));
   check("既存No.393/394は変更されていない(category: puzzle/sevenWonders)", Trophy.getDefinition("trophy_393").category === "puzzle" && Trophy.getDefinition("trophy_394").category === "sevenWonders");
@@ -121,8 +123,10 @@ function check(name, cond) { if (cond) { pass += 1; } else { fail += 1; console.
   check("万都の支配者(#420)の対象は68件", Trophy.getCommonTrophyProgress(420).total === 68);
   check("世界を統べる者(#421)の対象は97件", Trophy.getCommonTrophyProgress(421).total === 97);
   check("全知の探究者(#422)の対象は155件", Trophy.getCommonTrophyProgress(422).total === 155);
-  check("世界の果てまで/殿堂入りの分母(全有効単位)は452件", Trophy.getCommonTrophyProgress(423).total === 452);
-  check("世界の真理(#425)の分母(自身を除く)は451件", Trophy.getCommonTrophyProgress(425).total === 451);
+  // プロフィール・シェア関連トロフィー4種類の追加で全有効単位が452→456に
+  // 増えたため、動的に算出される分母もコード変更なしで456/455に変わる
+  check("世界の果てまで/殿堂入りの分母(全有効単位)は456件", Trophy.getCommonTrophyProgress(423).total === 456);
+  check("世界の真理(#425)の分母(自身を除く)は455件", Trophy.getCommonTrophyProgress(425).total === 455);
 }
 
 // ---- 累計獲得数8種類: 閾値の直前・到達の境界(自分自身を対象に含めない) ----

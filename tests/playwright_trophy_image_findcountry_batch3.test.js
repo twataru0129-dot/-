@@ -138,7 +138,7 @@ function check(name, cond) {
     );
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま", total === 452);
+    check("総数456件のまま", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -238,7 +238,7 @@ function check(name, cond) {
     NEW_NUMBERS.forEach((n) => check(`No.${n}: 本物の判定エンジン経由で正しく獲得される`, awardedSet.has(`trophy_${n}`)));
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     for (const n of NEW_NUMBERS) {
       const info = await page.evaluate((num) => {

@@ -145,7 +145,7 @@ function check(name, cond) {
     );
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま(画像登録数とトロフィー定義総数は別概念であり、画像16件追加で定義総数は変化しない)", total === 452);
+    check("総数456件のまま(画像登録数とトロフィー定義総数は別概念であり、画像16件追加で定義総数は変化しない)", total === 456);
 
     // ---- No.222の名称変更確認(ドラえもん誕生→未来のロボット誕生) ----
     const n222Def = await page.evaluate(() => {
@@ -219,7 +219,7 @@ function check(name, cond) {
     NEW_NUMBERS.forEach((n) => check(`No.${n}: 本物の判定エンジン経由で正しく獲得される`, awardedSet.has(`trophy_${n}`)));
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     for (const n of NEW_NUMBERS) {
       const info = await page.evaluate((num) => {

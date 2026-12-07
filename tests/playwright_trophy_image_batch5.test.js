@@ -94,7 +94,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     // 引き続き保証されている)。
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま", total === 452);
+    check("総数456件のまま", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -125,7 +125,7 @@ const CAP_SEL = (n) => `#trophy-grid [data-trophy-id="trophy_${n}"][data-split-m
     }, NEW_NUMBERS);
 
     const totalAfterFlag = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("国旗版獲得後も総数452件のまま", totalAfterFlag === 452);
+    check("国旗版獲得後も総数456件のまま", totalAfterFlag === 456);
 
     for (const n of NEW_NUMBERS) {
       const info = await page.evaluate(({ flagSel, capSel }) => {

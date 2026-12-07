@@ -194,7 +194,9 @@ function baseProfile(overrides) {
 
     const zero = await page.evaluate(() => TrophyModule.getCollectorRankInfo());
     check("テスト3: 獲得0件ではcurrentRankNameがnull(ランク未認定)", zero.currentRankName === null);
-    check("テスト3: 獲得0件の分母は420(452ではない)", zero.totalCount === 420);
+    // プロフィール・シェア関連トロフィー4種類(No.56〜59、いずれも分割型では
+    // ない)の追加により、420種類基準の分母は424に、452ユニット基準は456になる
+    check("テスト3: 獲得0件の分母は424(456ではない)", zero.totalCount === 424);
     check("テスト3: 獲得0件の次のランクは「駆け出し」、残り50個", zero.nextRankName === "駆け出し" && zero.remainingToNext === 50);
 
     // 50件獲得(駆け出し到達)。awardIfNew自体は獲得状況の保存だけで、
@@ -239,7 +241,7 @@ function baseProfile(overrides) {
     await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
     await page.evaluate(() => {
       TrophyModule.getCollectorRankInfo = () => ({
-        earnedCount: 420, totalCount: 420, currentRankName: "ミシック", currentRankTrophyNumber: 402,
+        earnedCount: 424, totalCount: 424, currentRankName: "ミシック", currentRankTrophyNumber: 402,
         nextRankName: null, remainingToNext: 0, isMaxRank: true,
       });
       MyProfileModule.render();
@@ -454,7 +456,9 @@ function baseProfile(overrides) {
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
     const legacySummary = await page.evaluate(() => TrophyModule.getProgressSummary());
-    check("テスト8: 既存のgetProgressSummary()は452枠のまま変更されていない", legacySummary.totalCount === 452);
+    // プロフィール・シェア関連トロフィー4種類の追加により452→456に変わるのは
+    // 意図した仕様どおりの変化であり、「既存の集計方式自体」は変更していない
+    check("テスト8: 既存のgetProgressSummary()の集計方式自体は変更されず、新規4種類を含めて456枠になっている", legacySummary.totalCount === 456);
 
     await page.evaluate(() => {
       const def = TrophyModule.getDefinitionByNumber(5);
@@ -465,7 +469,8 @@ function baseProfile(overrides) {
     await page.click("#btn-myprofile-edit");
     await page.waitForSelector("#screen-profile-manage.active", { timeout: 5000 });
     const manageTrophyText = await page.textContent("#profile-manage-trophy-text");
-    check("テスト8: プロフィール管理画面の既存トロフィー表示(452枠基準)が壊れていない", manageTrophyText.includes("452"));
+    // プロフィール・シェア関連トロフィー4種類の追加により452→456に変わった
+    check("テスト8: プロフィール管理画面の既存トロフィー表示(456枠基準)が壊れていない", manageTrophyText.includes("456"));
 
     await page.close();
   }

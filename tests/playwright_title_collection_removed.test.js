@@ -94,7 +94,8 @@ function check(name, cond) {
     await page.waitForSelector("#trophy-grid .trophy-card");
     check(`[${label}] トロフィー一覧の固定ヘッダーが維持されている`, (await page.$(".trophy-list-header")) !== null);
     const totalCount = await page.$$eval("#trophy-grid .trophy-card", (els) => els.length);
-    check(`[${label}] トロフィー総数が452件(153件+findcountry専用36件+隠しトロフィー61件+分割対象32件+謎解き126件+世界図鑑追加4件+世界7不思議9件+共通トロフィー31件)になっている`, totalCount === 452);
+    // プロフィール・シェア関連トロフィー4種類(No.56〜59)の追加により452→456件
+    check(`[${label}] トロフィー総数が456件(153件+findcountry専用36件+隠しトロフィー61件+分割対象32件+謎解き126件+世界図鑑追加4件+世界7不思議9件+共通トロフィー31件+プロフィール・シェア関連4件)になっている`, totalCount === 456);
     // UI刷新: 「legacy」は上位8分類ではなく、モード(flag/capital)に応じて
     // 「国旗」「首都」の2つの上位分類に分かれて表示されるようになったため、
     // 単一のカテゴリータブとしては選べない。カードのdata-category属性

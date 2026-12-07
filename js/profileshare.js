@@ -557,6 +557,28 @@ const ProfileShareModule = (() => {
     filename: "world-flag-quiz_profile.png",
     shareTitle: "世界の国旗クイズ",
     buildShareText: () => `${CATCHPHRASE}\n${getGameShareUrl()}`,
+    // No.58「世界への名刺」: プロフィールのシェア(共有成功、または保存成功
+    // =画像保存のフォールバック)が完了した時点でのみ付与する。プレビューを
+    // 開いただけ・生成失敗・共有キャンセル(AbortError)・共有/保存失敗・
+    // URLコピーのみでは呼ばれない(ShareCore側の各分岐を参照)。アクティブ
+    // プロフィールはこの瞬間に改めて取得する(プロフィール切り替えは
+    // 既存仕様により必ずページ全体の再読み込みを伴うため、この関数が
+    // 呼ばれる時点のactiveProfileは、この共有操作を開始した本人のまま)
+    onShareSuccess: () => {
+      try {
+        if (typeof TrophyModule === "undefined" || typeof ProfileModule === "undefined") return;
+        if (!TrophyModule.awardIfNew("trophy_428")) return;
+        if (typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
+          const newlyAwarded = TrophyModule.evaluateCommonTrophiesCatchUp();
+          const ids = ["trophy_428"].concat(Array.isArray(newlyAwarded) ? newlyAwarded.filter((id) => id !== "trophy_428") : []);
+          if (typeof notifyNonQuizTrophyAward === "function") notifyNonQuizTrophyAward(ids);
+        } else if (typeof notifyNonQuizTrophyAward === "function") {
+          notifyNonQuizTrophyAward(["trophy_428"]);
+        }
+      } catch (e) {
+        console.warn("プロフィールシェア成功後のトロフィー評価に失敗しました", e);
+      }
+    },
   });
 
   return {

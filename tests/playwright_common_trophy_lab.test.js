@@ -81,7 +81,8 @@ function check(name, cond) {
     "ラボの初期状態で、プロフィール登録簿以外の保存キーが存在しない(実績はまっさらな状態)",
     initialInfo.keys.filter((k) => k !== "wfq_v1_lab_profiles").length === 0
   );
-  check("トロフィー総数は452件(421+共通31)", initialInfo.summary.totalCount === 452);
+  // プロフィール・シェア関連トロフィー4種類(No.56〜59)追加により452→456件
+  check("トロフィー総数は456件(421+共通31+プロフィール・シェア関連4)", initialInfo.summary.totalCount === 456);
   check("ラボの初期状態では0件獲得", initialInfo.summary.earnedCount === 0);
 
   // ---------- テスト3: 「共通以外を10件にする」で#395(10個獲得)が獲得される ----------

@@ -73,7 +73,9 @@ function check(name, cond) {
   // puzzleカテゴリ)は常に0件扱いとなり、定義総数は254件のまま変わらない
   // (カテゴリの種類数のみ、PUZZLE_QUESTIONSの件数に関わらず
   // TROPHY_CATEGORIESの固定分類として11→12件に増える)
-  check("total trophies = 285(既存254+共通トロフィー31件)", defs.length === 285);
+  // プロフィール・シェア関連トロフィー4種類(category:common)の追加により
+  // 共通トロフィーが31→35件になったため、254+35=289に変わった
+  check("total trophies = 289(既存254+共通トロフィー35件)", defs.length === 289);
   const cats = Trophy.getCategories();
   check("category count = 14(既存13+共通トロフィーカテゴリー)", cats.length === 14);
   check("encyclopedia category exists", cats.some((c) => c.id === "encyclopedia"));

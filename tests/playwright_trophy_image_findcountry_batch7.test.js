@@ -127,7 +127,7 @@ function check(name, cond) {
     );
 
     const total = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("総数452件のまま(画像登録数とトロフィー定義総数は別概念であり、画像1件追加で定義総数は変化しない)", total === 452);
+    check("総数456件のまま(画像登録数とトロフィー定義総数は別概念であり、画像1件追加で定義総数は変化しない)", total === 456);
 
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#trophy-grid .trophy-card");
@@ -167,7 +167,7 @@ function check(name, cond) {
     check("No.255: 本物の判定エンジン経由で正しく獲得される(エジプト・イラク・インド・中国)", awardResult.includes("trophy_255"));
 
     const totalAfter = await page.evaluate(() => TrophyModule.getProgressSummary().totalCount);
-    check("獲得後も総数452件のまま", totalAfter === 452);
+    check("獲得後も総数456件のまま", totalAfter === 456);
 
     const afterInfo = await page.evaluate(() => {
       const card = document.querySelector('#trophy-grid .trophy-card[data-trophy-id="trophy_255"]');

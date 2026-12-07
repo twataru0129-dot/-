@@ -1,10 +1,16 @@
 // ==========================================================
-// 共通トロフィー31種類(#395〜425)の「全452件完全制覇シミュレーション」。
+// 共通トロフィー35種類(#395〜429。31種類に、プロフィール・シェア関連
+// トロフィー4種類=No.56〜59・内部番号426〜429を追加)の
+// 「全456件完全制覇シミュレーション」。
 // (企画書 第10節・第16節Fの要求: 全トロフィーの0%から、実際の判定ロジック
-// (chain resolution)だけを使って100%(452/452)まで到達できることを確認する。
+// (chain resolution)だけを使って100%(456/456)まで到達できることを確認する。
 // 世界の真理(#425)を強制付与するテストはこの目的の証明として認めない、
-// という指示に従い、ここでは425自身は一切直接awardせず、他の451件を
-// 条件どおりに満たした結果として連鎖判定が自動的に425を付与することを見る。
+// という指示に従い、ここでは425自身・426(No.56)・427(No.57)は一切直接
+// awardせず、他の455件を条件どおりに満たした結果として連鎖判定が
+// 自動的にこれらを付与することを見る。428(No.58)・429(No.59)は仕様上
+// 連鎖判定では絶対に自動付与されない設計(dummy check:()=>false)のため、
+// 本番の共有成功コールバックと同じTrophyModule.awardIfNew()呼び出しで
+// 獲得させる(これが本番でも唯一正当な獲得経路であり、判定のバイパスではない)。
 //
 // 性能上の制約: 累計プレイ完了回数1000回・累計正解10万回等は、本番同様に
 // evaluateQuizFinish()を1000回呼ぶと(既存のisEarned/getEarned()のO(n)コストが
@@ -48,13 +54,14 @@ function freshSandbox() {
   // (COMMON_PROGRESS_KEY自体はTrophyModuleのIIFEに閉じているため、同じ
   // 導出元であるトップレベルのSTORAGE_PREFIXを公開し、テスト側で同じ式
   // (STORAGE_PREFIX + "common_progress")を使って同一のキーを再現する)
-  code += "\nvar __exports__ = { TrophyModule: TrophyModule, Storage: Storage, STORAGE_PREFIX: STORAGE_PREFIX, COUNTRIES: COUNTRIES };";
+  code += "\nvar __exports__ = { TrophyModule: TrophyModule, Storage: Storage, STORAGE_PREFIX: STORAGE_PREFIX, COUNTRIES: COUNTRIES, ProfileModule: ProfileModule };";
   vm.runInContext(code, sandbox, { filename: "bundle.js" });
   return {
     assertFailures,
     Trophy: sandbox.__exports__.TrophyModule,
     Storage: sandbox.__exports__.Storage,
     COUNTRIES: sandbox.__exports__.COUNTRIES,
+    Profile: sandbox.__exports__.ProfileModule,
     COMMON_PROGRESS_KEY: sandbox.__exports__.STORAGE_PREFIX + "common_progress",
     rawLocalStorage: sandbox.localStorage,
   };
@@ -63,7 +70,7 @@ function freshSandbox() {
 let pass = 0, fail = 0;
 function check(name, cond) { if (cond) { pass += 1; } else { fail += 1; console.log("FAIL:", name); } }
 
-const { Trophy, Storage, COUNTRIES, COMMON_PROGRESS_KEY, rawLocalStorage, assertFailures } = freshSandbox();
+const { Trophy, Storage, COUNTRIES, Profile, COMMON_PROGRESS_KEY, rawLocalStorage, assertFailures } = freshSandbox();
 check("trophy.js self-validation has zero failures", assertFailures.length === 0);
 
 // ---- Step 1: 共通トロフィー31種類「以外」の既存421獲得単位をすべて、
@@ -121,9 +128,42 @@ const commonProgress = {
 };
 rawLocalStorage.setItem(COMMON_PROGRESS_KEY, JSON.stringify(commonProgress));
 
+// ---- Step 3.5: プロフィール・シェア関連トロフィー4種類(No.56〜59、内部
+// 番号426〜429)用の前提を整える。世界の真理(#425)はgetValidUnitsExcluding
+// Numbers([425])で新規4種類も対象に含める仕様(自己除外以外の特例なし)の
+// ため、#425を達成するにはこの4種類も実際に獲得されている必要がある。
+// No.56・57は共通トロフィーの連鎖判定(check関数)で評価できるため、本物の
+// 公開API(ProfileModule.changeProfileTitle/changeProfileFavorite)で正規の
+// 前提条件(有効な称号1件・重複のない獲得済みお気に入り3件)を整えるだけに
+// とどめ、425自身と同じく「直接awardしない」方針を保つ。一方No.58・59は
+// 仕様上「共有成功/画像保存成功」という一度性のイベントそのものが条件で、
+// スナップショットから遡及判定できないダミーcheck(常にfalse)のため、
+// 連鎖では絶対に自動付与されない(本番でもjs/profileshare.js・
+// js/gameshare.jsの共有成功コールバックから直接awardIfNewを呼ぶ以外に
+// 獲得経路が無い)。そのため、この2件だけは実際の共有成功コールバックと
+// 同じ呼び出し(TrophyModule.awardIfNew)を直接行う。これは判定のバイパス
+// ではなく、本番でも唯一正当な獲得経路をそのまま再現しているだけである
+const earnedAnyId = Trophy.getAllDefinitions().find((d) => d.category !== "common" && Trophy.isEarnedAnySide(d.id)).id;
+const profileResult = Profile.createProfile({ name: "全制覇テスト", flagId: "jp" });
+check("全制覇用プロフィールの作成に成功した", profileResult.ok === true);
+const profileId = profileResult.profile.id;
+const titleResult = Profile.changeProfileTitle(profileId, earnedAnyId);
+check("No.56用の称号設定(正規API経由)に成功した", titleResult.ok === true);
+const favIds = Trophy.getAllDefinitions().filter((d) => d.category !== "common" && Trophy.isEarnedAnySide(d.id)).slice(0, 3).map((d) => d.id);
+favIds.forEach((id, i) => {
+  const r = Profile.changeProfileFavorite(profileId, i, id);
+  check(`No.57用のお気に入り枠${i}設定(正規API経由)に成功した`, r.ok === true);
+});
+check("No.58は共有成功コールバック相当のawardIfNew呼び出し前は未獲得", Trophy.isEarned("trophy_428") === false);
+check("No.58(世界への名刺): 共有成功コールバック相当の呼び出しで獲得できた", Trophy.awardIfNew("trophy_428") === true);
+check("No.59(栄光の瞬間): 共有成功コールバック相当の呼び出しで獲得できた", Trophy.awardIfNew("trophy_429") === true);
+
 // ---- Step 4: 実際の判定ロジック(evaluateCommonTrophiesChain)だけを使って
-// 連鎖判定を実行する。425自身は一切直接awardしない ----
+// 連鎖判定を実行する。425自身・426(No.56)・427(No.57)はいずれも一切
+// 直接awardせず、上で整えた前提条件から連鎖判定だけで獲得されることを見る ----
 check("連鎖判定前は世界の真理(#425)は未獲得", Trophy.isEarned("trophy_425") === false);
+check("連鎖判定前は自分だけの証(#426)は未獲得", Trophy.isEarned("trophy_426") === false);
+check("連鎖判定前は栄光のショーケース(#427)は未獲得", Trophy.isEarned("trophy_427") === false);
 const t0 = Date.now();
 const awarded = Trophy.evaluateCommonTrophiesCatchUp();
 const elapsedMs = Date.now() - t0;
@@ -132,14 +172,18 @@ console.log(`連鎖判定(evaluateCommonTrophiesCatchUp)1回の実行時間: ${e
 const finalSummary = Trophy.getProgressSummary();
 console.log("最終結果:", finalSummary.earnedCount, "/", finalSummary.totalCount, `(${((finalSummary.earnedCount / finalSummary.totalCount) * 100).toFixed(2)}%)`);
 
-[395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425].forEach((n) => {
+[395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429].forEach((n) => {
   const earned = Trophy.isEarned(`trophy_${n}`);
   if (!earned) console.log(`  未獲得: #${n} ${Trophy.getDefinition(`trophy_${n}`).name}`);
   check(`#${n} ${Trophy.getDefinition(`trophy_${n}`).name} が獲得されている`, earned);
 });
 
-check("最終的に452/452(100%)に到達した", finalSummary.earnedCount === 452 && finalSummary.totalCount === 452);
-check("世界の真理(#425)は直接awardされず、連鎖判定の結果として自動的に獲得された", Trophy.isEarned("trophy_425") === true);
+// プロフィール・シェア関連トロフィー4種類(No.56〜59)の追加により、
+// 共通トロフィーの総数は31→35、全体の集計は452→456になった
+check("最終的に456/456(100%)に到達した", finalSummary.earnedCount === 456 && finalSummary.totalCount === 456);
+check("世界の真理(#425)は直接awardされず、連鎖判定の結果として自動的に獲得された(新規4種類も対象に含めた455件基準で判定)", Trophy.isEarned("trophy_425") === true);
+check("自分だけの証(#426)は直接awardされず、称号設定という前提条件から連鎖判定の結果として自動的に獲得された", Trophy.isEarned("trophy_426") === true);
+check("栄光のショーケース(#427)は直接awardされず、お気に入り3枠設定という前提条件から連鎖判定の結果として自動的に獲得された", Trophy.isEarned("trophy_427") === true);
 
 // ---- Step 5: 循環参照・無限ループなし(カタログ上の整合性再確認) ----
 check("1回の連鎖判定呼び出しは有限時間で完了した(フリーズなし)", elapsedMs < 30000);

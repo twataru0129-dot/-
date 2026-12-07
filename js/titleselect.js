@@ -210,7 +210,26 @@ const TitleSelectModule = (() => {
       renderList();
       return;
     }
+    // closeScreen()でマイプロフィール画面へ戻った後に評価・通知する
+    // (showScreen()は表示中の画面を問答無用で切り替えるため、closeScreen()
+    // より前に通知のshowScreen("screen-trophy-award")を呼んでしまうと、
+    // 直後のcloseScreen()自身のshowScreen(target)に即座に上書きされ、
+    // 獲得演出がユーザーに一切見えないまま消えてしまう)
     closeScreen();
+    // No.56「自分だけの証」: 有効な称号を正常に保存できた場合のみ評価する
+    // (trophyId===nullの解除操作では評価しない)。既存の共通トロフィー
+    // 連鎖判定(アプリ起動時の救済付与とも同じ経路)をそのまま呼ぶだけで、
+    // 判定・二重付与防止・通知はすべて既存の仕組みに委ねる
+    if (trophyId !== null && typeof TrophyModule !== "undefined" && typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
+      try {
+        const newlyAwarded = TrophyModule.evaluateCommonTrophiesCatchUp();
+        if (Array.isArray(newlyAwarded) && newlyAwarded.length && typeof notifyNonQuizTrophyAward === "function") {
+          notifyNonQuizTrophyAward(newlyAwarded);
+        }
+      } catch (e) {
+        console.warn("称号設定後のトロフィー評価に失敗しました", e);
+      }
+    }
   }
 
   // options.returnScreen: 呼び出し元の画面ID。キャンセル・確定後に

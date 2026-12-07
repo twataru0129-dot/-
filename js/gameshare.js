@@ -575,6 +575,7 @@ const GameShareModule = (() => {
     filename: "world-flag-quiz_result.png",
     shareTitle: "世界の国旗クイズ",
     buildShareText: () => `${CATCHPHRASE}\n${getGameShareUrl()}`,
+    onShareSuccess: () => awardGameResultShareTrophy(),
   });
 
   // ---------- UI: ランキングシェアのモーダル ----------
@@ -600,7 +601,31 @@ const GameShareModule = (() => {
     filename: "world-flag-quiz_ranking.png",
     shareTitle: "世界の国旗クイズ",
     buildShareText: () => `${CATCHPHRASE}\n${getGameShareUrl()}`,
+    onShareSuccess: () => awardGameResultShareTrophy(),
   });
+
+  // No.59「栄光の瞬間」: ゲーム結果シェア・ランキングシェアのどちらから
+  // 成功しても同じトロフィーを付与する(共有成功、または保存成功=画像保存
+  // フォールバックが完了した時点でのみ)。ランキングシェアは既存の所有者判定
+  // (profileIdによる本人確認、PR #137)を通過した行からしか開けないため、
+  // ここで改めて「本人の記録か」を判定する必要はない。プレビューを開いた
+  // だけ・生成失敗・共有キャンセル・共有/保存失敗・URLコピーのみでは
+  // 呼ばれない(ShareCore側の各分岐を参照)
+  function awardGameResultShareTrophy() {
+    try {
+      if (typeof TrophyModule === "undefined") return;
+      if (!TrophyModule.awardIfNew("trophy_429")) return;
+      if (typeof TrophyModule.evaluateCommonTrophiesCatchUp === "function") {
+        const newlyAwarded = TrophyModule.evaluateCommonTrophiesCatchUp();
+        const ids = ["trophy_429"].concat(Array.isArray(newlyAwarded) ? newlyAwarded.filter((id) => id !== "trophy_429") : []);
+        if (typeof notifyNonQuizTrophyAward === "function") notifyNonQuizTrophyAward(ids);
+      } else if (typeof notifyNonQuizTrophyAward === "function") {
+        notifyNonQuizTrophyAward(["trophy_429"]);
+      }
+    } catch (e) {
+      console.warn("ゲーム結果/ランキングシェア成功後のトロフィー評価に失敗しました", e);
+    }
+  }
 
   function openGameResultShare() {
     gameResultController.openPreview();
