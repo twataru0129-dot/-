@@ -149,6 +149,38 @@ const NameFrameModule = (() => {
       textArea: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 } },
     { frameId: "frame_197", trophyNumber: 197, trophyId: "trophy_197", displayName: "悪魔の契約", image: "assets/nameframes/name_frame_197.webp",
       textArea: { left: 24.5, right: 24.5, top: 36.3, bottom: 31.8 } },
+
+    // 【第4弾(今回、No.198・206・207・211・212・213・214・216・217・218)】
+    // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+    // TROPHIES定義と1件ずつ照合済み。10件すべて内部番号=表示番号で一致。
+    // No.217のみ、依頼文の表記「NOT FOUND」と公式定義の正式名称「404 Not
+    // Found」に差異があったため、既存の正式名称を優先してdisplayNameに
+    // 採用している。10件すべて隠しトロフィー(findcountry_hidden)に対応する
+    // フレームであり、分割型トロフィーは含まれない
+    { frameId: "frame_198", trophyNumber: 198, trophyId: "trophy_198", displayName: "天使の祝福", image: "assets/nameframes/name_frame_198.webp",
+      textArea: { left: 32, right: 32, top: 51.5, bottom: 21.4 } },
+    { frameId: "frame_206", trophyNumber: 206, trophyId: "trophy_206", displayName: "ニンニク入れますか？", image: "assets/nameframes/name_frame_206.webp",
+      textArea: { left: 31.5, right: 31.5, top: 35.8, bottom: 22.8 } },
+    { frameId: "frame_207", trophyNumber: 207, trophyId: "trophy_207", displayName: "マラソンマン", image: "assets/nameframes/name_frame_207.webp",
+      textArea: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 } },
+    { frameId: "frame_211", trophyNumber: 211, trophyId: "trophy_211", displayName: "製作者の誕生日", image: "assets/nameframes/name_frame_211.webp",
+      textArea: { left: 33.5, right: 33.5, top: 46.4, bottom: 27 } },
+    { frameId: "frame_212", trophyNumber: 212, trophyId: "trophy_212", displayName: "ハッピーニューイヤー", image: "assets/nameframes/name_frame_212.webp",
+      textArea: { left: 33, right: 33, top: 39.5, bottom: 25.1 } },
+    { frameId: "frame_213", trophyNumber: 213, trophyId: "trophy_213", displayName: "良いお年を", image: "assets/nameframes/name_frame_213.webp",
+      textArea: { left: 29.5, right: 29.5, top: 38.1, bottom: 27.9 } },
+    { frameId: "frame_214", trophyNumber: 214, trophyId: "trophy_214", displayName: "ファイナルヘブン", image: "assets/nameframes/name_frame_214.webp",
+      textArea: { left: 32, right: 32, top: 40.9, bottom: 27 } },
+    { frameId: "frame_216", trophyNumber: 216, trophyId: "trophy_216", displayName: "E = mc²", image: "assets/nameframes/name_frame_216.webp",
+      textArea: { left: 28, right: 28, top: 34.4, bottom: 28.8 } },
+    // No.217: 中央上部左右の「404」「NOT FOUND」の装飾は意図的な採用デザインの
+    // 一部であり、textAreaはこれらと重ならない範囲で算出している
+    { frameId: "frame_217", trophyNumber: 217, trophyId: "trophy_217", displayName: "404 Not Found", image: "assets/nameframes/name_frame_217.webp",
+      textArea: { left: 34, right: 34, top: 30.7, bottom: 31.1 } },
+    // No.218: 中央へ張り出す雪山の装飾により、本バッチ中もっとも縦方向の
+    // 安全領域が狭い(高さ約26.6%)
+    { frameId: "frame_218", trophyNumber: 218, trophyId: "trophy_218", displayName: "エベレスト", image: "assets/nameframes/name_frame_218.webp",
+      textArea: { left: 34.5, right: 34.5, top: 32.1, bottom: 41.3 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
