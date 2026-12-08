@@ -113,6 +113,42 @@ const NameFrameModule = (() => {
       textArea: { left: 27.3, right: 27.3, top: 30.2, bottom: 33.4 } },
     { frameId: "frame_142", trophyNumber: 142, trophyId: "trophy_142", displayName: "都の神話", image: "assets/nameframes/name_frame_142.webp",
       textArea: { left: 28, right: 28, top: 45, bottom: 35.3 } },
+
+    // 【第3弾(今回、No.158・183・187・188・192・193・194・195・196・197)】
+    // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+    // TROPHIES定義と1件ずつ照合済み。10件すべて内部番号=表示番号で一致し、
+    // 依頼文の正式名称とも完全に一致した。No.158・195・196・197は隠し
+    // トロフィーに対応するフレームで、frame_062・064・065・070・087・142
+    // (第1弾・第2弾)と同様にbuildFrameOption側の既存マスク表示
+    // (「未解放中は？？？？？？で伏せる」)をそのまま利用している。No.193は、依頼文で
+    // 明示された「赤と金の連打ボタン」の正式画像を採用しており、以前存在した
+    // (不採用の)別デザイン案とは別物。
+    // textAreaは上下(top/bottom)を左右非対称に算出している: No.158・188・
+    // 192・194・196は上部中央の装飾(地球儀、時計、王冠、天空の光、仮面と
+    // 光輪)が下部中央の装飾より大きく張り出しており、上下対称のinsetでは
+    // 安全領域が不必要に狭くなる(実際、対称探索では一部のフレームで高さが
+    // 10%未満まで落ち込んだ)。既存のframe_039等と同じく、上下を独立に
+    // 解析して装飾と重ならない最大の帯を個別に確保している
+    { frameId: "frame_158", trophyNumber: 158, trophyId: "trophy_158", displayName: "世界の叡智", image: "assets/nameframes/name_frame_158.webp",
+      textArea: { left: 25, right: 25, top: 38.8, bottom: 27.8 } },
+    { frameId: "frame_183", trophyNumber: 183, trophyId: "trophy_183", displayName: "秘境コレクター", image: "assets/nameframes/name_frame_183.webp",
+      textArea: { left: 31, right: 31, top: 41.3, bottom: 27.8 } },
+    { frameId: "frame_187", trophyNumber: 187, trophyId: "trophy_187", displayName: "不死鳥の逆転劇", image: "assets/nameframes/name_frame_187.webp",
+      textArea: { left: 22.5, right: 22.5, top: 37.8, bottom: 27.8 } },
+    { frameId: "frame_188", trophyNumber: 188, trophyId: "trophy_188", displayName: "ラスト1秒の奇跡", image: "assets/nameframes/name_frame_188.webp",
+      textArea: { left: 16.5, right: 16.5, top: 45.3, bottom: 27.8 } },
+    { frameId: "frame_192", trophyNumber: 192, trophyId: "trophy_192", displayName: "PROの王", image: "assets/nameframes/name_frame_192.webp",
+      textArea: { left: 21, right: 21, top: 39.8, bottom: 26.3 } },
+    { frameId: "frame_193", trophyNumber: 193, trophyId: "trophy_193", displayName: "奇跡の16連撃", image: "assets/nameframes/name_frame_193.webp",
+      textArea: { left: 32.5, right: 32.5, top: 30.3, bottom: 29.3 } },
+    { frameId: "frame_194", trophyNumber: 194, trophyId: "trophy_194", displayName: "新世界の神", image: "assets/nameframes/name_frame_194.webp",
+      textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 } },
+    { frameId: "frame_195", trophyNumber: 195, trophyId: "trophy_195", displayName: "運命の数字", image: "assets/nameframes/name_frame_195.webp",
+      textArea: { left: 26, right: 26, top: 44.8, bottom: 29.3 } },
+    { frameId: "frame_196", trophyNumber: 196, trophyId: "trophy_196", displayName: "神のいたずら", image: "assets/nameframes/name_frame_196.webp",
+      textArea: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 } },
+    { frameId: "frame_197", trophyNumber: 197, trophyId: "trophy_197", displayName: "悪魔の契約", image: "assets/nameframes/name_frame_197.webp",
+      textArea: { left: 24.5, right: 24.5, top: 36.3, bottom: 31.8 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
