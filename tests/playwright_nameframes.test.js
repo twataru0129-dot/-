@@ -710,6 +710,133 @@ async function awardTrophyForTest(page, trophyId) {
     await page.close();
   }
 
+  // ========================================================
+  // テスト15(2026-12改修): frame_049・frame_059・frame_074・frame_130の
+  // 4種類について、視認性改善のため画像を差し替え、textAreaを再解析した。
+  // 差し替え後の画像自体の仕様(720×216・透過WebP)と、trophyId/displayName
+  // など差し替え対象外のフィールドが変化していないことを確認する
+  // ========================================================
+  {
+    const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
+    const REVISED = [
+      { frameId: "frame_049", trophyId: "trophy_49", displayName: "究極の世界マスター" },
+      { frameId: "frame_059", trophyId: "trophy_59", displayName: "世界の伝説" },
+      { frameId: "frame_074", trophyId: "trophy_74", displayName: "南十字星のきずな" },
+      { frameId: "frame_130", trophyId: "trophy_130", displayName: "北極への扉" },
+    ];
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
+    let allOk15 = true;
+    for (const r of REVISED) {
+      const def = defs.find((d) => d.frameId === r.frameId);
+      const fieldsOk = !!def && def.trophyId === r.trophyId && def.displayName === r.displayName &&
+        def.image === `assets/nameframes/${r.frameId.replace("frame_", "name_frame_")}.webp`;
+      const imgPath = path.join(ROOT, def.image);
+      const meta = await sharp(imgPath).metadata();
+      const dimsOk = meta.width === 720 && meta.height === 216 && meta.format === "webp" && meta.hasAlpha === true;
+      if (!fieldsOk || !dimsOk) {
+        allOk15 = false;
+        console.log("テスト15 NG:", r.frameId, JSON.stringify({ fieldsOk, dimsOk, meta: { w: meta.width, h: meta.height, hasAlpha: meta.hasAlpha } }));
+      }
+    }
+    check("テスト15: 差し替え対象4フレームの画像が720×216の透過WebPで、trophyId/displayName/画像パスが変化していない", allOk15);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト16(2026-12改修): 差し替え対象4フレームのtextAreaが、旧値より
+  // 安全表示面積(幅・高さとも)が狭くなっていないこと(改悪防止の回帰
+  // ガード)。旧値はPR #134/#135実装時点のjs/nameframes.jsから記録した値
+  // ========================================================
+  {
+    const OLD_TEXT_AREA = {
+      frame_049: { left: 34.4, right: 34.4, top: 41.5, bottom: 35.5 },
+      frame_059: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 },
+      frame_074: { left: 28, right: 28, top: 54.3, bottom: 35.3 },
+      frame_130: { left: 28.5, right: 28.5, top: 52.4, bottom: 30.7 },
+    };
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    let allOk16 = true;
+    for (const frameId of Object.keys(OLD_TEXT_AREA)) {
+      const area = await page.evaluate((id) => NameFrameModule.getTextArea(id), frameId);
+      const old = OLD_TEXT_AREA[frameId];
+      const oldW = 100 - old.left - old.right, oldH = 100 - old.top - old.bottom;
+      const newW = 100 - area.left - area.right, newH = 100 - area.top - area.bottom;
+      const ok = newW >= oldW - 0.01 && newH >= oldH - 0.01 && (newW > oldW || newH > oldH);
+      if (!ok) {
+        allOk16 = false;
+        console.log("テスト16 NG:", frameId, JSON.stringify({ old: { oldW, oldH }, new: { newW, newH } }));
+      }
+    }
+    check("テスト16: 差し替え対象4フレームすべてで、新textAreaの安全表示幅・高さが旧値以上(かつ少なくとも一方は改善)", allOk16);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト17(2026-12改修): frame_074は旧画像で安全な縦方向の帯が全フレーム中
+  // 最も狭く(高さ約10.4%)、短い名前でもフォントが約5〜6pxまで縮小する
+  // 問題があった。改善版画像への差し替え後、この問題が解消されていることを
+  // 実際のマイプロフィール画面の表示(DOM上の実測フォントサイズ)で確認する
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "愛子" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      TrophyModule.awardIfNew("trophy_74");
+      ProfileModule.changeProfileNameFrame("p1", "frame_074");
+    });
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const fontPx = await page.evaluate(() => parseFloat(getComputedStyle(document.getElementById("myprofile-name")).fontSize));
+    check(`テスト17: frame_074の旧来の極端な文字縮小問題(短い名前で約5〜6pxまで縮小)が解消され、実測フォントサイズが十分な大きさ(20px以上、実測${fontPx}px)になっている`, fontPx >= 20);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト18(2026-12改修): 差し替え対象フレームを装備した状態での、
+  // リロード後の表示維持・プロフィール切り替え後の分離を確認する
+  // (画像/textArea差し替えによってこれらの既存動作に影響がないこと)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [
+      baseProfile({ id: "p1", name: "プロファイルA" }),
+      baseProfile({ id: "p2", name: "プロファイルB" }),
+    ], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      TrophyModule.awardIfNew("trophy_130");
+      ProfileModule.changeProfileNameFrame("p1", "frame_130");
+    });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const afterReload = await page.evaluate(() => document.getElementById("myprofile-name-frame-img").getAttribute("src"));
+    check("テスト18: frame_130装備後、リロードしても装備状態と画像が維持される", !!afterReload && afterReload.includes("name_frame_130"));
+
+    await page.click("#screen-profile-myprofile .btn-back.profile-screen-back");
+    await waitForHomeReady(page);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "load" }),
+      page.evaluate(() => { ProfileModule.switchProfile("p2"); }).catch(() => {}),
+    ]);
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const p2HasCustomFrame = await page.evaluate(() => document.getElementById("myprofile-name-frame").classList.contains("has-custom-frame"));
+    check("テスト18: プロフィール切り替え後、別プロフィール(未装備)にframe_130の装備状態が漏れていない", p2HasCustomFrame === false);
+    await page.close();
+  }
+
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   await browser.close();
   server.close();
