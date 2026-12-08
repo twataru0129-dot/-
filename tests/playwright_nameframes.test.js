@@ -711,6 +711,133 @@ async function awardTrophyForTest(page, trophyId) {
   }
 
   // ========================================================
+  // テスト15(2026-12改修): frame_049・frame_059・frame_074・frame_130の
+  // 4種類について、視認性改善のため画像を差し替え、textAreaを再解析した。
+  // 差し替え後の画像自体の仕様(720×216・透過WebP)と、trophyId/displayName
+  // など差し替え対象外のフィールドが変化していないことを確認する
+  // ========================================================
+  {
+    const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
+    const REVISED = [
+      { frameId: "frame_049", trophyId: "trophy_49", displayName: "究極の世界マスター" },
+      { frameId: "frame_059", trophyId: "trophy_59", displayName: "世界の伝説" },
+      { frameId: "frame_074", trophyId: "trophy_74", displayName: "南十字星のきずな" },
+      { frameId: "frame_130", trophyId: "trophy_130", displayName: "北極への扉" },
+    ];
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
+    let allOk15 = true;
+    for (const r of REVISED) {
+      const def = defs.find((d) => d.frameId === r.frameId);
+      const fieldsOk = !!def && def.trophyId === r.trophyId && def.displayName === r.displayName &&
+        def.image === `assets/nameframes/${r.frameId.replace("frame_", "name_frame_")}.webp`;
+      const imgPath = path.join(ROOT, def.image);
+      const meta = await sharp(imgPath).metadata();
+      const dimsOk = meta.width === 720 && meta.height === 216 && meta.format === "webp" && meta.hasAlpha === true;
+      if (!fieldsOk || !dimsOk) {
+        allOk15 = false;
+        console.log("テスト15 NG:", r.frameId, JSON.stringify({ fieldsOk, dimsOk, meta: { w: meta.width, h: meta.height, hasAlpha: meta.hasAlpha } }));
+      }
+    }
+    check("テスト15: 差し替え対象4フレームの画像が720×216の透過WebPで、trophyId/displayName/画像パスが変化していない", allOk15);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト16(2026-12改修): 差し替え対象4フレームのtextAreaが、旧値より
+  // 安全表示面積(幅・高さとも)が狭くなっていないこと(改悪防止の回帰
+  // ガード)。旧値はPR #134/#135実装時点のjs/nameframes.jsから記録した値
+  // ========================================================
+  {
+    const OLD_TEXT_AREA = {
+      frame_049: { left: 34.4, right: 34.4, top: 41.5, bottom: 35.5 },
+      frame_059: { left: 23.2, right: 23.2, top: 55.5, bottom: 29.5 },
+      frame_074: { left: 28, right: 28, top: 54.3, bottom: 35.3 },
+      frame_130: { left: 28.5, right: 28.5, top: 52.4, bottom: 30.7 },
+    };
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    let allOk16 = true;
+    for (const frameId of Object.keys(OLD_TEXT_AREA)) {
+      const area = await page.evaluate((id) => NameFrameModule.getTextArea(id), frameId);
+      const old = OLD_TEXT_AREA[frameId];
+      const oldW = 100 - old.left - old.right, oldH = 100 - old.top - old.bottom;
+      const newW = 100 - area.left - area.right, newH = 100 - area.top - area.bottom;
+      const ok = newW >= oldW - 0.01 && newH >= oldH - 0.01 && (newW > oldW || newH > oldH);
+      if (!ok) {
+        allOk16 = false;
+        console.log("テスト16 NG:", frameId, JSON.stringify({ old: { oldW, oldH }, new: { newW, newH } }));
+      }
+    }
+    check("テスト16: 差し替え対象4フレームすべてで、新textAreaの安全表示幅・高さが旧値以上(かつ少なくとも一方は改善)", allOk16);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト17(2026-12改修): frame_074は旧画像で安全な縦方向の帯が全フレーム中
+  // 最も狭く(高さ約10.4%)、短い名前でもフォントが約5〜6pxまで縮小する
+  // 問題があった。改善版画像への差し替え後、この問題が解消されていることを
+  // 実際のマイプロフィール画面の表示(DOM上の実測フォントサイズ)で確認する
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "愛子" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      TrophyModule.awardIfNew("trophy_74");
+      ProfileModule.changeProfileNameFrame("p1", "frame_074");
+    });
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const fontPx = await page.evaluate(() => parseFloat(getComputedStyle(document.getElementById("myprofile-name")).fontSize));
+    check(`テスト17: frame_074の旧来の極端な文字縮小問題(短い名前で約5〜6pxまで縮小)が解消され、実測フォントサイズが十分な大きさ(20px以上、実測${fontPx}px)になっている`, fontPx >= 20);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト18(2026-12改修): 差し替え対象フレームを装備した状態での、
+  // リロード後の表示維持・プロフィール切り替え後の分離を確認する
+  // (画像/textArea差し替えによってこれらの既存動作に影響がないこと)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [
+      baseProfile({ id: "p1", name: "プロファイルA" }),
+      baseProfile({ id: "p2", name: "プロファイルB" }),
+    ], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      TrophyModule.awardIfNew("trophy_130");
+      ProfileModule.changeProfileNameFrame("p1", "frame_130");
+    });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const afterReload = await page.evaluate(() => document.getElementById("myprofile-name-frame-img").getAttribute("src"));
+    check("テスト18: frame_130装備後、リロードしても装備状態と画像が維持される", !!afterReload && afterReload.includes("name_frame_130"));
+
+    await page.click("#screen-profile-myprofile .btn-back.profile-screen-back");
+    await waitForHomeReady(page);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "load" }),
+      page.evaluate(() => { ProfileModule.switchProfile("p2"); }).catch(() => {}),
+    ]);
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 5000 });
+    await page.waitForTimeout(150);
+    const p2HasCustomFrame = await page.evaluate(() => document.getElementById("myprofile-name-frame").classList.contains("has-custom-frame"));
+    check("テスト18: プロフィール切り替え後、別プロフィール(未装備)にframe_130の装備状態が漏れていない", p2HasCustomFrame === false);
+    await page.close();
+  }
+
+  // ========================================================
   // 第3弾(今回、No.158・183・187・188・192・193・194・195・196・197)の
   // 統合テスト。No.158・195・196・197は隠しトロフィーに対応する初めての
   // フレームのため、未解放時のマスク表示を重点的に確認する
@@ -729,7 +856,7 @@ async function awardTrophyForTest(page, trophyId) {
   ];
 
   // ========================================================
-  // テスト15: 第3弾10種類の定義整合性(frameId・trophyId・表示名・画像パス)、
+  // テスト19: 第3弾10種類の定義整合性(frameId・trophyId・表示名・画像パス)、
   // 既存20種類との重複が無いこと
   // ========================================================
   {
@@ -742,16 +869,16 @@ async function awardTrophyForTest(page, trophyId) {
       const def = defs.find((d) => d.frameId === t.frameId);
       const ok = !!def && def.trophyId === t.trophyId && def.displayName === t.name &&
         def.image === `assets/nameframes/${t.frameId.replace("frame_", "name_frame_")}.webp`;
-      if (!ok) { allOk15 = false; console.log("テスト15 NG:", t.frameId, JSON.stringify(def)); }
+      if (!ok) { allOk15 = false; console.log("テスト19 NG:", t.frameId, JSON.stringify(def)); }
     }
     const frameIds = defs.map((d) => d.frameId);
     const noDup = new Set(frameIds).size === frameIds.length;
-    check("テスト15: 第3弾10種類の定義(frameId/trophyId/表示名/画像パス)が正しく、重複が無い", allOk15 && noDup);
+    check("テスト19: 第3弾10種類の定義(frameId/trophyId/表示名/画像パス)が正しく、重複が無い", allOk15 && noDup);
     await page.close();
   }
 
   // ========================================================
-  // テスト16: 第3弾10種類すべての画像仕様(720×216・透過WebP)
+  // テスト20: 第3弾10種類すべての画像仕様(720×216・透過WebP)
   // ========================================================
   {
     const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
@@ -762,13 +889,13 @@ async function awardTrophyForTest(page, trophyId) {
       const stats = await sharp(imgPath).stats();
       const hasRealAlpha = stats.isOpaque === false;
       const ok = meta.width === 720 && meta.height === 216 && meta.format === "webp" && meta.hasAlpha === true && hasRealAlpha;
-      if (!ok) { allOk16 = false; console.log("テスト16 NG:", t.frameId, JSON.stringify({ w: meta.width, h: meta.height, hasAlpha: meta.hasAlpha, isOpaque: stats.isOpaque })); }
+      if (!ok) { allOk16 = false; console.log("テスト20 NG:", t.frameId, JSON.stringify({ w: meta.width, h: meta.height, hasAlpha: meta.hasAlpha, isOpaque: stats.isOpaque })); }
     }
-    check("テスト16: 第3弾10種類すべてが720×216の透過WebP(実際にアルファチャンネルで透過している)", allOk16);
+    check("テスト20: 第3弾10種類すべてが720×216の透過WebP(実際にアルファチャンネルで透過している)", allOk16);
   }
 
   // ========================================================
-  // テスト17: 通常トロフィー獲得でのフレーム即時解放(No.183・187・188・
+  // テスト21: 通常トロフィー獲得でのフレーム即時解放(No.183・187・188・
   // 192・193・194)
   // ========================================================
   {
@@ -780,14 +907,14 @@ async function awardTrophyForTest(page, trophyId) {
       const before = await page.evaluate((id) => NameFrameModule.isUnlocked(id), t.frameId);
       await awardTrophyForTest(page, t.trophyId);
       const after = await page.evaluate((id) => NameFrameModule.isUnlocked(id), t.frameId);
-      if (before !== false || after !== true) { allOk17 = false; console.log("テスト17 NG:", t.frameId, { before, after }); }
+      if (before !== false || after !== true) { allOk17 = false; console.log("テスト21 NG:", t.frameId, { before, after }); }
     }
-    check("テスト17: 通常型トロフィー6種類(No.183/187/188/192/193/194)はいずれも未獲得時ロック、獲得で即座に解放される", allOk17);
+    check("テスト21: 通常型トロフィー6種類(No.183/187/188/192/193/194)はいずれも未獲得時ロック、獲得で即座に解放される", allOk17);
     await page.close();
   }
 
   // ========================================================
-  // テスト18: 隠しトロフィー(No.158・195・196・197)に対応するフレームの
+  // テスト22: 隠しトロフィー(No.158・195・196・197)に対応するフレームの
   // マスク表示。未解放中は選択画面で「？？？？？？」表記となり正式名称・
   // 獲得条件が伏せられ、獲得後は正式名称・条件が表示される
   // ========================================================
@@ -807,9 +934,9 @@ async function awardTrophyForTest(page, trophyId) {
         if (!card) return null;
         return { name: card.querySelector(".nameframe-option-name").textContent, hasCondition: !!card.querySelector(".nameframe-option-condition") && card.querySelector(".nameframe-option-condition").textContent.length > 0 };
       }, t.frameId);
-      if (!info || info.name !== "？？？？？？" || info.hasCondition) { allOkMasked = false; console.log("テスト18 NG(未解放時マスク):", t.frameId, JSON.stringify(info)); }
+      if (!info || info.name !== "？？？？？？" || info.hasCondition) { allOkMasked = false; console.log("テスト22 NG(未解放時マスク):", t.frameId, JSON.stringify(info)); }
     }
-    check("テスト18: 隠しトロフィー対応の4種類(No.158/195/196/197)は未解放中「？？？？？？」表記で正式名称・獲得条件が伏せられる", allOkMasked);
+    check("テスト22: 隠しトロフィー対応の4種類(No.158/195/196/197)は未解放中「？？？？？？」表記で正式名称・獲得条件が伏せられる", allOkMasked);
 
     let allOkRevealed = true;
     for (const t of BATCH3_TABLE.filter((x) => x.hidden)) {
@@ -823,14 +950,14 @@ async function awardTrophyForTest(page, trophyId) {
         const card = cards[idx + 1];
         return card ? card.querySelector(".nameframe-option-name").textContent : null;
       }, t.frameId);
-      if (info !== t.name) { allOkRevealed = false; console.log("テスト18 NG(獲得後表示):", t.frameId, info); }
+      if (info !== t.name) { allOkRevealed = false; console.log("テスト22 NG(獲得後表示):", t.frameId, info); }
     }
-    check("テスト18: 獲得後は隠しトロフィー対応4種類の正式名称が正しく表示される(ネタバレ解除)", allOkRevealed);
+    check("テスト22: 獲得後は隠しトロフィー対応4種類の正式名称が正しく表示される(ネタバレ解除)", allOkRevealed);
     await page.close();
   }
 
   // ========================================================
-  // テスト19: 実装時点で既に獲得済みのトロフィーは、再獲得なしで即座に
+  // テスト23: 実装時点で既に獲得済みのトロフィーは、再獲得なしで即座に
   // フレームが解放される(リロードや新規ページ読み込みでの確認)
   // ========================================================
   {
@@ -841,12 +968,12 @@ async function awardTrophyForTest(page, trophyId) {
     await page.reload({ waitUntil: "load" });
     await waitForHomeReady(page);
     const unlocked = await page.evaluate(() => NameFrameModule.isUnlocked("frame_197"));
-    check("テスト19: 既に獲得済みのトロフィー(今回はNo.197で代表確認)はページ再読み込み後も再獲得なしで解放済みのまま", unlocked === true);
+    check("テスト23: 既に獲得済みのトロフィー(今回はNo.197で代表確認)はページ再読み込み後も再獲得なしで解放済みのまま", unlocked === true);
     await page.close();
   }
 
   // ========================================================
-  // テスト20: プロフィールごとの装備状態の分離・リロード後の復元・
+  // テスト24: プロフィールごとの装備状態の分離・リロード後の復元・
   // 標準フレームへの切り替え・称号との独立性(第3弾フレームで再確認)
   // ========================================================
   {
@@ -867,12 +994,12 @@ async function awardTrophyForTest(page, trophyId) {
       const active = ProfileModule.getActiveProfile();
       return { nameFrameId: active.nameFrameId };
     });
-    check("テスト20: frame_192を装備できる(通常型トロフィー)", p1State.nameFrameId === "frame_192");
+    check("テスト24: frame_192を装備できる(通常型トロフィー)", p1State.nameFrameId === "frame_192");
 
     await page.reload({ waitUntil: "load" });
     await waitForHomeReady(page);
     const afterReload = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
-    check("テスト20: リロード後も装備状態(frame_192)が維持される", afterReload === "frame_192");
+    check("テスト24: リロード後も装備状態(frame_192)が維持される", afterReload === "frame_192");
 
     await Promise.all([
       page.waitForNavigation({ waitUntil: "load" }),
@@ -880,9 +1007,9 @@ async function awardTrophyForTest(page, trophyId) {
     ]);
     await waitForHomeReady(page);
     const p2Frame = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
-    check("テスト20: 別プロフィール(p2)にはframe_192の装備状態が波及していない(常にnull)", p2Frame === null);
+    check("テスト24: 別プロフィール(p2)にはframe_192の装備状態が波及していない(常にnull)", p2Frame === null);
     const p2CanEquip = await page.evaluate(() => NameFrameModule.isUnlocked("frame_192"));
-    check("テスト20: p2ではtrophy_192を獲得していないためframe_192は未解放のまま", p2CanEquip === false);
+    check("テスト24: p2ではtrophy_192を獲得していないためframe_192は未解放のまま", p2CanEquip === false);
 
     await Promise.all([
       page.waitForNavigation({ waitUntil: "load" }),
@@ -891,15 +1018,15 @@ async function awardTrophyForTest(page, trophyId) {
     await waitForHomeReady(page);
     await page.evaluate(() => { ProfileModule.changeProfileNameFrame("p1", null); });
     const backToStandard = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
-    check("テスト20: 標準フレーム(null)へ戻せる", backToStandard === null);
+    check("テスト24: 標準フレーム(null)へ戻せる", backToStandard === null);
     const titleStillSet = await page.evaluate(() => ProfileModule.getActiveProfile().titleTrophyId);
-    check("テスト20: フレームを標準へ戻しても称号(titleTrophyId)は独立して維持される", titleStillSet === "trophy_192");
+    check("テスト24: フレームを標準へ戻しても称号(titleTrophyId)は独立して維持される", titleStillSet === "trophy_192");
 
     await page.close();
   }
 
   // ========================================================
-  // テスト21: ランキング画面(fitBoxToMaxWidth)・プロフィールシェア画像
+  // テスト25: ランキング画面(fitBoxToMaxWidth)・プロフィールシェア画像
   // (profileshare.js)・ゲーム結果シェア(gameshare.js)への反映は、既存の
   // 共通ロジック(NameFrameModule.getDefinition/isUnlocked/fitSingleLineFontPx
   // /fitBoxToMaxWidth)をそのまま使っており、第3弾フレーム専用の追加実装は
@@ -915,7 +1042,7 @@ async function awardTrophyForTest(page, trophyId) {
     await page.evaluate(() => { ProfileModule.changeProfileNameFrame("p1", "frame_195"); });
 
     const rankFit = await page.evaluate(() => NameFrameModule.fitBoxToMaxWidth("さくら花子", "frame_195", 300));
-    check("テスト21: ランキング画面用のfitBoxToMaxWidthがNo.195でも例外なく有効な値を返す", rankFit && rankFit.fontPx > 0 && rankFit.boxWidth > 0 && Math.abs(rankFit.boxHeight / rankFit.boxWidth - 0.3) < 0.001);
+    check("テスト25: ランキング画面用のfitBoxToMaxWidthがNo.195でも例外なく有効な値を返す", rankFit && rankFit.fontPx > 0 && rankFit.boxWidth > 0 && Math.abs(rankFit.boxHeight / rankFit.boxWidth - 0.3) < 0.001);
 
     const shareOk = await page.evaluate(async () => {
       if (typeof ProfileShareModule === "undefined" || typeof ProfileShareModule.generateCanvas !== "function") return "no-module";
@@ -924,7 +1051,7 @@ async function awardTrophyForTest(page, trophyId) {
         return canvas && canvas.width === 1080 && canvas.height === 1350 ? "ok" : "bad-size";
       } catch (e) { return "error:" + e.message; }
     });
-    check(`テスト21: frame_195装備中にプロフィールシェア画像(ProfileShareModule)が例外なく正しいサイズで生成される(結果: ${shareOk})`, shareOk === "ok");
+    check(`テスト25: frame_195装備中にプロフィールシェア画像(ProfileShareModule)が例外なく正しいサイズで生成される(結果: ${shareOk})`, shareOk === "ok");
     await page.close();
   }
 
