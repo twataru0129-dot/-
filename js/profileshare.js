@@ -241,16 +241,23 @@ const ProfileShareModule = (() => {
     const useFrame = !!(frameImg && data.frameDef);
     if (useFrame) {
       ctx.drawImage(frameImg, frameBoxX, frameBoxY, frameBoxW, frameBoxH);
-      const area = (data.frameDef.textArea) || { left: 32, right: 32, top: 38, bottom: 32 };
+      // 2026-12改修: NameFrameModule.getEffectiveTextArea(既存textArea+
+      // textAreaVariants.short/longの3候補から、実際の名前・箱サイズで
+      // 最大のフォントサイズになる候補を選ぶ)に委譲し、安全表示領域と
+      // フォントサイズを同じ結果から一致させる(従来はdata.frameDef.textArea
+      // を直接参照+個別のフォールバック既定値を持っていたが、どちらも
+      // NameFrameModule側(DEFAULT_TEXT_AREA込み)に一本化した)
+      const fit = (typeof NameFrameModule !== "undefined")
+        ? NameFrameModule.getEffectiveTextArea(data.frameDef.frameId, data.name, frameBoxW, frameBoxH, { fontWeight: 800, fontFamily: FONT_JP })
+        : { area: { left: 32, right: 32, top: 38, bottom: 32 }, fontPx: 24 };
+      const area = fit.area;
       const safeLeft = frameBoxX + frameBoxW * (area.left / 100);
       const safeRight = frameBoxX + frameBoxW * (1 - area.right / 100);
       const safeTop = frameBoxY + frameBoxH * (area.top / 100);
       const safeBottom = frameBoxY + frameBoxH * (1 - area.bottom / 100);
       const safeCX = (safeLeft + safeRight) / 2;
       const safeCY = (safeTop + safeBottom) / 2;
-      const fontPx = (typeof NameFrameModule !== "undefined")
-        ? NameFrameModule.fitSingleLineFontPx(data.name, data.frameDef.frameId, frameBoxW, frameBoxH, { fontWeight: 800, fontFamily: FONT_JP })
-        : 24;
+      const fontPx = fit.fontPx;
       ctx.save();
       ctx.font = `800 ${fontPx}px ${FONT_JP}`;
       ctx.fillStyle = "#ffffff";

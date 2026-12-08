@@ -1,0 +1,11 @@
+{
+  "name": "nameframe-textarea-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "世界の国旗クイズ: ネームフレームのtextArea(安全表示領域)候補(short/long)をオフラインで生成・検証・可視化するツール。本体アプリ(js/nameframes.js)とは独立しており、実行時のピクセル解析は一切行わない(生成した数値をNAME_FRAME_DEFINITIONSに手動で転記して使う)。",
+  "type": "commonjs",
+  "dependencies": {
+    "sharp": "^0.35.5",
+    "playwright": "*"
+  }
+}

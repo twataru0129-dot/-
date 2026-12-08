@@ -143,8 +143,11 @@ const MyProfileModule = (() => {
   // 不正・未解放(万一の不整合・改ざん対策。通常は装備時点でProfileModule.
   // changeProfileNameFrameが解放済みフレームしか許可しないため起きない)の
   // 場合は、既存の標準フレーム(枠線+背景のみ、画像なし)にフォールバックする。
-  // 解放済みの正式なフレームが選べている場合だけ、画像を表示し、そのフレーム
-  // 専用の安全な表示領域(NameFrameModule.getTextArea)に名前を重ねる
+  // 解放済みの正式なフレームが選べている場合だけ画像を表示する(安全表示
+  // 領域のCSS変数設定は、実際の名前・箱サイズが揃うfitNameTextForFrame側で
+  // まとめて行う。2026-12改修: textAreaVariants(3候補選定)導入により、
+  // 「どの候補を採用するか」と「その候補での実際のフォントサイズ」が常に
+  // 一致している必要があるため、2箇所に分けて別々に算出しない)
   function renderNameFrame(active) {
     const frameEl = $("myprofile-name-frame");
     const imgEl = $("myprofile-name-frame-img");
@@ -157,11 +160,6 @@ const MyProfileModule = (() => {
     if (def && imgEl) {
       imgEl.src = def.image;
       imgEl.alt = "";
-      const area = NameFrameModule.getTextArea(frameId);
-      frameEl.style.setProperty("--frame-text-left", `${area.left}%`);
-      frameEl.style.setProperty("--frame-text-right", `${area.right}%`);
-      frameEl.style.setProperty("--frame-text-top", `${area.top}%`);
-      frameEl.style.setProperty("--frame-text-bottom", `${area.bottom}%`);
     } else if (imgEl) {
       imgEl.src = "";
       imgEl.alt = "";
@@ -170,8 +168,11 @@ const MyProfileModule = (() => {
 
   // 専用ネームフレーム装備時の名前表示。既存のfitNameText(標準フレーム用、
   // 2行折り返しを最終手段として許容する)とは異なり、フレーム画像の装飾と
-  // 重ならないよう、改行は一切行わず1行のままフォントサイズだけを調整する
-  // (NameFrameModule.fitSingleLineFontPxに委譲。ランキング画面と同じ
+  // 重ならないよう、改行は一切行わず1行のままフォントサイズだけを調整する。
+  // 2026-12改修: NameFrameModule.getEffectiveTextArea(既存textArea+
+  // textAreaVariants.short/longの3候補から、実際の名前・箱サイズで最大の
+  // フォントサイズになる候補を選ぶ)を1回だけ呼び、安全表示領域のCSS変数と
+  // フォントサイズを同じ結果から一致させて設定する(ランキング画面と同じ
   // 共通ロジックを使う)
   function fitNameTextForFrame(nameEl, frameEl, frameId) {
     nameEl.classList.remove("myprofile-name-wrap");
@@ -181,10 +182,14 @@ const MyProfileModule = (() => {
       nameEl.style.fontSize = "";
       return;
     }
-    const fontPx = NameFrameModule.fitSingleLineFontPx(nameEl.textContent, frameId, boxWidth, boxHeight, {
+    const { area, fontPx } = NameFrameModule.getEffectiveTextArea(frameId, nameEl.textContent, boxWidth, boxHeight, {
       fontWeight: 800,
       fontFamily: getComputedStyle(nameEl).fontFamily,
     });
+    frameEl.style.setProperty("--frame-text-left", `${area.left}%`);
+    frameEl.style.setProperty("--frame-text-right", `${area.right}%`);
+    frameEl.style.setProperty("--frame-text-top", `${area.top}%`);
+    frameEl.style.setProperty("--frame-text-bottom", `${area.bottom}%`);
     nameEl.style.fontSize = `${fontPx}px`;
   }
 

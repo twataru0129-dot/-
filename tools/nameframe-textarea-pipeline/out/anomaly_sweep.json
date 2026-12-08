@@ -1,0 +1,218 @@
+[
+  {
+    "frameId": "frame_065",
+    "trophyNumber": 65,
+    "target": {
+      "left": 27.5,
+      "right": 27.5,
+      "top": 33.5,
+      "bottom": 37.5
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 0.5,
+      "alpha": 24,
+      "margin": 1.5,
+      "floor": 20,
+      "anchorY": 76,
+      "anchorDeltaFromCenter": -32,
+      "candidate": {
+        "left": 27.5,
+        "right": 27.5,
+        "top": 33.4,
+        "bottom": 37.1
+      }
+    }
+  },
+  {
+    "frameId": "frame_158",
+    "trophyNumber": 158,
+    "target": {
+      "left": 25,
+      "right": 25,
+      "top": 38.8,
+      "bottom": 27.8
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 2.0000000000000036,
+      "alpha": 1,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 91,
+      "anchorDeltaFromCenter": -17,
+      "candidate": {
+        "left": 25,
+        "right": 25,
+        "top": 39.4,
+        "bottom": 26.4
+      }
+    }
+  },
+  {
+    "frameId": "frame_187",
+    "trophyNumber": 187,
+    "target": {
+      "left": 22.5,
+      "right": 22.5,
+      "top": 37.8,
+      "bottom": 27.8
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 1.1000000000000014,
+      "alpha": 1,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 91,
+      "anchorDeltaFromCenter": -17,
+      "candidate": {
+        "left": 22.5,
+        "right": 22.5,
+        "top": 38.9,
+        "bottom": 27.8
+      }
+    }
+  },
+  {
+    "frameId": "frame_188",
+    "trophyNumber": 188,
+    "target": {
+      "left": 16.5,
+      "right": 16.5,
+      "top": 45.3,
+      "bottom": 27.8
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 0.5,
+      "alpha": 12,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 108,
+      "anchorDeltaFromCenter": 0,
+      "candidate": {
+        "left": 16.5,
+        "right": 16.5,
+        "top": 45.8,
+        "bottom": 27.8
+      }
+    }
+  },
+  {
+    "frameId": "frame_192",
+    "trophyNumber": 192,
+    "target": {
+      "left": 21,
+      "right": 21,
+      "top": 39.8,
+      "bottom": 26.3
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 0.8000000000000007,
+      "alpha": 4,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 91,
+      "anchorDeltaFromCenter": -17,
+      "candidate": {
+        "left": 21,
+        "right": 21,
+        "top": 39.8,
+        "bottom": 25.5
+      }
+    }
+  },
+  {
+    "frameId": "frame_195",
+    "trophyNumber": 195,
+    "target": {
+      "left": 26,
+      "right": 26,
+      "top": 44.8,
+      "bottom": 29.3
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 3.000000000000007,
+      "alpha": 1,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 108,
+      "anchorDeltaFromCenter": 0,
+      "candidate": {
+        "left": 26,
+        "right": 26,
+        "top": 47.7,
+        "bottom": 29.2
+      }
+    }
+  },
+  {
+    "frameId": "frame_196",
+    "trophyNumber": 196,
+    "target": {
+      "left": 21.5,
+      "right": 21.5,
+      "top": 42.3,
+      "bottom": 33.3
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 1.2000000000000028,
+      "alpha": 4,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 108,
+      "anchorDeltaFromCenter": 0,
+      "candidate": {
+        "left": 21.5,
+        "right": 21.5,
+        "top": 43.1,
+        "bottom": 32.9
+      }
+    }
+  },
+  {
+    "frameId": "frame_197",
+    "trophyNumber": 197,
+    "target": {
+      "left": 24.5,
+      "right": 24.5,
+      "top": 36.3,
+      "bottom": 31.8
+    },
+    "triedCombinations": 700,
+    "reproduced": false,
+    "params": null,
+    "closest": {
+      "dist": 1.5000000000000036,
+      "alpha": 1,
+      "margin": 0,
+      "floor": 20,
+      "anchorY": 91,
+      "anchorDeltaFromCenter": -17,
+      "candidate": {
+        "left": 24.5,
+        "right": 24.5,
+        "top": 37.5,
+        "bottom": 31.5
+      }
+    }
+  }
+]
