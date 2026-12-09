@@ -1,0 +1,245 @@
+[
+  {
+    "frameId": "frame_005",
+    "trophyNumber": 5,
+    "base": {
+      "left": 19.5,
+      "right": 25.5,
+      "top": 29.7,
+      "bottom": 31.6
+    },
+    "baseShortFont": 23,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 47,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 47,
+    "bestLong": {
+      "left": 13.5,
+      "right": 25.5,
+      "top": 40.4,
+      "bottom": 37.1
+    },
+    "longGain": 1,
+    "longSafe": true,
+    "longCenterX": 44
+  },
+  {
+    "frameId": "frame_064",
+    "trophyNumber": 64,
+    "base": {
+      "left": 16.5,
+      "right": 26.5,
+      "top": 27,
+      "bottom": 27.4
+    },
+    "baseShortFont": 26,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 45,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 45,
+    "bestLong": {
+      "left": 10.5,
+      "right": 24.5,
+      "top": 38.1,
+      "bottom": 39.9
+    },
+    "longGain": 2,
+    "longSafe": true,
+    "longCenterX": 43
+  },
+  {
+    "frameId": "frame_079",
+    "trophyNumber": 79,
+    "base": {
+      "left": 11.5,
+      "right": 32.5,
+      "top": 30.7,
+      "bottom": 27.9
+    },
+    "baseShortFont": 25,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 39.5,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 39.5,
+    "bestLong": {
+      "left": 8.5,
+      "right": 24.5,
+      "top": 37.6,
+      "bottom": 41.8
+    },
+    "longGain": 2,
+    "longSafe": true,
+    "longCenterX": 42
+  },
+  {
+    "frameId": "frame_087",
+    "trophyNumber": 87,
+    "base": {
+      "left": 13.5,
+      "right": 31.5,
+      "top": 27,
+      "bottom": 32.5
+    },
+    "baseShortFont": 24,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 41,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 41,
+    "bestLong": {
+      "left": 8.5,
+      "right": 28.5,
+      "top": 34.8,
+      "bottom": 46.4
+    },
+    "longGain": 1,
+    "longSafe": true,
+    "longCenterX": 40
+  },
+  {
+    "frameId": "frame_106",
+    "trophyNumber": 106,
+    "base": {
+      "left": 15.5,
+      "right": 26.5,
+      "top": 28.4,
+      "bottom": 27.4
+    },
+    "baseShortFont": 26,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 44.5,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 44.5,
+    "bestLong": {
+      "left": 8.5,
+      "right": 26.5,
+      "top": 34.4,
+      "bottom": 38.1
+    },
+    "longGain": 2,
+    "longSafe": true,
+    "longCenterX": 41
+  },
+  {
+    "frameId": "frame_206",
+    "trophyNumber": 206,
+    "base": {
+      "left": 11.5,
+      "right": 32.5,
+      "top": 27.4,
+      "bottom": 29.7
+    },
+    "baseShortFont": 25,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 39.5,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 39.5,
+    "bestLong": {
+      "left": 7.5,
+      "right": 28.5,
+      "top": 38.5,
+      "bottom": 39.5
+    },
+    "longGain": 2,
+    "longSafe": true,
+    "longCenterX": 39.5
+  },
+  {
+    "frameId": "frame_211",
+    "trophyNumber": 211,
+    "base": {
+      "left": 13.5,
+      "right": 27.5,
+      "top": 27.9,
+      "bottom": 28.8
+    },
+    "baseShortFont": 26,
+    "baseLongFont": 11,
+    "baseSafe": true,
+    "baseCenterX": 43,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 43,
+    "bestLong": {
+      "left": 8.5,
+      "right": 25.5,
+      "top": 42.2,
+      "bottom": 37.6
+    },
+    "longGain": 1,
+    "longSafe": true,
+    "longCenterX": 41.5
+  },
+  {
+    "frameId": "frame_217",
+    "trophyNumber": 217,
+    "base": {
+      "left": 13.5,
+      "right": 30.5,
+      "top": 30.2,
+      "bottom": 29.7
+    },
+    "baseShortFont": 24,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 41.5,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 41.5,
+    "bestLong": {
+      "left": 10.5,
+      "right": 26.5,
+      "top": 39.5,
+      "bottom": 40.9
+    },
+    "longGain": 1,
+    "longSafe": true,
+    "longCenterX": 42
+  },
+  {
+    "frameId": "frame_218",
+    "trophyNumber": 218,
+    "base": {
+      "left": 13.5,
+      "right": 31.5,
+      "top": 28.4,
+      "bottom": 30.2
+    },
+    "baseShortFont": 25,
+    "baseLongFont": 10,
+    "baseSafe": true,
+    "baseCenterX": 41,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
+    "shortCenterX": 41,
+    "bestLong": {
+      "left": 8.5,
+      "right": 28.5,
+      "top": 35.3,
+      "bottom": 37.6
+    },
+    "longGain": 1,
+    "longSafe": true,
+    "longCenterX": 40
+  }
+]
