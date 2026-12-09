@@ -49,9 +49,14 @@ const NameFrameModule = (() => {
   // 上で、縦方向の帯をできるだけ広く取るようにしている(幅を必要以上に
   // 犠牲にしない範囲で、短い名前をより大きく表示できるようにするため)
   const NAME_FRAME_DEFINITIONS = [
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾を配置した
+    // 非対称デザインに差し替え。textAreaは新画像のアルファチャンネルを左右
+    // 独立に再解析して算出し直した値(旧: left/right 32.2, top 37.5,
+    // bottom 30.5 → 左右非対称化により名前の表示幅を拡大、中心は右装飾を
+    // 避けて左寄り(約47%)に自然とシフトする)
     { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.webp",
-      textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 },
-      textAreaVariants: { long: { left: 27, right: 27, top: 51, bottom: 33.9 } } },
+      textArea: { left: 19.5, right: 25.5, top: 29.7, bottom: 31.6 },
+      textAreaVariants: { long: { left: 13.5, right: 25.5, top: 40.4, bottom: 37.1 } } },
     // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaは
     // この新しい画像のアルファチャンネルを実際に再解析して算出し直した値
     // (旧: left/right 33.3, top 35.5, bottom 33.5 → 横方向の帯を拡大)。
@@ -93,9 +98,14 @@ const NameFrameModule = (() => {
     { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
       textArea: { left: 27.5, right: 27.5, top: 32.1, bottom: 27.9 },
       textAreaVariants: { short: { left: 25, right: 25, top: 35.3, bottom: 27.9 }, long: { left: 15.5, right: 15.5, top: 43.2, bottom: 35.8 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾を配置した
+    // 非対称デザインに差し替え。textAreaを左右独立に再解析(旧: left/right
+    // 31.9, top 38.5, bottom 35.5 → 中心は約45%へ左寄りにシフト)。旧画像
+    // 向けのtextAreaVariantsは新しい装飾配置と対応しないため破棄し、新画像
+    // を対象に再生成した
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
-      textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 },
-      textAreaVariants: { short: { left: 32, right: 32, top: 38.1, bottom: 35.3 }, long: { left: 26.5, right: 26.5, top: 43.2, bottom: 42.7 } } },
+      textArea: { left: 16.5, right: 26.5, top: 27, bottom: 27.4 },
+      textAreaVariants: { long: { left: 10.5, right: 24.5, top: 38.1, bottom: 39.9 } } },
     { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
       textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 },
       textAreaVariants: { long: { left: 24.5, right: 24.5, top: 39.5, bottom: 37.6 } } },
@@ -127,13 +137,25 @@ const NameFrameModule = (() => {
     { frameId: "frame_078", trophyNumber: 78, trophyId: "trophy_78", displayName: "ピラミッドの謎", image: "assets/nameframes/name_frame_078.webp",
       textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 },
       textAreaVariants: { long: { left: 25.5, right: 25.5, top: 37.1, bottom: 47.8 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(火山)を
+    // 配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
+    // left/right 34.5, top 35.8, bottom 38.1 → 中心は約39.5%へ左寄りに
+    // シフト)。旧textAreaVariantsは破棄し新画像を対象に再生成した
     { frameId: "frame_079", trophyNumber: 79, trophyId: "trophy_79", displayName: "火山の国を巡る", image: "assets/nameframes/name_frame_079.webp",
-      textArea: { left: 34.5, right: 34.5, top: 35.8, bottom: 38.1 },
-      textAreaVariants: { long: { left: 26.5, right: 26.5, top: 35.8, bottom: 50.1 } } },
+      textArea: { left: 11.5, right: 32.5, top: 30.7, bottom: 27.9 },
+      textAreaVariants: { long: { left: 8.5, right: 24.5, top: 37.6, bottom: 41.8 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(動物たち)
+    // を配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
+    // left/right 28.5, top 49.6, bottom 29.7 → 中心は約41%へ左寄りにシフト)
     { frameId: "frame_087", trophyNumber: 87, trophyId: "trophy_87", displayName: "国旗の動物園", image: "assets/nameframes/name_frame_087.webp",
-      textArea: { left: 28.5, right: 28.5, top: 49.6, bottom: 29.7 } },
+      textArea: { left: 13.5, right: 31.5, top: 27, bottom: 32.5 },
+      textAreaVariants: { long: { left: 8.5, right: 28.5, top: 34.8, bottom: 46.4 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(地球儀)を
+    // 配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
+    // left/right 28, top 50.1, bottom 28.8 → 中心は約44.5%へ左寄りにシフト)
     { frameId: "frame_106", trophyNumber: 106, trophyId: "trophy_106", displayName: "国旗レジェンド", image: "assets/nameframes/name_frame_106.webp",
-      textArea: { left: 28, right: 28, top: 50.1, bottom: 28.8 } },
+      textArea: { left: 15.5, right: 26.5, top: 28.4, bottom: 27.4 },
+      textAreaVariants: { long: { left: 8.5, right: 26.5, top: 34.4, bottom: 38.1 } } },
     { frameId: "frame_112", trophyNumber: 112, trophyId: "trophy_112", displayName: "首都レジェンド", image: "assets/nameframes/name_frame_112.webp",
       textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 },
       textAreaVariants: { long: { left: 22, right: 22, top: 42.7, bottom: 39.9 } } },
@@ -201,15 +223,23 @@ const NameFrameModule = (() => {
     { frameId: "frame_198", trophyNumber: 198, trophyId: "trophy_198", displayName: "天使の祝福", image: "assets/nameframes/name_frame_198.webp",
       textArea: { left: 32, right: 32, top: 51.5, bottom: 21.4 },
       textAreaVariants: { long: { left: 22.5, right: 22.5, top: 51.5, bottom: 30.2 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(ラーメン)
+    // を配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
+    // left/right 31.5, top 35.8, bottom 22.8 → 中心は約39.5%へ左寄りに
+    // シフト)。旧textAreaVariantsは破棄し新画像を対象に再生成した
     { frameId: "frame_206", trophyNumber: 206, trophyId: "trophy_206", displayName: "ニンニク入れますか？", image: "assets/nameframes/name_frame_206.webp",
-      textArea: { left: 31.5, right: 31.5, top: 35.8, bottom: 22.8 },
-      textAreaVariants: { short: { left: 29.5, right: 29.5, top: 35.8, bottom: 27.4 }, long: { left: 27.5, right: 27.5, top: 45.9, bottom: 32.5 } } },
+      textArea: { left: 11.5, right: 32.5, top: 27.4, bottom: 29.7 },
+      textAreaVariants: { long: { left: 7.5, right: 28.5, top: 38.5, bottom: 39.5 } } },
     { frameId: "frame_207", trophyNumber: 207, trophyId: "trophy_207", displayName: "マラソンマン", image: "assets/nameframes/name_frame_207.webp",
       textArea: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 },
       textAreaVariants: { short: { left: 30.5, right: 30.5, top: 34.4, bottom: 38.5 }, long: { left: 23.5, right: 23.5, top: 34.4, bottom: 49.6 } } },
+    // 2026-12改修(非対称9種画像改善): 右端のみに赤い宝石+金の「W」装飾を
+    // 配置した非対称デザインに差し替え(意図したデザインを維持)。textAreaを
+    // 左右独立に再解析(旧: left/right 33.5, top 46.4, bottom 27 → 中心は
+    // 約43%へ左寄りにシフト)
     { frameId: "frame_211", trophyNumber: 211, trophyId: "trophy_211", displayName: "製作者の誕生日", image: "assets/nameframes/name_frame_211.webp",
-      textArea: { left: 33.5, right: 33.5, top: 46.4, bottom: 27 },
-      textAreaVariants: { long: { left: 28.5, right: 28.5, top: 46.4, bottom: 38.5 } } },
+      textArea: { left: 13.5, right: 27.5, top: 27.9, bottom: 28.8 },
+      textAreaVariants: { long: { left: 8.5, right: 25.5, top: 42.2, bottom: 37.6 } } },
     { frameId: "frame_212", trophyNumber: 212, trophyId: "trophy_212", displayName: "ハッピーニューイヤー", image: "assets/nameframes/name_frame_212.webp",
       textArea: { left: 33, right: 33, top: 39.5, bottom: 25.1 },
       textAreaVariants: { short: { left: 25.5, right: 25.5, top: 39.5, bottom: 29.3 }, long: { left: 21.5, right: 21.5, top: 39.9, bottom: 38.5 } } },
@@ -222,16 +252,21 @@ const NameFrameModule = (() => {
     { frameId: "frame_216", trophyNumber: 216, trophyId: "trophy_216", displayName: "E = mc²", image: "assets/nameframes/name_frame_216.webp",
       textArea: { left: 28, right: 28, top: 34.4, bottom: 28.8 },
       textAreaVariants: { short: { left: 24.5, right: 24.5, top: 34.8, bottom: 29.3 }, long: { left: 20.5, right: 20.5, top: 37.6, bottom: 42.2 } } },
-    // No.217: 中央上部左右の「404」「NOT FOUND」の装飾は意図的な採用デザインの
-    // 一部であり、textAreaはこれらと重ならない範囲で算出している
+    // No.217: 2026-12改修(非対称9種画像改善): 右端のみに「404」エラー装飾を
+    // 配置した非対称デザインに差し替え(意図したデザインを維持)。textAreaを
+    // 左右独立に再解析(旧: left/right 34, top 30.7, bottom 31.1 → 中心は
+    // 約41.5%へ左寄りにシフト)。旧textAreaVariantsは破棄し新画像を対象に
+    // 再生成した
     { frameId: "frame_217", trophyNumber: 217, trophyId: "trophy_217", displayName: "404 Not Found", image: "assets/nameframes/name_frame_217.webp",
-      textArea: { left: 34, right: 34, top: 30.7, bottom: 31.1 },
-      textAreaVariants: { short: { left: 32.5, right: 32.5, top: 30.7, bottom: 36.7 }, long: { left: 27, right: 27, top: 30.7, bottom: 47.8 } } },
-    // No.218: 中央へ張り出す雪山の装飾により、本バッチ中もっとも縦方向の
-    // 安全領域が狭い(高さ約26.6%)
+      textArea: { left: 13.5, right: 30.5, top: 30.2, bottom: 29.7 },
+      textAreaVariants: { long: { left: 10.5, right: 26.5, top: 39.5, bottom: 40.9 } } },
+    // No.218: 2026-12改修(非対称9種画像改善): 右端のみに登山装備(ピッケル・
+    // ザック)の装飾を配置した非対称デザインに差し替え。textAreaを左右独立に
+    // 再解析(旧: left/right 34.5, top 32.1, bottom 41.3 → 中心は約41%へ
+    // 左寄りにシフト)。旧textAreaVariantsは破棄し新画像を対象に再生成した
     { frameId: "frame_218", trophyNumber: 218, trophyId: "trophy_218", displayName: "エベレスト", image: "assets/nameframes/name_frame_218.webp",
-      textArea: { left: 34.5, right: 34.5, top: 32.1, bottom: 41.3 },
-      textAreaVariants: { long: { left: 28.5, right: 28.5, top: 32.1, bottom: 51 } } },
+      textArea: { left: 13.5, right: 31.5, top: 28.4, bottom: 30.2 },
+      textAreaVariants: { long: { left: 8.5, right: 28.5, top: 35.3, bottom: 37.6 } } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };

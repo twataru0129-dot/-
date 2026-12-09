@@ -6,6 +6,6 @@
   "type": "commonjs",
   "dependencies": {
     "sharp": "^0.35.5",
-    "playwright": "*"
+    "playwright": "1.63.0"
   }
 }
