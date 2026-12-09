@@ -1,0 +1,213 @@
+[
+  {
+    "frameId": "frame_065",
+    "num": "065",
+    "base": {
+      "left": 22.5,
+      "right": 25.5,
+      "top": 37.1,
+      "bottom": 33
+    },
+    "baseFont": 18,
+    "baseSafe": true,
+    "centerXBase": 48.5,
+    "oldFontShort": 17,
+    "oldFontLong": 8,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 16.5,
+      "right": 20.5,
+      "top": 43.6,
+      "bottom": 36.2
+    },
+    "bestLongFont": 11,
+    "baseFontLong": 9,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_070",
+    "num": "070",
+    "base": {
+      "left": 19.5,
+      "right": 31.5,
+      "top": 36.2,
+      "bottom": 32.1
+    },
+    "baseFont": 19,
+    "baseSafe": true,
+    "centerXBase": 44,
+    "oldFontShort": 15,
+    "oldFontLong": 7,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 9.5,
+      "right": 26.5,
+      "top": 42.2,
+      "bottom": 37.6
+    },
+    "bestLongFont": 12,
+    "baseFontLong": 9,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_078",
+    "num": "078",
+    "base": {
+      "left": 16.5,
+      "right": 27.5,
+      "top": 35.3,
+      "bottom": 36.2
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 44.5,
+    "oldFontShort": 16,
+    "oldFontLong": 7,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 10.5,
+      "right": 25.5,
+      "top": 38.1,
+      "bottom": 42.7
+    },
+    "bestLongFont": 11,
+    "baseFontLong": 10,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_183",
+    "num": "183",
+    "base": {
+      "left": 20.5,
+      "right": 26.5,
+      "top": 35.3,
+      "bottom": 36.2
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 47,
+    "oldFontShort": 17,
+    "oldFontLong": 7,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 14.5,
+      "right": 25.5,
+      "top": 43.6,
+      "bottom": 38.1
+    },
+    "bestLongFont": 11,
+    "baseFontLong": 10,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_195",
+    "num": "195",
+    "base": {
+      "left": 22.5,
+      "right": 29.5,
+      "top": 35.8,
+      "bottom": 35.3
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 46.5,
+    "oldFontShort": 15,
+    "oldFontLong": 9,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 13.5,
+      "right": 27.5,
+      "top": 41.8,
+      "bottom": 39.5
+    },
+    "bestLongFont": 11,
+    "baseFontLong": 9,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_207",
+    "num": "207",
+    "base": {
+      "left": 18.5,
+      "right": 27.5,
+      "top": 35.8,
+      "bottom": 35.8
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 45.5,
+    "oldFontShort": 14,
+    "oldFontLong": 5,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 12.5,
+      "right": 24.5,
+      "top": 39,
+      "bottom": 38.1
+    },
+    "bestLongFont": 11,
+    "baseFontLong": 10,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_212",
+    "num": "212",
+    "base": {
+      "left": 21.5,
+      "right": 31.5,
+      "top": 35.8,
+      "bottom": 35.8
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 45,
+    "oldFontShort": 15,
+    "oldFontLong": 6,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": {
+      "left": 17.5,
+      "right": 26.5,
+      "top": 40.4,
+      "bottom": 41.3
+    },
+    "bestLongFont": 10,
+    "baseFontLong": 8,
+    "longSafe": true
+  },
+  {
+    "frameId": "frame_213",
+    "num": "213",
+    "base": {
+      "left": 17.5,
+      "right": 29.5,
+      "top": 35.8,
+      "bottom": 35.8
+    },
+    "baseFont": 17,
+    "baseSafe": true,
+    "centerXBase": 44,
+    "oldFontShort": 18,
+    "oldFontLong": 7,
+    "bestShort": null,
+    "bestShortFont": null,
+    "shortSafe": null,
+    "bestLong": null,
+    "bestLongFont": null,
+    "baseFontLong": 10,
+    "longSafe": null
+  }
+]

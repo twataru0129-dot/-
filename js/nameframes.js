@@ -106,9 +106,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
       textArea: { left: 16.5, right: 26.5, top: 27, bottom: 27.4 },
       textAreaVariants: { long: { left: 10.5, right: 24.5, top: 38.1, bottom: 39.9 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 27.5, top 33.5, bottom 37.5)。旧
+    // textAreaVariantsは新しい装飾配置と対応しないため破棄し再生成した
     { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
-      textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 },
-      textAreaVariants: { long: { left: 24.5, right: 24.5, top: 39.5, bottom: 37.6 } } },
+      textArea: { left: 22.5, right: 25.5, top: 37.1, bottom: 33 },
+      textAreaVariants: { long: { left: 16.5, right: 20.5, top: 43.6, bottom: 36.2 } } },
 
     // 【第2弾(今回、No.70・71・74・78・79・87・106・112・130・142)】
     // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
@@ -119,9 +122,12 @@ const NameFrameModule = (() => {
     // それぞれ独立した単一のトロフィー(198問完全制覇の国旗版/首都版)
     // であるため、解放判定(isUnlocked)に特別な分岐は不要で、既存の
     // isEarnedAnySide呼び出しがそのまま使える。
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 29.5, top 47.3, bottom 27.4)。旧
+    // textAreaVariantsは破棄し再生成した
     { frameId: "frame_070", trophyNumber: 70, trophyId: "trophy_70", displayName: "早朝の探検家", image: "assets/nameframes/name_frame_070.webp",
-      textArea: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 },
-      textAreaVariants: { long: { left: 25, right: 25, top: 47.3, bottom: 37.6 } } },
+      textArea: { left: 19.5, right: 31.5, top: 36.2, bottom: 32.1 },
+      textAreaVariants: { long: { left: 9.5, right: 26.5, top: 42.2, bottom: 37.6 } } },
     { frameId: "frame_071", trophyNumber: 71, trophyId: "trophy_71", displayName: "太陽と月の出会い", image: "assets/nameframes/name_frame_071.webp",
       textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 },
       textAreaVariants: { long: { left: 23.5, right: 23.5, top: 42.2, bottom: 36.2 } } },
@@ -134,9 +140,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_074", trophyNumber: 74, trophyId: "trophy_74", displayName: "南十字星のきずな", image: "assets/nameframes/name_frame_074.webp",
       textArea: { left: 21.5, right: 21.5, top: 37.1, bottom: 18.6 },
       textAreaVariants: { long: { left: 15.5, right: 15.5, top: 44.6, bottom: 32.5 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 29.5, top 37.6, bottom 35.3)。旧
+    // textAreaVariantsは破棄し再生成した
     { frameId: "frame_078", trophyNumber: 78, trophyId: "trophy_78", displayName: "ピラミッドの謎", image: "assets/nameframes/name_frame_078.webp",
-      textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 },
-      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 37.1, bottom: 47.8 } } },
+      textArea: { left: 16.5, right: 27.5, top: 35.3, bottom: 36.2 },
+      textAreaVariants: { long: { left: 10.5, right: 25.5, top: 38.1, bottom: 42.7 } } },
     // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(火山)を
     // 配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
     // left/right 34.5, top 35.8, bottom 38.1 → 中心は約39.5%へ左寄りに
@@ -186,9 +195,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_158", trophyNumber: 158, trophyId: "trophy_158", displayName: "世界の叡智", image: "assets/nameframes/name_frame_158.webp",
       textArea: { left: 25, right: 25, top: 38.8, bottom: 27.8 },
       textAreaVariants: { long: { left: 20.5, right: 20.5, top: 41.8, bottom: 39.5 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 31, top 41.3, bottom 27.8)。旧
+    // textAreaVariantsは破棄し再生成した
     { frameId: "frame_183", trophyNumber: 183, trophyId: "trophy_183", displayName: "秘境コレクター", image: "assets/nameframes/name_frame_183.webp",
-      textArea: { left: 31, right: 31, top: 41.3, bottom: 27.8 },
-      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 43.2, bottom: 40.4 } } },
+      textArea: { left: 20.5, right: 26.5, top: 35.3, bottom: 36.2 },
+      textAreaVariants: { long: { left: 14.5, right: 25.5, top: 43.6, bottom: 38.1 } } },
     { frameId: "frame_187", trophyNumber: 187, trophyId: "trophy_187", displayName: "不死鳥の逆転劇", image: "assets/nameframes/name_frame_187.webp",
       textArea: { left: 22.5, right: 22.5, top: 37.8, bottom: 27.8 },
       textAreaVariants: { long: { left: 19.5, right: 19.5, top: 47.8, bottom: 32.5 } } },
@@ -205,8 +217,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_194", trophyNumber: 194, trophyId: "trophy_194", displayName: "新世界の神", image: "assets/nameframes/name_frame_194.webp",
       textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 },
       textAreaVariants: { long: { left: 23.5, right: 23.5, top: 46.4, bottom: 35.3 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 26, top 44.8, bottom 29.3)。新画像を
+    // 対象に候補を新規生成した
     { frameId: "frame_195", trophyNumber: 195, trophyId: "trophy_195", displayName: "運命の数字", image: "assets/nameframes/name_frame_195.webp",
-      textArea: { left: 26, right: 26, top: 44.8, bottom: 29.3 } },
+      textArea: { left: 22.5, right: 29.5, top: 35.8, bottom: 35.3 },
+      textAreaVariants: { long: { left: 13.5, right: 27.5, top: 41.8, bottom: 39.5 } } },
     { frameId: "frame_196", trophyNumber: 196, trophyId: "trophy_196", displayName: "神のいたずら", image: "assets/nameframes/name_frame_196.webp",
       textArea: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 },
       textAreaVariants: { long: { left: 19.5, right: 19.5, top: 45.5, bottom: 36.2 } } },
@@ -230,9 +246,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_206", trophyNumber: 206, trophyId: "trophy_206", displayName: "ニンニク入れますか？", image: "assets/nameframes/name_frame_206.webp",
       textArea: { left: 11.5, right: 32.5, top: 27.4, bottom: 29.7 },
       textAreaVariants: { long: { left: 7.5, right: 28.5, top: 38.5, bottom: 39.5 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 34.5, top 34.4, bottom 33.4)。旧
+    // textAreaVariantsは破棄し再生成した
     { frameId: "frame_207", trophyNumber: 207, trophyId: "trophy_207", displayName: "マラソンマン", image: "assets/nameframes/name_frame_207.webp",
-      textArea: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 },
-      textAreaVariants: { short: { left: 30.5, right: 30.5, top: 34.4, bottom: 38.5 }, long: { left: 23.5, right: 23.5, top: 34.4, bottom: 49.6 } } },
+      textArea: { left: 18.5, right: 27.5, top: 35.8, bottom: 35.8 },
+      textAreaVariants: { long: { left: 12.5, right: 24.5, top: 39, bottom: 38.1 } } },
     // 2026-12改修(非対称9種画像改善): 右端のみに赤い宝石+金の「W」装飾を
     // 配置した非対称デザインに差し替え(意図したデザインを維持)。textAreaを
     // 左右独立に再解析(旧: left/right 33.5, top 46.4, bottom 27 → 中心は
@@ -240,12 +259,30 @@ const NameFrameModule = (() => {
     { frameId: "frame_211", trophyNumber: 211, trophyId: "trophy_211", displayName: "製作者の誕生日", image: "assets/nameframes/name_frame_211.webp",
       textArea: { left: 13.5, right: 27.5, top: 27.9, bottom: 28.8 },
       textAreaVariants: { long: { left: 8.5, right: 25.5, top: 42.2, bottom: 37.6 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 33, top 39.5, bottom 25.1)。旧
+    // textAreaVariantsは破棄し再生成した。
+    // 正直な報告: 新画像は左右の梅・富士山の装飾が中心寄りに配置されており、
+    // 広範囲(3000件超)の候補を探索しても、5文字名の実測フォントサイズは
+    // 旧デザイン(既存+旧short候補)の18pxに対し新デザインでは17pxが上限
+    // (-1px)、12文字名は旧10px→新10pxで同点(改善なし)という結果になった。
+    // 装飾との重なりを許容して数値を作る対応は行っておらず、これが新画像
+    // そのものの安全領域の限界である。詳細は実装報告書を参照
     { frameId: "frame_212", trophyNumber: 212, trophyId: "trophy_212", displayName: "ハッピーニューイヤー", image: "assets/nameframes/name_frame_212.webp",
-      textArea: { left: 33, right: 33, top: 39.5, bottom: 25.1 },
-      textAreaVariants: { short: { left: 25.5, right: 25.5, top: 39.5, bottom: 29.3 }, long: { left: 21.5, right: 21.5, top: 39.9, bottom: 38.5 } } },
+      textArea: { left: 21.5, right: 31.5, top: 35.8, bottom: 35.8 },
+      textAreaVariants: { long: { left: 17.5, right: 26.5, top: 40.4, bottom: 41.3 } } },
+    // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
+    // textAreaを再解析(旧: left/right 29.5, top 38.1, bottom 27.9)。
+    // 正直な報告: 新画像は左右の雪・鳥居・鐘の装飾が中心寄りに配置されており、
+    // 広範囲(3000件超)の候補を探索しても、5文字名の実測フォントサイズは
+    // 旧デザイン(既存+旧short候補)の19pxに対し新デザインでは17pxが上限
+    // (-2px)、12文字名は旧10px→新10pxで同点(改善なし)という結果になった。
+    // 装飾との重なりを許容して数値を作る対応は行っておらず、これが新画像
+    // そのものの安全領域の限界である。short/long候補は広い範囲で探索しても
+    // 既存のtextArea自体を上回る候補が見つからなかったため追加していない。
+    // 詳細は実装報告書を参照
     { frameId: "frame_213", trophyNumber: 213, trophyId: "trophy_213", displayName: "良いお年を", image: "assets/nameframes/name_frame_213.webp",
-      textArea: { left: 29.5, right: 29.5, top: 38.1, bottom: 27.9 },
-      textAreaVariants: { short: { left: 27.5, right: 27.5, top: 38.1, bottom: 29.7 }, long: { left: 21.5, right: 21.5, top: 42.2, bottom: 39.9 } } },
+      textArea: { left: 17.5, right: 29.5, top: 35.8, bottom: 35.8 } },
     { frameId: "frame_214", trophyNumber: 214, trophyId: "trophy_214", displayName: "ファイナルヘブン", image: "assets/nameframes/name_frame_214.webp",
       textArea: { left: 32, right: 32, top: 40.9, bottom: 27 },
       textAreaVariants: { short: { left: 29, right: 29, top: 40.9, bottom: 29.3 }, long: { left: 22.5, right: 22.5, top: 40.9, bottom: 42.2 } } },
