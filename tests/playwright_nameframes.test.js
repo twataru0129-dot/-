@@ -1310,11 +1310,12 @@ async function awardTrophyForTest(page, trophyId) {
     frame_059: { left: 16.5, right: 16.5, top: 46.4, bottom: 24.2 },
     frame_062: { left: 27.5, right: 27.5, top: 32.1, bottom: 27.9 },
     frame_064: { left: 16.5, right: 26.5, top: 27, bottom: 27.4 },
-    frame_065: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 },
-    frame_070: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 },
+    // 2026-12改修(中間品質点検C判定8種画像改善)で更新: frame_065/070/078/183/195/207/212/213
+    frame_065: { left: 22.5, right: 25.5, top: 37.1, bottom: 33 },
+    frame_070: { left: 19.5, right: 31.5, top: 36.2, bottom: 32.1 },
     frame_071: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 },
     frame_074: { left: 21.5, right: 21.5, top: 37.1, bottom: 18.6 },
-    frame_078: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 },
+    frame_078: { left: 16.5, right: 27.5, top: 35.3, bottom: 36.2 },
     frame_079: { left: 11.5, right: 32.5, top: 30.7, bottom: 27.9 },
     frame_087: { left: 13.5, right: 31.5, top: 27, bottom: 32.5 },
     frame_106: { left: 15.5, right: 26.5, top: 28.4, bottom: 27.4 },
@@ -1322,21 +1323,21 @@ async function awardTrophyForTest(page, trophyId) {
     frame_130: { left: 27.3, right: 27.3, top: 30.2, bottom: 33.4 },
     frame_142: { left: 28, right: 28, top: 45, bottom: 35.3 },
     frame_158: { left: 25, right: 25, top: 38.8, bottom: 27.8 },
-    frame_183: { left: 31, right: 31, top: 41.3, bottom: 27.8 },
+    frame_183: { left: 20.5, right: 26.5, top: 35.3, bottom: 36.2 },
     frame_187: { left: 22.5, right: 22.5, top: 37.8, bottom: 27.8 },
     frame_188: { left: 16.5, right: 16.5, top: 45.3, bottom: 27.8 },
     frame_192: { left: 21, right: 21, top: 39.8, bottom: 26.3 },
     frame_193: { left: 15.5, right: 15.5, top: 22.8, bottom: 22.3 },
     frame_194: { left: 30, right: 30, top: 40.3, bottom: 24.8 },
-    frame_195: { left: 26, right: 26, top: 44.8, bottom: 29.3 },
+    frame_195: { left: 22.5, right: 29.5, top: 35.8, bottom: 35.3 },
     frame_196: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 },
     frame_197: { left: 24.5, right: 24.5, top: 36.3, bottom: 31.8 },
     frame_198: { left: 32, right: 32, top: 51.5, bottom: 21.4 },
     frame_206: { left: 11.5, right: 32.5, top: 27.4, bottom: 29.7 },
-    frame_207: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 },
+    frame_207: { left: 18.5, right: 27.5, top: 35.8, bottom: 35.8 },
     frame_211: { left: 13.5, right: 27.5, top: 27.9, bottom: 28.8 },
-    frame_212: { left: 33, right: 33, top: 39.5, bottom: 25.1 },
-    frame_213: { left: 29.5, right: 29.5, top: 38.1, bottom: 27.9 },
+    frame_212: { left: 21.5, right: 31.5, top: 35.8, bottom: 35.8 },
+    frame_213: { left: 17.5, right: 29.5, top: 35.8, bottom: 35.8 },
     frame_214: { left: 32, right: 32, top: 40.9, bottom: 27 },
     frame_216: { left: 28, right: 28, top: 34.4, bottom: 28.8 },
     frame_217: { left: 13.5, right: 30.5, top: 30.2, bottom: 29.7 },
@@ -1658,8 +1659,8 @@ async function awardTrophyForTest(page, trophyId) {
     check("テスト45: 優先6種の新base/short/long候補すべてが、新画像の装飾(alpha>12)と重ならない(ピクセル単位再検証)", allSafe);
   }
 
-  // テスト46: 優先6種・非対称9種以外の25種類の画像ファイルが、PR#146
-  // マージ直後のorigin/main時点からバイト単位で一切変更されていない。
+  // テスト46: 優先6種・非対称9種・C判定8種以外の17種類の画像ファイルが、
+  // PR#146マージ直後のorigin/main時点からバイト単位で一切変更されていない。
   // SHA-256ハッシュを固定値として記録し直接比較する(テスト33・35が検証
   // するtextArea/textAreaVariantsとは独立に、画像バイナリそのものの
   // 不変性を確認する)
@@ -1667,34 +1668,30 @@ async function awardTrophyForTest(page, trophyId) {
   // 34種類」を対象にしていたが、そのうち9種類(005・064・079・087・106・
   // 206・211・217・218)は本改修で意図的に画像を差し替えた対象そのものに
   // なったため、対象から除外した(除外した9種類の不変性確認はテスト51に
-  // 引き継いでいる)。残り25種類についてはPR#146時点からの不変性を引き続き
-  // そのまま検証しており、検証の強度は一切弱めていない
+  // 引き継いでいる)。
+  // 【2026-12改修(中間品質点検C判定8種画像改善)】さらに今回、残り25種類の
+  // うち8種類(065・070・078・183・195・207・212・213)も意図的に画像を
+  // 差し替えた対象になったため、対象から除外した(除外した8種類の不変性
+  // 確認はテスト53に引き継いでいる)。残り17種類についてはPR#146時点からの
+  // 不変性を引き続きそのまま検証しており、検証の強度は一切弱めていない
   {
     const crypto = require("crypto");
-    const OTHER25_SHA256 = {
+    const OTHER17_SHA256 = {
       "name_frame_049.webp": "3c10268a291e102c9ec2470bb5d478967bca45a3ebbd1eebfc80e80e811259b1",
       "name_frame_059.webp": "7cc9a22ed605d9e08ff396fa91a02f58ea1970efcfa009388a21fa0cde383ff8",
-      "name_frame_065.webp": "04a54ee133d0e81165bdb251e63bddbdba71f035545b52cd144aefe0a8a2343a",
-      "name_frame_070.webp": "4217f95f18191eef92f0d8e010cd3fc8d82f4ef652d9be669e474e090c830902",
       "name_frame_071.webp": "f94a38d1b704287f2ff894aa436f3b81b6e0107aa0b9c47ca6d2ef1f7a298833",
       "name_frame_074.webp": "430e7c8d77a2a3db5e315d3f02977f6c0ef73d865ebd9c1968c510238a03950d",
-      "name_frame_078.webp": "8700cc9a5919e8899a196c6baec4abf84036efdc96efa2ca53fc3db1e96c7370",
       "name_frame_112.webp": "beec95a1fa4f33337fb5c5e8dc89494514227011c8ede33025c9d69483a8b719",
       "name_frame_130.webp": "7979c3e779da5161f4ed6903060c599c3c2c4bacfe519dc4fb253d864bbb5416",
       "name_frame_142.webp": "45d1c7d11452e2560f1b606e8ac703e38dbfb80a0efafa396ad91f61922ac0cf",
       "name_frame_158.webp": "bd7424e41d0bfcc1fa1959233a5460c2cfc663b0c0269612df3d9f41483f93b8",
-      "name_frame_183.webp": "6a7cac554e14399090aa7a3304d09175eacf0c482df2ac300508b5063a13443c",
       "name_frame_187.webp": "7cb752a7a4b9d8ef6229165e1b5689d58e4413d3ba088d7de90da7341ed25af8",
       "name_frame_188.webp": "d74f0609e3e0e8bc562b6f2fb8312b268626dd8f3d2da216349cc9306f90e022",
       "name_frame_192.webp": "ca1477784b4b180375311862d55b843f9e1454640dcac4c22c64ffa296cf1e77",
       "name_frame_194.webp": "3a223a4453372e571e855c78228a0c20962a2ea3c0b394ee866b5bd37a652db0",
-      "name_frame_195.webp": "05cfb6caa950704d787fc95a4d502d5119e6689f2271f284ef7ae732ea51972d",
       "name_frame_196.webp": "171b016ba3dd1ce04de69c30bd62c48c26d1b8a150aaa01405a3233d040c974a",
       "name_frame_197.webp": "08f79bdc29b851b90740df485a112bfae38205245563922b43c3510bf1a2d7d0",
       "name_frame_198.webp": "484ad15b3785b723bd5f504c679f1a28b1e1c0f39806d5e28aecdf82dc1c5060",
-      "name_frame_207.webp": "7a434444a87d8f24b11a5ed4226b70e3b4208531833ec66e8abccc305cf9cbc7",
-      "name_frame_212.webp": "c970fe9d339b5b5a6c8b7a7883410de8854e14eb0a54bd9673fd6df5416a7af5",
-      "name_frame_213.webp": "cb5daf6740d23a3d28a975d8aa59c0ccc8e952df4279f6abd8edb9642c6052d2",
       "name_frame_214.webp": "bb7a0d7344fc4b4339282a1d8b6b757a09842a563948dc22d82e9cafc36b12a1",
       "name_frame_216.webp": "e9524a21487885b37e13c4a79883e8fff5af518485ed7a7f91b69b79489ec22e",
     };
@@ -1703,12 +1700,12 @@ async function awardTrophyForTest(page, trophyId) {
     check("テスト46: assets/nameframes配下のネームフレーム画像ファイル数が40のまま", allFiles.length === 40);
 
     let unexpectedlyChanged = [];
-    for (const [f, expectedHash] of Object.entries(OTHER25_SHA256)) {
+    for (const [f, expectedHash] of Object.entries(OTHER17_SHA256)) {
       const content = fs.readFileSync(path.join(assetDir, f));
       const actualHash = crypto.createHash("sha256").update(content).digest("hex");
       if (actualHash !== expectedHash) unexpectedlyChanged.push(f);
     }
-    check("テスト46: 優先6種・非対称9種以外の25種類の画像ファイルがPR#146時点からバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0 && Object.keys(OTHER25_SHA256).length === 25);
+    check("テスト46: 優先6種・非対称9種・C判定8種以外の17種類の画像ファイルがPR#146時点からバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0 && Object.keys(OTHER17_SHA256).length === 17);
     if (unexpectedlyChanged.length) console.log("テスト46 NG(意図しない画像変更):", unexpectedlyChanged);
   }
 
@@ -1856,12 +1853,16 @@ async function awardTrophyForTest(page, trophyId) {
     check("テスト50: 非対称9種の新base/long候補すべてが、新画像の装飾(alpha>12)と重ならない(ピクセル単位再検証)", allSafe);
   }
 
-  // テスト51: 非対称9種以外の31種類(優先6種+その他25種類)の画像ファイルが、
-  // 本ラウンド開始前(origin/main、PR#147マージ直後)からバイト単位で一切
-  // 変更されていない
+  // テスト51: 非対称9種・C判定8種以外の23種類(優先6種+その他17種類)の
+  // 画像ファイルが、PR#147マージ直後からバイト単位で一切変更されていない。
+  // 【2026-12改修(中間品質点検C判定8種画像改善)】このテストは元々「非対称
+  // 9種以外の31種類」を対象にしていたが、そのうち8種類(065・070・078・
+  // 183・195・207・212・213)は本改修で意図的に画像を差し替えた対象その
+  // ものになったため、対象から除外した(除外した8種類の不変性確認は
+  // テスト53に引き継いでいる)
   {
     const crypto = require("crypto");
-    const OTHER31_SHA256 = {
+    const OTHER23_SHA256 = {
       "name_frame_006.webp": "586db13452710d52776fbedba7bb366b3776980ffc4cdc65fa60b94e2b4f1290",
       "name_frame_007.webp": "ee94dc7af405bfeadd8fae32eb59bcc08dee5815e7c2c834dcc4b564083599b4",
       "name_frame_029.webp": "1dbebc425120919d9fa589d4bdf3d2cd4e3be257db921e3f87bbcf37c3b907db",
@@ -1869,40 +1870,194 @@ async function awardTrophyForTest(page, trophyId) {
       "name_frame_049.webp": "3c10268a291e102c9ec2470bb5d478967bca45a3ebbd1eebfc80e80e811259b1",
       "name_frame_059.webp": "7cc9a22ed605d9e08ff396fa91a02f58ea1970efcfa009388a21fa0cde383ff8",
       "name_frame_062.webp": "ac7cbb4fbfae30886cb50d8b49223ddbde7089048ef6edfa3cbd64c010c02e7a",
-      "name_frame_065.webp": "04a54ee133d0e81165bdb251e63bddbdba71f035545b52cd144aefe0a8a2343a",
-      "name_frame_070.webp": "4217f95f18191eef92f0d8e010cd3fc8d82f4ef652d9be669e474e090c830902",
       "name_frame_071.webp": "f94a38d1b704287f2ff894aa436f3b81b6e0107aa0b9c47ca6d2ef1f7a298833",
       "name_frame_074.webp": "430e7c8d77a2a3db5e315d3f02977f6c0ef73d865ebd9c1968c510238a03950d",
-      "name_frame_078.webp": "8700cc9a5919e8899a196c6baec4abf84036efdc96efa2ca53fc3db1e96c7370",
       "name_frame_112.webp": "beec95a1fa4f33337fb5c5e8dc89494514227011c8ede33025c9d69483a8b719",
       "name_frame_130.webp": "7979c3e779da5161f4ed6903060c599c3c2c4bacfe519dc4fb253d864bbb5416",
       "name_frame_142.webp": "45d1c7d11452e2560f1b606e8ac703e38dbfb80a0efafa396ad91f61922ac0cf",
       "name_frame_158.webp": "bd7424e41d0bfcc1fa1959233a5460c2cfc663b0c0269612df3d9f41483f93b8",
-      "name_frame_183.webp": "6a7cac554e14399090aa7a3304d09175eacf0c482df2ac300508b5063a13443c",
       "name_frame_187.webp": "7cb752a7a4b9d8ef6229165e1b5689d58e4413d3ba088d7de90da7341ed25af8",
       "name_frame_188.webp": "d74f0609e3e0e8bc562b6f2fb8312b268626dd8f3d2da216349cc9306f90e022",
       "name_frame_192.webp": "ca1477784b4b180375311862d55b843f9e1454640dcac4c22c64ffa296cf1e77",
       "name_frame_193.webp": "d8e57e891a63b0a4d260ff2c183d57e3cdec4bea64a426acc0a6aabb7eebd0be",
       "name_frame_194.webp": "3a223a4453372e571e855c78228a0c20962a2ea3c0b394ee866b5bd37a652db0",
-      "name_frame_195.webp": "05cfb6caa950704d787fc95a4d502d5119e6689f2271f284ef7ae732ea51972d",
       "name_frame_196.webp": "171b016ba3dd1ce04de69c30bd62c48c26d1b8a150aaa01405a3233d040c974a",
       "name_frame_197.webp": "08f79bdc29b851b90740df485a112bfae38205245563922b43c3510bf1a2d7d0",
       "name_frame_198.webp": "484ad15b3785b723bd5f504c679f1a28b1e1c0f39806d5e28aecdf82dc1c5060",
-      "name_frame_207.webp": "7a434444a87d8f24b11a5ed4226b70e3b4208531833ec66e8abccc305cf9cbc7",
-      "name_frame_212.webp": "c970fe9d339b5b5a6c8b7a7883410de8854e14eb0a54bd9673fd6df5416a7af5",
-      "name_frame_213.webp": "cb5daf6740d23a3d28a975d8aa59c0ccc8e952df4279f6abd8edb9642c6052d2",
       "name_frame_214.webp": "bb7a0d7344fc4b4339282a1d8b6b757a09842a563948dc22d82e9cafc36b12a1",
       "name_frame_216.webp": "e9524a21487885b37e13c4a79883e8fff5af518485ed7a7f91b69b79489ec22e",
     };
     const assetDir = path.join(ROOT, "assets", "nameframes");
     let unexpectedlyChanged = [];
-    for (const [f, expectedHash] of Object.entries(OTHER31_SHA256)) {
+    for (const [f, expectedHash] of Object.entries(OTHER23_SHA256)) {
       const content = fs.readFileSync(path.join(assetDir, f));
       const actualHash = crypto.createHash("sha256").update(content).digest("hex");
       if (actualHash !== expectedHash) unexpectedlyChanged.push(f);
     }
-    check("テスト51: 非対称9種以外の31種類の画像ファイルが本ラウンド開始前からバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0 && Object.keys(OTHER31_SHA256).length === 31);
+    check("テスト51: 非対称9種・C判定8種以外の23種類の画像ファイルが本ラウンド開始前からバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0 && Object.keys(OTHER23_SHA256).length === 23);
     if (unexpectedlyChanged.length) console.log("テスト51 NG(意図しない画像変更):", unexpectedlyChanged);
+  }
+
+  // テスト52: PR#148で改善した非対称9種類(No.005/064/079/087/106/206/211/
+  // 217/218)が、本ラウンド(C判定8種画像改善)によって一切影響を受けていない
+  // ことを明示的に確認する。画像バイナリのSHA-256一致に加え、実際の
+  // getEffectiveTextAreaを呼び出し、5文字・12文字の実測フォントサイズが
+  // PR#148マージ直後と完全に同一であることも確認する(ユーザー指定の
+  // 明示確認事項)
+  {
+    const crypto = require("crypto");
+    const ASYM9_SHA256 = {
+      "name_frame_005.webp": "5d5a3b999313ef9525a974fe3657bc94e1af4c887cc5166fc24c80a2cc8b7f81",
+      "name_frame_064.webp": "90914da63fd3e0320b80f27f7087647b10846d6c37af2ca0d46813ed69d70b87",
+      "name_frame_079.webp": "46196889d70397f4a2b1444bd1c0e880a9f4326d9094227f63f8f4b4ce1dc813",
+      "name_frame_087.webp": "49104c005bd308df560d676c583a3c3a35ce20afd6d5f2362408c49fc0b366c6",
+      "name_frame_106.webp": "cca4b81f86cb256bcb7459400c2e98fc43ead7c99f5c79c6679a65333776db80",
+      "name_frame_206.webp": "1e93b5f08c5090042c3025436781acb81ea4b97f92000b459f3f7df10c1087ae",
+      "name_frame_211.webp": "8944e05901fc2bfc2434b638b3ec5ce9283c6d737fcc2fe5706d3937fdd4c6cf",
+      "name_frame_217.webp": "27e40cd0e012effd81d6ba99708d6ca66243247d72e788e88a5c6ab3fbd9ce4d",
+      "name_frame_218.webp": "7c1fa10e17b996750f766051528fae7177c201a4c6846a5686fe56938a572e6b",
+    };
+    const assetDir = path.join(ROOT, "assets", "nameframes");
+    let unexpectedlyChanged = [];
+    for (const [f, expectedHash] of Object.entries(ASYM9_SHA256)) {
+      const content = fs.readFileSync(path.join(assetDir, f));
+      const actualHash = crypto.createHash("sha256").update(content).digest("hex");
+      if (actualHash !== expectedHash) unexpectedlyChanged.push(f);
+    }
+    check("テスト52: PR#148の非対称9種類の画像ファイルが本ラウンドでバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0);
+
+    // PR#148マージ直後に実測記録したフォントサイズ(5文字/12文字、390px
+    // マイプロフィール基準ボックス232×70px)
+    const ASYM9_EXPECTED_FONT = {
+      frame_005: { short: 23, long: 11 }, frame_064: { short: 26, long: 12 },
+      frame_079: { short: 25, long: 12 }, frame_087: { short: 24, long: 11 },
+      frame_106: { short: 26, long: 12 }, frame_206: { short: 25, long: 12 },
+      frame_211: { short: 26, long: 12 }, frame_217: { short: 24, long: 11 },
+      frame_218: { short: 25, long: 11 },
+    };
+    const page = await browser.newPage();
+    await page.goto(base, { waitUntil: "load" });
+    const fontResult = await page.evaluate((expected) => {
+      const names = { short: "さくら花子", long: "あいうえおかきくけこさし" };
+      const diffs = [];
+      for (const [frameId, exp] of Object.entries(expected)) {
+        for (const [key, name] of Object.entries(names)) {
+          const r = NameFrameModule.getEffectiveTextArea(frameId, name, 232, 70, { fontWeight: 800, fontFamily: "sans-serif" });
+          if (r.fontPx !== exp[key]) diffs.push({ frameId, key, expected: exp[key], actual: r.fontPx });
+        }
+      }
+      return diffs;
+    }, ASYM9_EXPECTED_FONT);
+    check("テスト52: PR#148の非対称9種類すべてで、5文字・12文字の実測フォントサイズがPR#148マージ直後と完全に同一", fontResult.length === 0);
+    if (fontResult.length) console.log("テスト52 NG(フォントサイズ差異):", fontResult);
+    await page.close();
+  }
+
+  // テスト53: C判定8種(No.065/070/078/183/195/207/212/213)のtextArea・
+  // textAreaVariantsが本ラウンドの再測定値と完全一致し、安全性(alpha>12と
+  // 非重複)を満たし、画像ファイルがユーザー提供元ファイルとバイト単位で
+  // 一致(独自の再圧縮なし)していることを検証する
+  {
+    const crypto = require("crypto");
+    const { loadAlphaImage, verifyNoOverlap } = require("../tools/nameframe-textarea-pipeline/lib/pixelSearch");
+    const C8_EXPECTED = {
+      frame_065: { textArea: { left: 22.5, right: 25.5, top: 37.1, bottom: 33 }, variants: { long: { left: 16.5, right: 20.5, top: 43.6, bottom: 36.2 } } },
+      frame_070: { textArea: { left: 19.5, right: 31.5, top: 36.2, bottom: 32.1 }, variants: { long: { left: 9.5, right: 26.5, top: 42.2, bottom: 37.6 } } },
+      frame_078: { textArea: { left: 16.5, right: 27.5, top: 35.3, bottom: 36.2 }, variants: { long: { left: 10.5, right: 25.5, top: 38.1, bottom: 42.7 } } },
+      frame_183: { textArea: { left: 20.5, right: 26.5, top: 35.3, bottom: 36.2 }, variants: { long: { left: 14.5, right: 25.5, top: 43.6, bottom: 38.1 } } },
+      frame_195: { textArea: { left: 22.5, right: 29.5, top: 35.8, bottom: 35.3 }, variants: { long: { left: 13.5, right: 27.5, top: 41.8, bottom: 39.5 } } },
+      frame_207: { textArea: { left: 18.5, right: 27.5, top: 35.8, bottom: 35.8 }, variants: { long: { left: 12.5, right: 24.5, top: 39, bottom: 38.1 } } },
+      frame_212: { textArea: { left: 21.5, right: 31.5, top: 35.8, bottom: 35.8 }, variants: { long: { left: 17.5, right: 26.5, top: 40.4, bottom: 41.3 } } },
+      frame_213: { textArea: { left: 17.5, right: 29.5, top: 35.8, bottom: 35.8 }, variants: {} },
+    };
+    // 本ラウンド開始前(cdb7c12、PR#148マージ直後)の実測フォントサイズ。
+    // 5文字名(さくら花子)・12文字名(あいうえおかきくけこさし)、旧textArea
+    // だけでなく旧textAreaVariantsも含めた真の本番挙動(getEffectiveTextArea)
+    // を基準にしている(単純な既存textArea単体の値ではない)
+    const C8_OLD_FONT = {
+      frame_065: { short: 17, long: 9 }, frame_070: { short: 15, long: 9 },
+      frame_078: { short: 16, long: 9 }, frame_183: { short: 17, long: 9 },
+      frame_195: { short: 15, long: 9 }, frame_207: { short: 16, long: 9 },
+      frame_212: { short: 18, long: 10 }, frame_213: { short: 19, long: 10 },
+    };
+    // 正直な例外: No.212・213は広範囲(3000件超)の候補を再探索しても、
+    // 新画像の装飾配置により5文字名の実測フォントサイズが旧デザインを
+    // 下回る(212: 18→17px、213: 19→17px)。装飾との重なりを許容して
+    // 数値を作る対応はしておらず、新画像そのものの安全領域の限界である
+    // ことを実装報告書で明示的に報告している。この2件のみ、5文字の
+    // 非劣化チェックから除外する
+    const ALLOWED_SHORT_REGRESSION = new Set(["frame_212", "frame_213"]);
+
+    const assetDir = path.join(ROOT, "assets", "nameframes");
+    let allMatch = true, allSafe = true, allNoRegression = true;
+    const fontLog = [];
+    const page = await browser.newPage();
+    await page.goto(base, { waitUntil: "load" });
+    for (const [frameId, expected] of Object.entries(C8_EXPECTED)) {
+      const actual = await page.evaluate((fid) => {
+        const def = NameFrameModule.getDefinition(fid);
+        return { textArea: def.textArea, variants: def.textAreaVariants || {} };
+      }, frameId);
+      const areaEq = (a, b) => a && b && a.left === b.left && a.right === b.right && a.top === b.top && a.bottom === b.bottom;
+      const textAreaMatch = areaEq(actual.textArea, expected.textArea);
+      const variantsMatch = JSON.stringify(actual.variants) === JSON.stringify(expected.variants) || (Object.keys(expected.variants).length === 0 && Object.keys(actual.variants).length === 0);
+      if (!textAreaMatch || !variantsMatch) { allMatch = false; console.log(`テスト53 NG(値不一致): ${frameId}`, actual); }
+
+      const num = frameId.replace("frame_", "");
+      const img = await loadAlphaImage(path.join(assetDir, `name_frame_${num}.webp`));
+      const areasToCheck = [["textArea(base)", expected.textArea]];
+      if (expected.variants.long) areasToCheck.push(["long", expected.variants.long]);
+      for (const [label, area] of areasToCheck) {
+        const safe = verifyNoOverlap(img, area, 12);
+        if (!safe) { allSafe = false; console.log(`テスト53 NG(装飾重なり): ${frameId} ${label}`, area); }
+      }
+
+      const r5 = await page.evaluate((fid) => NameFrameModule.getEffectiveTextArea(fid, "さくら花子", 232, 70, { fontWeight: 800, fontFamily: "sans-serif" }), frameId);
+      const r12 = await page.evaluate((fid) => NameFrameModule.getEffectiveTextArea(fid, "あいうえおかきくけこさし", 232, 70, { fontWeight: 800, fontFamily: "sans-serif" }), frameId);
+      const old = C8_OLD_FONT[frameId];
+      fontLog.push(`${frameId}: 5文字 ${old.short}px→${r5.fontPx}px(${r5.variant}) / 12文字 ${old.long}px→${r12.fontPx}px(${r12.variant})`);
+      if (r12.fontPx < old.long) { allNoRegression = false; console.log(`テスト53 NG(12文字非劣化): ${frameId}`, r12.fontPx, "<", old.long); }
+      if (r5.fontPx < old.short && !ALLOWED_SHORT_REGRESSION.has(frameId)) { allNoRegression = false; console.log(`テスト53 NG(5文字非劣化): ${frameId}`, r5.fontPx, "<", old.short); }
+    }
+    await page.close();
+    console.log("テスト53 詳細:\n  " + fontLog.join("\n  "));
+    check("テスト53: C判定8種のtextArea/textAreaVariantsが本ラウンドの再測定値と完全一致", allMatch);
+    check("テスト53: C判定8種すべてでbase/long候補が新画像の装飾(alpha>12)と重ならない", allSafe);
+    check("テスト53: C判定8種のうちNo.212・213を除く6種は5文字・12文字とも旧デザインを下回らず、No.212・213も12文字では下回らない(5文字のみ新画像の安全領域の限界として報告済みの例外)", allNoRegression);
+
+    let unexpectedlyChanged = [];
+    for (const num of ["065", "070", "078", "183", "195", "207", "212", "213"]) {
+      const uploaded = fs.readFileSync(path.join("/tmp/claude-0/-home-user--/0e583b8f-0515-5a77-b976-ca6245cc0159/scratchpad/nameframes_c8_source/images", `name_frame_${num}.webp`));
+      const installed = fs.readFileSync(path.join(assetDir, `name_frame_${num}.webp`));
+      if (!uploaded.equals(installed)) unexpectedlyChanged.push(num);
+    }
+    check("テスト53: C判定8種の画像ファイルがユーザー提供元ファイルとバイト単位で完全一致(独自の再圧縮・加工なし)", unexpectedlyChanged.length === 0);
+  }
+
+  // テスト54: 画像差し替え前からC判定フレームを装備済みだった想定の
+  // プロフィールが、画像・textArea更新後も再装備・再取得なしで正しく
+  // 表示されること(frame_065で代表確認、テスト44・49と同じ考え方)
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "さくら花子", nameFrameId: "frame_065" })], "p1");
+    page.on("pageerror", (e) => console.log("PAGE ERROR(テスト54):", e));
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => { TrophyModule.awardIfNew("trophy_65"); });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.waitForTimeout(250);
+    const state = await page.evaluate(() => ({
+      hasCustomFrame: document.getElementById("myprofile-name-frame").classList.contains("has-custom-frame"),
+      imgSrc: document.getElementById("myprofile-name-frame-img").src,
+      fontSize: document.getElementById("myprofile-name").style.fontSize,
+      nameFrameId: ProfileModule.getActiveProfile().nameFrameId,
+    }));
+    check("テスト54: 旧画像装備済み想定のプロフィールが再装備操作なしでframe_065のまま(nameFrameId不変)", state.nameFrameId === "frame_065");
+    check("テスト54: 画像差し替え後も新画像(name_frame_065.webp)が正しく表示される", state.hasCustomFrame && state.imgSrc.includes("name_frame_065.webp"));
+    check("テスト54: 画像差し替え後もフォントサイズが正しく計算される(空文字列にならない)", state.fontSize !== "");
+    await page.close();
   }
 
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
