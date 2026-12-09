@@ -1983,24 +1983,26 @@ const FindCountryModule = (() => {
   }
 
   // ネームフレーム(第4段階)のランキング行への反映。マイプロフィール画面
-  // (renderNameFrame/fitNameTextForFrame、js/myprofile.js)と同じ考え方
-  // (NameFrameModule.getTextArea・fitSingleLineFontPxの共通ロジック)で、
+  // (renderNameFrame/fitNameTextForFrame、js/myprofile.js)と同じ考え方で、
   // フレーム画像の縦横比(10:3)を保ったまま、名前の実測幅に収まる最小限の
   // 箱の大きさを決める。箱は行の空き幅(maxWidthPx)を超えないようにし、
   // 超える場合だけフォントサイズを縮めて箱を縮小する(改行はしない)。
-  // 呼び出し元でrow(DOM上に追加済み)のサイズが確定してから呼ぶこと
+  // 呼び出し元でrow(DOM上に追加済み)のサイズが確定してから呼ぶこと。
+  // 2026-12改修: NameFrameModule.getEffectiveBoxFit(既存textArea+
+  // textAreaVariants.short/longの3候補から、実際の名前・maxWidthPxで最大の
+  // フォントサイズになる候補を選ぶ)を1回だけ呼び、安全表示領域のCSS変数・
+  // 箱サイズ・フォントサイズを同じ結果から一致させて設定する
   function applyRankingNameFrameSizing(wrapEl, nameEl, frameId, maxWidthPx) {
     if (!wrapEl || !nameEl || typeof NameFrameModule === "undefined") return;
-    const area = NameFrameModule.getTextArea(frameId);
     const name = nameEl.textContent;
     const fontFamily = getComputedStyle(nameEl).fontFamily;
     const hardCapWidthPx = 320; // 行幅が広いPCでも間延びしすぎない上限
     const effectiveMax = Math.min(maxWidthPx || hardCapWidthPx, hardCapWidthPx);
 
-    // 箱の大きさ・フォントサイズの計算自体は、マイプロフィール画面と
-    // 共通のNameFrameModule.fitBoxToMaxWidth(js/nameframes.js)に委譲する
-    // (【3.共通表示処理】要件: 画面ごとに計算式を重複させない)
-    const { fontPx, boxWidth, boxHeight } = NameFrameModule.fitBoxToMaxWidth(name, frameId, effectiveMax, {
+    // 箱の大きさ・フォントサイズ・安全表示領域の選定は、マイプロフィール
+    // 画面と共通のNameFrameModule.getEffectiveBoxFit(js/nameframes.js)に
+    // 委譲する(【3.共通表示処理】要件: 画面ごとに計算式を重複させない)
+    const { area, fontPx, boxWidth, boxHeight } = NameFrameModule.getEffectiveBoxFit(frameId, name, effectiveMax, {
       fontWeight: 800, fontFamily,
     });
 

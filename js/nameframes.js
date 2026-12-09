@@ -50,31 +50,41 @@ const NameFrameModule = (() => {
   // 犠牲にしない範囲で、短い名前をより大きく表示できるようにするため)
   const NAME_FRAME_DEFINITIONS = [
     { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.webp",
-      textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 } },
+      textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 },
+      textAreaVariants: { long: { left: 27, right: 27, top: 51, bottom: 33.9 } } },
     { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.webp",
-      textArea: { left: 33.3, right: 33.3, top: 35.5, bottom: 33.5 } },
+      textArea: { left: 33.3, right: 33.3, top: 35.5, bottom: 33.5 },
+      textAreaVariants: { short: { left: 32, right: 32, top: 37.1, bottom: 33.9 } } },
     { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.webp",
-      textArea: { left: 33.4, right: 33.4, top: 45.5, bottom: 29.5 } },
+      textArea: { left: 33.4, right: 33.4, top: 45.5, bottom: 29.5 },
+      textAreaVariants: { long: { left: 31, right: 31, top: 51.5, bottom: 29.7 } } },
     { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.webp",
-      textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 } },
+      textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 },
+      textAreaVariants: { short: { left: 32, right: 32, top: 39.9, bottom: 33 }, long: { left: 29, right: 29, top: 44.6, bottom: 42.7 } } },
     { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.webp",
-      textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 } },
+      textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 },
+      textAreaVariants: { short: { left: 31.5, right: 31.5, top: 33.4, bottom: 36.7 }, long: { left: 31, right: 31, top: 51.5, bottom: 36.7 } } },
     // 2026-12改修: 画像を視認性改善版に差し替え、textAreaはこの新しい画像の
     // アルファチャンネルを実際に再解析して算出し直した値(旧: left/right
     // 34.4, top 41.5, bottom 35.5 → 安全領域が大幅に拡大)
     { frameId: "frame_049", trophyNumber: 49, trophyId: "trophy_49", displayName: "究極の世界マスター", image: "assets/nameframes/name_frame_049.webp",
-      textArea: { left: 20.9, right: 20.9, top: 37.1, bottom: 21.4 } },
+      textArea: { left: 20.9, right: 20.9, top: 37.1, bottom: 21.4 },
+      textAreaVariants: { long: { left: 15.5, right: 15.5, top: 39.9, bottom: 36.7 } } },
     // 2026-12改修: 画像を視認性改善版に差し替え、textAreaを再解析(旧: left/right
     // 23.2, top 55.5, bottom 29.5 → 縦方向の帯も拡大)。装飾(上部の地球儀)が
     // なお中央寄りのため、他フレームに比べると高さはやや控えめ
     { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.webp",
-      textArea: { left: 16.5, right: 16.5, top: 46.4, bottom: 24.2 } },
+      textArea: { left: 16.5, right: 16.5, top: 46.4, bottom: 24.2 },
+      textAreaVariants: { short: { left: 16.5, right: 16.5, top: 45.9, bottom: 24.2 }, long: { left: 13.5, right: 13.5, top: 45.9, bottom: 32.5 } } },
     { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
-      textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 } },
+      textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 },
+      textAreaVariants: { short: { left: 33.5, right: 33.5, top: 42.2, bottom: 31.1 }, long: { left: 29.5, right: 29.5, top: 51.5, bottom: 35.8 } } },
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
-      textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 } },
+      textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 },
+      textAreaVariants: { short: { left: 32, right: 32, top: 38.1, bottom: 35.3 }, long: { left: 26.5, right: 26.5, top: 43.2, bottom: 42.7 } } },
     { frameId: "frame_065", trophyNumber: 65, trophyId: "trophy_65", displayName: "奇跡の数字", image: "assets/nameframes/name_frame_065.webp",
-      textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 } },
+      textArea: { left: 27.5, right: 27.5, top: 33.5, bottom: 37.5 },
+      textAreaVariants: { long: { left: 24.5, right: 24.5, top: 39.5, bottom: 37.6 } } },
 
     // 【第2弾(今回、No.70・71・74・78・79・87・106・112・130・142)】
     // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
@@ -86,9 +96,11 @@ const NameFrameModule = (() => {
     // であるため、解放判定(isUnlocked)に特別な分岐は不要で、既存の
     // isEarnedAnySide呼び出しがそのまま使える。
     { frameId: "frame_070", trophyNumber: 70, trophyId: "trophy_70", displayName: "早朝の探検家", image: "assets/nameframes/name_frame_070.webp",
-      textArea: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 } },
+      textArea: { left: 29.5, right: 29.5, top: 47.3, bottom: 27.4 },
+      textAreaVariants: { long: { left: 25, right: 25, top: 47.3, bottom: 37.6 } } },
     { frameId: "frame_071", trophyNumber: 71, trophyId: "trophy_71", displayName: "太陽と月の出会い", image: "assets/nameframes/name_frame_071.webp",
-      textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 } },
+      textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 },
+      textAreaVariants: { long: { left: 23.5, right: 23.5, top: 42.2, bottom: 36.2 } } },
     // 2026-12改修: 旧画像は中央上部の星型メダリオン・下部の菱形装飾が水平
     // 中心近くまで張り出し、安全な縦方向の帯が全フレーム中最も狭かった
     // (高さ約10.4%、短い名前でもフォントが約5〜6pxまで縮小する問題が
@@ -96,23 +108,29 @@ const NameFrameModule = (() => {
     // (旧: left/right 28, top 54.3, bottom 35.3 → 高さ約44%まで拡大、
     // 本バッチ内でも最も改善幅が大きい)
     { frameId: "frame_074", trophyNumber: 74, trophyId: "trophy_74", displayName: "南十字星のきずな", image: "assets/nameframes/name_frame_074.webp",
-      textArea: { left: 21.5, right: 21.5, top: 37.1, bottom: 18.6 } },
+      textArea: { left: 21.5, right: 21.5, top: 37.1, bottom: 18.6 },
+      textAreaVariants: { long: { left: 15.5, right: 15.5, top: 44.6, bottom: 32.5 } } },
     { frameId: "frame_078", trophyNumber: 78, trophyId: "trophy_78", displayName: "ピラミッドの謎", image: "assets/nameframes/name_frame_078.webp",
-      textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 } },
+      textArea: { left: 29.5, right: 29.5, top: 37.6, bottom: 35.3 },
+      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 37.1, bottom: 47.8 } } },
     { frameId: "frame_079", trophyNumber: 79, trophyId: "trophy_79", displayName: "火山の国を巡る", image: "assets/nameframes/name_frame_079.webp",
-      textArea: { left: 34.5, right: 34.5, top: 35.8, bottom: 38.1 } },
+      textArea: { left: 34.5, right: 34.5, top: 35.8, bottom: 38.1 },
+      textAreaVariants: { long: { left: 26.5, right: 26.5, top: 35.8, bottom: 50.1 } } },
     { frameId: "frame_087", trophyNumber: 87, trophyId: "trophy_87", displayName: "国旗の動物園", image: "assets/nameframes/name_frame_087.webp",
       textArea: { left: 28.5, right: 28.5, top: 49.6, bottom: 29.7 } },
     { frameId: "frame_106", trophyNumber: 106, trophyId: "trophy_106", displayName: "国旗レジェンド", image: "assets/nameframes/name_frame_106.webp",
       textArea: { left: 28, right: 28, top: 50.1, bottom: 28.8 } },
     { frameId: "frame_112", trophyNumber: 112, trophyId: "trophy_112", displayName: "首都レジェンド", image: "assets/nameframes/name_frame_112.webp",
-      textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 } },
+      textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 },
+      textAreaVariants: { long: { left: 22, right: 22, top: 42.7, bottom: 39.9 } } },
     // 2026-12改修: 画像を視認性改善版に差し替え、textAreaを再解析(旧: left/right
     // 28.5, top 52.4, bottom 30.7 → 縦方向の帯を約2倍に拡大)
     { frameId: "frame_130", trophyNumber: 130, trophyId: "trophy_130", displayName: "北極への扉", image: "assets/nameframes/name_frame_130.webp",
-      textArea: { left: 27.3, right: 27.3, top: 30.2, bottom: 33.4 } },
+      textArea: { left: 27.3, right: 27.3, top: 30.2, bottom: 33.4 },
+      textAreaVariants: { short: { left: 25.5, right: 25.5, top: 31.6, bottom: 33.4 }, long: { left: 16, right: 16, top: 43.6, bottom: 34.8 } } },
     { frameId: "frame_142", trophyNumber: 142, trophyId: "trophy_142", displayName: "都の神話", image: "assets/nameframes/name_frame_142.webp",
-      textArea: { left: 28, right: 28, top: 45, bottom: 35.3 } },
+      textArea: { left: 28, right: 28, top: 45, bottom: 35.3 },
+      textAreaVariants: { short: { left: 27.5, right: 27.5, top: 45, bottom: 34.8 }, long: { left: 26, right: 26, top: 48.3, bottom: 35.8 } } },
 
     // 【第3弾(今回、No.158・183・187・188・192・193・194・195・196・197)】
     // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
@@ -130,11 +148,14 @@ const NameFrameModule = (() => {
     // 10%未満まで落ち込んだ)。既存のframe_039等と同じく、上下を独立に
     // 解析して装飾と重ならない最大の帯を個別に確保している
     { frameId: "frame_158", trophyNumber: 158, trophyId: "trophy_158", displayName: "世界の叡智", image: "assets/nameframes/name_frame_158.webp",
-      textArea: { left: 25, right: 25, top: 38.8, bottom: 27.8 } },
+      textArea: { left: 25, right: 25, top: 38.8, bottom: 27.8 },
+      textAreaVariants: { long: { left: 20.5, right: 20.5, top: 41.8, bottom: 39.5 } } },
     { frameId: "frame_183", trophyNumber: 183, trophyId: "trophy_183", displayName: "秘境コレクター", image: "assets/nameframes/name_frame_183.webp",
-      textArea: { left: 31, right: 31, top: 41.3, bottom: 27.8 } },
+      textArea: { left: 31, right: 31, top: 41.3, bottom: 27.8 },
+      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 43.2, bottom: 40.4 } } },
     { frameId: "frame_187", trophyNumber: 187, trophyId: "trophy_187", displayName: "不死鳥の逆転劇", image: "assets/nameframes/name_frame_187.webp",
-      textArea: { left: 22.5, right: 22.5, top: 37.8, bottom: 27.8 } },
+      textArea: { left: 22.5, right: 22.5, top: 37.8, bottom: 27.8 },
+      textAreaVariants: { long: { left: 19.5, right: 19.5, top: 47.8, bottom: 32.5 } } },
     { frameId: "frame_188", trophyNumber: 188, trophyId: "trophy_188", displayName: "ラスト1秒の奇跡", image: "assets/nameframes/name_frame_188.webp",
       textArea: { left: 16.5, right: 16.5, top: 45.3, bottom: 27.8 } },
     { frameId: "frame_192", trophyNumber: 192, trophyId: "trophy_192", displayName: "PROの王", image: "assets/nameframes/name_frame_192.webp",
@@ -142,11 +163,13 @@ const NameFrameModule = (() => {
     { frameId: "frame_193", trophyNumber: 193, trophyId: "trophy_193", displayName: "奇跡の16連撃", image: "assets/nameframes/name_frame_193.webp",
       textArea: { left: 32.5, right: 32.5, top: 30.3, bottom: 29.3 } },
     { frameId: "frame_194", trophyNumber: 194, trophyId: "trophy_194", displayName: "新世界の神", image: "assets/nameframes/name_frame_194.webp",
-      textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 } },
+      textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 },
+      textAreaVariants: { long: { left: 23.5, right: 23.5, top: 46.4, bottom: 35.3 } } },
     { frameId: "frame_195", trophyNumber: 195, trophyId: "trophy_195", displayName: "運命の数字", image: "assets/nameframes/name_frame_195.webp",
       textArea: { left: 26, right: 26, top: 44.8, bottom: 29.3 } },
     { frameId: "frame_196", trophyNumber: 196, trophyId: "trophy_196", displayName: "神のいたずら", image: "assets/nameframes/name_frame_196.webp",
-      textArea: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 } },
+      textArea: { left: 21.5, right: 21.5, top: 42.3, bottom: 33.3 },
+      textAreaVariants: { long: { left: 19.5, right: 19.5, top: 45.5, bottom: 36.2 } } },
     { frameId: "frame_197", trophyNumber: 197, trophyId: "trophy_197", displayName: "悪魔の契約", image: "assets/nameframes/name_frame_197.webp",
       textArea: { left: 24.5, right: 24.5, top: 36.3, bottom: 31.8 } },
 
@@ -158,29 +181,39 @@ const NameFrameModule = (() => {
     // 採用している。10件すべて隠しトロフィー(findcountry_hidden)に対応する
     // フレームであり、分割型トロフィーは含まれない
     { frameId: "frame_198", trophyNumber: 198, trophyId: "trophy_198", displayName: "天使の祝福", image: "assets/nameframes/name_frame_198.webp",
-      textArea: { left: 32, right: 32, top: 51.5, bottom: 21.4 } },
+      textArea: { left: 32, right: 32, top: 51.5, bottom: 21.4 },
+      textAreaVariants: { long: { left: 22.5, right: 22.5, top: 51.5, bottom: 30.2 } } },
     { frameId: "frame_206", trophyNumber: 206, trophyId: "trophy_206", displayName: "ニンニク入れますか？", image: "assets/nameframes/name_frame_206.webp",
-      textArea: { left: 31.5, right: 31.5, top: 35.8, bottom: 22.8 } },
+      textArea: { left: 31.5, right: 31.5, top: 35.8, bottom: 22.8 },
+      textAreaVariants: { short: { left: 29.5, right: 29.5, top: 35.8, bottom: 27.4 }, long: { left: 27.5, right: 27.5, top: 45.9, bottom: 32.5 } } },
     { frameId: "frame_207", trophyNumber: 207, trophyId: "trophy_207", displayName: "マラソンマン", image: "assets/nameframes/name_frame_207.webp",
-      textArea: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 } },
+      textArea: { left: 34.5, right: 34.5, top: 34.4, bottom: 33.4 },
+      textAreaVariants: { short: { left: 30.5, right: 30.5, top: 34.4, bottom: 38.5 }, long: { left: 23.5, right: 23.5, top: 34.4, bottom: 49.6 } } },
     { frameId: "frame_211", trophyNumber: 211, trophyId: "trophy_211", displayName: "製作者の誕生日", image: "assets/nameframes/name_frame_211.webp",
-      textArea: { left: 33.5, right: 33.5, top: 46.4, bottom: 27 } },
+      textArea: { left: 33.5, right: 33.5, top: 46.4, bottom: 27 },
+      textAreaVariants: { long: { left: 28.5, right: 28.5, top: 46.4, bottom: 38.5 } } },
     { frameId: "frame_212", trophyNumber: 212, trophyId: "trophy_212", displayName: "ハッピーニューイヤー", image: "assets/nameframes/name_frame_212.webp",
-      textArea: { left: 33, right: 33, top: 39.5, bottom: 25.1 } },
+      textArea: { left: 33, right: 33, top: 39.5, bottom: 25.1 },
+      textAreaVariants: { short: { left: 25.5, right: 25.5, top: 39.5, bottom: 29.3 }, long: { left: 21.5, right: 21.5, top: 39.9, bottom: 38.5 } } },
     { frameId: "frame_213", trophyNumber: 213, trophyId: "trophy_213", displayName: "良いお年を", image: "assets/nameframes/name_frame_213.webp",
-      textArea: { left: 29.5, right: 29.5, top: 38.1, bottom: 27.9 } },
+      textArea: { left: 29.5, right: 29.5, top: 38.1, bottom: 27.9 },
+      textAreaVariants: { short: { left: 27.5, right: 27.5, top: 38.1, bottom: 29.7 }, long: { left: 21.5, right: 21.5, top: 42.2, bottom: 39.9 } } },
     { frameId: "frame_214", trophyNumber: 214, trophyId: "trophy_214", displayName: "ファイナルヘブン", image: "assets/nameframes/name_frame_214.webp",
-      textArea: { left: 32, right: 32, top: 40.9, bottom: 27 } },
+      textArea: { left: 32, right: 32, top: 40.9, bottom: 27 },
+      textAreaVariants: { short: { left: 29, right: 29, top: 40.9, bottom: 29.3 }, long: { left: 22.5, right: 22.5, top: 40.9, bottom: 42.2 } } },
     { frameId: "frame_216", trophyNumber: 216, trophyId: "trophy_216", displayName: "E = mc²", image: "assets/nameframes/name_frame_216.webp",
-      textArea: { left: 28, right: 28, top: 34.4, bottom: 28.8 } },
+      textArea: { left: 28, right: 28, top: 34.4, bottom: 28.8 },
+      textAreaVariants: { short: { left: 24.5, right: 24.5, top: 34.8, bottom: 29.3 }, long: { left: 20.5, right: 20.5, top: 37.6, bottom: 42.2 } } },
     // No.217: 中央上部左右の「404」「NOT FOUND」の装飾は意図的な採用デザインの
     // 一部であり、textAreaはこれらと重ならない範囲で算出している
     { frameId: "frame_217", trophyNumber: 217, trophyId: "trophy_217", displayName: "404 Not Found", image: "assets/nameframes/name_frame_217.webp",
-      textArea: { left: 34, right: 34, top: 30.7, bottom: 31.1 } },
+      textArea: { left: 34, right: 34, top: 30.7, bottom: 31.1 },
+      textAreaVariants: { short: { left: 32.5, right: 32.5, top: 30.7, bottom: 36.7 }, long: { left: 27, right: 27, top: 30.7, bottom: 47.8 } } },
     // No.218: 中央へ張り出す雪山の装飾により、本バッチ中もっとも縦方向の
     // 安全領域が狭い(高さ約26.6%)
     { frameId: "frame_218", trophyNumber: 218, trophyId: "trophy_218", displayName: "エベレスト", image: "assets/nameframes/name_frame_218.webp",
-      textArea: { left: 34.5, right: 34.5, top: 32.1, bottom: 41.3 } },
+      textArea: { left: 34.5, right: 34.5, top: 32.1, bottom: 41.3 },
+      textAreaVariants: { long: { left: 28.5, right: 28.5, top: 32.1, bottom: 51 } } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
@@ -188,6 +221,71 @@ const NameFrameModule = (() => {
   function getTextArea(frameId) {
     const def = getDefinition(frameId);
     return (def && def.textArea) ? def.textArea : DEFAULT_TEXT_AREA;
+  }
+
+  // ---------- 名前表示の最適化(3候補方式): 既存textArea + textAreaVariants
+  // (short/long)。2026-12実装。各フレームの既存textAreaは不変のまま、
+  // 追加の候補(5文字程度向けのshort、12文字向けのlong)を任意で持てるように
+  // する(【省略時は既存のtextAreaのみにフォールバック】要件)。
+  // 選定は「実際のフォントサイズ計算式(fitSingleLineFontPxForArea/
+  // fitBoxToMaxWidthForArea)で結果のフォントサイズが最大になる候補」を
+  // 都度計算して選ぶ(文字数のしきい値による簡易判定ではない)。
+  // existingを基準値として開始し、厳密に上回った場合のみ candidate に
+  // 入れ替えるため、(1)既存より悪化することは構造上あり得ない
+  // (非劣化保証)、(2)同点のときは既存(またはより先に調べた候補)が残る
+  // (タイブレークは既存優先)。候補を調べる順序はshort→longに固定している
+  // ため、short・long同点の場合はshortが優先される(この順序自体は仕様
+  // 判断であり、恣意的な順序依存を避けるためここに明記する)。
+  function isValidTextAreaCandidate(area) {
+    if (!area || typeof area !== "object") return false;
+    const keys = ["left", "right", "top", "bottom"];
+    for (const k of keys) {
+      const v = area[k];
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0) return false;
+    }
+    if (area.left + area.right >= 100) return false;
+    if (area.top + area.bottom >= 100) return false;
+    return true;
+  }
+
+  // name/boxWidthPx/boxHeightPxが固定(マイプロフィール画面・シェア画像の
+  // ように、箱のサイズを先に決めてフォントサイズ側を解く画面)で使う選定。
+  // 戻り値 {area, fontPx, variant} のうち、areaはCSS変数/Canvas座標の
+  // どちらにも使える%インセット、fontPxはそのまま適用できるpx値
+  function getEffectiveTextArea(frameId, name, boxWidthPx, boxHeightPx, opts) {
+    const existingArea = getTextArea(frameId);
+    let best = {
+      area: existingArea,
+      fontPx: fitSingleLineFontPxForArea(name, existingArea, boxWidthPx, boxHeightPx, opts),
+      variant: "existing",
+    };
+    const def = getDefinition(frameId);
+    const variants = (def && def.textAreaVariants) || {};
+    for (const key of ["short", "long"]) {
+      const candidate = variants[key];
+      if (!isValidTextAreaCandidate(candidate)) continue;
+      const fontPx = fitSingleLineFontPxForArea(name, candidate, boxWidthPx, boxHeightPx, opts);
+      if (fontPx > best.fontPx) best = { area: candidate, fontPx, variant: key };
+    }
+    return best;
+  }
+
+  // maxWidthPxが固定(ランキング画面のように、行の空き幅を上限としてフォント
+  // サイズ・箱の大きさの両方を解く画面)で使う選定。構造・非劣化保証・
+  // タイブレークの考え方はgetEffectiveTextAreaと同一
+  function getEffectiveBoxFit(frameId, name, maxWidthPx, opts) {
+    const existingArea = getTextArea(frameId);
+    const existingFit = fitBoxToMaxWidthForArea(name, existingArea, maxWidthPx, opts);
+    let best = { area: existingArea, fontPx: existingFit.fontPx, boxWidth: existingFit.boxWidth, boxHeight: existingFit.boxHeight, variant: "existing" };
+    const def = getDefinition(frameId);
+    const variants = (def && def.textAreaVariants) || {};
+    for (const key of ["short", "long"]) {
+      const candidate = variants[key];
+      if (!isValidTextAreaCandidate(candidate)) continue;
+      const fit = fitBoxToMaxWidthForArea(name, candidate, maxWidthPx, opts);
+      if (fit.fontPx > best.fontPx) best = { area: candidate, fontPx: fit.fontPx, boxWidth: fit.boxWidth, boxHeight: fit.boxHeight, variant: key };
+    }
+    return best;
   }
 
   // ---------- 名前の表示処理(共通化): マイプロフィール画面・ランキング
@@ -216,9 +314,11 @@ const NameFrameModule = (() => {
   // 比率で割り戻す)・縦方向(行の高さをtextAreaの縦幅比率で割り戻し、
   // フレームの縦横比から対応する幅に換算する)の両方の制約を満たす幅のうち
   // 大きい方を返す(どちらか一方だけでは不十分なため)
-  function requiredBoxWidthForFont(name, frameId, fontPx, opts) {
+  // areaを直接受け取る下請け本体(textAreaVariants候補の評価にも使う共通
+  // 処理)。requiredBoxWidthForFontはこれにgetTextArea(frameId)を渡すだけの
+  // 薄いラッパーとして後方互換を保つ
+  function requiredBoxWidthForArea(name, area, fontPx, opts) {
     const o = opts || {};
-    const area = getTextArea(frameId);
     const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
     const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
     const lineHeightFactor = o.lineHeightFactor || 1.15;
@@ -232,6 +332,10 @@ const NameFrameModule = (() => {
     return Math.max(neededByWidth, neededByHeight);
   }
 
+  function requiredBoxWidthForFont(name, frameId, fontPx, opts) {
+    return requiredBoxWidthForArea(name, getTextArea(frameId), fontPx, opts);
+  }
+
   // 指定したボックスサイズ(boxWidthPx×boxHeightPx、フレーム画像の表示
   // サイズそのもの)とフレームのtextArea(安全表示領域)に対して、名前が
   // 改行せず1行に収まる最大のフォントサイズ(px)を返す(マイプロフィール
@@ -239,19 +343,23 @@ const NameFrameModule = (() => {
   // しても収まらない極端なケース(非常に長い名前×非常に狭いフレーム)では、
   // 最後まで縮小した結果をそのまま返す(呼び出し側で改行フォールバックを
   // 行わないことを前提に、装飾の外側にはみ出さない範囲で可能な限り小さくする)
-  function fitSingleLineFontPx(name, frameId, boxWidthPx, boxHeightPx, opts) {
+  function fitSingleLineFontPxForArea(name, area, boxWidthPx, boxHeightPx, opts) {
     const o = opts || {};
     const minFontPx = o.minFontPx || 7;
     let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
     if (fontPx < 1) fontPx = 1;
 
-    while (fontPx > minFontPx && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+    while (fontPx > minFontPx && requiredBoxWidthForArea(name, area, fontPx, o) > boxWidthPx) {
       fontPx -= 1;
     }
-    while (fontPx > 1 && requiredBoxWidthForFont(name, frameId, fontPx, o) > boxWidthPx) {
+    while (fontPx > 1 && requiredBoxWidthForArea(name, area, fontPx, o) > boxWidthPx) {
       fontPx -= 1;
     }
     return fontPx;
+  }
+
+  function fitSingleLineFontPx(name, frameId, boxWidthPx, boxHeightPx, opts) {
+    return fitSingleLineFontPxForArea(name, getTextArea(frameId), boxWidthPx, boxHeightPx, opts);
   }
 
   // 指定したフォントサイズの範囲(target→min)の中で、名前が利用可能幅
@@ -261,19 +369,23 @@ const NameFrameModule = (() => {
   // 改行は行わない前提のため、下限まで縮めても収まらない場合は
   // maxWidthPxぴったりの箱で返す(装飾との重なりより、行の幅を超える
   // ことの回避を優先する)
-  function fitBoxToMaxWidth(name, frameId, maxWidthPx, opts) {
+  function fitBoxToMaxWidthForArea(name, area, maxWidthPx, opts) {
     const o = opts || {};
     const targetFontPx = o.targetFontPx || 20;
     const minFontPx = o.minFontPx || 10;
 
     let fontPx = targetFontPx;
-    let boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+    let boxWidth = requiredBoxWidthForArea(name, area, fontPx, o);
     while (boxWidth > maxWidthPx && fontPx > minFontPx) {
       fontPx -= 1;
-      boxWidth = requiredBoxWidthForFont(name, frameId, fontPx, o);
+      boxWidth = requiredBoxWidthForArea(name, area, fontPx, o);
     }
     boxWidth = Math.min(boxWidth, maxWidthPx);
     return { fontPx, boxWidth, boxHeight: boxWidth * FRAME_ASPECT_HEIGHT_RATIO };
+  }
+
+  function fitBoxToMaxWidth(name, frameId, maxWidthPx, opts) {
+    return fitBoxToMaxWidthForArea(name, getTextArea(frameId), maxWidthPx, opts);
   }
 
   function getAllDefinitions() {
@@ -398,5 +510,6 @@ const NameFrameModule = (() => {
     getAllDefinitions, getDefinition, getTextArea, isUnlocked, getUnlockedDefinitions,
     openSelectScreen, renderSelectScreen, initUI,
     measureTextWidthPx, fitSingleLineFontPx, fitBoxToMaxWidth,
+    DEFAULT_TEXT_AREA, isValidTextAreaCandidate, getEffectiveTextArea, getEffectiveBoxFit,
   };
 })();
