@@ -26,44 +26,49 @@
     "frameId": "frame_006",
     "trophyNumber": 6,
     "existing": {
-      "left": 33.3,
-      "right": 33.3,
-      "top": 35.5,
-      "bottom": 33.5
+      "left": 24.5,
+      "right": 24.5,
+      "top": 22.8,
+      "bottom": 19.6
     },
-    "existingShortFont": 15,
-    "existingLongFont": 6,
+    "existingShortFont": 23,
+    "existingLongFont": 9,
     "bestShort": {
-      "left": 32,
-      "right": 32,
-      "top": 37.1,
-      "bottom": 33.9
+      "left": 20,
+      "right": 20,
+      "top": 22.8,
+      "bottom": 31.1
     },
-    "shortGain": 1,
+    "shortGain": 4,
     "shortSafe": true,
-    "bestLong": null,
-    "longGain": 0,
-    "longSafe": null
+    "bestLong": {
+      "left": 20,
+      "right": 20,
+      "top": 22.8,
+      "bottom": 31.1
+    },
+    "longGain": 2,
+    "longSafe": true
   },
   {
     "frameId": "frame_007",
     "trophyNumber": 7,
     "existing": {
-      "left": 33.4,
-      "right": 33.4,
-      "top": 45.5,
-      "bottom": 29.5
+      "left": 13.5,
+      "right": 13.5,
+      "top": 36.2,
+      "bottom": 27.9
     },
-    "existingShortFont": 15,
-    "existingLongFont": 6,
+    "existingShortFont": 21,
+    "existingLongFont": 13,
     "bestShort": null,
     "shortGain": 0,
     "shortSafe": null,
     "bestLong": {
-      "left": 31,
-      "right": 31,
-      "top": 51.5,
-      "bottom": 29.7
+      "left": 12.5,
+      "right": 12.5,
+      "top": 37.1,
+      "bottom": 35.8
     },
     "longGain": 1,
     "longSafe": true
@@ -72,56 +77,46 @@
     "frameId": "frame_029",
     "trophyNumber": 29,
     "existing": {
-      "left": 32.7,
-      "right": 32.7,
-      "top": 40.5,
-      "bottom": 30.5
+      "left": 21,
+      "right": 21,
+      "top": 30.7,
+      "bottom": 25.6
     },
-    "existingShortFont": 15,
-    "existingLongFont": 6,
-    "bestShort": {
-      "left": 32,
-      "right": 32,
-      "top": 39.9,
-      "bottom": 33
-    },
-    "shortGain": 1,
-    "shortSafe": true,
+    "existingShortFont": 26,
+    "existingLongFont": 10,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
     "bestLong": {
-      "left": 29,
-      "right": 29,
-      "top": 44.6,
-      "bottom": 42.7
+      "left": 11.5,
+      "right": 11.5,
+      "top": 47.3,
+      "bottom": 28.4
     },
-    "longGain": 1,
+    "longGain": 4,
     "longSafe": true
   },
   {
     "frameId": "frame_039",
     "trophyNumber": 39,
     "existing": {
-      "left": 34.3,
-      "right": 34.3,
-      "top": 32.5,
-      "bottom": 35.5
-    },
-    "existingShortFont": 14,
-    "existingLongFont": 5,
-    "bestShort": {
-      "left": 31.5,
-      "right": 31.5,
+      "left": 16.5,
+      "right": 16.5,
       "top": 33.4,
-      "bottom": 36.7
+      "bottom": 31.6
     },
-    "shortGain": 2,
-    "shortSafe": true,
+    "existingShortFont": 21,
+    "existingLongFont": 12,
+    "bestShort": null,
+    "shortGain": 0,
+    "shortSafe": null,
     "bestLong": {
-      "left": 31,
-      "right": 31,
-      "top": 51.5,
-      "bottom": 36.7
+      "left": 13.5,
+      "right": 13.5,
+      "top": 34.8,
+      "bottom": 42.2
     },
-    "longGain": 2,
+    "longGain": 1,
     "longSafe": true
   },
   {
@@ -179,28 +174,28 @@
     "frameId": "frame_062",
     "trophyNumber": 62,
     "existing": {
-      "left": 34.3,
-      "right": 34.3,
-      "top": 39.5,
-      "bottom": 30.5
+      "left": 27.5,
+      "right": 27.5,
+      "top": 32.1,
+      "bottom": 27.9
     },
-    "existingShortFont": 14,
-    "existingLongFont": 5,
+    "existingShortFont": 20,
+    "existingLongFont": 8,
     "bestShort": {
-      "left": 33.5,
-      "right": 33.5,
-      "top": 42.2,
-      "bottom": 31.1
+      "left": 25,
+      "right": 25,
+      "top": 35.3,
+      "bottom": 27.9
     },
-    "shortGain": 1,
+    "shortGain": 2,
     "shortSafe": true,
     "bestLong": {
-      "left": 29.5,
-      "right": 29.5,
-      "top": 51.5,
+      "left": 15.5,
+      "right": 15.5,
+      "top": 43.2,
       "bottom": 35.8
     },
-    "longGain": 2,
+    "longGain": 4,
     "longSafe": true
   },
   {
@@ -593,19 +588,24 @@
     "frameId": "frame_193",
     "trophyNumber": 193,
     "existing": {
-      "left": 32.5,
-      "right": 32.5,
-      "top": 30.3,
-      "bottom": 29.3
+      "left": 15.5,
+      "right": 15.5,
+      "top": 22.8,
+      "bottom": 22.3
     },
-    "existingShortFont": 16,
-    "existingLongFont": 6,
+    "existingShortFont": 31,
+    "existingLongFont": 13,
     "bestShort": null,
     "shortGain": 0,
     "shortSafe": null,
-    "bestLong": null,
-    "longGain": 0,
-    "longSafe": null
+    "bestLong": {
+      "left": 11.5,
+      "right": 11.5,
+      "top": 33,
+      "bottom": 41.3
+    },
+    "longGain": 1,
+    "longSafe": true
   },
   {
     "frameId": "frame_194",

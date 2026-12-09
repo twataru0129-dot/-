@@ -52,18 +52,30 @@ const NameFrameModule = (() => {
     { frameId: "frame_005", trophyNumber: 5, trophyId: "trophy_5", displayName: "百戦錬磨", image: "assets/nameframes/name_frame_005.webp",
       textArea: { left: 32.2, right: 32.2, top: 37.5, bottom: 30.5 },
       textAreaVariants: { long: { left: 27, right: 27, top: 51, bottom: 33.9 } } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaは
+    // この新しい画像のアルファチャンネルを実際に再解析して算出し直した値
+    // (旧: left/right 33.3, top 35.5, bottom 33.5 → 横方向の帯を拡大)。
+    // 旧画像向けのtextAreaVariantsは新しい装飾配置と対応しないため破棄し、
+    // 新画像を対象に1-6節の手順で再生成した
     { frameId: "frame_006", trophyNumber: 6, trophyId: "trophy_6", displayName: "不屈の探究者", image: "assets/nameframes/name_frame_006.webp",
-      textArea: { left: 33.3, right: 33.3, top: 35.5, bottom: 33.5 },
-      textAreaVariants: { short: { left: 32, right: 32, top: 37.1, bottom: 33.9 } } },
+      textArea: { left: 24.5, right: 24.5, top: 22.8, bottom: 19.6 },
+      textAreaVariants: { short: { left: 20, right: 20, top: 22.8, bottom: 31.1 }, long: { left: 20, right: 20, top: 22.8, bottom: 31.1 } } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaを
+    // 再解析(旧: left/right 33.4, top 45.5, bottom 29.5 → 横方向の帯を拡大)
     { frameId: "frame_007", trophyNumber: 7, trophyId: "trophy_7", displayName: "伝説の挑戦者", image: "assets/nameframes/name_frame_007.webp",
-      textArea: { left: 33.4, right: 33.4, top: 45.5, bottom: 29.5 },
-      textAreaVariants: { long: { left: 31, right: 31, top: 51.5, bottom: 29.7 } } },
+      textArea: { left: 13.5, right: 13.5, top: 36.2, bottom: 27.9 },
+      textAreaVariants: { long: { left: 12.5, right: 12.5, top: 37.1, bottom: 35.8 } } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaを
+    // 再解析(旧: left/right 32.7, top 40.5, bottom 30.5 → 横方向の帯を拡大)
     { frameId: "frame_029", trophyNumber: 29, trophyId: "trophy_29", displayName: "光速レジェンド", image: "assets/nameframes/name_frame_029.webp",
-      textArea: { left: 32.7, right: 32.7, top: 40.5, bottom: 30.5 },
-      textAreaVariants: { short: { left: 32, right: 32, top: 39.9, bottom: 33 }, long: { left: 29, right: 29, top: 44.6, bottom: 42.7 } } },
+      textArea: { left: 21, right: 21, top: 30.7, bottom: 25.6 },
+      textAreaVariants: { long: { left: 11.5, right: 11.5, top: 47.3, bottom: 28.4 } } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaを
+    // 再解析(旧: left/right 34.3, top 32.5, bottom 35.5 → 横方向の帯を拡大。
+    // ただし制作目標の横75%・縦45%にはなお未達。詳細は実装報告書を参照)
     { frameId: "frame_039", trophyNumber: 39, trophyId: "trophy_39", displayName: "地球の知識王", image: "assets/nameframes/name_frame_039.webp",
-      textArea: { left: 34.3, right: 34.3, top: 32.5, bottom: 35.5 },
-      textAreaVariants: { short: { left: 31.5, right: 31.5, top: 33.4, bottom: 36.7 }, long: { left: 31, right: 31, top: 51.5, bottom: 36.7 } } },
+      textArea: { left: 16.5, right: 16.5, top: 33.4, bottom: 31.6 },
+      textAreaVariants: { long: { left: 13.5, right: 13.5, top: 34.8, bottom: 42.2 } } },
     // 2026-12改修: 画像を視認性改善版に差し替え、textAreaはこの新しい画像の
     // アルファチャンネルを実際に再解析して算出し直した値(旧: left/right
     // 34.4, top 41.5, bottom 35.5 → 安全領域が大幅に拡大)
@@ -76,9 +88,11 @@ const NameFrameModule = (() => {
     { frameId: "frame_059", trophyNumber: 59, trophyId: "trophy_59", displayName: "世界の伝説", image: "assets/nameframes/name_frame_059.webp",
       textArea: { left: 16.5, right: 16.5, top: 46.4, bottom: 24.2 },
       textAreaVariants: { short: { left: 16.5, right: 16.5, top: 45.9, bottom: 24.2 }, long: { left: 13.5, right: 13.5, top: 45.9, bottom: 32.5 } } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え、textAreaを
+    // 再解析(旧: left/right 34.3, top 39.5, bottom 30.5 → 横方向の帯を拡大)
     { frameId: "frame_062", trophyNumber: 62, trophyId: "trophy_62", displayName: "虹の架け橋", image: "assets/nameframes/name_frame_062.webp",
-      textArea: { left: 34.3, right: 34.3, top: 39.5, bottom: 30.5 },
-      textAreaVariants: { short: { left: 33.5, right: 33.5, top: 42.2, bottom: 31.1 }, long: { left: 29.5, right: 29.5, top: 51.5, bottom: 35.8 } } },
+      textArea: { left: 27.5, right: 27.5, top: 32.1, bottom: 27.9 },
+      textAreaVariants: { short: { left: 25, right: 25, top: 35.3, bottom: 27.9 }, long: { left: 15.5, right: 15.5, top: 43.2, bottom: 35.8 } } },
     { frameId: "frame_064", trophyNumber: 64, trophyId: "trophy_64", displayName: "真夜中の探検家", image: "assets/nameframes/name_frame_064.webp",
       textArea: { left: 31.9, right: 31.9, top: 38.5, bottom: 35.5 },
       textAreaVariants: { short: { left: 32, right: 32, top: 38.1, bottom: 35.3 }, long: { left: 26.5, right: 26.5, top: 43.2, bottom: 42.7 } } },
@@ -160,8 +174,12 @@ const NameFrameModule = (() => {
       textArea: { left: 16.5, right: 16.5, top: 45.3, bottom: 27.8 } },
     { frameId: "frame_192", trophyNumber: 192, trophyId: "trophy_192", displayName: "PROの王", image: "assets/nameframes/name_frame_192.webp",
       textArea: { left: 21, right: 21, top: 39.8, bottom: 26.3 } },
+    // 2026-12改修(優先6種画像改善): 画像を視認性改善版に差し替え(赤いボタン・
+    // 連続動作を示す光の演出は維持)、textAreaを再解析(旧: left/right 32.5,
+    // top 30.3, bottom 29.3 → 横方向の帯を拡大)
     { frameId: "frame_193", trophyNumber: 193, trophyId: "trophy_193", displayName: "奇跡の16連撃", image: "assets/nameframes/name_frame_193.webp",
-      textArea: { left: 32.5, right: 32.5, top: 30.3, bottom: 29.3 } },
+      textArea: { left: 15.5, right: 15.5, top: 22.8, bottom: 22.3 },
+      textAreaVariants: { long: { left: 11.5, right: 11.5, top: 33, bottom: 41.3 } } },
     { frameId: "frame_194", trophyNumber: 194, trophyId: "trophy_194", displayName: "新世界の神", image: "assets/nameframes/name_frame_194.webp",
       textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 },
       textAreaVariants: { long: { left: 23.5, right: 23.5, top: 46.4, bottom: 35.3 } } },
