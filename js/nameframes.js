@@ -128,9 +128,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_070", trophyNumber: 70, trophyId: "trophy_70", displayName: "早朝の探検家", image: "assets/nameframes/name_frame_070.webp",
       textArea: { left: 19.5, right: 31.5, top: 36.2, bottom: 32.1 },
       textAreaVariants: { long: { left: 9.5, right: 26.5, top: 42.2, bottom: 37.6 } } },
+    // 2026-12改修(中間品質点検B判定9種textArea最適化): 画像は無変更。8文字名
+    // (あいうえおかきく)のフォントサイズが13px→14pxに改善するshort候補を
+    // 追加(既存のtextArea・long候補は無変更、1/5/12文字での劣化なしを確認済み)
     { frameId: "frame_071", trophyNumber: 71, trophyId: "trophy_71", displayName: "太陽と月の出会い", image: "assets/nameframes/name_frame_071.webp",
       textArea: { left: 26.5, right: 26.5, top: 40.4, bottom: 34.8 },
-      textAreaVariants: { long: { left: 23.5, right: 23.5, top: 42.2, bottom: 36.2 } } },
+      textAreaVariants: { short: { left: 24, right: 24, top: 40.4, bottom: 36.2 }, long: { left: 23.5, right: 23.5, top: 42.2, bottom: 36.2 } } },
     // 2026-12改修: 旧画像は中央上部の星型メダリオン・下部の菱形装飾が水平
     // 中心近くまで張り出し、安全な縦方向の帯が全フレーム中最も狭かった
     // (高さ約10.4%、短い名前でもフォントが約5〜6pxまで縮小する問題が
@@ -165,9 +168,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_106", trophyNumber: 106, trophyId: "trophy_106", displayName: "国旗レジェンド", image: "assets/nameframes/name_frame_106.webp",
       textArea: { left: 15.5, right: 26.5, top: 28.4, bottom: 27.4 },
       textAreaVariants: { long: { left: 8.5, right: 26.5, top: 34.4, bottom: 38.1 } } },
+    // 2026-12改修(中間品質点検B判定9種textArea最適化): 画像は無変更。8文字名
+    // のフォントサイズが12px→13pxに改善するshort候補を追加(既存のtextArea・
+    // long候補は無変更、1/5/12文字での劣化なしを確認済み)
     { frameId: "frame_112", trophyNumber: 112, trophyId: "trophy_112", displayName: "首都レジェンド", image: "assets/nameframes/name_frame_112.webp",
       textArea: { left: 28, right: 28, top: 42.2, bottom: 31.6 },
-      textAreaVariants: { long: { left: 22, right: 22, top: 42.7, bottom: 39.9 } } },
+      textAreaVariants: { short: { left: 27, right: 27, top: 42.2, bottom: 33 }, long: { left: 22, right: 22, top: 42.7, bottom: 39.9 } } },
     // 2026-12改修: 画像を視認性改善版に差し替え、textAreaを再解析(旧: left/right
     // 28.5, top 52.4, bottom 30.7 → 縦方向の帯を約2倍に拡大)
     { frameId: "frame_130", trophyNumber: 130, trophyId: "trophy_130", displayName: "北極への扉", image: "assets/nameframes/name_frame_130.webp",
@@ -214,9 +220,12 @@ const NameFrameModule = (() => {
     { frameId: "frame_193", trophyNumber: 193, trophyId: "trophy_193", displayName: "奇跡の16連撃", image: "assets/nameframes/name_frame_193.webp",
       textArea: { left: 15.5, right: 15.5, top: 22.8, bottom: 22.3 },
       textAreaVariants: { long: { left: 11.5, right: 11.5, top: 33, bottom: 41.3 } } },
+    // 2026-12改修(中間品質点検B判定9種textArea最適化): 画像は無変更。8文字名
+    // のフォントサイズが11px→13pxに改善するshort候補を追加(既存のtextArea・
+    // long候補は無変更、1/5/12文字での劣化なしを確認済み)
     { frameId: "frame_194", trophyNumber: 194, trophyId: "trophy_194", displayName: "新世界の神", image: "assets/nameframes/name_frame_194.webp",
       textArea: { left: 30, right: 30, top: 40.3, bottom: 24.8 },
-      textAreaVariants: { long: { left: 23.5, right: 23.5, top: 46.4, bottom: 35.3 } } },
+      textAreaVariants: { short: { left: 25.5, right: 25.5, top: 44.1, bottom: 34.4 }, long: { left: 23.5, right: 23.5, top: 46.4, bottom: 35.3 } } },
     // 2026-12改修(中間品質点検C判定8種画像改善): 画像を視認性改善版に差し替え、
     // textAreaを再解析(旧: left/right 26, top 44.8, bottom 29.3)。新画像を
     // 対象に候補を新規生成した
@@ -236,9 +245,12 @@ const NameFrameModule = (() => {
     // Found」に差異があったため、既存の正式名称を優先してdisplayNameに
     // 採用している。10件すべて隠しトロフィー(findcountry_hidden)に対応する
     // フレームであり、分割型トロフィーは含まれない
+    // 2026-12改修(中間品質点検B判定9種textArea最適化): 画像は無変更。8文字名
+    // のフォントサイズが11px→13pxに改善するshort候補を追加(既存のtextArea・
+    // long候補は無変更、1/5/12文字での劣化なしを確認済み)
     { frameId: "frame_198", trophyNumber: 198, trophyId: "trophy_198", displayName: "天使の祝福", image: "assets/nameframes/name_frame_198.webp",
       textArea: { left: 32, right: 32, top: 51.5, bottom: 21.4 },
-      textAreaVariants: { long: { left: 22.5, right: 22.5, top: 51.5, bottom: 30.2 } } },
+      textAreaVariants: { short: { left: 24.5, right: 24.5, top: 51.5, bottom: 26.5 }, long: { left: 22.5, right: 22.5, top: 51.5, bottom: 30.2 } } },
     // 2026-12改修(非対称9種画像改善): 右端のみにワンポイント装飾(ラーメン)
     // を配置した非対称デザインに差し替え。textAreaを左右独立に再解析(旧:
     // left/right 31.5, top 35.8, bottom 22.8 → 中心は約39.5%へ左寄りに
