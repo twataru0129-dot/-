@@ -329,12 +329,20 @@ const NameFrameModule = (() => {
     // (trophyDef.hiddenを見るだけ)でそのまま正しく処理されるため、本ファイル
     // 側の特別な分岐は不要。
     // textAreaはPR#146以降の3候補方式(修正済みの目的関数: 代表的な名前長
-    // (5文字・12文字)での実際のフォントサイズを直接最大化)で算出。No.229
-    // (エンペラータイム)のみ左側装飾がコンパクトで右側の赤いカーテンが
-    // 比較的張り出しているため左右独立に解析し、他の9件は左右対称デザインの
-    // ため不要な中心位置の移動を避け対称探索のみを用いた。
+    // (5文字・12文字)での実際のフォントサイズを直接最大化)で算出。基準の
+    // textArea自体は、No.229(エンペラータイム。左側装飾がコンパクトで
+    // 右側の赤いカーテンが比較的張り出しているため左右独立に解析)を除き、
+    // 左右対称デザインのため不要な中心位置の移動を避け対称探索を用いた。
+    // 2026-12追加確認: マージ前の最終確認で、No.219・230について左右
+    // 非対称探索まで範囲を広げたところ、装飾と重ならず他の文字数も一切
+    // 劣化させない安全な改善候補が新たに見つかったため、textAreaVariants
+    // として追加した(基準のtextArea自体は無変更、既存の非劣化保証の仕組み
+    // により常にフォールバックとして残る)。No.227は同じ広域再探索でも
+    // 装飾と重ならずに現行(既存+long)を上回る候補が見つからなかったため、
+    // 無変更のまま現状維持とした。
     { frameId: "frame_219", trophyNumber: 219, trophyId: "trophy_219", displayName: "マウント富士", image: "assets/nameframes/name_frame_219.webp",
-      textArea: { left: 33.5, right: 33.5, top: 34.4, bottom: 39.5 } },
+      textArea: { left: 33.5, right: 33.5, top: 34.4, bottom: 39.5 },
+      textAreaVariants: { short: { left: 29, right: 35, top: 37.6, bottom: 34.8 } } },
     { frameId: "frame_220", trophyNumber: 220, trophyId: "trophy_220", displayName: "東京スカイツリー", image: "assets/nameframes/name_frame_220.webp",
       textArea: { left: 28, right: 28, top: 31.6, bottom: 43.6 },
       textAreaVariants: { long: { left: 24.5, right: 24.5, top: 31.6, bottom: 47.3 } } },
@@ -359,7 +367,8 @@ const NameFrameModule = (() => {
       textArea: { left: 24.5, right: 17.5, top: 44.6, bottom: 32.1 },
       textAreaVariants: { long: { left: 23.5, right: 14.5, top: 44.6, bottom: 36.7 } } },
     { frameId: "frame_230", trophyNumber: 230, trophyId: "trophy_230", displayName: "閃光のように", image: "assets/nameframes/name_frame_230.webp",
-      textArea: { left: 33, right: 33, top: 33, bottom: 43.2 } },
+      textArea: { left: 33, right: 33, top: 33, bottom: 43.2 },
+      textAreaVariants: { short: { left: 18.5, right: 39.5, top: 36.7, bottom: 36.7 }, long: { left: 18.5, right: 38, top: 36.7, bottom: 39 } } },
     // No.231: 特別仕様フレーム。上部中央の鳳凰・左右の「最速」「最強」の
     // 金文字・下部中央の宝石はすべて画像の一部として維持し、textAreaは
     // これらと重ならない中央の帯のみを対象に算出した

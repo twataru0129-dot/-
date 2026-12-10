@@ -2508,6 +2508,83 @@ async function awardTrophyForTest(page, trophyId) {
     await page.close();
   }
 
+  // ========================================================
+  // テスト65: マージ前の追加確認(第5弾)。No.219・227・230の長い名前の
+  // 視認性について、既存の3候補方式の範囲内(左右対称・非対称の両方の
+  // 探索)で改善余地を再調査した結果。No.219・230は装飾と重ならず他の
+  // 文字数も一切劣化させない安全な候補が新たに見つかったためtextArea
+  // Variantsを追加(基準のtextArea自体は無変更)。No.227は同じ広域再探索
+  // でも現行(既存+long)を上回る安全な候補が見つからなかったため無変更。
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "さくら花子" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const names = { c1: "桜", c5: "さくら花子", c8: "あいうえおかきく", c12: "あいうえおかきくけこさし" };
+    // 本ラウンド追加確認前(PR #151初版)の実測値(すべてgetEffectiveTextAreaの
+    // 実際の選定結果。219・230は当時variantsなし、227は当時から変更なし)
+    const BEFORE = {
+      frame_219: { c1: 15, c5: 15, c8: 9, c12: 6 },
+      frame_227: { c1: 15, c5: 14, c8: 9, c12: 7 },
+      frame_230: { c1: 14, c5: 14, c8: 9, c12: 6 },
+    };
+    const after = await page.evaluate(({ frames, names }) => {
+      const out = {};
+      for (const fid of frames) {
+        out[fid] = {};
+        for (const [k, n] of Object.entries(names)) {
+          const r = NameFrameModule.getEffectiveTextArea(fid, n, 232, 70, { fontWeight: 800, fontFamily: "sans-serif" });
+          out[fid][k] = r.fontPx;
+        }
+      }
+      return out;
+    }, { frames: Object.keys(BEFORE), names });
+
+    let noRegression = true;
+    for (const fid of Object.keys(BEFORE)) {
+      for (const k of Object.keys(names)) {
+        if (after[fid][k] < BEFORE[fid][k]) noRegression = false;
+      }
+    }
+    check("テスト65: No.219・227・230いずれも追加確認後の実測フォントサイズが追加確認前を下回らない(1/5/8/12文字すべて)", noRegression);
+    check("テスト65: No.219は追加確認で1/5/8文字が改善し12文字は維持(短い名前向けshort候補を追加)",
+      after.frame_219.c1 > BEFORE.frame_219.c1 && after.frame_219.c5 > BEFORE.frame_219.c5
+        && after.frame_219.c8 > BEFORE.frame_219.c8 && after.frame_219.c12 === BEFORE.frame_219.c12);
+    check("テスト65: No.227は追加確認後も実測フォントサイズが完全に同一(現状維持、改善候補なし)",
+      after.frame_227.c1 === BEFORE.frame_227.c1 && after.frame_227.c5 === BEFORE.frame_227.c5
+        && after.frame_227.c8 === BEFORE.frame_227.c8 && after.frame_227.c12 === BEFORE.frame_227.c12);
+    check("テスト65: No.230は追加確認で1/5/8/12文字すべてが改善(short/long両候補を追加)",
+      after.frame_230.c1 > BEFORE.frame_230.c1 && after.frame_230.c5 > BEFORE.frame_230.c5
+        && after.frame_230.c8 > BEFORE.frame_230.c8 && after.frame_230.c12 > BEFORE.frame_230.c12);
+
+    // 追加したNo.219・230のtextAreaVariantsも装飾(alpha>12)と重ならないことを再検証
+    const sharp = require(path.join(ROOT, "tools", "nameframe-textarea-pipeline", "node_modules", "sharp"));
+    const ALPHA_THRESHOLD = 12;
+    let allSafe = true;
+    for (const fid of ["frame_219", "frame_230"]) {
+      const num = fid.replace("frame_", "");
+      const def = await page.evaluate((fid) => NameFrameModule.getDefinition(fid), fid);
+      const filePath = path.join(ROOT, "assets", "nameframes", `name_frame_${num}.webp`);
+      const { data, info } = await sharp(filePath).raw().ensureAlpha().toBuffer({ resolveWithObject: true });
+      const { width, height, channels } = info;
+      const checkArea = (area) => {
+        const xStart = Math.round((area.left / 100) * width);
+        const xEnd = width - Math.round((area.right / 100) * width);
+        const yStart = Math.round((area.top / 100) * height);
+        const yEnd = height - Math.round((area.bottom / 100) * height);
+        for (let y = Math.max(0, yStart); y < Math.min(height, yEnd); y++) {
+          for (let x = Math.max(0, xStart); x < Math.min(width, xEnd); x++) {
+            if (data[(y * width + x) * channels + 3] > ALPHA_THRESHOLD) return false;
+          }
+        }
+        return true;
+      };
+      for (const v of Object.values(def.textAreaVariants || {})) if (!checkArea(v)) allSafe = false;
+    }
+    check("テスト65: No.219・230に追加したtextAreaVariantsがいずれも装飾(alpha>12)と重ならない(ピクセル単位再検証)", allSafe);
+    await page.close();
+  }
+
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   await browser.close();
   server.close();
