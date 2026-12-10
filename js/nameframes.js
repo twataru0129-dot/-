@@ -316,6 +316,65 @@ const NameFrameModule = (() => {
     { frameId: "frame_218", trophyNumber: 218, trophyId: "trophy_218", displayName: "エベレスト", image: "assets/nameframes/name_frame_218.webp",
       textArea: { left: 13.5, right: 31.5, top: 28.4, bottom: 30.2 },
       textAreaVariants: { long: { left: 8.5, right: 28.5, top: 35.3, bottom: 37.6 } } },
+
+    // 【第5弾(今回、No.219・220・221・222・225・227・228・229・230・231)】
+    // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+    // TROPHIES定義と1件ずつ照合済み。10件すべて内部番号=表示番号で一致し、
+    // 依頼文の正式名称とも完全に一致したため、本バッチでは番号・名称の
+    // 不一致はなし。10件すべて隠しトロフィー61種類(#195〜255)の範囲に
+    // 属するが、No.220(東京スカイツリー)だけはjs/trophy.js側で
+    // HIDDEN61_NOW_VISIBLE_NUMBER=220として明示的にhidden:falseとされており、
+    // 未解放中でも正式名称・獲得条件がマスキングされない(他の9件は通常どおり
+    // 「？？？？？？」表記)。この区別は既存のbuildFrameOption側の汎用ロジック
+    // (trophyDef.hiddenを見るだけ)でそのまま正しく処理されるため、本ファイル
+    // 側の特別な分岐は不要。
+    // textAreaはPR#146以降の3候補方式(修正済みの目的関数: 代表的な名前長
+    // (5文字・12文字)での実際のフォントサイズを直接最大化)で算出。基準の
+    // textArea自体は、No.229(エンペラータイム。左側装飾がコンパクトで
+    // 右側の赤いカーテンが比較的張り出しているため左右独立に解析)を除き、
+    // 左右対称デザインのため不要な中心位置の移動を避け対称探索を用いた。
+    // 2026-12追加確認: マージ前の最終確認で、No.219・230について左右
+    // 非対称探索まで範囲を広げたところ、装飾と重ならず他の文字数も一切
+    // 劣化させない安全な改善候補が新たに見つかったため、textAreaVariants
+    // として追加した(基準のtextArea自体は無変更、既存の非劣化保証の仕組み
+    // により常にフォールバックとして残る)。No.227は同じ広域再探索でも
+    // 装飾と重ならずに現行(既存+long)を上回る候補が見つからなかったため、
+    // 無変更のまま現状維持とした。
+    { frameId: "frame_219", trophyNumber: 219, trophyId: "trophy_219", displayName: "マウント富士", image: "assets/nameframes/name_frame_219.webp",
+      textArea: { left: 33.5, right: 33.5, top: 34.4, bottom: 39.5 },
+      textAreaVariants: { short: { left: 29, right: 35, top: 37.6, bottom: 34.8 } } },
+    { frameId: "frame_220", trophyNumber: 220, trophyId: "trophy_220", displayName: "東京スカイツリー", image: "assets/nameframes/name_frame_220.webp",
+      textArea: { left: 28, right: 28, top: 31.6, bottom: 43.6 },
+      textAreaVariants: { long: { left: 24.5, right: 24.5, top: 31.6, bottom: 47.3 } } },
+    { frameId: "frame_221", trophyNumber: 221, trophyId: "trophy_221", displayName: "東京タワー", image: "assets/nameframes/name_frame_221.webp",
+      textArea: { left: 31.5, right: 31.5, top: 36.2, bottom: 36.2 },
+      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 37.6, bottom: 41.8 } } },
+    { frameId: "frame_222", trophyNumber: 222, trophyId: "trophy_222", displayName: "未来のロボット誕生", image: "assets/nameframes/name_frame_222.webp",
+      textArea: { left: 31, right: 31, top: 34.8, bottom: 38.1 },
+      textAreaVariants: { long: { left: 21.5, right: 21.5, top: 39, bottom: 45 } } },
+    { frameId: "frame_225", trophyNumber: 225, trophyId: "trophy_225", displayName: "煩悩の数", image: "assets/nameframes/name_frame_225.webp",
+      textArea: { left: 32.5, right: 32.5, top: 36.2, bottom: 39 },
+      textAreaVariants: { long: { left: 25.5, right: 25.5, top: 40.4, bottom: 43.6 } } },
+    { frameId: "frame_227", trophyNumber: 227, trophyId: "trophy_227", displayName: "アラビアンナイト", image: "assets/nameframes/name_frame_227.webp",
+      textArea: { left: 34.5, right: 34.5, top: 32.5, bottom: 41.8 },
+      textAreaVariants: { long: { left: 29.5, right: 29.5, top: 37.1, bottom: 47.8 } } },
+    { frameId: "frame_228", trophyNumber: 228, trophyId: "trophy_228", displayName: "拍手喝采", image: "assets/nameframes/name_frame_228.webp",
+      textArea: { left: 32, right: 32, top: 36.7, bottom: 33.9 },
+      textAreaVariants: { long: { left: 27, right: 27, top: 42.2, bottom: 42.2 } } },
+    // No.229: 皇帝をイメージした特別フレーム。左側のコンパクトな王冠装飾・
+    // 右側の赤いカーテンという非対称デザインのため左右独立に解析した
+    { frameId: "frame_229", trophyNumber: 229, trophyId: "trophy_229", displayName: "エンペラータイム", image: "assets/nameframes/name_frame_229.webp",
+      textArea: { left: 24.5, right: 17.5, top: 44.6, bottom: 32.1 },
+      textAreaVariants: { long: { left: 23.5, right: 14.5, top: 44.6, bottom: 36.7 } } },
+    { frameId: "frame_230", trophyNumber: 230, trophyId: "trophy_230", displayName: "閃光のように", image: "assets/nameframes/name_frame_230.webp",
+      textArea: { left: 33, right: 33, top: 33, bottom: 43.2 },
+      textAreaVariants: { short: { left: 18.5, right: 39.5, top: 36.7, bottom: 36.7 }, long: { left: 18.5, right: 38, top: 36.7, bottom: 39 } } },
+    // No.231: 特別仕様フレーム。上部中央の鳳凰・左右の「最速」「最強」の
+    // 金文字・下部中央の宝石はすべて画像の一部として維持し、textAreaは
+    // これらと重ならない中央の帯のみを対象に算出した
+    { frameId: "frame_231", trophyNumber: 231, trophyId: "trophy_231", displayName: "最速最強", image: "assets/nameframes/name_frame_231.webp",
+      textArea: { left: 23.5, right: 23.5, top: 40.4, bottom: 33 },
+      textAreaVariants: { long: { left: 19, right: 19, top: 42.7, bottom: 37.6 } } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
