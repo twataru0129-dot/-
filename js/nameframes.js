@@ -424,6 +424,47 @@ const NameFrameModule = (() => {
     { frameId: "frame_246", trophyNumber: 246, trophyId: "trophy_246", displayName: "光と闇", image: "assets/nameframes/name_frame_246.webp",
       textArea: { left: 13.5, right: 30.5, top: 36.2, bottom: 39.5 },
       textAreaVariants: { short: { left: 16.5, right: 35.5, top: 31.6, bottom: 29.7 }, long: { left: 12.5, right: 30.5, top: 38.5, bottom: 39.5 } } },
+
+    // 【第7弾(今回、No.249・250・251・256・262・274・299・302・325・328)】
+    // textAreaはPR#146以降の3候補方式(修正済みの目的関数: 代表的な名前長
+    // (5文字・12文字)での実際のフォントサイズを直接最大化)で算出。手順は
+    // tools/nameframe-textarea-pipeline/analyze-batch7.js参照。
+    // No.249・251・256は上部中央の紋章に加え下部中央にも小さな装飾があり、
+    // 縦方向の安全領域が他フレームより狭いため1・5・8文字の目標px(24/24/18)
+    // に届かない(詳細は実装報告書参照、装飾との重なりを許容する対応は
+    // 行っていない)。No.262・274・299・302・325・328は上部中央のエンブレムの
+    // 下端とフレームごとに異なる実測クリアランスを個別に確保した。No.250は
+    // 左側装飾(野球選手)がコンパクトなため左右独立に解析した
+    { frameId: "frame_249", trophyNumber: 249, trophyId: "trophy_249", displayName: "チート疑惑", image: "assets/nameframes/name_frame_249.webp",
+      textArea: { left: 11.5, right: 11.5, top: 47.3, bottom: 22.3 },
+      textAreaVariants: { long: { left: 10, right: 10, top: 47.3, bottom: 25.6 } } },
+    { frameId: "frame_250", trophyNumber: 250, trophyId: "trophy_250", displayName: "グランドスラム", image: "assets/nameframes/name_frame_250.webp",
+      textArea: { left: 20.5, right: 11.5, top: 37.1, bottom: 26.5 },
+      textAreaVariants: { short: { left: 23.5, right: 16.5, top: 31.6, bottom: 21.9 }, long: { left: 19.5, right: 11.5, top: 39.5, bottom: 26.5 } } },
+    { frameId: "frame_251", trophyNumber: 251, trophyId: "trophy_251", displayName: "大航海時代", image: "assets/nameframes/name_frame_251.webp",
+      textArea: { left: 11.5, right: 11.5, top: 48.7, bottom: 22.8 },
+      textAreaVariants: { long: { left: 10, right: 10, top: 48.7, bottom: 25.6 } } },
+    { frameId: "frame_256", trophyNumber: 256, trophyId: "trophy_256", displayName: "世界三大料理", image: "assets/nameframes/name_frame_256.webp",
+      textArea: { left: 19.5, right: 11.5, top: 48.3, bottom: 21.9 },
+      textAreaVariants: { long: { left: 10, right: 10, top: 48.3, bottom: 26 } } },
+    { frameId: "frame_262", trophyNumber: 262, trophyId: "trophy_262", displayName: "世界の大賢者", image: "assets/nameframes/name_frame_262.webp",
+      textArea: { left: 12.5, right: 12.5, top: 48.3, bottom: 16.3 },
+      textAreaVariants: { short: { left: 13, right: 13, top: 48.3, bottom: 13.1 }, long: { left: 10, right: 10, top: 51.5, bottom: 19.1 } } },
+    { frameId: "frame_274", trophyNumber: 274, trophyId: "trophy_274", displayName: "雷龍の王国", image: "assets/nameframes/name_frame_274.webp",
+      textArea: { left: 14, right: 14, top: 51.5, bottom: 12.1 },
+      textAreaVariants: { long: { left: 10, right: 10, top: 51.5, bottom: 18.6 } } },
+    { frameId: "frame_299", trophyNumber: 299, trophyId: "trophy_299", displayName: "コーヒーの道", image: "assets/nameframes/name_frame_299.webp",
+      textArea: { left: 10.5, right: 10.5, top: 41.3, bottom: 18.6 },
+      textAreaVariants: { short: { left: 13.5, right: 13.5, top: 41.3, bottom: 13.1 }, long: { left: 10, right: 10, top: 41.3, bottom: 19.6 } } },
+    { frameId: "frame_302", trophyNumber: 302, trophyId: "trophy_302", displayName: "チョコの山", image: "assets/nameframes/name_frame_302.webp",
+      textArea: { left: 10.5, right: 10.5, top: 42.7, bottom: 18.6 },
+      textAreaVariants: { short: { left: 14, right: 14, top: 42.7, bottom: 12.6 }, long: { left: 10, right: 10, top: 42.7, bottom: 19.6 } } },
+    { frameId: "frame_325", trophyNumber: 325, trophyId: "trophy_325", displayName: "F1の伝説", image: "assets/nameframes/name_frame_325.webp",
+      textArea: { left: 10, right: 10, top: 39.5, bottom: 21.9 },
+      textAreaVariants: { short: { left: 14, right: 14, top: 36.7, bottom: 14.9 } } },
+    { frameId: "frame_328", trophyNumber: 328, trophyId: "trophy_328", displayName: "鍵盤に刻まれた三つの栄冠", image: "assets/nameframes/name_frame_328.webp",
+      textArea: { left: 9.5, right: 9.5, top: 39.5, bottom: 22.3 },
+      textAreaVariants: { short: { left: 14, right: 14, top: 38.1, bottom: 14.9 } } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
