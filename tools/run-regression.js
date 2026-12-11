@@ -31,6 +31,13 @@ const TIMEOUT_OVERRIDES_SEC = {
   "playwright_map_uk_constituents_ux_v2.test.js": 150,
   "playwright_nameframes_core.test.js": 120,
   "playwright_nameframes_batch5.test.js": 60,
+  // 2026-12テスト基盤改善での実測(単体・無競合実行)に基づき追加。
+  // いずれも一部文字数・一部デバイスの網羅検証を1ファイルで行っており、
+  // 失敗ではなく単純に時間がかかるテスト(今回の変更とは無関係)
+  "playwright_findcountry_hidden61_end_of_play_notify.test.js": 130,
+  "playwright_findcountry_nomiss_record_logic.test.js": 200,
+  "playwright_findcountry_mistake_events.test.js": 120,
+  "playwright_gameshare.test.js": 280,
 };
 const DEFAULT_TIMEOUT_SEC = 90;
 
