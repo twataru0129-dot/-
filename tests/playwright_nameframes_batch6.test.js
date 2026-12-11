@@ -1,0 +1,483 @@
+// ==========================================================
+// ネームフレーム第6弾(No.232・233・234・235・236・237・238・242・244・246)の統合テスト
+// 実行方法: node tests/playwright_nameframes_batch6.test.js
+// tests/README.mdの「第6弾以降を追加するときの手順」に従い、既存ファイルに
+// 追記せず新規ファイルとして作成した。共通処理はtests/helpers/nameframes_test_helpers.js
+// を利用する。テスト番号は第5弾(テスト58〜65)の続きとしてテスト66から振る。
+// ==========================================================
+const path = require("path");
+const fs = require("fs");
+const crypto = require("crypto");
+const { execSync } = require("child_process");
+const { chromium } = require("playwright");
+const {
+  ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
+  awardTrophyForTest, startServer, ensureOriginMainRef,
+} = require("./helpers/nameframes_test_helpers");
+
+// 依頼表とjs/trophy.jsの正式定義を照合した対応表(内部番号=表示番号、全10件が
+// 隠しトロフィー61種類(#195〜255)の範囲で hidden:true)。No.232は依頼表の
+// 略称「WWL」に対し正式名称が「WWL（ワールド・ワイド・ラブ）」のため、既存の
+// No.217と同じく正式名称をdisplayNameに採用している
+const BATCH6_TABLE = [
+  { num: 232, name: "WWL（ワールド・ワイド・ラブ）" },
+  { num: 233, name: "そして伝説へ…" },
+  { num: 234, name: "遥かなる時の彼方へ" },
+  { num: 235, name: "やきとり" },
+  { num: 236, name: "ハットトリック" },
+  { num: 237, name: "ロスタイムの奇跡" },
+  { num: 238, name: "サイクルヒット" },
+  { num: 242, name: "ギルティ" },
+  { num: 244, name: "神々のトライフォース" },
+  { num: 246, name: "光と闇" },
+].map((t) => Object.assign(t, { frameId: `frame_${t.num}`, trophyId: `trophy_${t.num}`, image: `assets/nameframes/name_frame_${t.num}.webp` }));
+
+// 採用画像の意図しない再圧縮・差し替えを検出するためのSHA-256
+const BATCH6_SHA256 = {
+  232: "ffd5fe89d4820f8030e59c7ec24800cceb4ba179a30587aaf00f22336f257ee2",
+  233: "0f50d0d85211e893dd20024c3b9d906c3d6893f1198da2c8ae654d78d92e2f5d",
+  234: "a172ec6debb4cd4e121a81faf71634123afd6b16dac74c0037fde63f0acd0c16",
+  235: "9bd0bc725a06af6906efdbd125274535bda8f2f57bbcca6c01c864a6310a1abf",
+  236: "bbc8d897c6d2abe860c548025183d0a70632d2c75f55c990d5d55af64b27c69d",
+  237: "dce5f329a2d0560b3b9deeed4174a1d15fe3018211daef0237e02d6709b99a94",
+  238: "f016be367c9a385e97c7b5b81fedc88e4fb7d245b2c37996af4667abf07f1bd9",
+  242: "37cfecf956b0044990e3c76ef81bed3d50dd21e40f22621614afbb45b2e362c7",
+  244: "1e04ca406ec37226aa157016db4a9b3954e6958b9fdafc57c9af40853b90dce6",
+  246: "4d79fafcda91d6b64bfbb2412deb0c10afd09ffb70c0eacdfdc3aaacf727b6cf",
+};
+
+const NAMES = { c1: "桜", c5: "さくら花子", c8: "あいうえおかきく", c12: "あいうえおかきくけこさし", a12: "ABCDEFGHIJKL", k12: "天地玄黄宇宙洪荒日月盈昃" };
+const REF_BOX_W = 232, REF_BOX_H = 70; // 390px幅マイプロフィールの実測箱(calibrate_reference_box.js)
+const RANK_FONT = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif';
+const ALPHA_THRESHOLD = 12;
+
+async function loadAlpha(num) {
+  const sharp = require("sharp");
+  const { data, info } = await sharp(path.join(ROOT, "assets", "nameframes", `name_frame_${num}.webp`)).raw().ensureAlpha().toBuffer({ resolveWithObject: true });
+  return { data, width: info.width, height: info.height, channels: info.channels, hasAlpha: info.channels === 4 };
+}
+function areaMaxAlpha(img, area) {
+  const xStart = Math.round((area.left / 100) * img.width);
+  const xEnd = img.width - Math.round((area.right / 100) * img.width);
+  const yStart = Math.round((area.top / 100) * img.height);
+  const yEnd = img.height - Math.round((area.bottom / 100) * img.height);
+  let max = 0;
+  for (let y = Math.max(0, yStart); y < Math.min(img.height, yEnd); y++) {
+    for (let x = Math.max(0, xStart); x < Math.min(img.width, xEnd); x++) {
+      const a = img.data[(y * img.width + x) * img.channels + 3];
+      if (a > max) max = a;
+    }
+  }
+  return max;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const server = await startServer();
+  const base = `http://127.0.0.1:${server.address().port}/`;
+
+  // ========================================================
+  // テスト66: 第6弾10種類の定義(frameId/trophyNumber/trophyId/表示名/画像
+  // パス)が対応表と一致し、総数60・重複なし
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const defs = await page.evaluate((table) => table.map((t) => {
+      const d = NameFrameModule.getDefinition(t.frameId);
+      return d ? { trophyNumber: d.trophyNumber, trophyId: d.trophyId, displayName: d.displayName, image: d.image } : null;
+    }), BATCH6_TABLE);
+    const allMatch = defs.every((d, i) => d && d.trophyNumber === BATCH6_TABLE[i].num && d.trophyId === BATCH6_TABLE[i].trophyId
+      && d.displayName === BATCH6_TABLE[i].name && d.image === BATCH6_TABLE[i].image);
+    check("テスト66: 第6弾10種類のframeId/trophyNumber/trophyId/表示名/画像パスが対応表と完全一致", allMatch);
+    const all = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => ({ frameId: d.frameId, trophyId: d.trophyId })));
+    check("テスト66: ネームフレーム総数が60種類(第5弾までの50種類+第6弾10種類)", all.length === 60);
+    check("テスト66: 60種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 60);
+    check("テスト66: 60種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 60);
+    const order = all.slice(50).map((d) => d.frameId);
+    check("テスト66: 第6弾10種類が定義一覧の末尾(51〜60番目)にトロフィー番号順で追加されている(既存50種類の並び順は不変)",
+      JSON.stringify(order) === JSON.stringify(BATCH6_TABLE.map((t) => t.frameId)));
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト67: トロフィーとの対応関係。正式名称・番号がjs/trophy.jsの定義と
+  // 一致し、トロフィー総数・番号・表示番号・hidden・modeが変化していない
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const info = await page.evaluate((table) => ({
+      total: TrophyModule.getAllDefinitions().length,
+      rows: table.map((t) => {
+        const d = TrophyModule.getDefinition(t.trophyId);
+        return d ? { number: d.number, displayNumber: d.displayNumber, name: d.name, hidden: d.hidden, mode: d.mode } : null;
+      }),
+    }), BATCH6_TABLE);
+    check("テスト67: 対応する10件のトロフィーがすべて実在し、内部番号=表示番号=フレームのtrophyNumber",
+      info.rows.every((r, i) => r && r.number === BATCH6_TABLE[i].num && r.displayNumber === BATCH6_TABLE[i].num));
+    check("テスト67: フレームの表示名がトロフィーの正式名称と完全一致(No.232は正式名称「WWL（ワールド・ワイド・ラブ）」)",
+      info.rows.every((r, i) => r && r.name === BATCH6_TABLE[i].name));
+    check("テスト67: 10件すべて「どこかな？」の隠しトロフィー(hidden:true、mode:findcountry)のまま",
+      info.rows.every((r) => r && r.hidden === true && r.mode === "findcountry"));
+    check("テスト67: トロフィー総数が424件のまま(ネームフレーム追加でトロフィーは増減しない)", info.total === 424);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト68: 画像仕様(実在・720×216・アルファあり・四隅透過・中央透過・
+  // 採用画像のハッシュ一致・容量が既存フレームと同程度)
+  // ========================================================
+  {
+    let ok = true, hashOk = true, sizeOk = true;
+    const existingSizes = fs.readdirSync(path.join(ROOT, "assets", "nameframes"))
+      .filter((f) => f.endsWith(".webp") && !BATCH6_TABLE.some((t) => f === `name_frame_${t.num}.webp`))
+      .map((f) => fs.statSync(path.join(ROOT, "assets", "nameframes", f)).size);
+    const maxExisting = Math.max(...existingSizes);
+    for (const t of BATCH6_TABLE) {
+      const file = path.join(ROOT, t.image);
+      if (!fs.existsSync(file)) { ok = false; console.log("テスト68 NG(画像なし):", t.image); continue; }
+      const img = await loadAlpha(t.num);
+      const corners = [[0, 0], [img.width - 1, 0], [0, img.height - 1], [img.width - 1, img.height - 1]]
+        .every(([x, y]) => img.data[(y * img.width + x) * img.channels + 3] === 0);
+      // 中央(名前を表示する領域の中心部、横30〜70%・縦42〜58%)は完全に透過
+      const centerMax = areaMaxAlpha(img, { left: 30, right: 30, top: 42, bottom: 42 });
+      if (img.width !== 720 || img.height !== 216 || !img.hasAlpha || !corners || centerMax !== 0) {
+        ok = false; console.log("テスト68 NG:", t.num, img.width, img.height, img.hasAlpha, corners, centerMax);
+      }
+      const hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+      if (hash !== BATCH6_SHA256[t.num]) { hashOk = false; console.log("テスト68 NG(ハッシュ不一致):", t.num); }
+      const size = fs.statSync(file).size;
+      if (size > maxExisting || size < 10 * 1024) { sizeOk = false; console.log("テスト68 NG(容量):", t.num, size); }
+    }
+    check("テスト68: 第6弾10種類の画像が720×216pxの透過WebPとして実在し、四隅・中央の名前領域が完全に透過している", ok);
+    check("テスト68: 第6弾10種類の画像が採用時のファイルとバイト単位で一致(SHA-256)", hashOk);
+    check("テスト68: 第6弾10種類の画像容量が既存50種類の最大値以下(10KB以上)で、既存フレームと同程度", sizeOk);
+  }
+
+  // ========================================================
+  // テスト69: textArea/textAreaVariantsの妥当性。全候補が有効値で装飾
+  // (alpha>12)と重ならず、実際の表示フォントサイズ(390px幅マイプロフィール
+  // の箱、3候補の自動選択後)が品質基準を満たす。基準: 12文字(かな・漢字)が
+  // 11px以上かつ既存50種類の中央値以上、8文字14px以上、1・5文字20px以上
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const defs = await page.evaluate((table) => table.map((t) => {
+      const d = NameFrameModule.getDefinition(t.frameId);
+      return { num: t.num, textArea: d.textArea, variants: d.textAreaVariants || {} };
+    }), BATCH6_TABLE);
+    let validOk = true, safeOk = true;
+    for (const d of defs) {
+      const img = await loadAlpha(d.num);
+      const areas = [d.textArea].concat(Object.values(d.variants));
+      for (const a of areas) {
+        const valid = await page.evaluate((a) => NameFrameModule.isValidTextAreaCandidate(a), a);
+        if (!valid) { validOk = false; console.log("テスト69 NG(無効な候補):", d.num, JSON.stringify(a)); }
+        if (areaMaxAlpha(img, a) > ALPHA_THRESHOLD) { safeOk = false; console.log("テスト69 NG(装飾と重なる):", d.num, JSON.stringify(a)); }
+      }
+      for (const k of Object.keys(d.variants)) if (!["short", "long"].includes(k)) { validOk = false; console.log("テスト69 NG(未知の候補名):", d.num, k); }
+    }
+    check("テスト69: 第6弾10種類のtextArea・textAreaVariantsがすべて有効な候補(short/longのみ、left+right<100等)", validOk);
+    check("テスト69: 第6弾10種類のtextArea・textAreaVariantsがすべて装飾(alpha>12)と重ならない(ピクセル単位)", safeOk);
+
+    const fonts = await page.evaluate(({ names, w, h }) => {
+      const out = {};
+      for (const d of NameFrameModule.getAllDefinitions()) {
+        out[d.frameId] = {};
+        for (const [k, n] of Object.entries(names)) out[d.frameId][k] = NameFrameModule.getEffectiveTextArea(d.frameId, n, w, h, { fontWeight: 800, fontFamily: "sans-serif" }).fontPx;
+      }
+      return out;
+    }, { names: NAMES, w: REF_BOX_W, h: REF_BOX_H });
+    const existingIds = Object.keys(fonts).filter((id) => !BATCH6_TABLE.some((t) => t.frameId === id));
+    const sorted12 = existingIds.map((id) => fonts[id].c12).sort((a, b) => a - b);
+    const median12 = sorted12[Math.floor(sorted12.length / 2)];
+    let qualityOk = true;
+    const log = [];
+    for (const t of BATCH6_TABLE) {
+      const f = fonts[t.frameId];
+      log.push(`No.${t.num}: 1文字${f.c1}/5文字${f.c5}/8文字${f.c8}/12文字${f.c12}/英12${f.a12}/漢12${f.k12}px`);
+      if (!(f.c12 >= 11 && f.k12 >= 11 && f.c12 >= median12 && f.c8 >= 14 && f.c5 >= 20 && f.c1 >= 20)) {
+        qualityOk = false; console.log("テスト69 NG(品質基準未達):", t.num, JSON.stringify(f), "既存12文字中央値", median12);
+      }
+      // 文字数が増えるほどフォントが大きくならない(文字数に応じた縮小が正しく働く)
+      if (!(f.c1 >= f.c5 && f.c5 >= f.c8 && f.c8 >= f.c12)) { qualityOk = false; console.log("テスト69 NG(文字数と大きさの順序):", t.num, JSON.stringify(f)); }
+    }
+    console.log("  [参考] 既存50種類の12文字フォント中央値:", median12, "px");
+    log.forEach((l) => console.log("  [参考]", l));
+    check(`テスト69: 第6弾10種類すべてが表示品質基準(12文字11px以上かつ既存中央値${median12}px以上・8文字14px以上・1/5文字20px以上、文字数に応じた縮小)を満たす`, qualityOk);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト70: ランキング画面用のgetEffectiveBoxFit。390px幅での名前欄上限
+  // (約216px)で、12文字名(かな・全角漢字・英大文字)の文字幅が選ばれた安全
+  // 領域の幅に収まり(はみ出しなし)、縦横比10:3を保つ。PC幅(上限320px)も確認
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const res = await page.evaluate(({ table, names, font }) => {
+      const out = [];
+      for (const t of table) for (const maxW of [216, 320]) for (const n of [names.c5, names.c8, names.c12, names.a12, names.k12]) {
+        const r = NameFrameModule.getEffectiveBoxFit(t.frameId, n, maxW, { fontWeight: 800, fontFamily: font });
+        const tw = NameFrameModule.measureTextWidthPx(n, r.fontPx, 800, font);
+        const avail = r.boxWidth * (1 - (r.area.left + r.area.right) / 100);
+        out.push({ num: t.num, maxW, n, fontPx: r.fontPx, fits: tw <= avail + 0.5, ratioOk: Math.abs(r.boxHeight / r.boxWidth - 0.3) < 0.001, withinMax: r.boxWidth <= maxW + 0.01 });
+      }
+      return out;
+    }, { table: BATCH6_TABLE, names: NAMES, font: RANK_FONT });
+    const bad = res.filter((r) => !r.fits || !r.ratioOk || !r.withinMax || !(r.fontPx >= 10));
+    if (bad.length) console.log("テスト70 NG:", JSON.stringify(bad));
+    check("テスト70: 第6弾10種類すべてで、ランキングの名前欄(390px幅・PC幅)に5/8/12文字名が安全領域内に収まり、縦横比10:3・最小10pxを維持", bad.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト71: 解放・マスク・選択・保存・プロフィール分離・獲得済みプロフィール
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [
+      baseProfile({ id: "p1", name: "さくら花子" }),
+      baseProfile({ id: "p2", name: "別プロフィール" }),
+    ], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const lockedBefore = await page.evaluate((table) => table.every((t) => NameFrameModule.isUnlocked(t.frameId) === false), BATCH6_TABLE);
+    check("テスト71: 未獲得の状態では第6弾10種類すべてが未解放", lockedBefore);
+    const equipLocked = await page.evaluate(() => ProfileModule.changeProfileNameFrame("p1", "frame_232"));
+    check("テスト71: 未解放のフレームは装備できない(既存の保護がそのまま働く)", equipLocked.ok === false);
+
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#btn-myprofile-edit");
+    await page.waitForSelector("#screen-profile-manage.active");
+    await page.click("#btn-profile-change-nameframe");
+    await page.waitForSelector("#screen-nameframe-select.active");
+    const lockedCards = await page.evaluate((table) => {
+      const defs = NameFrameModule.getAllDefinitions();
+      const cards = Array.from(document.querySelectorAll("#nameframe-select-list .nameframe-option"));
+      return table.map((t) => {
+        const card = cards[defs.findIndex((d) => d.frameId === t.frameId) + 1];
+        return card ? { name: card.querySelector(".nameframe-option-name").textContent, disabled: card.disabled,
+          locked: card.classList.contains("is-locked"), hasImg: !!card.querySelector(".nameframe-option-img"),
+          condition: (card.querySelector(".nameframe-option-condition") || {}).textContent } : null;
+      });
+    }, BATCH6_TABLE);
+    check("テスト71: 選択画面に第6弾10種類が追加され、未獲得時はロック表示(押せない・画像非表示)",
+      lockedCards.every((c) => c && c.disabled && c.locked && !c.hasImg));
+    check("テスト71: 未獲得の隠しトロフィー対応のため、名称は「？？？？？？」・獲得条件は空欄で伏せられる",
+      lockedCards.every((c) => c && c.name === "？？？？？？" && c.condition === ""));
+    await page.click("#screen-nameframe-select .btn-back").catch(() => {});
+
+    for (const t of BATCH6_TABLE) await awardTrophyForTest(page, t.trophyId);
+    const unlockedAll = await page.evaluate((table) => table.every((t) => NameFrameModule.isUnlocked(t.frameId)), BATCH6_TABLE);
+    check("テスト71: 対応トロフィーを獲得すると第6弾10種類すべてが解放される", unlockedAll);
+    await page.evaluate(() => NameFrameModule.renderSelectScreen());
+    const unlockedCards = await page.evaluate((table) => {
+      const defs = NameFrameModule.getAllDefinitions();
+      const cards = Array.from(document.querySelectorAll("#nameframe-select-list .nameframe-option"));
+      return table.map((t) => {
+        const card = cards[defs.findIndex((d) => d.frameId === t.frameId) + 1];
+        const img = card && card.querySelector(".nameframe-option-img");
+        return card ? { name: card.querySelector(".nameframe-option-name").textContent, disabled: card.disabled, img: img ? img.getAttribute("src") : null } : null;
+      });
+    }, BATCH6_TABLE);
+    check("テスト71: 獲得後は選択画面で正式名称・フレーム画像が表示され、選択可能になる",
+      unlockedCards.every((c, i) => c && !c.disabled && c.name === BATCH6_TABLE[i].name && c.img === BATCH6_TABLE[i].image));
+
+    // 選択・変更・保存・再読み込み後の維持
+    const r1 = await page.evaluate(() => ProfileModule.changeProfileNameFrame("p1", "frame_242"));
+    const r2 = await page.evaluate(() => ProfileModule.changeProfileNameFrame("p1", "frame_244"));
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    const after = await page.evaluate(() => ({ id: ProfileModule.getActiveProfile().nameFrameId, unlocked: NameFrameModule.isUnlocked("frame_244") }));
+    check("テスト71: frame_242→frame_244への選択・変更が成功し、再読み込み後もframe_244が維持される", r1.ok && r2.ok && after.id === "frame_244" && after.unlocked);
+
+    // UIからの選択(カードをクリック)でも装備できる
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#btn-myprofile-edit");
+    await page.waitForSelector("#screen-profile-manage.active");
+    await page.click("#btn-profile-change-nameframe");
+    await page.waitForSelector("#screen-nameframe-select.active");
+    const idx235 = await page.evaluate(() => NameFrameModule.getAllDefinitions().findIndex((d) => d.frameId === "frame_235") + 1);
+    await page.locator("#nameframe-select-list .nameframe-option").nth(idx235).click();
+    const uiEquipped = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
+    check("テスト71: 選択画面のカードをタップしてframe_235を装備できる", uiEquipped === "frame_235");
+
+    // プロフィール分離: p2には解放状態・装備状態が波及しない
+    await Promise.all([page.waitForEvent("load"), page.evaluate(() => ProfileModule.switchProfile("p2"))]);
+    await waitForHomeReady(page);
+    const p2 = await page.evaluate((table) => ({
+      anyUnlocked: table.some((t) => NameFrameModule.isUnlocked(t.frameId)),
+      frameId: ProfileModule.getActiveProfile().nameFrameId,
+    }), BATCH6_TABLE);
+    check("テスト71: 別プロフィール(p2)には第6弾の解放状態・装備状態が波及しない", p2.anyUnlocked === false && p2.frameId === null);
+    // p1に戻ると状態が保たれている
+    await Promise.all([page.waitForEvent("load"), page.evaluate(() => ProfileModule.switchProfile("p1"))]);
+    await waitForHomeReady(page);
+    const p1Back = await page.evaluate(() => ({ id: ProfileModule.getActiveProfile().nameFrameId, unlocked: NameFrameModule.isUnlocked("frame_235") }));
+    check("テスト71: p1に戻ると装備(frame_235)・解放状態がそのまま維持されている", p1Back.id === "frame_235" && p1Back.unlocked === true);
+    await page.context().close();
+
+    // 既に対象トロフィーを獲得済みのプロフィール(フレーム追加前に獲得していた
+    // 想定): 保存済みのトロフィー獲得データだけを用意し、再獲得操作なしで
+    // 読み込んだ直後から解放されている
+    const page2 = await newPageWithProfiles(browser, [baseProfile({ name: "獲得済み" })], "p1");
+    await page2.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page2);
+    await page2.evaluate(() => { TrophyModule.awardIfNew("trophy_237"); TrophyModule.awardIfNew("trophy_246"); });
+    const savedRaw = await page2.evaluate(() => localStorage.getItem(STORAGE_PREFIX + "trophy_earned"));
+    await page2.context().close();
+    const page3 = await newPageWithProfiles(browser, [baseProfile({ name: "獲得済み" })], "p1");
+    await page3.addInitScript((raw) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("wfq_v1_p1_trophy_earned", raw); sessionStorage.setItem("seeded", "1"); } }, savedRaw);
+    await page3.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page3);
+    const pre = await page3.evaluate(() => ({ f237: NameFrameModule.isUnlocked("frame_237"), f246: NameFrameModule.isUnlocked("frame_246"), f232: NameFrameModule.isUnlocked("frame_232") }));
+    check("テスト71: 既に対象トロフィーを獲得していたプロフィールは、再獲得なしで読み込み直後から該当フレームだけが解放されている",
+      pre.f237 === true && pre.f246 === true && pre.f232 === false);
+    await page3.context().close();
+  }
+
+  // ========================================================
+  // テスト72: 実画面での表示(マイプロフィール・プロフィールシェア・ランキング・
+  // ランキングシェア)。10種類すべてで12文字名がはみ出さずに描画される
+  // ========================================================
+  {
+    let profileOk = true, shareOk = true, rankOk = true, rankShareOk = true;
+    for (const t of BATCH6_TABLE) {
+      const page = await newPageWithProfiles(browser, [baseProfile({ name: NAMES.c12, nameFrameId: t.frameId })], "p1");
+      await page.goto(base, { waitUntil: "load" });
+      await waitForHomeReady(page);
+      await awardTrophyForTest(page, t.trophyId);
+      await page.evaluate(() => Storage.submitFindCountryRecord({ difficultyId: "beginner", questionCount: 5, score: 5000, correctCount: 5, answeredCount: 5, avgElapsedSeconds: 1.0, maxStreak: 5, playedAt: new Date().toISOString(), profileId: "p1" }));
+      await page.reload({ waitUntil: "load" });
+      await waitForHomeReady(page);
+      await page.click("#btn-profile-open");
+      await page.waitForSelector("#screen-profile-myprofile.active");
+      await page.waitForTimeout(200);
+      const st = await page.evaluate((img) => {
+        const fr = document.getElementById("myprofile-name-frame");
+        const nm = document.getElementById("myprofile-name");
+        const im = document.getElementById("myprofile-name-frame-img");
+        return { custom: fr.classList.contains("has-custom-frame"), font: parseFloat(nm.style.fontSize), src: im.getAttribute("src"),
+          overflow: nm.scrollWidth > nm.clientWidth + 1, ratio: fr.clientHeight / fr.clientWidth, expectedSrc: img };
+      }, t.image);
+      if (!st.custom || !(st.font >= 11) || st.overflow || st.src !== t.image || Math.abs(st.ratio - 0.3) > 0.02) { profileOk = false; console.log("テスト72 NG(プロフィール):", t.num, JSON.stringify(st)); }
+      const canvasOk = await page.evaluate(async () => { const c = await ProfileShareModule.generateCanvas(); return !!c && c.width === 1080 && c.height === 1350; });
+      if (!canvasOk) { shareOk = false; console.log("テスト72 NG(プロフィールシェア):", t.num); }
+      await page.click("#screen-profile-myprofile .btn-back.profile-screen-back");
+      await waitForHomeReady(page);
+      await page.click("#btn-mode-findcountry");
+      await page.waitForSelector("#screen-findcountry-difficulty.active");
+      await page.click("#btn-findcountry-ranking-open");
+      await page.waitForSelector("#screen-findcountry-ranking.active");
+      await page.waitForTimeout(250);
+      const row = await page.evaluate(() => {
+        const wrap = document.querySelector(".findcountry-rank-row .findcountry-rank-nameframe-wrap");
+        const nm = document.querySelector(".findcountry-rank-row .findcountry-rank-name");
+        if (!wrap || !nm) return null;
+        const r = wrap.getBoundingClientRect();
+        return { w: r.width, h: r.height, font: parseFloat(nm.style.fontSize), bg: getComputedStyle(wrap).backgroundImage + "|" + wrap.innerHTML, overflow: nm.scrollWidth > nm.clientWidth + 1 };
+      });
+      // 自分の記録の行はシェアボタンの分だけ名前欄が狭い(390px幅で約172px)。
+      // この幅では既存の仕様(最小10px・改行なし)上、12文字のかな名は既存50種類
+      // のうち48種類でも安全領域をわずかに超える(第6弾固有の問題ではない、
+      // 報告書に記載)。ここでは表示されること・最小10px・10:3を確認し、
+      // はみ出しの有無はテスト70・下の幅172pxの計算確認で文字数別に検証する
+      if (!row || !(row.font >= 10) || Math.abs(row.h / row.w - 0.3) > 0.02 || !row.bg.includes(`name_frame_${t.num}.webp`)) { rankOk = false; console.log("テスト72 NG(ランキング):", t.num, JSON.stringify(row)); }
+      await page.locator(".findcountry-rank-share-btn").first().click();
+      try {
+        await page.waitForSelector("#ranking-share-ready:not(.hidden)", { timeout: 10000 });
+        const src = await page.evaluate(() => document.getElementById("ranking-share-img").src);
+        if (!src || !src.startsWith("data:image/png")) rankShareOk = false;
+      } catch (e) { rankShareOk = false; console.log("テスト72 NG(ランキングシェア):", t.num); }
+      await page.context().close();
+    }
+    check("テスト72: 第6弾10種類すべてがマイプロフィール画面で正しく表示され、12文字名が11px以上ではみ出さない", profileOk);
+    check("テスト72: 第6弾10種類すべてでプロフィールシェア画像(1080×1350)がエラーなく生成される", shareOk);
+    check("テスト72: 第6弾10種類すべてが「どこかな？」ランキングの自分の記録行(シェアボタンあり)にフレーム画像付きで表示され、12文字名でも10px以上・10:3を維持", rankOk);
+    {
+      const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+      await page.goto(base, { waitUntil: "load" });
+      await waitForHomeReady(page);
+      const res = await page.evaluate(({ table, names, font }) => {
+        const out = [];
+        for (const t of table) for (const n of [names.c5, names.c8, names.a12]) {
+          const r = NameFrameModule.getEffectiveBoxFit(t.frameId, n, 172, { fontWeight: 800, fontFamily: font });
+          const tw = NameFrameModule.measureTextWidthPx(n, r.fontPx, 800, font);
+          out.push({ num: t.num, n, fits: tw <= r.boxWidth * (1 - (r.area.left + r.area.right) / 100) + 0.5, fontPx: r.fontPx });
+        }
+        return out;
+      }, { table: BATCH6_TABLE, names: NAMES, font: RANK_FONT });
+      const bad = res.filter((r) => !r.fits);
+      if (bad.length) console.log("テスト72 NG(自分の行172px):", JSON.stringify(bad));
+      check("テスト72: 自分の記録行の名前欄(390px幅で約172px)でも、5文字・8文字・英字12文字の名前は第6弾10種類すべてで安全領域内に収まる", bad.length === 0);
+      await page.close();
+    }
+    check("テスト72: 第6弾10種類すべてでランキングシェア画像がエラーなく生成される", rankShareOk);
+  }
+
+  // ========================================================
+  // テスト73: 既存50種類・既存機能の保護。既存50種類の画像・定義がorigin/main
+  // からバイト単位で不変。トロフィー・プロフィール・ランキング・シェアの
+  // 実装ファイル(js/trophy.js等)はorigin/mainから一切変更していない
+  // ========================================================
+  {
+    ensureOriginMainRef(ROOT);
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const existingIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
+      .filter((id) => !BATCH6_TABLE.some((t) => t.frameId === id));
+    check("テスト73: 第6弾以外の既存フレームが50種類", existingIds.length === 50);
+    let imgOk = true, defOk = true;
+    let mainSrc = null;
+    try { mainSrc = execSync("git show origin/main:js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8"); } catch (e) { mainSrc = null; }
+    const nowSrc = fs.readFileSync(path.join(ROOT, "js", "nameframes.js"), "utf8");
+    for (const fid of existingIds) {
+      const num = fid.replace("frame_", "");
+      let orig = null;
+      try { orig = execSync(`git show origin/main:assets/nameframes/name_frame_${num}.webp`, { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }); } catch (e) { orig = null; }
+      const cur = fs.readFileSync(path.join(ROOT, "assets", "nameframes", `name_frame_${num}.webp`));
+      if (!orig || crypto.createHash("sha256").update(orig).digest("hex") !== crypto.createHash("sha256").update(cur).digest("hex")) { imgOk = false; console.log("テスト73 NG(画像):", fid); }
+      const re = new RegExp(`\\{ frameId: "${fid}".*?\\} \\},`, "s");
+      const a = nowSrc.match(re), b = mainSrc ? mainSrc.match(re) : null;
+      if (!a || !b || a[0].replace(/\s+/g, " ") !== b[0].replace(/\s+/g, " ")) { defOk = false; console.log("テスト73 NG(定義):", fid); }
+    }
+    check("テスト73: 既存50種類の画像ファイルがorigin/mainからバイト単位で完全不変(SHA-256一致)", imgOk);
+    check("テスト73: 既存50種類のtextArea/textAreaVariants・解放条件(trophyId)の定義がorigin/mainから完全不変", defOk);
+
+    // nameframes.jsの差分が「第6弾の定義行の追加」だけであること(共通処理は無変更)
+    let diffOk = false;
+    try {
+      const diff = execSync("git diff origin/main -- js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
+      const removed = diff.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+      diffOk = removed.length === 0;
+      if (!diffOk) console.log("テスト73 NG(nameframes.jsの既存行が変更・削除されている):", removed.slice(0, 5));
+    } catch (e) { diffOk = false; }
+    check("テスト73: js/nameframes.jsは既存行の変更・削除なし(第6弾の定義追加のみ。共通処理・既存定義は無変更)", diffOk);
+
+    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/app.js", "index.html", "css"];
+    let protectedOk = false;
+    try {
+      const changed = execSync(`git diff --name-only origin/main -- ${PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
+      protectedOk = changed === "";
+      if (!protectedOk) console.log("テスト73 NG(保護対象ファイルが変更されている):", changed);
+    } catch (e) { protectedOk = false; }
+    check("テスト73: トロフィー(番号・名称・条件・判定・コレクターランク・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない", protectedOk);
+    await page.close();
+  }
+
+  const { pass, fail } = getSummary();
+  console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
+  await browser.close();
+  server.close();
+  process.exit(fail > 0 ? 1 : 0);
+})();

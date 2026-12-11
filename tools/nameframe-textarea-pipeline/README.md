@@ -56,5 +56,6 @@ node verification_matrix.js
 - `lib/overlay.js`: 安全領域比較オーバーレイ画像の生成
 - `bin/analyze-all.js`: 全フレーム(または指定フレーム)の候補生成・評価・オーバーレイ出力の一括実行
 - `bin/sweep-anomaly.js` / `bin/sweep-anomaly-fine.js`: 出荷済み値の再現性調査(パラメータスイープ)
+- `analyze-batch6.js`: 第6弾10種類の候補比較(左右対称・左右独立×複数の基準行、1/5/8/12文字の実フォントサイズ、ランキング幅での12文字の収まり)。リポジトリルートから `node tools/nameframe-textarea-pipeline/analyze-batch6.js` で実行し、`out/analysis_batch6.json`・`out/overlay_batch6_<番号>.png` を出力
 - `apply_variants.js`: `out/variants_decision.json`の内容を`js/nameframes.js`に機械的に反映する補助スクリプト
 - `calibrate_reference_box.js` / `verification_matrix.js`: 実機相当の計測・検証ツール

@@ -44,6 +44,7 @@ node tests/playwright_nameframes_smoke.test.js
 | `playwright_nameframes_c8.test.js` | 中間品質点検C判定8種画像改善(PR#149) |
 | `playwright_nameframes_b9.test.js` | 中間品質点検B判定9種textArea最適化(PR#150、画像変更なし) |
 | `playwright_nameframes_batch5.test.js` | 第5弾10種類(PR#151)+マージ前追加確認 |
+| `playwright_nameframes_batch6.test.js` | 第6弾10種類(No.232〜246)。定義・トロフィー対応・画像仕様・textArea品質・ランキング幅・解放/保存/分離・実画面表示・既存50種類の不変 |
 
 共通のセットアップ(ローカルサーバー起動・ブラウザ起動・プロフィール付きページ生成・check()集計・トロフィー獲得ヘルパー)は`tests/helpers/nameframes_test_helpers.js`に集約されています。
 
