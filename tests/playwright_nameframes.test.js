@@ -717,7 +717,7 @@ async function awardTrophyForTest(page, trophyId) {
   // など差し替え対象外のフィールドが変化していないことを確認する
   // ========================================================
   {
-    const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
+    const sharp = require("sharp");
     const REVISED = [
       { frameId: "frame_049", trophyId: "trophy_49", displayName: "究極の世界マスター" },
       { frameId: "frame_059", trophyId: "trophy_59", displayName: "世界の伝説" },
@@ -881,7 +881,7 @@ async function awardTrophyForTest(page, trophyId) {
   // テスト20: 第3弾10種類すべての画像仕様(720×216・透過WebP)
   // ========================================================
   {
-    const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
+    const sharp = require("sharp");
     let allOk16 = true;
     for (const t of BATCH3_TABLE) {
       const imgPath = path.join(ROOT, "assets/nameframes", `${t.frameId.replace("frame_", "name_frame_")}.webp`);
@@ -1102,7 +1102,7 @@ async function awardTrophyForTest(page, trophyId) {
   // ともに実際のアルファチャンネルで透過していること)
   // ========================================================
   {
-    const sharp = require(path.join(__dirname, "..", "tools/trophy-image-pipeline/node_modules/sharp"));
+    const sharp = require("sharp");
     let allOk27 = true;
     for (const t of BATCH4_TABLE) {
       const def_image = `assets/nameframes/${t.frameId.replace("frame_", "name_frame_")}.webp`;
@@ -2025,13 +2025,29 @@ async function awardTrophyForTest(page, trophyId) {
     check("テスト53: C判定8種すべてでbase/long候補が新画像の装飾(alpha>12)と重ならない", allSafe);
     check("テスト53: C判定8種のうちNo.212・213を除く6種は5文字・12文字とも旧デザインを下回らず、No.212・213も12文字では下回らない(5文字のみ新画像の安全領域の限界として報告済みの例外)", allNoRegression);
 
+    // 2026-12テスト基盤改善: 以前はユーザー提供元ZIPの展開先(セッション固有の
+    // scratchpadパス)と直接比較していたが、そのパスは本セッション以外の
+    // 環境(フレッシュなチェックアウト・CI等)には存在せず、クラッシュの
+    // 原因になっていた(テスト間の外部依存の例として本ラウンドで検出)。
+    // 導入当時(本チェックが初めてpassした時点)のSHA-256を固定値として
+    // 保持し、以後の意図しない再圧縮・加工を検出する自己完結的な検証に
+    // 置き換えた(検証意図は変更していない)
+    const C8_EXPECTED_HASH = {
+      "065": "1f85bcc900146a54b2e6ff0d480a10c7a4b8c79928cbf628681d335475e4fa67",
+      "070": "e1bd15151a515da022a7a503b6d1d0de0694bb54ab17d08ec66a731dff78acc7",
+      "078": "b0ee33116410e4a0df7b16dc55e1a3a5086fbab278ffcaf097dbe79135b32ae9",
+      "183": "4456504388366ddb0be4279006811561df57bf8bd7b478ee76718ecdbdabafca",
+      "195": "d7384dd50d596a91b5a7c37a4b4710ba3f1cd1259a186f7675803e759d92d22b",
+      "207": "92a1a2e30ce0c510cc86f3ee98ff97f46802f27f50ef421930828248a95984b1",
+      "212": "e787e59cb22ef12e3fc7f7986ba69ccc82f93cc47be9d8f9ab039cd6c057d5da",
+      "213": "97e5b046ea596c4d3e0beaf63fcfb1182f2a2179fabec70b6659c0bb6a763690",
+    };
     let unexpectedlyChanged = [];
     for (const num of ["065", "070", "078", "183", "195", "207", "212", "213"]) {
-      const uploaded = fs.readFileSync(path.join("/tmp/claude-0/-home-user--/0e583b8f-0515-5a77-b976-ca6245cc0159/scratchpad/nameframes_c8_source/images", `name_frame_${num}.webp`));
-      const installed = fs.readFileSync(path.join(assetDir, `name_frame_${num}.webp`));
-      if (!uploaded.equals(installed)) unexpectedlyChanged.push(num);
+      const installed = crypto.createHash("sha256").update(fs.readFileSync(path.join(assetDir, `name_frame_${num}.webp`))).digest("hex");
+      if (installed !== C8_EXPECTED_HASH[num]) unexpectedlyChanged.push(num);
     }
-    check("テスト53: C判定8種の画像ファイルがユーザー提供元ファイルとバイト単位で完全一致(独自の再圧縮・加工なし)", unexpectedlyChanged.length === 0);
+    check("テスト53: C判定8種の画像ファイルが導入時点からバイト単位で不変(独自の再圧縮・加工なし)", unexpectedlyChanged.length === 0);
   }
 
   // テスト54: 画像差し替え前からC判定フレームを装備済みだった想定の
@@ -2373,7 +2389,7 @@ async function awardTrophyForTest(page, trophyId) {
   // プロフィールシェア・ランキングシェアすべてでエラーなく表示できること
   // ========================================================
   {
-    const sharp = require(path.join(ROOT, "tools", "nameframe-textarea-pipeline", "node_modules", "sharp"));
+    const sharp = require("sharp");
     const ALPHA_THRESHOLD = 12;
     let allSafe = true;
     const page = await newPageWithProfiles(browser, [baseProfile({ name: "さくら花子" })], "p1");
@@ -2558,7 +2574,7 @@ async function awardTrophyForTest(page, trophyId) {
         && after.frame_230.c8 > BEFORE.frame_230.c8 && after.frame_230.c12 > BEFORE.frame_230.c12);
 
     // 追加したNo.219・230のtextAreaVariantsも装飾(alpha>12)と重ならないことを再検証
-    const sharp = require(path.join(ROOT, "tools", "nameframe-textarea-pipeline", "node_modules", "sharp"));
+    const sharp = require("sharp");
     const ALPHA_THRESHOLD = 12;
     let allSafe = true;
     for (const fid of ["frame_219", "frame_230"]) {
