@@ -91,12 +91,17 @@ function areaMaxAlpha(img, area) {
     const allMatch = defs.every((d, i) => d && d.trophyNumber === BATCH6_TABLE[i].num && d.trophyId === BATCH6_TABLE[i].trophyId
       && d.displayName === BATCH6_TABLE[i].name && d.image === BATCH6_TABLE[i].image);
     check("テスト66: 第6弾10種類のframeId/trophyNumber/trophyId/表示名/画像パスが対応表と完全一致", allMatch);
+    // 2026-12第7弾追加後の注記: ここでの総数・重複チェックは一覧全体(以後の
+    // バッチを含む)を対象とするため、第7弾追加に合わせて70へ更新した。
+    // 「51〜60番目」の位置確認は、第6弾の直後に第7弾がさらに追加された
+    // 現在もslice(50,60)で第6弾の10件だけを正しく切り出せる(第6弾の並び順
+    // 自体は不変)
     const all = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => ({ frameId: d.frameId, trophyId: d.trophyId })));
-    check("テスト66: ネームフレーム総数が60種類(第5弾までの50種類+第6弾10種類)", all.length === 60);
-    check("テスト66: 60種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 60);
-    check("テスト66: 60種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 60);
-    const order = all.slice(50).map((d) => d.frameId);
-    check("テスト66: 第6弾10種類が定義一覧の末尾(51〜60番目)にトロフィー番号順で追加されている(既存50種類の並び順は不変)",
+    check("テスト66: ネームフレーム総数が70種類(第5弾までの50種類+第6弾10種類+第7弾10種類)", all.length === 70);
+    check("テスト66: 70種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 70);
+    check("テスト66: 70種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 70);
+    const order = all.slice(50, 60).map((d) => d.frameId);
+    check("テスト66: 第6弾10種類が定義一覧の51〜60番目にトロフィー番号順で並んでいる(既存50種類の並び順・第7弾追加後の位置とも不変)",
       JSON.stringify(order) === JSON.stringify(BATCH6_TABLE.map((t) => t.frameId)));
     await page.close();
   }
@@ -434,9 +439,13 @@ function areaMaxAlpha(img, area) {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
+    // 第7弾以降の後続バッチで新規追加された画像・定義はorigin/mainにまだ
+    // 存在しない(マージ前)ため、第6弾自身と同様に「対象外(=既存)」の母集団
+    // から除く(第5弾ファイルで確立した方式をそのまま踏襲)
+    const LATER_BATCH_FRAME_IDS = ["frame_249", "frame_250", "frame_251", "frame_256", "frame_262", "frame_274", "frame_299", "frame_302", "frame_325", "frame_328"];
     const existingIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
-      .filter((id) => !BATCH6_TABLE.some((t) => t.frameId === id));
-    check("テスト73: 第6弾以外の既存フレームが50種類", existingIds.length === 50);
+      .filter((id) => !BATCH6_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id));
+    check("テスト73: 第6弾以外の既存フレームが50種類(第7弾の10種類を除く、第5弾までと変わらず)", existingIds.length === 50);
     let imgOk = true, defOk = true;
     let mainSrc = null;
     try { mainSrc = execSync("git show origin/main:js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8"); } catch (e) { mainSrc = null; }

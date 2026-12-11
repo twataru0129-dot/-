@@ -54,7 +54,7 @@ const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78,
     await waitForHomeReady(page);
 
     const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
-    check("テスト1: 60種類のフレームが定義されている(第1弾10種類+第2弾10種類+第3弾10種類+第4弾10種類+第5弾10種類+第6弾10種類)", defs.length === 60);
+    check("テスト1: 70種類のフレームが定義されている(第1弾10種類+第2弾10種類+第3弾10種類+第4弾10種類+第5弾10種類+第6弾10種類+第7弾10種類)", defs.length === 70);
     FRAME_TABLE.forEach((row) => {
       const def = defs.find((d) => d.frameId === row.frameId);
       check(`テスト1: ${row.frameId} が存在し trophyId=${row.trophyId} に対応`, !!def && def.trophyId === row.trophyId);
@@ -184,7 +184,7 @@ const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78,
       const names = Array.from(document.querySelectorAll(".nameframe-option-name")).map((el) => el.textContent);
       return names.filter((n) => n === "？？？？？？").length;
     });
-    check("テスト5: 未解放の隠しトロフィー対応フレーム39種(062・064・065・070・087・142+第3弾158・195・196・197+第4弾198・206・207・211・212・213・214・216・217・218+第5弾219・221・222・225・227・228・229・230・231〈No.220を除く9種〉+第6弾232・233・234・235・236・237・238・242・244・246)は名称が伏せられる", masked === 39);
+    check("テスト5: 未解放の隠しトロフィー対応フレーム42種(062・064・065・070・087・142+第3弾158・195・196・197+第4弾198・206・207・211・212・213・214・216・217・218+第5弾219・221・222・225・227・228・229・230・231〈No.220を除く9種〉+第6弾232・233・234・235・236・237・238・242・244・246+第7弾249・250・251)は名称が伏せられる", masked === 42);
 
     await page.evaluate(() => { TrophyModule.awardIfNew("trophy_62"); });
     await page.evaluate(() => NameFrameModule.renderSelectScreen());
@@ -620,7 +620,7 @@ const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78,
     check("テスト14: trophy_112を別途獲得するとframe_112も解放される", after112 === true);
 
     const totalCount = await page.evaluate(() => NameFrameModule.getAllDefinitions().length);
-    check("テスト14: 標準フレームを除いてトロフィー連動のネームフレームが合計60種類になっている(第1弾10+第2弾10+第3弾10+第4弾10+第5弾10+第6弾10)", totalCount === 60);
+    check("テスト14: 標準フレームを除いてトロフィー連動のネームフレームが合計70種類になっている(第1弾10+第2弾10+第3弾10+第4弾10+第5弾10+第6弾10+第7弾10)", totalCount === 70);
 
     await page.close();
   }
