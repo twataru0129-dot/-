@@ -375,6 +375,55 @@ const NameFrameModule = (() => {
     { frameId: "frame_231", trophyNumber: 231, trophyId: "trophy_231", displayName: "最速最強", image: "assets/nameframes/name_frame_231.webp",
       textArea: { left: 23.5, right: 23.5, top: 40.4, bottom: 33 },
       textAreaVariants: { long: { left: 19, right: 19, top: 42.7, bottom: 37.6 } } },
+
+    // 【第6弾(今回、No.232・233・234・235・236・237・238・242・244・246)】
+    // 対応するトロフィーの内部番号・正式名称は、実装前にjs/trophy.jsの
+    // TROPHIES定義と1件ずつ照合済み。10件すべて内部番号=表示番号で一致し、
+    // すべて隠しトロフィー61種類(#195〜255)の範囲に属する(hidden:true、
+    // 未解放中は既存のbuildFrameOptionの汎用ロジックで「？？？？？？」表記)。
+    // No.232のみ、依頼文の表記「WWL」と正式名称「WWL（ワールド・ワイド・ラブ）」
+    // に差異があったため、No.217と同様に既存の正式名称をdisplayNameに採用した。
+    // 画像は採用済みの一覧画像から切り出し、白背景からのアルファ逆算で背景と
+    // 中央を透過したもの(デザインの変更・再生成はしていない。10種類共通の
+    // 等倍率で縮小し縦横比を保持)。No.244は三角形中央の空洞と円形メダリオン
+    // 内側、No.242は天秤の隙間に見えていた背景も透過している。
+    // textAreaは3候補方式(PR#146〜)の候補比較で算出: 左右対称・左右独立の
+    // 探索を複数の基準行で行い(No.235の看板・No.242のGUILTYのように上に
+    // 張り出す装飾があるため)、装飾と重ならない候補の中から、実際の
+    // フォントサイズ(1・5・8・12文字)で基準(8文字向け)・short(5文字向け)・
+    // long(12文字向け)を選んだ。基準textAreaは、ランキング画面(390px幅)で
+    // 12文字名が安全領域内に収まる候補から選んでいる。算出手順は
+    // tools/nameframe-textarea-pipeline/analyze-batch6.js を参照
+    { frameId: "frame_232", trophyNumber: 232, trophyId: "trophy_232", displayName: "WWL（ワールド・ワイド・ラブ）", image: "assets/nameframes/name_frame_232.webp",
+      textArea: { left: 21.5, right: 14.5, top: 34.4, bottom: 33 },
+      textAreaVariants: { short: { left: 21.5, right: 18.5, top: 29.7, bottom: 33 }, long: { left: 18.5, right: 13.5, top: 35.3, bottom: 37.6 } } },
+    { frameId: "frame_233", trophyNumber: 233, trophyId: "trophy_233", displayName: "そして伝説へ…", image: "assets/nameframes/name_frame_233.webp",
+      textArea: { left: 14.5, right: 29.5, top: 33.4, bottom: 33.9 },
+      textAreaVariants: { short: { left: 17.5, right: 32.5, top: 32.1, bottom: 28.4 }, long: { left: 13.5, right: 29.5, top: 35.3, bottom: 33.9 } } },
+    { frameId: "frame_234", trophyNumber: 234, trophyId: "trophy_234", displayName: "遥かなる時の彼方へ", image: "assets/nameframes/name_frame_234.webp",
+      textArea: { left: 19.5, right: 7.5, top: 35.8, bottom: 28.8 },
+      textAreaVariants: { short: { left: 21.5, right: 17.5, top: 27, bottom: 24.6 } } },
+    { frameId: "frame_235", trophyNumber: 235, trophyId: "trophy_235", displayName: "やきとり", image: "assets/nameframes/name_frame_235.webp",
+      textArea: { left: 15.5, right: 28.5, top: 41.8, bottom: 21.9 },
+      textAreaVariants: { short: { left: 17.5, right: 31.5, top: 41.8, bottom: 18.2 }, long: { left: 14.5, right: 28.5, top: 44.6, bottom: 23.3 } } },
+    { frameId: "frame_236", trophyNumber: 236, trophyId: "trophy_236", displayName: "ハットトリック", image: "assets/nameframes/name_frame_236.webp",
+      textArea: { left: 11.5, right: 29.5, top: 35.3, bottom: 35.8 },
+      textAreaVariants: { short: { left: 15.5, right: 32.5, top: 30.2, bottom: 29.7 } } },
+    { frameId: "frame_237", trophyNumber: 237, trophyId: "trophy_237", displayName: "ロスタイムの奇跡", image: "assets/nameframes/name_frame_237.webp",
+      textArea: { left: 12.5, right: 20.5, top: 34.4, bottom: 32.5 },
+      textAreaVariants: { short: { left: 16.5, right: 22.5, top: 32.5, bottom: 27.9 }, long: { left: 12.5, right: 19.5, top: 34.4, bottom: 33.9 } } },
+    { frameId: "frame_238", trophyNumber: 238, trophyId: "trophy_238", displayName: "サイクルヒット", image: "assets/nameframes/name_frame_238.webp",
+      textArea: { left: 14.5, right: 19.5, top: 28.8, bottom: 32.5 },
+      textAreaVariants: { short: { left: 14.5, right: 20.5, top: 28.8, bottom: 30.2 }, long: { left: 10.5, right: 16.5, top: 34.8, bottom: 39.5 } } },
+    { frameId: "frame_242", trophyNumber: 242, trophyId: "trophy_242", displayName: "ギルティ", image: "assets/nameframes/name_frame_242.webp",
+      textArea: { left: 9.5, right: 21.5, top: 38.5, bottom: 28.4 },
+      textAreaVariants: { short: { left: 13.5, right: 29.5, top: 33.4, bottom: 21.9 } } },
+    { frameId: "frame_244", trophyNumber: 244, trophyId: "trophy_244", displayName: "神々のトライフォース", image: "assets/nameframes/name_frame_244.webp",
+      textArea: { left: 26.5, right: 9.5, top: 32.1, bottom: 29.3 },
+      textAreaVariants: { short: { left: 26.5, right: 19.5, top: 32.1, bottom: 25.6 }, long: { left: 25.5, right: 6.5, top: 40.4, bottom: 36.2 } } },
+    { frameId: "frame_246", trophyNumber: 246, trophyId: "trophy_246", displayName: "光と闇", image: "assets/nameframes/name_frame_246.webp",
+      textArea: { left: 13.5, right: 30.5, top: 36.2, bottom: 39.5 },
+      textAreaVariants: { short: { left: 16.5, right: 35.5, top: 31.6, bottom: 29.7 }, long: { left: 12.5, right: 30.5, top: 38.5, bottom: 39.5 } } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
