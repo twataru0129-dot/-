@@ -437,7 +437,10 @@ const NameFrameModule = (() => {
     // 左側装飾(野球選手)がコンパクトなため左右独立に解析した
     { frameId: "frame_249", trophyNumber: 249, trophyId: "trophy_249", displayName: "チート疑惑", image: "assets/nameframes/name_frame_249.webp",
       textArea: { left: 11.5, right: 11.5, top: 47.3, bottom: 22.3 },
-      textAreaVariants: { long: { left: 10, right: 10, top: 47.3, bottom: 25.6 } } },
+      // 画像修正(外周の白フリンジ残留除去)で右上の警告マーク周りに余白が
+      // 生まれたため、短い名前向けの非対称候補を追加した(1/5文字で+1px、
+      // 8/12文字は既存のまま劣化なし)
+      textAreaVariants: { short: { left: 40.5, right: 12.5, top: 46.9, bottom: 21.4 }, long: { left: 10, right: 10, top: 47.3, bottom: 25.6 } } },
     { frameId: "frame_250", trophyNumber: 250, trophyId: "trophy_250", displayName: "グランドスラム", image: "assets/nameframes/name_frame_250.webp",
       textArea: { left: 20.5, right: 11.5, top: 37.1, bottom: 26.5 },
       textAreaVariants: { short: { left: 23.5, right: 16.5, top: 31.6, bottom: 21.9 }, long: { left: 19.5, right: 11.5, top: 39.5, bottom: 26.5 } } },

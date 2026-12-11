@@ -35,11 +35,13 @@ const BATCH7_TABLE = [
 ].map((t) => Object.assign(t, { frameId: `frame_${t.num}`, trophyId: `trophy_${t.num}`, image: `assets/nameframes/name_frame_${t.num}.webp` }));
 
 // 採用画像の意図しない再圧縮・差し替えを検出するためのSHA-256
+// (249/250/251/256は、ユーザー指摘のあった残留ピクセル除去により
+// マージ前に画像を修正したため、修正後の値に更新している)
 const BATCH7_SHA256 = {
-  249: "87764eac0b5787975293c54acac544b91cf0ed6310fa858d1de24ae746bf691b",
-  250: "1f281396ddebef9d1baea31623e3f13c5fb0c61db8f4000d48e4432d81e4e62c",
-  251: "de49239e13e25c8d7d615a1326f9d4d78e3115dc02eefaaacdead8dfe3c16498",
-  256: "0345a73fb4e8b415b1f854155919b2672f12c6f9097807f06c0a886566ab60b9",
+  249: "bd13866f3a5a39d13844430cc164369644a414c916c90d5f707cf41aa9d338c7",
+  250: "57d79c51e12d089483f237a07cdda05510395ce94aad593596afc71569b6bb38",
+  251: "5a54415d4f21d9d8d3edacaef8dcb67e4ed0b9381caaa2d18b99acef5fdec898",
+  256: "a44970e930123e4073f9f37d9235da5827d93e565dff07a732f6d2d014924a8a",
   262: "0833ec5f2d9876811e110e813e561e150f1890e0933fe5ffebe955c9bc099ae2",
   274: "69d0b4bba3249128405d913ff2502010464a9f63cda94acb8e5ad66bf43802ee",
   299: "5bba3d73aead5490ecb0761f84927834272ce05ccc4af50b07af6783d9b8de96",
