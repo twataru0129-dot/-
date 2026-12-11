@@ -1,0 +1,13 @@
+{
+  "name": "wfq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "世界の国旗クイズ: 本体はビルド不要の静的HTML/CSS/JSアプリ(ビルド・バンドル工程は存在しない)。このpackage.jsonはtests/配下のPlaywrightテストとtools/配下の補助ツールが共通で使うピクセル検証用ライブラリ(sharp)の依存管理のみを目的とする。playwrightはこの実行環境ではグローバルに提供されているため含めていない(別環境で実行する場合は別途インストールが必要)。",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tools/run-regression.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

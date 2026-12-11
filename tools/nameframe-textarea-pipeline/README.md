@@ -20,7 +20,7 @@ npm install
    - 5文字名(「さくら花子」)・12文字名(「あいうえおかきくけこさし」)それぞれについて、既存より実際に大きいフォントサイズになる候補が見つかった場合のみ `out/analysis.json` に記録し、`out/overlay_<番号>.png` を生成します。
 3. `out/overlay_<番号>.png` を目視確認する(赤=既存、緑=short候補、青=long候補の破線矩形)。装飾と重なっていないことを確認する。
 4. `out/analysis.json` の該当エントリから `bestShort`/`bestLong` の値(`shortGain`/`longGain`が0より大きく、かつ `shortSafe`/`longSafe` が `true` のもののみ)を、`js/nameframes.js` の該当フレーム定義に `textAreaVariants: { short: {...}, long: {...} }` として手動で追記する。`apply_variants.js` は、`out/variants_decision.json`(`{short, long}`が揃った形式)からこの転記を自動化するための補助スクリプト(使い方は同ファイル冒頭のコメントを参照)。
-5. 既存の `tests/playwright_nameframes.test.js` に新バッチ用のテストを追加し(既存テストの番号・内容は変更しない)、全体回帰テストを実行する。
+5. (2026-12テスト基盤改善) 新バッチ用の専用テストは、既存ファイルに追記するのではなく `tests/playwright_nameframes_batchN.test.js`(Nはバッチ番号)として**新規ファイル**で作成する。共通処理は `tests/helpers/nameframes_test_helpers.js` を require して使う。詳細な手順・雛形は `tests/README.md` を参照。作成後、`node tools/run-regression.js` で全体回帰テストを実行する。
 
 **production-code-separated の確認**: `js/nameframes.js` の `getEffectiveTextArea`/`getEffectiveBoxFit` は、フレームごとの `textAreaVariants` の有無を動的に見るだけの汎用ロジックのため、新しいフレームを追加しても**この2関数・4つの消費箇所(myprofile.js/findcountry.js/profileshare.js/gameshare.js)側のコードは一切変更不要**です。100フレーム規模相当の疑似データを一時的に追加してこれを実験的に確認済みです(確認後に削除済み、コミットには含まれていません)。
 
