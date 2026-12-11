@@ -8,6 +8,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..", "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
@@ -90,8 +91,30 @@ async function awardTrophyForTest(page, trophyId) {
   }
 }
 
+// 一部のバッチ専用テストは、本ラウンド以前の画像・設定が変化していないことを
+// `git show origin/main:<path>` で確認する。2026-12の単一ブランチ・フレッシュ
+// クローンでの検証で、origin/mainが一切フェッチされていない環境(例:
+// `git clone --single-branch`)ではこの参照が解決できず、本来パスする検証が
+// 「originになし」として失敗することが判明した(過去のセッション内
+// worktreeはmainの全履歴を共有していたため気づかれていなかった)。
+// この関数は該当参照が無い場合にのみ1回だけ`git fetch`を試み、取得できない
+// 環境(ネットワーク制限等)では例外を投げずに諦める(呼び出し側の既存の
+// try/catchによる「originになし」判定はそのまま維持される)
+let originMainEnsured = false;
+function ensureOriginMainRef(root) {
+  if (originMainEnsured) return;
+  originMainEnsured = true;
+  try {
+    execSync("git rev-parse --verify origin/main", { cwd: root, stdio: "ignore" });
+    return;
+  } catch (e) { /* 未フェッチ、下で取得を試みる */ }
+  try {
+    execSync("git fetch origin main --quiet", { cwd: root, stdio: "ignore" });
+  } catch (e) { /* フェッチ不可(ネットワーク制限等)。呼び出し側の既存の例外処理に委ねる */ }
+}
+
 module.exports = {
   ROOT, MIME, startServer, check, getSummary,
   waitForHomeReady, newPageWithProfiles, baseProfile,
-  REFERENCE_TITLE_AWARD, awardTrophyForTest,
+  REFERENCE_TITLE_AWARD, awardTrophyForTest, ensureOriginMainRef,
 };

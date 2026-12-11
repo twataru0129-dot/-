@@ -11,7 +11,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
-  awardTrophyForTest, startServer,
+  awardTrophyForTest, startServer, ensureOriginMainRef,
 } = require("./helpers/nameframes_test_helpers");
 const fs = require("fs");
 
@@ -30,6 +30,7 @@ const fs = require("fs");
     const crypto = require("crypto");
     const assetDir = path.join(ROOT, "assets", "nameframes");
     const { execSync } = require("child_process");
+    ensureOriginMainRef(ROOT);
     let allImagesUnchanged = true;
     const BATCH5_NUMS_FOR_TEST58 = new Set(["219", "220", "221", "222", "225", "227", "228", "229", "230", "231"]);
     const files = fs.readdirSync(assetDir).filter((f) => f.endsWith(".webp") && !Array.from(BATCH5_NUMS_FOR_TEST58).some((n) => f === `name_frame_${n}.webp`));
@@ -315,6 +316,7 @@ const fs = require("fs");
   // ========================================================
   {
     const { execSync } = require("child_process");
+    ensureOriginMainRef(ROOT);
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
