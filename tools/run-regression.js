@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+// ==========================================================
+// 世界の国旗クイズ: 回帰テスト一括実行ツール(2026-12テスト基盤改善)。
+// これまで各ラウンドでその場限りのbashスクリプトを書いて実行していたが、
+// ネームフレーム100種類到達を見据え、再利用可能な形でリポジトリに
+// コミットした。tests/配下の *.test.js を列挙し、設定した並列度・
+// ファイル単位のタイムアウトで実行し、PASS/FAILを集計する。
+//
+// 使い方:
+//   node tools/run-regression.js                    全テストを並列度2で実行
+//   node tools/run-regression.js --parallel=4        並列度を変更
+//   node tools/run-regression.js --sequential         並列度1(逐次実行)
+//   node tools/run-regression.js --timeout=120        既定タイムアウト(秒)を変更
+//   node tools/run-regression.js --filter=nameframes  ファイル名に部分一致するものだけ実行
+//   node tools/run-regression.js --out=path/to/dir    ログ出力先ディレクトリを指定
+//
+// 終了コード: 1件でも失敗(非0終了・タイムアウト含む)があれば1、全件成功なら0。
+// ==========================================================
+const fs = require("fs");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const ROOT = path.join(__dirname, "..");
+const TESTS_DIR = path.join(ROOT, "tests");
+
+// 既知に時間のかかるファイル専用のタイムアウト(秒)。未記載のファイルは
+// DEFAULT_TIMEOUT_SEC を使う。一律延長ではなく、実測に基づく個別設定。
+const TIMEOUT_OVERRIDES_SEC = {
+  "playwright_map_uk_labels_visibility.test.js": 200,
+  "playwright_map_uk_constituents.test.js": 150,
+  "playwright_map_uk_constituents_ux_v2.test.js": 150,
+  "playwright_nameframes_core.test.js": 120,
+  "playwright_nameframes_batch5.test.js": 60,
+};
+const DEFAULT_TIMEOUT_SEC = 90;
+
+function parseArgs(argv) {
+  const args = { parallel: 2, timeout: null, filter: null, out: null };
+  for (const a of argv) {
+    if (a === "--sequential") args.parallel = 1;
+    else if (a.startsWith("--parallel=")) args.parallel = parseInt(a.split("=")[1], 10);
+    else if (a.startsWith("--timeout=")) args.timeout = parseInt(a.split("=")[1], 10);
+    else if (a.startsWith("--filter=")) args.filter = a.split("=")[1];
+    else if (a.startsWith("--out=")) args.out = a.split("=")[1];
+  }
+  return args;
+}
+
+function checkPrerequisites() {
+  const sharpPath = path.join(ROOT, "node_modules", "sharp");
+  if (!fs.existsSync(sharpPath)) {
+    console.error(
+      "[run-regression] 依存関係が未インストールです。一部のテストが" +
+        " require(\"sharp\") でクラッシュします。先にリポジトリルートで" +
+        " `npm install` を実行してください。(package.json は sharp のみを" +
+        " devDependency として宣言しており、本体アプリのビルド依存ではありません)"
+    );
+    process.exit(2);
+  }
+}
+
+function runOne(file, timeoutSec, outDir) {
+  return new Promise((resolve) => {
+    const logPath = outDir ? path.join(outDir, `${file}.log`) : null;
+    const logStream = logPath ? fs.createWriteStream(logPath) : null;
+    const start = Date.now();
+    const child = spawn(process.execPath, [path.join(TESTS_DIR, file)], { cwd: ROOT });
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGKILL");
+    }, timeoutSec * 1000);
+
+    let buf = "";
+    const onData = (d) => {
+      buf += d.toString();
+      if (logStream) logStream.write(d);
+    };
+    child.stdout.on("data", onData);
+    child.stderr.on("data", onData);
+
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (logStream) logStream.end();
+      const elapsedSec = ((Date.now() - start) / 1000).toFixed(1);
+      resolve({ file, code: timedOut ? 124 : code, timedOut, elapsedSec, tailOutput: buf.trim().split("\n").slice(-3).join(" / ") });
+    });
+  });
+}
+
+async function runPool(files, parallel, getTimeout, outDir) {
+  const results = [];
+  let idx = 0;
+  async function worker() {
+    while (idx < files.length) {
+      const file = files[idx++];
+      const r = await runOne(file, getTimeout(file), outDir);
+      results.push(r);
+      const status = r.code === 0 ? "PASS" : r.timedOut ? `FAIL(timeout ${getTimeout(file)}s)` : `FAIL(${r.code})`;
+      console.log(`${status.padEnd(20)} ${file}  (${r.elapsedSec}s)`);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(parallel, files.length) }, worker));
+  return results;
+}
+
+(async () => {
+  checkPrerequisites();
+  const args = parseArgs(process.argv.slice(2));
+  const getTimeout = (file) => args.timeout || TIMEOUT_OVERRIDES_SEC[file] || DEFAULT_TIMEOUT_SEC;
+
+  let files = fs.readdirSync(TESTS_DIR).filter((f) => f.endsWith(".test.js"));
+  if (args.filter) files = files.filter((f) => f.includes(args.filter));
+  files.sort();
+
+  let outDir = args.out;
+  if (outDir) {
+    fs.mkdirSync(outDir, { recursive: true });
+  }
+
+  console.log(`[run-regression] ${files.length} 件のテストファイルを並列度${args.parallel}で実行します\n`);
+  const start = Date.now();
+  const results = await runPool(files, args.parallel, getTimeout, outDir);
+  const elapsed = ((Date.now() - start) / 1000).toFixed(1);
+
+  const failed = results.filter((r) => r.code !== 0);
+  console.log(`\n合計: ${results.length}件 / 成功: ${results.length - failed.length}件 / 失敗: ${failed.length}件  (総実行時間: ${elapsed}s)`);
+  if (failed.length) {
+    console.log("\n失敗したファイル:");
+    for (const r of failed) console.log(`  - ${r.file}: ${r.timedOut ? "タイムアウト" : `exit ${r.code}`}  末尾出力: ${r.tailOutput}`);
+  }
+  if (outDir) {
+    fs.writeFileSync(path.join(outDir, "summary.json"), JSON.stringify({ results, elapsed }, null, 2));
+  }
+  process.exit(failed.length > 0 ? 1 : 0);
+})();
