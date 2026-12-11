@@ -29,7 +29,12 @@ const TIMEOUT_OVERRIDES_SEC = {
   "playwright_map_uk_labels_visibility.test.js": 200,
   "playwright_map_uk_constituents.test.js": 150,
   "playwright_map_uk_constituents_ux_v2.test.js": 150,
-  "playwright_nameframes_core.test.js": 120,
+  // 2026-12マージ前最終確認: 無競合時83.4秒に対し、7並行プロセス負荷下
+  // (他の重いPlaywrightテスト6本を同時実行)での再実測で最大89秒まで
+  // 伸びることを確認した。120秒では31秒の余裕しかなかったため150秒へ
+  // 拡大(本ファイル特有のサイズは今後のバッチ追加では増加しないため、
+  // これ以上の追加分割は不要と判断)
+  "playwright_nameframes_core.test.js": 150,
   "playwright_nameframes_batch5.test.js": 60,
   // 2026-12テスト基盤改善での実測(単体・無競合実行)に基づき追加。
   // いずれも一部文字数・一部デバイスの網羅検証を1ファイルで行っており、
