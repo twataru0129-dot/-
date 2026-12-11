@@ -109,7 +109,10 @@ function ensureOriginMainRef(root) {
     return;
   } catch (e) { /* 未フェッチ、下で取得を試みる */ }
   try {
-    execSync("git fetch origin main --quiet", { cwd: root, stdio: "ignore" });
+    // 単一ブランチクローンでは `git fetch origin main` だけではFETCH_HEADに
+    // 入るのみでremote-trackingブランチ(origin/main)が作られない。明示的な
+    // refspecで origin/main を作成する必要がある(実機で検証し確認済み)
+    execSync("git fetch origin +main:refs/remotes/origin/main --quiet", { cwd: root, stdio: "ignore" });
   } catch (e) { /* フェッチ不可(ネットワーク制限等)。呼び出し側の既存の例外処理に委ねる */ }
 }
 
