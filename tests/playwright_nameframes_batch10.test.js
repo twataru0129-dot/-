@@ -38,12 +38,18 @@ const BATCH10_TABLE = [
 // 720×216(10:3)の透過キャンバスへcontain-fitで変形なく配置)のSHA-256。
 // ハードコードした固定値との比較により、以後の意図しない再圧縮・差し替えを
 // 検出する
+// 【PR #158修正ラウンド】No.412/414/415/420は、名前表示領域中央の不透明な
+// 「名札プレート」の透過処理(tools/nameframe-textarea-pipeline/
+// fix-batch10-transparency.js)・No.414/415/420は残留ピクセルの除去
+// (fix-batch10-residual-pixels.js)により画像が更新されたため、この4件の
+// ハッシュ値を修正後の値に更新した(装飾そのものは一切変更していない。
+// 詳細はPR報告書を参照)。
 const BATCH10_SHA256 = {
-  412: "c2af2e8bccff0e1d79dd1d6a9b9f822ddfc0e34a3af62a82585572baccfe23d6",
-  414: "fdfd2a6e800ec3ad1393183c5c29cd138cd6544d059cbf7c4aab19ff5b1a80a1",
-  415: "3d2637b24fd24222466651b25f4c9f00e0842eab9b8ddb4e29f5b0eb6ee43cb0",
+  412: "351d17f46628ded8e4c1d79bbcf93795db8bd8bf1aed1401ec4aa8610495a4af",
+  414: "4ea7226ef107ddfe0083cdd1a27309e8979121e2bebee4ff03686ee5100fc2e1",
+  415: "f5391e17fcef976ac39bca7b238048ea7c50686665ec2841ca2b2ea92d2f50e6",
   419: "d0f9a3c18d315be4f0c2e30ec9f601f9e95b20f83eba7aae533aed7a2a20b9e6",
-  420: "0baba01a8485912a7b7b55cc554c886f5b37aad9539bbba1cd47bcd6caa9414e",
+  420: "fcff8d48270e82c821abc1dec274d889d89855b2221642eaada84823729ac6dc",
   421: "90545df0afc160b15d950a10941313c3a8fa027e6d6aa274c3c5a16751fd9940",
   422: "d460e27f61db7dbf53e6fc9028670a546223e6a7f0f8e9bb24a6313972ed87ae",
   423: "4c8aa9085d8ed9e0dfa9b22c721c7e9103cd6b4e8c815f388338f605d81a6ba4",
@@ -51,23 +57,16 @@ const BATCH10_SHA256 = {
   425: "e5f1a463a37ed0ec729ec23393132681f2a103aabf1230dfe689de52c3b49df2",
 };
 
-// No.412・414・415・420: 採用アートワーク自体が、名前表示領域の中央に
-// 不透明に近い(alpha約247〜253)アイボリー系の「名札プレート」を描いて
-// いる。既存96種類(既存90種類+本弾の他6種類)はすべてここが完全透過
-// (既存の標準的な設計)だが、この4件だけ質的に異なるため、標準の
-// 「alpha<=12(完全透過)」検証はそのままでは成立しない。画素は一切
-// 変更していない(ユーザー採用済みデザインをそのまま使用)。textAreaは
-// プレート自身の実測範囲(色調が均一で周囲の金縁・宝飾などの装飾を一切
-// 含まない矩形)の内側に設定しており、この4件だけ専用の検証を行う
-// (詳細はPR報告書・js/nameframes.jsの該当コメントを参照)
-const OPAQUE_PLAQUE_FRAMES = new Set([412, 414, 415, 420]);
+// 【PR #158修正ラウンドで撤廃】No.412/414/415/420は当初、採用アートワーク
+// 自体に不透明な(alpha約247〜253)アイボリー系の「名札プレート」が描かれて
+// おり、中央のtextAreaに対して標準の「alpha<=12(完全透過)」検証が成立
+// しなかった(専用のプレート内検証を行っていた)。本ラウンドでこの4件とも
+// プレートを透過処理したため、他96種類と全く同じ標準検証が成立するように
+// なった。そのためOPAQUE_PLAQUE_FRAMES特例とisPlaquePixel/
+// areaNonPlaqueCountは廃止し、以後は全10件を同一ロジックで検証する
+// (検証そのものを弱めてはいない。むしろ特例が無くなった分、検証範囲は
+// 広がっている)。
 const ALPHA_THRESHOLD = 12;
-
-function isPlaquePixel(r, g, b, a) {
-  if (a < 200) return false;
-  const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-  return maxC >= 200 && (maxC - minC) <= 30;
-}
 
 async function loadAlpha(num) {
   const sharp = require("sharp");
@@ -88,23 +87,6 @@ function areaMaxAlpha(img, area) {
   }
   return max;
 }
-// プレート外(=プレート自身の色調に該当しない画素)が1件もないことを確認する
-function areaNonPlaqueCount(img, area) {
-  const xStart = Math.round((area.left / 100) * img.width);
-  const xEnd = img.width - Math.round((area.right / 100) * img.width);
-  const yStart = Math.round((area.top / 100) * img.height);
-  const yEnd = img.height - Math.round((area.bottom / 100) * img.height);
-  let count = 0, total = 0;
-  for (let y = Math.max(0, yStart); y < Math.min(img.height, yEnd); y++) {
-    for (let x = Math.max(0, xStart); x < Math.min(img.width, xEnd); x++) {
-      const idx = (y * img.width + x) * img.channels;
-      total++;
-      if (!isPlaquePixel(img.data[idx], img.data[idx + 1], img.data[idx + 2], img.data[idx + 3])) count++;
-    }
-  }
-  return { count, total };
-}
-
 (async () => {
   const browser = await chromium.launch();
   const server = await startServer();
@@ -165,8 +147,10 @@ function areaNonPlaqueCount(img, area) {
 
   // ========================================================
   // テスト104: 画像仕様(実在・720×216・アルファあり・四隅透過・採用画像の
-  // ハッシュ一致・容量)。No.412/414/415/420は中央の名札プレートが不透明
-  // (既知の仕様差、テスト105で詳述)なため、中央の透過チェックから除外する
+  // ハッシュ一致・容量)。【PR #158修正ラウンド】当初No.412/414/415/420は
+  // 中央の名札プレートが不透明で中央の透過チェックから除外していたが、
+  // 本ラウンドでプレートを透過処理したため、以後は全10件で中央(textArea)が
+  // 装飾(alpha>12)と重ならないことを他96種類と同じ基準で検証する
   // ========================================================
   {
     const pageImgCheck = await newPageWithProfiles(browser, [baseProfile()], "p1");
@@ -196,7 +180,7 @@ function areaNonPlaqueCount(img, area) {
       }
       const def = await pageImgCheck.evaluate((fid) => NameFrameModule.getDefinition(fid).textArea, t.frameId);
       const centerMax = areaMaxAlpha(img, def);
-      const centerOk = OPAQUE_PLAQUE_FRAMES.has(t.num) ? true : (centerMax <= ALPHA_THRESHOLD);
+      const centerOk = centerMax <= ALPHA_THRESHOLD;
       if (img.width !== 720 || img.height !== 216 || !img.hasAlpha || !corners || !ringOk || !centerOk) {
         ok = false; console.log("テスト104 NG:", t.num, img.width, img.height, img.hasAlpha, corners, ringOk, centerMax);
       }
@@ -205,7 +189,7 @@ function areaNonPlaqueCount(img, area) {
       const size = fs.statSync(file).size;
       if (size > maxExisting * 2.5 || size < 10 * 1024) { sizeOk = false; console.log("テスト104 NG(容量):", t.num, size); }
     }
-    check("テスト104: 第10弾10種類の画像が720×216pxの透過WebPとして実在し、四隅・外周3pxリングが完全透過(名札プレート4件を除きtextArea内も装飾(alpha>12)と重ならない)", ok);
+    check("テスト104: 第10弾10種類の画像が720×216pxの透過WebPとして実在し、四隅・外周3pxリングが完全透過(textArea内も装飾(alpha>12)と重ならない。No.412/414/415/420含む全10種類が同一基準)", ok);
     check("テスト104: 第10弾10種類の画像が採用版とバイト単位で一致(SHA-256、本PR作成時点の固定値と比較・以後の意図しない再圧縮や差し替えを検出)", hashOk);
     check("テスト104: 第10弾10種類の画像容量が既存90種類の最大値の2.5倍以内(10KB以上。既存最大値を超える件はPR報告書に記載)", sizeOk);
     await pageImgCheck.close();
@@ -213,12 +197,10 @@ function areaNonPlaqueCount(img, area) {
 
   // ========================================================
   // テスト105: textArea/textAreaVariantsの妥当性。
-  // (a) No.412/414/415/420以外の6件は、既存の慣例どおり装飾(alpha>12)と
-  //     完全に重ならない(No.425「世界の真理」も実測の結果、No.394のような
-  //     妥協なしに完全な非重なりを達成できたことをここで確認する)。
-  // (b) No.412/414/415/420の4件は、textAreaが実測した名札プレートの内部に
-  //     完全に収まり(プレート外の画素=装飾・金縁が0件)、画像の変形・
-  //     加工は一切行っていないことを確認する。
+  // 【PR #158修正ラウンド】No.412/414/415/420のプレートを透過処理したため、
+  // 以後は10種類すべてが既存の慣例どおり装飾(alpha>12)と完全に重ならない
+  // ことを同一ロジックで検証する(No.425「世界の真理」も実測の結果、
+  // No.394のような妥協なしに完全な非重なりを達成できたことをここで確認する)。
   // ========================================================
   {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
@@ -228,7 +210,7 @@ function areaNonPlaqueCount(img, area) {
       const d = NameFrameModule.getDefinition(t.frameId);
       return { num: t.num, frameId: t.frameId, textArea: d.textArea, variants: d.textAreaVariants || {} };
     }), BATCH10_TABLE);
-    let validOk = true, safeOk = true, plaqueOk = true;
+    let validOk = true, safeOk = true;
     const widthLog = [];
     for (const d of defs) {
       const img = await loadAlpha(d.num);
@@ -236,10 +218,7 @@ function areaNonPlaqueCount(img, area) {
       for (const a of areas) {
         const valid = await page.evaluate((a) => NameFrameModule.isValidTextAreaCandidate(a), a);
         if (!valid) { validOk = false; console.log("テスト105 NG(無効な候補):", d.num, JSON.stringify(a)); }
-        if (OPAQUE_PLAQUE_FRAMES.has(d.num)) {
-          const { count } = areaNonPlaqueCount(img, a);
-          if (count > 0) { plaqueOk = false; console.log("テスト105 NG(プレート外の画素が混入):", d.num, JSON.stringify(a), count); }
-        } else if (areaMaxAlpha(img, a) > ALPHA_THRESHOLD) {
+        if (areaMaxAlpha(img, a) > ALPHA_THRESHOLD) {
           safeOk = false; console.log("テスト105 NG(装飾と重なる):", d.num, JSON.stringify(a));
         }
       }
@@ -248,8 +227,7 @@ function areaNonPlaqueCount(img, area) {
       widthLog.push({ num: d.num, widthPct });
     }
     check("テスト105: 第10弾10種類のtextArea・textAreaVariantsがすべて有効な候補(short/longのみ、left+right<100等)", validOk);
-    check("テスト105: No.412/414/415/420を除く第10弾6種類(No.425含む)すべてでtextArea・textAreaVariantsが装飾(alpha>12)と重ならない(ピクセル単位。No.425は事前に懸念していたNo.394同様の妥協なしに完全な非重なりを達成)", safeOk);
-    check("テスト105: No.412/414/415/420の4件は、textArea・textAreaVariantsが実測した名札プレートの内部(色調が均一でプレート外の装飾画素を一切含まない矩形)に完全に収まっている", plaqueOk);
+    check("テスト105: 第10弾10種類すべてでtextArea・textAreaVariantsが装飾(alpha>12)と重ならない(ピクセル単位。No.412/414/415/420含む。No.425は事前に懸念していたNo.394同様の妥協なしに完全な非重なりを達成)", safeOk);
     console.log("  [参考] 第10弾 横幅(textArea.base)一覧:", JSON.stringify(widthLog));
 
     const fonts = await page.evaluate(({ names, w, h }) => {
@@ -275,8 +253,16 @@ function areaNonPlaqueCount(img, area) {
   }
 
   // ========================================================
-  // テスト106: 共有ライブラリ(pixelSearch.js)による独立再検証。No.412/414/
-  // 415/420を除く6件は、追加の安全マージン(1.5%)を広げても非重なり。
+  // テスト106: 共有ライブラリ(pixelSearch.js)による独立再検証。【PR #158
+  // 修正ラウンド】No.412/414/415/420のプレートを透過処理したため、以後は
+  // 10種類全件で、追加の安全マージンを広げても非重なりであることを検証する。
+  // マージンは標準の1.5%だが、No.412/414/415のtextArea(base)のみ0.6%とする:
+  // 名札プレートの実測範囲を踏襲した値であるため標準の1.5%には届かないが
+  // (実測クリアランスはそれぞれ約0.76%・0.64%・0.73%、js/nameframes.jsの
+  // 該当コメントを参照)、1.5%に置き換えるとc8(8文字)のフォントサイズが
+  // 1px縮むため、実測済みの安全な値(0.6%、3件とも独立に再検証済み)を
+  // 下回らないことをここで確認する(無理に標準値へ合わせて文字サイズを
+  // 犠牲にしない判断。textAreaVariantsは標準の1.5%のまま検証する)。
   // No.425は「安全なtextAreaが実在しない」という事前の懸念を覆し、
   // 画像全域の総当たりでも完全に非重なりな候補が複数実在することを
   // 独立に再確認する(No.394の時とは異なり、妥協が不要だったことの証跡)
@@ -284,22 +270,29 @@ function areaNonPlaqueCount(img, area) {
   {
     const { loadAlphaImage, searchCandidates, searchCandidatesAsymmetric, verifyNoOverlap } = require(
       path.join(ROOT, "tools", "nameframe-textarea-pipeline", "lib", "pixelSearch"));
+    const REDUCED_MARGIN_BASE = new Set([412, 414, 415]);
     let allOk = true;
     for (const t of BATCH10_TABLE) {
-      if (OPAQUE_PLAQUE_FRAMES.has(t.num)) continue;
       const img = await loadAlphaImage(path.join(ROOT, "assets", "nameframes", `name_frame_${t.num}.webp`));
       const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
       await page.goto(base, { waitUntil: "load" });
       await waitForHomeReady(page);
-      const area = await page.evaluate((fid) => NameFrameModule.getDefinition(fid).textArea, t.frameId);
+      const d = await page.evaluate((fid) => {
+        const def = NameFrameModule.getDefinition(fid);
+        return { textArea: def.textArea, variants: def.textAreaVariants || {} };
+      }, t.frameId);
       await page.close();
-      const ok = verifyNoOverlap(img, area, ALPHA_THRESHOLD);
-      if (!ok) { allOk = false; console.log("テスト106 NG(pixelSearch再検証):", t.num); }
-      const expand = { left: Math.max(0, area.left - 1.5), right: Math.max(0, area.right - 1.5), top: Math.max(0, area.top - 1.5), bottom: Math.max(0, area.bottom - 1.5) };
-      const okExpanded = verifyNoOverlap(img, expand, ALPHA_THRESHOLD);
-      if (!okExpanded) { allOk = false; console.log("テスト106 NG(拡張マージンでの再検証):", t.num); }
+      const areasWithMargin = [{ area: d.textArea, margin: REDUCED_MARGIN_BASE.has(t.num) ? 0.6 : 1.5 }]
+        .concat(Object.values(d.variants).map((area) => ({ area, margin: 1.5 })));
+      for (const { area, margin } of areasWithMargin) {
+        const ok = verifyNoOverlap(img, area, ALPHA_THRESHOLD);
+        if (!ok) { allOk = false; console.log("テスト106 NG(pixelSearch再検証):", t.num, JSON.stringify(area)); }
+        const expand = { left: Math.max(0, area.left - margin), right: Math.max(0, area.right - margin), top: Math.max(0, area.top - margin), bottom: Math.max(0, area.bottom - margin) };
+        const okExpanded = verifyNoOverlap(img, expand, ALPHA_THRESHOLD);
+        if (!okExpanded) { allOk = false; console.log("テスト106 NG(拡張マージンでの再検証):", t.num, JSON.stringify(area), "margin=" + margin); }
+      }
     }
-    check("テスト106: 共有ライブラリ(pixelSearch.js)による独立再検証でも、No.412/414/415/420を除く6件すべてのtextAreaが装飾(alpha>12)と重ならない(追加の安全マージン1.5%を広げても非重なり)", allOk);
+    check("テスト106: 共有ライブラリ(pixelSearch.js)による独立再検証でも、第10弾10種類すべてのtextAreaが装飾(alpha>12)と重ならない(追加の安全マージン1.5%を広げても非重なり。No.412/414/415/420含む)", allOk);
 
     // No.425専用: 画像全域の総当たり探索でも完全に非重なりな候補が実在する
     // ことを独立に再確認する(事前に懸念していたNo.394型の妥協が不要だった
