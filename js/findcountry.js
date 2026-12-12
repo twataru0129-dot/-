@@ -1968,8 +1968,13 @@ const FindCountryModule = (() => {
         // ここで都度解決する。装備を変更した後にランキングの過去の記録にも
         // 最新のフレームが反映されるようにするため(要件どおり)。保存済みの
         // フレームが万一不正・未解放になっていても(プロフィール間の
-        // 使い回し等は起きない設計だが、念のため)、解放済みの場合だけ使う
-        const frameDef = (profile.nameFrameId && typeof NameFrameModule !== "undefined" && NameFrameModule.isUnlocked(profile.nameFrameId))
+        // 使い回し等は起きない設計だが、念のため)、解放済みの場合だけ使う。
+        // 解放判定は「記録を持つプロフィール自身」の獲得状況で行う(閲覧中の
+        // プロフィールの獲得状況で判定すると、他のプレイヤーが正当に装備した
+        // フレームが閲覧者の未獲得を理由に表示されなかったため)
+        const frameDef = (profile.nameFrameId && typeof NameFrameModule !== "undefined"
+          && typeof NameFrameModule.isUnlockedForProfile === "function"
+          && NameFrameModule.isUnlockedForProfile(profile.nameFrameId, profile.id))
           ? NameFrameModule.getDefinition(profile.nameFrameId)
           : null;
         return {
