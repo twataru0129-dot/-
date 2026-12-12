@@ -781,6 +781,16 @@ const NameFrameModule = (() => {
     return TrophyModule.isEarnedAnySide(def.trophyId);
   }
 
+  // ランキング等、アクティブ以外のプロフィールの装備フレームを表示する
+  // ための解放判定。判定対象は「そのフレームを装備しているプロフィール
+  // 自身」の獲得状況で、閲覧中(アクティブ)のプロフィールの獲得状況には
+  // 依存しない。未獲得のフレームは従来どおり表示しない(読み取り専用)
+  function isUnlockedForProfile(frameId, profileId) {
+    const def = getDefinition(frameId);
+    if (!def || typeof TrophyModule === "undefined" || typeof TrophyModule.isEarnedAnySideForProfile !== "function") return false;
+    return TrophyModule.isEarnedAnySideForProfile(def.trophyId, profileId);
+  }
+
   function getUnlockedDefinitions() {
     return NAME_FRAME_DEFINITIONS.filter((f) => isUnlocked(f.frameId));
   }
@@ -880,6 +890,7 @@ const NameFrameModule = (() => {
 
   return {
     getAllDefinitions, getDefinition, getTextArea, isUnlocked, getUnlockedDefinitions,
+    isUnlockedForProfile,
     openSelectScreen, renderSelectScreen, initUI,
     measureTextWidthPx, fitSingleLineFontPx, fitBoxToMaxWidth,
     DEFAULT_TEXT_AREA, isValidTextAreaCandidate, getEffectiveTextArea, getEffectiveBoxFit,

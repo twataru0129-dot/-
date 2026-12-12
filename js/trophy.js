@@ -3787,6 +3787,44 @@ const TrophyModule = (() => {
     return isEarned(id) || isEarned(id, "flag") || isEarned(id, "capital");
   }
 
+  // 指定したプロフィール(アクティブとは限らない)が、そのトロフィーを
+  // isEarnedAnySideと同じ基準で獲得済みかを読み取り専用で判定する。
+  // ランキング(同一端末内の全プロフィールで共有)に、各記録の保持者自身が
+  // 正当に獲得・装備したネームフレームを表示するために使う。
+  // TROPHY_KEY等の定数はアクティブなプロフィールの接頭辞で評価済みのため、
+  // 他プロフィールはjs/profile.jsのprofileStorageKeyFor()で同じ形式の
+  // キーを組み立てて直接読む(書き込みは一切しない)。
+  // #101〜112(参照型)はgetEarned()と同様に、そのプロフィールの既存称号
+  // (earned_titles/capital_earned_titles)を参照する
+  function isEarnedAnySideForProfile(id, profileId) {
+    try {
+      if (!isValidTrophyId(id) || typeof profileId !== "string" || !profileId) return false;
+      if (typeof ProfileModule !== "undefined" && profileId === ProfileModule.getActiveProfileIdForStorage()) {
+        return isEarnedAnySide(id);
+      }
+      if (typeof profileStorageKeyFor !== "function") return false;
+      const def = getDefinition(id);
+      const ref = referenceTitleFor(def.number);
+      if (ref) {
+        const raw = safeGet(profileStorageKeyFor(profileId, ref.mode === "capital" ? "capital_earned_titles" : "earned_titles"));
+        if (!raw) return false;
+        const titles = JSON.parse(raw);
+        const rec = titles && titles[ref.id];
+        return !!(rec && typeof rec.earnedAt === "string");
+      }
+      const raw = safeGet(profileStorageKeyFor(profileId, "trophy_earned"));
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || parsed.version !== TROPHY_VERSION
+        || !parsed.earned || typeof parsed.earned !== "object") return false;
+      const entry = sanitizeEarnedEntry(parsed.earned[id]);
+      return !!(entry && (entry.earnedAt || entry.flag || entry.capital));
+    } catch (e) {
+      // 壊れたデータは未獲得扱い(フレームを表示しないだけで画面は止めない)
+      return false;
+    }
+  }
+
   // 新規獲得として記録する。戻り値: 実際に新規記録できればtrue。
   // 不正なid・参照型id(#101〜112、二重保存を防ぐため常に拒否)・
   // 既に獲得済み・保存失敗のいずれでもfalseを返し、何も変えない
@@ -4413,6 +4451,7 @@ const TrophyModule = (() => {
     getEarned,
     isEarned,
     isEarnedAnySide,
+    isEarnedAnySideForProfile,
     awardIfNew,
     getProgressSummary,
     getTypeProgressSummary,
