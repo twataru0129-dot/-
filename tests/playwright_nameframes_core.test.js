@@ -54,7 +54,7 @@ const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78,
     await waitForHomeReady(page);
 
     const defs = await page.evaluate(() => NameFrameModule.getAllDefinitions());
-    check("テスト1: 80種類のフレームが定義されている(第1弾10種類+第2弾10種類+第3弾10種類+第4弾10種類+第5弾10種類+第6弾10種類+第7弾10種類+第8弾10種類)", defs.length === 80);
+    check("テスト1: 90種類のフレームが定義されている(第1弾10種類+第2弾10種類+第3弾10種類+第4弾10種類+第5弾10種類+第6弾10種類+第7弾10種類+第8弾10種類+第9弾10種類)", defs.length === 90);
     FRAME_TABLE.forEach((row) => {
       const def = defs.find((d) => d.frameId === row.frameId);
       check(`テスト1: ${row.frameId} が存在し trophyId=${row.trophyId} に対応`, !!def && def.trophyId === row.trophyId);
@@ -625,7 +625,7 @@ const ALL_TROPHY_NUMBERS = [5, 6, 7, 29, 39, 49, 59, 62, 64, 65, 70, 71, 74, 78,
     check("テスト14: trophy_112を別途獲得するとframe_112も解放される", after112 === true);
 
     const totalCount = await page.evaluate(() => NameFrameModule.getAllDefinitions().length);
-    check("テスト14: 標準フレームを除いてトロフィー連動のネームフレームが合計80種類になっている(第1弾10+第2弾10+第3弾10+第4弾10+第5弾10+第6弾10+第7弾10+第8弾10)", totalCount === 80);
+    check("テスト14: 標準フレームを除いてトロフィー連動のネームフレームが合計90種類になっている(第1弾10+第2弾10+第3弾10+第4弾10+第5弾10+第6弾10+第7弾10+第8弾10+第9弾10)", totalCount === 90);
 
     await page.close();
   }

@@ -212,7 +212,7 @@ const fs = require("fs");
     };
     const assetDir = path.join(ROOT, "assets", "nameframes");
     const allFiles = fs.readdirSync(assetDir).filter((f) => f.startsWith("name_frame_") && f.endsWith(".webp"));
-    check("テスト46: assets/nameframes配下のネームフレーム画像ファイル数が80になっている(第5弾・第6弾・第7弾・第8弾各10種類の追加分)", allFiles.length === 80);
+    check("テスト46: assets/nameframes配下のネームフレーム画像ファイル数が90になっている(第5弾・第6弾・第7弾・第8弾・第9弾各10種類の追加分)", allFiles.length === 90);
 
     let unexpectedlyChanged = [];
     for (const [f, expectedHash] of Object.entries(OTHER17_SHA256)) {

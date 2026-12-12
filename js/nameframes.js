@@ -520,6 +520,56 @@ const NameFrameModule = (() => {
     // (この帯自体が1/5/8/12文字でほぼ同等の実効フォントサイズになるため)
     { frameId: "frame_394", trophyNumber: 394, trophyId: "trophy_394", displayName: "全知全能の神", image: "assets/nameframes/name_frame_394.webp",
       textArea: { left: 20, right: 20, top: 41, bottom: 37 } },
+    // 【第9弾(今回、No.395-402・405・406)】トロフィー累計コレクターランク
+    // 7段階(396-402、js/trophy.jsのCOLLECTOR_RANK_NUMBERS_ASC)+395(最初の
+    // 累計トロフィー)+405「三冠王」+406「四天王」。画像は提供元で960×240px
+    // (4:1)に統一されていたが、既存80種類の正式仕様(720×216px、10:3)に
+    // 合わせ、全体を変形せず等比縮小(720÷4=180px)して720×216の透過
+    // キャンバスへ上下均等(18px）のレターボックスで配置した(詳細は
+    // batch9実装報告書を参照)。
+    // textAreaは本弾の最優先事項(ユーザー指示: 名前領域の横幅を70-75%以上に
+    // 広く取る)を反映し、分析スクリプト(analyze-batch9.js)の全候補のうち、
+    // 装飾(alpha>12)と重ならない候補の中からフォントサイズ優先・同点時は
+    // 横幅優先でタイブレークして選定した。
+    { frameId: "frame_395", trophyNumber: 395, trophyId: "trophy_395", displayName: "チュートリアルは終わりだ", image: "assets/nameframes/name_frame_395.webp",
+      textArea: { left: 11, right: 11, top: 43.6, bottom: 21.4 },
+      textAreaVariants: { long: { left: 7.5, right: 7.5, top: 43.6, bottom: 27.4 } } },
+    { frameId: "frame_396", trophyNumber: 396, trophyId: "trophy_396", displayName: "駆け出しハンター", image: "assets/nameframes/name_frame_396.webp",
+      textArea: { left: 12.5, right: 12.5, top: 54.3, bottom: 22.3 } },
+    { frameId: "frame_397", trophyNumber: 397, trophyId: "trophy_397", displayName: "シングルハンター", image: "assets/nameframes/name_frame_397.webp",
+      textArea: { left: 13, right: 13, top: 46.9, bottom: 27.9 },
+      textAreaVariants: { long: { left: 11.5, right: 11.5, top: 46.9, bottom: 29.7 } } },
+    { frameId: "frame_398", trophyNumber: 398, trophyId: "trophy_398", displayName: "ダブルハンター", image: "assets/nameframes/name_frame_398.webp",
+      textArea: { left: 12, right: 12, top: 45.9, bottom: 28.8 } },
+    { frameId: "frame_399", trophyNumber: 399, trophyId: "trophy_399", displayName: "トリプルハンター", image: "assets/nameframes/name_frame_399.webp",
+      textArea: { left: 12, right: 12, top: 46.4, bottom: 30.2 } },
+    // No.400-402(エピック/レジェンド/ミシック)は中央装飾が一切ない採用
+    // デザイン(意図的、再加工していない)。装飾との重なりは構造上発生しない
+    // ため、本弾の最優先事項である横幅70-75%+をそのまま追求できる。ただし
+    // リング状の縁取り自体の形状(角が丸いスタジアム型)により、横に広げる
+    // ほど上下の安全な帯が幾何学的に狭くなる(装飾ではなく縁取り自体の形に
+    // よる制約)。横幅58-60%なら17-20px、75-76%まで広げると14-15pxへ下がる
+    // 明確なトレードオフを実測で確認した上で、本弾の指示に従い横幅75-76%
+    // 側を採用した(1/5/8文字向けの「より狭いが大きい文字」短縮候補は、
+    // 実際の表示選択ロジック(getEffectiveTextArea)が常にフォントサイズ最大の
+    // 候補を自動選択する構造のため、もし追加するとほとんどの実際の名前で
+    // 狭い候補が常に選ばれてしまい、本弾の横幅優先方針と矛盾する。そのため
+    // 意図的に短縮候補を追加していない)。
+    { frameId: "frame_400", trophyNumber: 400, trophyId: "trophy_400", displayName: "エピックハンター", image: "assets/nameframes/name_frame_400.webp",
+      textArea: { left: 12.5, right: 12.5, top: 39.9, bottom: 33.9 } },
+    { frameId: "frame_401", trophyNumber: 401, trophyId: "trophy_401", displayName: "レジェンドハンター", image: "assets/nameframes/name_frame_401.webp",
+      textArea: { left: 12, right: 12, top: 39.5, bottom: 37.1 } },
+    { frameId: "frame_402", trophyNumber: 402, trophyId: "trophy_402", displayName: "ミシックハンター", image: "assets/nameframes/name_frame_402.webp",
+      textArea: { left: 12.5, right: 12.5, top: 39.5, bottom: 34.8 } },
+    { frameId: "frame_405", trophyNumber: 405, trophyId: "trophy_405", displayName: "三冠王", image: "assets/nameframes/name_frame_405.webp",
+      textArea: { left: 12.5, right: 12.5, top: 51, bottom: 27.4 } },
+    // No.406「四天王」: 左右対称に4個の宝石(赤・青・緑・紫)が配置され、
+    // 397-399の星クラスタより横方向に広く張り出すデザインのため、実測の結果
+    // 装飾に重ならない横幅の上限は約67%に留まる(70%以上にするには装飾へ
+    // 重なってしまうことを実測で確認済み。400-402と異なり、こちらは本当に
+    // 装飾による構造的な制約)。
+    { frameId: "frame_406", trophyNumber: 406, trophyId: "trophy_406", displayName: "四天王", image: "assets/nameframes/name_frame_406.webp",
+      textArea: { left: 16.5, right: 16.5, top: 48.7, bottom: 29.7 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };
