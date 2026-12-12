@@ -586,6 +586,84 @@ const NameFrameModule = (() => {
     // 装飾による構造的な制約)。
     { frameId: "frame_406", trophyNumber: 406, trophyId: "trophy_406", displayName: "四天王", image: "assets/nameframes/name_frame_406.webp",
       textArea: { left: 16.5, right: 16.5, top: 48.7, bottom: 29.7 } },
+
+    // 【第10弾(今回、最終弾)】No.412・414・415・419・420・421・422・423・
+    // 424・425。既存90種類に追加し合計100種類となる。全10件、実装前に
+    // js/trophy.jsのSTAGE_COMMON_DEFINITIONSと番号・正式名称・条件文・
+    // hidden状態(全てfalse)を1件ずつ突合し完全一致を確認済み(専用テストの
+    // テスト103)。textArea初期値はtools/nameframe-textarea-pipeline/
+    // analyze-batch10.jsによる候補探索・本番の計算式での評価を経て決定した
+    // 値(詳細はPR報告書参照)。No.425「世界の真理」は全ネームフレームの
+    // 最上位にあたる特別仕様で、安全な表示領域の確保状況の詳細な実測値・
+    // 判断根拠は該当エントリ直前のコメントに記載する。
+    // No.412「十万の軌跡」: 名前表示領域の中央に、採用アートワーク自体が
+    // 不透明に近い(alpha約250〜253)アイボリー系の「名札プレート」を描いて
+    // いる(他96種類・本弾の他6種類はすべてここが透過済みで、この点だけ
+    // 既存の慣例と異なる。No.414・415・420も同様)。共通の安全領域探索
+    // (alpha>12を装飾境界とみなす既存の閾値)をそのまま使うと、このプレート
+    // 自体がalpha>200のため画像全域が「装飾」と判定され、候補が0件に
+    // なってしまう。これはプレートの外側を彩る金縁・リボン・宝飾などの
+    // 絵柄に文字を重ねる問題ではなく、むしろ「名前を乗せるための背景」が
+    // 意図どおりに機能している状態(プレート内に模様は無く、文字を重ねても
+    // 絵柄が欠けて見えることはない)と捉えられるため、採用デザインの画素を
+    // 一切変更せず、プレート自身の実測範囲(色調・不透明度が均一な矩形領域を
+    // ピクセル単位で特定)の内側に安全マージンを取ってtextAreaを設定した
+    // (手法の詳細・実測値・白背景化による視認性への影響はPR報告書の
+    // 「No.412/414/415/420専用節」を参照。ユーザー確認なしに画像を変形・
+    // 再生成することはしていない)。
+    { frameId: "frame_412", trophyNumber: 412, trophyId: "trophy_412", displayName: "十万の軌跡", image: "assets/nameframes/name_frame_412.webp",
+      textArea: { left: 27.8, right: 27.5, top: 47.2, bottom: 32.4 } },
+    // No.414「継続は力なり」: No.412と同じく中央が不透明なプレート(詳細は
+    // No.412のコメントを参照)
+    { frameId: "frame_414", trophyNumber: 414, trophyId: "trophy_414", displayName: "継続は力なり", image: "assets/nameframes/name_frame_414.webp",
+      textArea: { left: 28.9, right: 25.1, top: 43.1, bottom: 34.3 } },
+    // No.415「百日の冒険」: No.412と同じく中央が不透明なプレート(詳細は
+    // No.412のコメントを参照)
+    { frameId: "frame_415", trophyNumber: 415, trophyId: "trophy_415", displayName: "百日の冒険", image: "assets/nameframes/name_frame_415.webp",
+      textArea: { left: 28.3, right: 31.7, top: 42.1, bottom: 35.2 } },
+    // No.419「万国の覇者」: 上部中央の王冠・地球儀、左右の国旗群と重ならない
+    // 帯をtools/nameframe-textarea-pipeline/analyze-batch10.jsで探索し、
+    // 装飾(alpha>12)と完全に重ならないことを確認した値
+    { frameId: "frame_419", trophyNumber: 419, trophyId: "trophy_419", displayName: "万国の覇者", image: "assets/nameframes/name_frame_419.webp",
+      textArea: { left: 24.5, right: 24.5, top: 51.5, bottom: 32.5 } },
+    // No.420「万都の支配者」: No.412と同じく中央が不透明なプレート(詳細は
+    // No.412のコメントを参照)
+    { frameId: "frame_420", trophyNumber: 420, trophyId: "trophy_420", displayName: "万都の支配者", image: "assets/nameframes/name_frame_420.webp",
+      textArea: { left: 26.1, right: 27.6, top: 50.0, bottom: 36.6 } },
+    // No.421「世界を統べる者」: 左右の地図/コンパス・船/地球儀のイラストが
+    // 縦方向に大きく張り出すデザインのため、装飾と重ならない帯の高さは
+    // 実測で約14〜15%に留まる(No.406「四天王」と同種の、装飾由来の構造的な
+    // 制約。横幅を広げるとさらに高さが犠牲になるため、フォントサイズが
+    // 最大になる組み合わせを採用した)
+    { frameId: "frame_421", trophyNumber: 421, trophyId: "trophy_421", displayName: "世界を統べる者", image: "assets/nameframes/name_frame_421.webp",
+      textArea: { left: 31.5, right: 31.5, top: 46.4, bottom: 39.9 },
+      textAreaVariants: { long: { left: 31, right: 31, top: 46.4, bottom: 41.3 } } },
+    // No.422「全知の探究者」: 左右の書物/コンパス・天球儀/望遠鏡のイラストと
+    // 重ならない帯を採用
+    { frameId: "frame_422", trophyNumber: 422, trophyId: "trophy_422", displayName: "全知の探究者", image: "assets/nameframes/name_frame_422.webp",
+      textArea: { left: 27.5, right: 27.5, top: 39.9, bottom: 36.7 },
+      textAreaVariants: { short: { left: 29, right: 29, top: 38.5, bottom: 36.7 } } },
+    // No.423「世界の果てまで」: 上部中央の翼、左右の世界遺産イラスト群と
+    // 重ならない帯を採用
+    { frameId: "frame_423", trophyNumber: 423, trophyId: "trophy_423", displayName: "世界の果てまで", image: "assets/nameframes/name_frame_423.webp",
+      textArea: { left: 21.5, right: 21.5, top: 36.7, bottom: 41.8 },
+      textAreaVariants: { short: { left: 28, right: 28, top: 35.8, bottom: 28.4 }, long: { left: 22.5, right: 24.5, top: 35.8, bottom: 39 } } },
+    // No.424「殿堂入り」: 上部中央の王冠、左の神殿、右のトロフィーと
+    // 重ならない帯を採用
+    { frameId: "frame_424", trophyNumber: 424, trophyId: "trophy_424", displayName: "殿堂入り", image: "assets/nameframes/name_frame_424.webp",
+      textArea: { left: 23.5, right: 23.5, top: 40.9, bottom: 29.7 },
+      textAreaVariants: { short: { left: 27.5, right: 27.5, top: 40.4, bottom: 26.5 } } },
+    // No.425「世界の真理 ～アカシック・レコード～」: 全ネームフレームの
+    // 頂点となる特別仕様(宇宙を思わせる深い色彩・紫/青/虹色の光沢・神秘的な
+    // 書物・幻想的な光の表現)。No.394「全知全能の神」と同種の懸念(発光表現と
+    // 名前表示領域の両立)を事前に警戒していたが、実測の結果、装飾(alpha>12、
+    // 発光のハロー部分を含む)と完全に重ならない安全な帯(横38%・縦15%)が
+    // 実在することを確認できたため、No.394のような重なりの妥協は不要だった
+    // (詳細な実測値・候補探索の経緯はPR報告書「No.425個別節」を参照)。
+    // 再加工・変形は一切行っていない(採用デザインをそのままcontain-fitで
+    // 配置しただけ)。
+    { frameId: "frame_425", trophyNumber: 425, trophyId: "trophy_425", displayName: "世界の真理 ～アカシック・レコード～", image: "assets/nameframes/name_frame_425.webp",
+      textArea: { left: 30.5, right: 31.5, top: 45.5, bottom: 39.5 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };

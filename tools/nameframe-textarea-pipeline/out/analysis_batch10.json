@@ -1,0 +1,28 @@
+[
+  {
+    "frameId": "frame_425",
+    "num": "425",
+    "candidates": 337,
+    "base": {
+      "area": {
+        "left": 30.5,
+        "right": 31.5,
+        "top": 45.5,
+        "bottom": 39.5
+      },
+      "fonts": {
+        "c1": 9,
+        "c5": 9,
+        "c8": 9,
+        "c12": 7,
+        "rankFits": false
+      },
+      "widthPct": 38
+    },
+    "baseRankFits": false,
+    "rankFitCandidates": 0,
+    "short": null,
+    "long": null,
+    "widthTargetMet": false
+  }
+]

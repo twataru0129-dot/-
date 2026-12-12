@@ -97,9 +97,9 @@ function areaMaxAlpha(img, area) {
     // 現在もslice(50,60)で第6弾の10件だけを正しく切り出せる(第6弾の並び順
     // 自体は不変)
     const all = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => ({ frameId: d.frameId, trophyId: d.trophyId })));
-    check("テスト66: ネームフレーム総数が90種類(第5弾までの50種類+第6弾10種類+第7弾10種類+第8弾10種類+第9弾10種類)", all.length === 90);
-    check("テスト66: 90種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 90);
-    check("テスト66: 90種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 90);
+    check("テスト66: ネームフレーム総数が100種類(第5弾までの50種類+第6弾10種類+第7弾10種類+第8弾10種類+第9弾10種類+第10弾〈最終弾〉10種類)", all.length === 100);
+    check("テスト66: 100種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 100);
+    check("テスト66: 100種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 100);
     const order = all.slice(50, 60).map((d) => d.frameId);
     check("テスト66: 第6弾10種類が定義一覧の51〜60番目にトロフィー番号順で並んでいる(既存50種類の並び順・第7弾追加後の位置とも不変)",
       JSON.stringify(order) === JSON.stringify(BATCH6_TABLE.map((t) => t.frameId)));
@@ -439,13 +439,15 @@ function areaMaxAlpha(img, area) {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
-    // 第7弾・第8弾・第9弾以降の後続バッチで新規追加された画像・定義はorigin/mainに
+    // 第7弾〜第10弾(最終弾)の後続バッチで新規追加された画像・定義はorigin/mainに
     // まだ存在しない(マージ前)ため、第6弾自身と同様に「対象外(=既存)」の
     // 母集団から除く(第5弾ファイルで確立した方式をそのまま踏襲。第9弾追加時に
-    // 第9弾の10種類(frame_395-402・405・406)をこの一覧に追記した)
+    // 第9弾の10種類(frame_395-402・405・406)をこの一覧に追記した。第10弾
+    // 〈最終弾〉追加時に、第10弾の10種類(frame_412・414・415・419-425)を追記した)
     const LATER_BATCH_FRAME_IDS = ["frame_249", "frame_250", "frame_251", "frame_256", "frame_262", "frame_274", "frame_299", "frame_302", "frame_325", "frame_328",
       "frame_370", "frame_386", "frame_387", "frame_388", "frame_389", "frame_390", "frame_391", "frame_392", "frame_393", "frame_394",
-      "frame_395", "frame_396", "frame_397", "frame_398", "frame_399", "frame_400", "frame_401", "frame_402", "frame_405", "frame_406"];
+      "frame_395", "frame_396", "frame_397", "frame_398", "frame_399", "frame_400", "frame_401", "frame_402", "frame_405", "frame_406",
+      "frame_412", "frame_414", "frame_415", "frame_419", "frame_420", "frame_421", "frame_422", "frame_423", "frame_424", "frame_425"];
     const existingIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
       .filter((id) => !BATCH6_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id));
     check("テスト73: 第6弾以外の既存フレームが50種類(第7弾の10種類を除く、第5弾までと変わらず)", existingIds.length === 50);
