@@ -468,6 +468,58 @@ const NameFrameModule = (() => {
     { frameId: "frame_328", trophyNumber: 328, trophyId: "trophy_328", displayName: "鍵盤に刻まれた三つの栄冠", image: "assets/nameframes/name_frame_328.webp",
       textArea: { left: 9.5, right: 9.5, top: 39.5, bottom: 22.3 },
       textAreaVariants: { short: { left: 14, right: 14, top: 38.1, bottom: 14.9 } } },
+    // ---- 第8弾(No.370・386-394、謎解き/世界7不思議トロフィー) ----
+    // 画像は2枚のシート(sheet1:370/386-389、sheet2:390-394)から実測alpha
+    // バウンディングボックスで切り出し、720×216(10:3、既存70種と同一仕様)の
+    // 透過キャンバスへ「変形させず収める(contain)」方式で配置した。元絵の
+    // 縦横比が10:3と異なるため、各フレームとも上下または左右に自然な透過
+    // 余白(レターボックス/ピラーボックス)が生じている(詳細は報告書参照)。
+    // textAreaはanalyze-batch8.js(analyze-batch7.jsと同一方式)で実測・算出
+    { frameId: "frame_370", trophyNumber: 370, trophyId: "trophy_370", displayName: "星の階段", image: "assets/nameframes/name_frame_370.webp",
+      textArea: { left: 24.5, right: 24.5, top: 47.3, bottom: 27.4 },
+      textAreaVariants: { short: { left: 28.5, right: 28.5, top: 47.3, bottom: 19.1 }, long: { left: 23.5, right: 23.5, top: 47.3, bottom: 31.1 } } },
+    { frameId: "frame_386", trophyNumber: 386, trophyId: "trophy_386", displayName: "暗号作戦634", image: "assets/nameframes/name_frame_386.webp",
+      textArea: { left: 29.5, right: 30.5, top: 44.1, bottom: 27.4 },
+      textAreaVariants: { long: { left: 28.5, right: 28.5, top: 44.1, bottom: 41.3 } } },
+    { frameId: "frame_387", trophyNumber: 387, trophyId: "trophy_387", displayName: "沈黙のエニグマ", image: "assets/nameframes/name_frame_387.webp",
+      textArea: { left: 21.5, right: 21.5, top: 38.5, bottom: 27.4 },
+      textAreaVariants: { short: { left: 24.5, right: 24.5, top: 37.6, bottom: 21.4 } } },
+    { frameId: "frame_388", trophyNumber: 388, trophyId: "trophy_388", displayName: "第五の王座", image: "assets/nameframes/name_frame_388.webp",
+      textArea: { left: 24.5, right: 24.5, top: 45, bottom: 31.6 },
+      textAreaVariants: { long: { left: 23.5, right: 23.5, top: 46.9, bottom: 36.2 } } },
+    { frameId: "frame_389", trophyNumber: 389, trophyId: "trophy_389", displayName: "時の羅針盤", image: "assets/nameframes/name_frame_389.webp",
+      textArea: { left: 25.5, right: 28.5, top: 39.5, bottom: 36.2 },
+      textAreaVariants: { short: { left: 29.5, right: 30.5, top: 39, bottom: 27.9 } } },
+    // No.390: ユーザー指摘の要注意3種の1つ。改訂で確保した中央帯の縦余白を
+    // 保つため、上(楽譜・ト音記号・星)/下(ピアノ鍵盤)の装飾から独立に
+    // 最大の安全高さを取った(上下非対称)
+    { frameId: "frame_390", trophyNumber: 390, trophyId: "trophy_390", displayName: "星を継ぐ者", image: "assets/nameframes/name_frame_390.webp",
+      textArea: { left: 31.5, right: 31.5, top: 44.1, bottom: 38.5 },
+      textAreaVariants: { long: { left: 31, right: 31, top: 45, bottom: 38.5 } } },
+    // No.391: ユーザー指摘の要注意3種の1つ。上部中央の封蝋入り封筒・下部中央の
+    // 紫の宝石と、alpha>12画素単位で非重なりを確認済み(overlay_batch8_391.png)
+    { frameId: "frame_391", trophyNumber: 391, trophyId: "trophy_391", displayName: "沈黙の密書", image: "assets/nameframes/name_frame_391.webp",
+      textArea: { left: 27, right: 27, top: 41.3, bottom: 37.1 },
+      textAreaVariants: { short: { left: 29.5, right: 27.5, top: 40.9, bottom: 31.1 }, long: { left: 26.5, right: 25.5, top: 44.1, bottom: 39 } } },
+    { frameId: "frame_392", trophyNumber: 392, trophyId: "trophy_392", displayName: "始まりの六旗", image: "assets/nameframes/name_frame_392.webp",
+      textArea: { left: 22.5, right: 20.5, top: 52.9, bottom: 33.4 },
+      textAreaVariants: { long: { left: 22.5, right: 22.5, top: 52.9, bottom: 30.2 } } },
+    // No.393: ユーザー指摘の要注意3種の1つ。上部中央のコンパス・下部中央の
+    // 宝石と、alpha>12画素単位で非重なりを確認済み(overlay_batch8_393.png)
+    { frameId: "frame_393", trophyNumber: 393, trophyId: "trophy_393", displayName: "ミステリーハンター", image: "assets/nameframes/name_frame_393.webp",
+      textArea: { left: 29, right: 29, top: 42.7, bottom: 33 },
+      textAreaVariants: { long: { left: 28, right: 28, top: 42.7, bottom: 39.5 } } },
+    // No.394「全知全能の神」: 他の9種・既存70種と異なり、中央を貫く光条
+    // (階段奥の後光)の淡いグローが内側帯のほぼ全域(alpha>12)を覆っており、
+    // 装飾と完全に重ならない候補が実在しない(anchorY 5〜210・幅下限5%まで
+    // 緩めた総当たりでも0件。詳細はbatch8実装報告書を参照)。そのため
+    // この1枠のみ、実測で装飾との重なりを概ね最小化しつつ実用的なフォント
+    // サイズが得られる帯を採用した(帯内のalpha>200画素は約4.6%のみ=
+    // クラウン/地球儀本体の輪郭にはほぼかからない。1/5/8文字で13px、
+    // 12文字で11px)。他フレームと異なりtextAreaVariantsは追加していない
+    // (この帯自体が1/5/8/12文字でほぼ同等の実効フォントサイズになるため)
+    { frameId: "frame_394", trophyNumber: 394, trophyId: "trophy_394", displayName: "全知全能の神", image: "assets/nameframes/name_frame_394.webp",
+      textArea: { left: 20, right: 20, top: 41, bottom: 37 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };

@@ -102,7 +102,7 @@ const fs = require("fs");
         console.log("テスト33 NG:", fid, "expected=", JSON.stringify(expected), "actual=", JSON.stringify(actual));
       }
     }
-    check("テスト33: 全40種類(第5弾・第6弾・第7弾各10種類を除く既存分)の既存textArea値が3候補方式導入前後でバイト単位で完全一致(PR#141のNo.49/59/74/130を含む)", areaUnchanged && Object.keys(actualAreas).length === 70);
+    check("テスト33: 全40種類(第5弾・第6弾・第7弾・第8弾各10種類を除く既存分)の既存textArea値が3候補方式導入前後でバイト単位で完全一致(PR#141のNo.49/59/74/130を含む)", areaUnchanged && Object.keys(actualAreas).length === 80);
 
     // テスト34: isValidTextAreaCandidateが不正値を正しく除外する
     const invalidChecks = await page.evaluate(() => {
