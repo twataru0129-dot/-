@@ -586,6 +586,125 @@ const NameFrameModule = (() => {
     // 装飾による構造的な制約)。
     { frameId: "frame_406", trophyNumber: 406, trophyId: "trophy_406", displayName: "四天王", image: "assets/nameframes/name_frame_406.webp",
       textArea: { left: 16.5, right: 16.5, top: 48.7, bottom: 29.7 } },
+
+    // 【第10弾(今回、最終弾)】No.412・414・415・419・420・421・422・423・
+    // 424・425。既存90種類に追加し合計100種類となる。全10件、実装前に
+    // js/trophy.jsのSTAGE_COMMON_DEFINITIONSと番号・正式名称・条件文・
+    // hidden状態(全てfalse)を1件ずつ突合し完全一致を確認済み(専用テストの
+    // テスト103)。textArea初期値はtools/nameframe-textarea-pipeline/
+    // analyze-batch10.jsによる候補探索・本番の計算式での評価を経て決定した
+    // 値(詳細はPR報告書参照)。No.425「世界の真理」は全ネームフレームの
+    // 最上位にあたる特別仕様で、安全な表示領域の確保状況の詳細な実測値・
+    // 判断根拠は該当エントリ直前のコメントに記載する。
+    // No.412「十万の軌跡」: PR #158修正ラウンドで、採用アートワークに
+    // 元々描かれていた不透明な(alpha約250〜253)アイボリー系の「名札
+    // プレート」を透過処理した(詳細はtools/nameframe-textarea-pipeline/
+    // fix-batch10-transparency.js・PR報告書「透過処理」節を参照。周囲の
+    // 金属装飾・宝石等は一切変更していない)。これに伴い、他96種類と同じ
+    // 標準の安全領域探索(alpha>12を装飾境界とみなす)が使えるようになった
+    // ため、textAreaは改めてtools/nameframe-textarea-pipeline/
+    // reoptimize-batch10-fontsize.jsで再探索した値を使用する。短い名前
+    // (1〜8文字程度)向けに、より縦方向の安全帯を広げたtextAreaVariants.
+    // shortを追加(12文字名の表示はこのtextArea=baseが引き続き担当。
+    // 非劣化はgetEffectiveTextAreaの最大選択により構造的に保証される)。
+    // なお本textArea(base)は元の名札プレート実測範囲を踏襲した値のため、
+    // 標準マージン1.5%の候補に置き換えるとc8(8文字)が1px縮む(実際に検証
+    // 済み)。実測クリアランスは約0.76%(約1.6px)あり装飾と重ならないことを
+    // 独立検証済みのため、フォントサイズを犠牲にしてまで置き換えていない
+    // (tests/playwright_nameframes_batch10.test.jsのテスト106で、この3件
+    // (412/414/415)のみ検証マージンを0.6%として明記・検証する)。
+    { frameId: "frame_412", trophyNumber: 412, trophyId: "trophy_412", displayName: "十万の軌跡", image: "assets/nameframes/name_frame_412.webp",
+      textArea: { left: 27.8, right: 27.5, top: 47.2, bottom: 32.4 },
+      textAreaVariants: { short: { left: 29, right: 29, top: 45, bottom: 32.1 } } },
+    // No.414「継続は力なり」: No.412と同じく、PR #158修正ラウンドで名札
+    // プレートを透過処理した(詳細はNo.412のコメントを参照)。短い名前向けの
+    // textAreaVariants.shortも同様に再探索の上追加した。textArea(base)の
+    // 実測クリアランスは約0.64%(約1.4px)で、No.412と同じ理由により
+    // 標準マージン1.5%の候補への置き換えは行っていない(置き換えるとc8が
+    // 13→12pxに縮む)。
+    { frameId: "frame_414", trophyNumber: 414, trophyId: "trophy_414", displayName: "継続は力なり", image: "assets/nameframes/name_frame_414.webp",
+      textArea: { left: 28.9, right: 25.1, top: 43.1, bottom: 34.3 },
+      textAreaVariants: { short: { left: 30, right: 30, top: 41.3, bottom: 33.9 } } },
+    // No.415「百日の冒険」: No.412と同じく、PR #158修正ラウンドで名札
+    // プレートを透過処理した(詳細はNo.412のコメントを参照)。再探索の結果、
+    // 既存のtextAreaが装飾(alpha>12)と重ならない範囲で到達可能な最大の
+    // 縦横比(幅38%・高さ約22%)に既に達しており、short/long候補を追加しても
+    // いずれの文字数でも改善しないことを確認したため、textArea自体は変更して
+    // いない(無理にvariantsを追加しない)。実測クリアランスは約0.73%
+    // (約1.6px)で、No.412/414と同じ理由により標準マージン1.5%の候補への
+    // 置き換えは行っていない(置き換えるとc8が11→10pxに縮む)。
+    { frameId: "frame_415", trophyNumber: 415, trophyId: "trophy_415", displayName: "百日の冒険", image: "assets/nameframes/name_frame_415.webp",
+      textArea: { left: 28.3, right: 31.7, top: 42.1, bottom: 35.2 } },
+    // No.419「万国の覇者」: 上部中央の王冠・地球儀、左右の国旗群と重ならない
+    // 帯をtools/nameframe-textarea-pipeline/analyze-batch10.jsで探索し、
+    // 装飾(alpha>12)と完全に重ならないことを確認した値。PR #158修正ラウンドで
+    // reoptimize-batch10-fontsize.jsにより改めて画像全域を再探索したが、
+    // 現在のtextArea(縦16.0%)が装飾と重ならない範囲で到達可能な最大の
+    // 高さであることを確認した(これ以上は王冠・地球儀(上)と国旗群(左右)の
+    // 配置による構造的な天井であり、textAreaの不備ではない)。
+    { frameId: "frame_419", trophyNumber: 419, trophyId: "trophy_419", displayName: "万国の覇者", image: "assets/nameframes/name_frame_419.webp",
+      textArea: { left: 24.5, right: 24.5, top: 51.5, bottom: 32.5 } },
+    // No.420「万都の支配者」: PR #158修正ラウンドで、No.412と同様に名札
+    // プレートを透過処理し(詳細はNo.412のコメントを参照)、王冠の左右上方に
+    // あった本体と非連結な金色の破片2件も除去した(詳細はPR報告書
+    // 「残留ピクセルの除去」節およびtools/nameframe-textarea-pipeline/
+    // fix-batch10-residual-pixels.jsを参照)。あわせてtextArea(base)も、
+    // 装飾(alpha>12)から標準の安全マージン1.5%を確保できる値
+    // (reoptimize-batch10-fontsize.jsで再探索)に更新した(従来値は非重なり
+    // ではあるが実測クリアランスが約0.2%(1px未満)と薄かったため、
+    // フォントサイズを一切犠牲にすることなく、より安全な値に差し替えた)。
+    // 短い名前向けのtextAreaVariants.shortも再探索の上追加した。
+    { frameId: "frame_420", trophyNumber: 420, trophyId: "trophy_420", displayName: "万都の支配者", image: "assets/nameframes/name_frame_420.webp",
+      textArea: { left: 27.5, right: 29.5, top: 47.8, bottom: 38.1 },
+      textAreaVariants: { short: { left: 30, right: 30, top: 47.8, bottom: 35.3 } } },
+    // No.421「世界を統べる者」: 左右の地図/コンパス・船/地球儀のイラストが
+    // 縦方向に大きく張り出すデザインのため、装飾と重ならない帯の高さは
+    // 実測で約14〜15%に留まる(No.406「四天王」と同種の、装飾由来の構造的な
+    // 制約。横幅を広げるとさらに高さが犠牲になるため、フォントサイズが
+    // 最大になる組み合わせを採用した)。PR #158修正ラウンドでも画像全域を
+    // 改めて再探索したが、現在のtextArea+long(縦14.6%)が到達可能な最大の
+    // 高さであることを再確認した(わずかに大きい縦14.6〜15.1%の帯は、
+    // 幅を極端に片側へ偏らせた(例:左49.5%/右32.5%)非対称な帯でしか
+    // 存在せず、1文字名で+1px(8→9px)得られる以外は5文字以上でむしろ
+    // 悪化するため、見た目の不自然さ(名前が枠の中心から大きくずれる)に
+    // 見合わないと判断し採用しなかった)。
+    { frameId: "frame_421", trophyNumber: 421, trophyId: "trophy_421", displayName: "世界を統べる者", image: "assets/nameframes/name_frame_421.webp",
+      textArea: { left: 31.5, right: 31.5, top: 46.4, bottom: 39.9 },
+      textAreaVariants: { long: { left: 31, right: 31, top: 46.4, bottom: 41.3 } } },
+    // No.422「全知の探究者」: 左右の書物/コンパス・天球儀/望遠鏡のイラストと
+    // 重ならない帯を採用。PR #158修正ラウンドでも再探索したが、現状の
+    // textArea+shortが既に最良であることを確認し、変更していない。
+    { frameId: "frame_422", trophyNumber: 422, trophyId: "trophy_422", displayName: "全知の探究者", image: "assets/nameframes/name_frame_422.webp",
+      textArea: { left: 27.5, right: 27.5, top: 39.9, bottom: 36.7 },
+      textAreaVariants: { short: { left: 29, right: 29, top: 38.5, bottom: 36.7 } } },
+    // No.423「世界の果てまで」: 上部中央の翼、左右の世界遺産イラスト群と
+    // 重ならない帯を採用
+    { frameId: "frame_423", trophyNumber: 423, trophyId: "trophy_423", displayName: "世界の果てまで", image: "assets/nameframes/name_frame_423.webp",
+      textArea: { left: 21.5, right: 21.5, top: 36.7, bottom: 41.8 },
+      textAreaVariants: { short: { left: 28, right: 28, top: 35.8, bottom: 28.4 }, long: { left: 22.5, right: 24.5, top: 35.8, bottom: 39 } } },
+    // No.424「殿堂入り」: 上部中央の王冠、左の神殿、右のトロフィーと
+    // 重ならない帯を採用
+    { frameId: "frame_424", trophyNumber: 424, trophyId: "trophy_424", displayName: "殿堂入り", image: "assets/nameframes/name_frame_424.webp",
+      textArea: { left: 23.5, right: 23.5, top: 40.9, bottom: 29.7 },
+      textAreaVariants: { short: { left: 27.5, right: 27.5, top: 40.4, bottom: 26.5 } } },
+    // No.425「世界の真理 ～アカシック・レコード～」: 全ネームフレームの
+    // 頂点となる特別仕様(宇宙を思わせる深い色彩・紫/青/虹色の光沢・神秘的な
+    // 書物・幻想的な光の表現)。No.394「全知全能の神」と同種の懸念(発光表現と
+    // 名前表示領域の両立)を事前に警戒していたが、実測の結果、装飾(alpha>12、
+    // 発光のハロー部分を含む)と完全に重ならない安全な帯(横38%・縦15%)が
+    // 実在することを確認できたため、No.394のような重なりの妥協は不要だった
+    // (詳細な実測値・候補探索の経緯はPR報告書「No.425個別節」を参照)。
+    // 再加工・変形は一切行っていない(採用デザインをそのままcontain-fitで
+    // 配置しただけ)。PR #158修正ラウンド(文字サイズ改善が最重要項目)で、
+    // 画像全域をアンカー行1px刻みで網羅的に再探索したが、現在のtextArea
+    // (縦15.0%・横38%)がこの画像で装飾(発光のハロー含むalpha>12)と重ならずに
+    // 到達可能な最大の高さ・幅の組み合わせであり、これより縦に広い帯は
+    // 画像のどこにも存在しないことを確認した(短い名前向けの
+    // textAreaVariants.shortを探索しても現在値と同じ結果にしかならない)。
+    // そのためtextArea自体は変更していない。9px(1〜8文字)・7px(12文字)が
+    // 画像の装飾・輪郭を一切損なわずに安全に表示できる現状の最大値である。
+    { frameId: "frame_425", trophyNumber: 425, trophyId: "trophy_425", displayName: "世界の真理 ～アカシック・レコード～", image: "assets/nameframes/name_frame_425.webp",
+      textArea: { left: 30.5, right: 31.5, top: 45.5, bottom: 39.5 } },
   ];
 
   const DEFAULT_TEXT_AREA = { left: 32, right: 32, top: 38, bottom: 32 };

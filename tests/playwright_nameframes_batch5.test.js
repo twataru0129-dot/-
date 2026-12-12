@@ -38,7 +38,8 @@ const fs = require("fs");
     // から除外する。対象40種類の範囲・バイト単位比較そのものは変更していない
     const LATER_BATCH_NUMS_FOR_TEST58 = new Set(["232", "233", "234", "235", "236", "237", "238", "242", "244", "246", "249", "250", "251", "256", "262", "274", "299", "302", "325", "328",
       "370", "386", "387", "388", "389", "390", "391", "392", "393", "394",
-      "395", "396", "397", "398", "399", "400", "401", "402", "405", "406"]); // 第9弾追加時に395-402・405・406を追記
+      "395", "396", "397", "398", "399", "400", "401", "402", "405", "406",
+      "412", "414", "415", "419", "420", "421", "422", "423", "424", "425"]); // 第9弾追加時に395-402・405・406を追記。第10弾(最終弾)追加時に412・414・415・419-425を追記
     const files = fs.readdirSync(assetDir).filter((f) => f.endsWith(".webp") && !Array.from(BATCH5_NUMS_FOR_TEST58).some((n) => f === `name_frame_${n}.webp`)
       && !Array.from(LATER_BATCH_NUMS_FOR_TEST58).some((n) => f === `name_frame_${n}.webp`));
     if (files.length !== 40) { allImagesUnchanged = false; console.log("テスト58 NG(第5弾を除く画像ファイル数が40でない):", files.length); }
@@ -147,9 +148,9 @@ const fs = require("fs");
       && d.displayName === BATCH5_TABLE[i].name && d.image === `assets/nameframes/name_frame_${BATCH5_TABLE[i].num}.webp`);
     check("テスト60: 第5弾10種類のframeId/trophyId/表示名/画像パスが依頼表と完全一致", allMatch);
     const total = await page.evaluate(() => NameFrameModule.getAllDefinitions().length);
-    check("テスト60: ネームフレーム総数が90種類(第5弾で40→50、第6弾で50→60、第7弾で60→70、第8弾で70→80、第9弾で80→90)", total === 90);
+    check("テスト60: ネームフレーム総数が100種類(第5弾で40→50、第6弾で50→60、第7弾で60→70、第8弾で70→80、第9弾で80→90、第10弾〈最終弾〉で90→100)", total === 100);
     const allIds = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId));
-    check("テスト60: 90種類のframeIdに重複が無い", new Set(allIds).size === 90);
+    check("テスト60: 100種類のframeIdに重複が無い", new Set(allIds).size === 100);
     const dims = await Promise.all(BATCH5_TABLE.map(async (t) => {
       return page.evaluate(async (image) => {
         const img = new Image();
@@ -328,14 +329,16 @@ const fs = require("fs");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
 
-    // 第6弾・第7弾・第8弾・第9弾で追加された40種類(後続バッチの新規追加分、
+    // 第6弾〜第10弾で追加された50種類(後続バッチの新規追加分、
     // origin/mainに未存在)も第5弾自身と同様に「対象外40種類」の母集団から除く
     // (第9弾追加時に、第9弾の10種類(frame_395-402・405・406)をこの一覧に
-    // 追記した。他の値は無変更)
+    // 追記した。第10弾〈最終弾〉追加時に、第10弾の10種類
+    // (frame_412・414・415・419-425)を追記した。他の値は無変更)
     const LATER_BATCH_FRAME_IDS = ["frame_232", "frame_233", "frame_234", "frame_235", "frame_236", "frame_237", "frame_238", "frame_242", "frame_244", "frame_246",
       "frame_249", "frame_250", "frame_251", "frame_256", "frame_262", "frame_274", "frame_299", "frame_302", "frame_325", "frame_328",
       "frame_370", "frame_386", "frame_387", "frame_388", "frame_389", "frame_390", "frame_391", "frame_392", "frame_393", "frame_394",
-      "frame_395", "frame_396", "frame_397", "frame_398", "frame_399", "frame_400", "frame_401", "frame_402", "frame_405", "frame_406"];
+      "frame_395", "frame_396", "frame_397", "frame_398", "frame_399", "frame_400", "frame_401", "frame_402", "frame_405", "frame_406",
+      "frame_412", "frame_414", "frame_415", "frame_419", "frame_420", "frame_421", "frame_422", "frame_423", "frame_424", "frame_425"];
     const existingFrameIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
       .filter((id) => !BATCH5_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id));
     check("テスト64: 対象外(第5弾以外)のフレーム数が40のまま", existingFrameIds.length === 40);
@@ -380,7 +383,7 @@ const fs = require("fs");
 
     const trophyCount = await page.evaluate(() => TrophyModule.getAllTrophies ? TrophyModule.getAllTrophies().length : null);
     const total = await page.evaluate(() => NameFrameModule.getAllDefinitions().length);
-    check("テスト64: ネームフレーム総数が90種類(第6弾・第7弾・第8弾・第9弾の10種類ずつを含む)", total === 90);
+    check("テスト64: ネームフレーム総数が100種類(第6弾・第7弾・第8弾・第9弾・第10弾の10種類ずつを含む)", total === 100);
     await page.close();
   }
 
