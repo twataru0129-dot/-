@@ -1,0 +1,202 @@
+{
+  "395": {
+    "current": {
+      "area": {
+        "left": 11,
+        "right": 11,
+        "top": 43.6,
+        "bottom": 21.4
+      },
+      "fonts": {
+        "c1": 21,
+        "c5": 21,
+        "c8": 21,
+        "c12": 14
+      },
+      "widthPct": 78
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 225
+  },
+  "396": {
+    "current": {
+      "area": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 54.3,
+        "bottom": 22.3
+      },
+      "fonts": {
+        "c1": 14,
+        "c5": 14,
+        "c8": 14,
+        "c12": 14
+      },
+      "widthPct": 75
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 71
+  },
+  "397": {
+    "current": {
+      "area": {
+        "left": 13,
+        "right": 13,
+        "top": 46.9,
+        "bottom": 27.9
+      },
+      "fonts": {
+        "c1": 15,
+        "c5": 15,
+        "c8": 15,
+        "c12": 13
+      },
+      "widthPct": 74
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 221
+  },
+  "398": {
+    "current": {
+      "area": {
+        "left": 12,
+        "right": 12,
+        "top": 45.9,
+        "bottom": 28.8
+      },
+      "fonts": {
+        "c1": 15,
+        "c5": 15,
+        "c8": 15,
+        "c12": 14
+      },
+      "widthPct": 76
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 221
+  },
+  "399": {
+    "current": {
+      "area": {
+        "left": 12,
+        "right": 12,
+        "top": 46.4,
+        "bottom": 30.2
+      },
+      "fonts": {
+        "c1": 14,
+        "c5": 14,
+        "c8": 14,
+        "c12": 14
+      },
+      "widthPct": 76
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 220
+  },
+  "400": {
+    "current": {
+      "area": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 39.9,
+        "bottom": 33.9
+      },
+      "fonts": {
+        "c1": 15,
+        "c5": 15,
+        "c8": 15,
+        "c12": 14
+      },
+      "widthPct": 75
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 220
+  },
+  "401": {
+    "current": {
+      "area": {
+        "left": 12,
+        "right": 12,
+        "top": 39.5,
+        "bottom": 37.1
+      },
+      "fonts": {
+        "c1": 14,
+        "c5": 14,
+        "c8": 14,
+        "c12": 14
+      },
+      "widthPct": 76
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 219
+  },
+  "402": {
+    "current": {
+      "area": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 39.5,
+        "bottom": 34.8
+      },
+      "fonts": {
+        "c1": 15,
+        "c5": 15,
+        "c8": 15,
+        "c12": 14
+      },
+      "widthPct": 75
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 220
+  },
+  "405": {
+    "current": {
+      "area": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 51,
+        "bottom": 27.4
+      },
+      "fonts": {
+        "c1": 13,
+        "c5": 13,
+        "c8": 13,
+        "c12": 13
+      },
+      "widthPct": 75
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 221
+  },
+  "406": {
+    "current": {
+      "area": {
+        "left": 16.5,
+        "right": 16.5,
+        "top": 48.7,
+        "bottom": 29.7
+      },
+      "fonts": {
+        "c1": 13,
+        "c5": 13,
+        "c8": 13,
+        "c12": 12
+      },
+      "widthPct": 67
+    },
+    "bestSameWidth": null,
+    "bestAtOrAboveWidth": null,
+    "totalCandidates": 222
+  }
+}

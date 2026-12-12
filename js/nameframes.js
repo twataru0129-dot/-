@@ -545,22 +545,38 @@ const NameFrameModule = (() => {
       textArea: { left: 12, right: 12, top: 46.4, bottom: 30.2 } },
     // No.400-402(エピック/レジェンド/ミシック)は中央装飾が一切ない採用
     // デザイン(意図的、再加工していない)。装飾との重なりは構造上発生しない
-    // ため、本弾の最優先事項である横幅70-75%+をそのまま追求できる。ただし
-    // リング状の縁取り自体の形状(角が丸いスタジアム型)により、横に広げる
-    // ほど上下の安全な帯が幾何学的に狭くなる(装飾ではなく縁取り自体の形に
-    // よる制約)。横幅58-60%なら17-20px、75-76%まで広げると14-15pxへ下がる
-    // 明確なトレードオフを実測で確認した上で、本弾の指示に従い横幅75-76%
-    // 側を採用した(1/5/8文字向けの「より狭いが大きい文字」短縮候補は、
-    // 実際の表示選択ロジック(getEffectiveTextArea)が常にフォントサイズ最大の
-    // 候補を自動選択する構造のため、もし追加するとほとんどの実際の名前で
-    // 狭い候補が常に選ばれてしまい、本弾の横幅優先方針と矛盾する。そのため
-    // 意図的に短縮候補を追加していない)。
+    // ため、本弾の最優先事項である横幅70-75%+をそのままbaseで追求できる。
+    // ただしリング状の縁取り自体の形状(角が丸いスタジアム型)により、横に
+    // 広げるほど上下の安全な帯が幾何学的に狭くなる(装飾ではなく縁取り自体
+    // の形による制約)。横幅58-61%なら1/5文字18-20px・8文字16-17pxまで
+    // 伸ばせる一方、baseの75-76%幅では14-15pxへ下がる明確なトレードオフが
+    // ある。
+    // 【修正ラウンド(PR#156レビュー後、高さ方向の再探索)】当初はこの
+    // 「より狭いが大きい文字」候補をshort変異体として追加していなかった
+    // (getEffectiveTextAreaが常にフォントサイズ最大の候補を自動選択する
+    // 構造のため、追加すると実際の名前の多くがそちらを選んでしまい、横幅
+    // 優先の方針と矛盾すると判断していたため)。しかし本ラウンドでは、
+    // 1/5/8/12文字の表示サイズを(マイプロフィール・ランキング画面の
+    // 視認性を優先して)可能な限り大きくすることが明示的な優先事項となり、
+    // getEffectiveTextArea/getEffectiveBoxFitは「名前ごとに既存/short/long
+    // のうちフォントサイズが最大になる候補を選ぶ」非劣化保証つきの構造
+    // (existingが必ず下限として残る)であることを踏まえ、この狭いが
+    // 大きい文字になる候補をshortとして追加した。これにより1/5/8文字の
+    // 名前は自動的に短縮候補(大きい文字)を使うようになり、12文字名は
+    // 引き続きbase(75-76%幅)を使う(短縮候補のc12フォントはbaseより
+    // 小さいため、既存ロジックにより自動的にbaseが選ばれる)。base自体は
+    // 無変更のため、横幅70-75%+の達成状況・12文字名の表示は一切変わらない
+    // (非劣化: tools/nameframe-textarea-pipeline/find-short-opportunities.js
+    // で実機検証済み)。
     { frameId: "frame_400", trophyNumber: 400, trophyId: "trophy_400", displayName: "エピックハンター", image: "assets/nameframes/name_frame_400.webp",
-      textArea: { left: 12.5, right: 12.5, top: 39.9, bottom: 33.9 } },
+      textArea: { left: 12.5, right: 12.5, top: 39.9, bottom: 33.9 },
+      textAreaVariants: { short: { left: 21.5, right: 21.5, top: 33.9, bottom: 33 } } },
     { frameId: "frame_401", trophyNumber: 401, trophyId: "trophy_401", displayName: "レジェンドハンター", image: "assets/nameframes/name_frame_401.webp",
-      textArea: { left: 12, right: 12, top: 39.5, bottom: 37.1 } },
+      textArea: { left: 12, right: 12, top: 39.5, bottom: 37.1 },
+      textAreaVariants: { short: { left: 22, right: 22, top: 33.9, bottom: 34.4 } } },
     { frameId: "frame_402", trophyNumber: 402, trophyId: "trophy_402", displayName: "ミシックハンター", image: "assets/nameframes/name_frame_402.webp",
-      textArea: { left: 12.5, right: 12.5, top: 39.5, bottom: 34.8 } },
+      textArea: { left: 12.5, right: 12.5, top: 39.5, bottom: 34.8 },
+      textAreaVariants: { short: { left: 19.5, right: 19.5, top: 35.8, bottom: 34.4 } } },
     { frameId: "frame_405", trophyNumber: 405, trophyId: "trophy_405", displayName: "三冠王", image: "assets/nameframes/name_frame_405.webp",
       textArea: { left: 12.5, right: 12.5, top: 51, bottom: 27.4 } },
     // No.406「四天王」: 左右対称に4個の宝石(赤・青・緑・紫)が配置され、
