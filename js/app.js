@@ -3380,6 +3380,44 @@ function saveMemorialImage(type) {
   }
 }
 
+// 2025年12月13日修正②: メダル/認定証画像の直接シェア。
+// 既存のbuildMemorialCanvas()(保存ボタンと全く同じ、現在のプレビュー内容
+// =名前・称号・問題数・達成記録・日付を反映したcanvas生成処理)をそのまま
+// 再利用し、新しい画像生成経路は作らない。共有の可否判定・File生成・
+// キャンセル処理・非対応時の保存フォールバックはjs/sharecore.jsの
+// ShareCore.shareOrSaveCanvas()(既存のプロフィール/結果/ランキングシェアと
+// 同じ判断ロジックを切り出したもの)にそのまま委譲する。
+// ここではトロフィー付与コールバック(onShareSuccess)を一切渡さない。
+// 既存のNo.428「世界への名刺」(プロフィールシェア専用)・No.429
+// 「栄光の瞬間」(ゲーム結果・ランキングシェア専用)は、いずれも条件文言・
+// 実装ともに対象をそれぞれのシェア機能に限定しており、記念画像のシェア/
+// 保存はどちらの条件にも含まれない。この関数からTrophyModuleを一切
+// 呼ばないことで、意図しない獲得や重複カウントを確実に防いでいる
+function shareMemorialImage(type, triggerBtn) {
+  if (triggerBtn && triggerBtn.disabled) return; // 連打防止
+  const { canvas, filename } = buildMemorialCanvas(type);
+  const { mode } = currentMemorialData();
+  const shareTitle = mode === "capital" ? "世界の首都クイズ" : "世界の国旗クイズ";
+  const statusEl = $("memorial-share-status");
+  if (triggerBtn) triggerBtn.disabled = true;
+  Promise.resolve(ShareCore.shareOrSaveCanvas(canvas, {
+    filename,
+    shareTitle,
+    onStatus: (text) => { if (statusEl) statusEl.textContent = text || ""; },
+  })).then((result) => {
+    if (result && result.status === "saved-ios" && result.dataUrl) {
+      $("image-preview-img").src = result.dataUrl;
+      $("image-preview-modal").classList.remove("hidden");
+      $("ios-save-hint").classList.remove("hidden");
+    }
+  }).catch((e) => {
+    console.error("記念画像のシェアに失敗しました", e);
+    if (statusEl) statusEl.textContent = "画像の保存に失敗しました。もう一度お試しください。";
+  }).finally(() => {
+    if (triggerBtn) triggerBtn.disabled = false;
+  });
+}
+
 function initMemorialScreen() {
   $("memorial-name").addEventListener("input", updateMemorialPreview);
 
@@ -3396,6 +3434,8 @@ function initMemorialScreen() {
   // メダル・認定証はそれぞれ専用ボタンで、プレビュータブの選択状態に関わらず保存できる
   $("btn-save-medal").addEventListener("click", () => saveMemorialImage("medal"));
   $("btn-save-certificate").addEventListener("click", () => saveMemorialImage("certificate"));
+  $("btn-share-medal").addEventListener("click", (e) => shareMemorialImage("medal", e.currentTarget));
+  $("btn-share-certificate").addEventListener("click", (e) => shareMemorialImage("certificate", e.currentTarget));
 
   $("image-preview-close").addEventListener("click", () => {
     $("image-preview-modal").classList.add("hidden");

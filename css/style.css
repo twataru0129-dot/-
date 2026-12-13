@@ -2271,6 +2271,18 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   margin: 0 auto;
 }
 
+/* 2025年12月13日修正②: シェア/保存結果の簡易ステータス表示。
+   既存の.field-note/.ios-save-hintと同じ控えめな文字サイズ・色調を踏襲し、
+   新しいデザイン言語は増やさない。空文字の間はmarginで余白を作らない */
+.memorial-share-status {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+  margin: 10px 0 0;
+  min-height: 0;
+}
+.memorial-share-status:empty { margin: 0; }
+
 /* 記念画像作成画面の戻る系ボタン(結果画面・トップ・もう一度挑戦) */
 .memorial-nav-buttons {
   display: flex;
