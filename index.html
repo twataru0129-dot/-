@@ -17,6 +17,27 @@
 </head>
 <body>
 
+<!-- ============ 世界図鑑モード強化: 共通アイコンSVGスプライト ============
+     絵文字(端末・フォントによって見た目が変わる)の代わりに使う、
+     青・紺・白を基調とした軽量な線画アイコン。国別の新規イラストでは
+     なく、詳細画面の見出し・基本情報・首都地域ピルで共通利用する
+     汎用UIアイコンのみ ============ -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="icon-ency-doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></symbol>
+<symbol id="icon-ency-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="icon-ency-flag" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="21"/><path d="M6 4h11l-3 4 3 4H6"/></symbol>
+<symbol id="icon-ency-bulb" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><line x1="9.3" y1="14" x2="14.7" y2="14"/><line x1="9.8" y1="16.5" x2="14.2" y2="16.5"/><line x1="10.3" y1="19" x2="13.7" y2="19"/></symbol>
+<symbol id="icon-ency-food" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="9"/><line x1="4.5" y1="3" x2="4.5" y2="7"/><line x1="7.5" y1="3" x2="7.5" y2="7"/><line x1="4.5" y1="7" x2="7.5" y2="7"/><line x1="6" y1="9" x2="6" y2="21"/><polygon points="17,3 19,3 18.3,10 17.7,10"/><line x1="18" y1="10" x2="18" y2="21"/></symbol>
+<symbol id="icon-ency-landmark" viewBox="0 0 24 24"><polygon points="12,3 20,9 4,9"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="6" y1="10" x2="6" y2="18"/><line x1="10" y1="10" x2="10" y2="18"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="18" y1="10" x2="18" y2="18"/><line x1="4" y1="19" x2="20" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/></symbol>
+<symbol id="icon-ency-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><polygon points="6,20 18,20 15,13 9,13"/></symbol>
+<symbol id="icon-ency-mountain" viewBox="0 0 24 24"><polygon points="7,18 12,8 17,18"/><polygon points="14,18 17.5,11 21,18"/></symbol>
+<symbol id="icon-ency-chat" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><polygon points="8,16 8,20 12,16"/></symbol>
+<symbol id="icon-ency-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="8" ry="3"/><ellipse cx="12" cy="13" rx="8" ry="3"/><ellipse cx="12" cy="9" rx="8" ry="3"/></symbol>
+<symbol id="icon-ency-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></symbol>
+</defs>
+</svg>
+
 <!-- ============ トップ画面(UI刷新: ネイビー×ゴールドのヒーロー+明るいメニュー) ============ -->
 <section id="screen-top" class="screen active">
   <div class="home-screen">
@@ -1179,31 +1200,35 @@
 
 <!-- ============ 世界図鑑: 詳細画面 ============ -->
 <section id="screen-encyclopedia-detail" class="screen">
-  <div class="ency-detail-wrap">
+  <div id="ency-detail-wrap" class="ency-detail-wrap">
     <div class="ency-detail-topbar">
       <button id="btn-ency-detail-back" class="btn-back" type="button">← 図鑑一覧に戻る</button>
     </div>
 
-    <div class="ency-detail-flag-wrap">
-      <img id="ency-detail-flag" class="ency-detail-flag" src="" alt="">
+    <div class="ency-detail-top">
+      <div class="ency-detail-flag-wrap">
+        <img id="ency-detail-flag" class="ency-detail-flag" src="" alt="">
+      </div>
+      <div class="ency-detail-top-text">
+        <h2 id="ency-detail-name" class="ency-detail-name"></h2>
+        <p id="ency-detail-english" class="ency-detail-english"></p>
+        <!-- ============ 世界図鑑モード強化(先行実装: アイスランド)
+             ENCYCLOPEDIA_PROFILES[id].catchphraseが無い国・地域では常に
+             hiddenのままにする ============ -->
+        <p id="ency-detail-catchphrase" class="ency-detail-catchphrase hidden"></p>
+      </div>
     </div>
-    <h2 id="ency-detail-name" class="ency-detail-name"></h2>
-    <p id="ency-detail-english" class="ency-detail-english"></p>
-    <!-- ============ 世界図鑑モード強化(先行実装: アイスランド)
-         ENCYCLOPEDIA_PROFILES[id].catchphraseが無い国・地域では常にhidden
-         のままにする ============ -->
-    <p id="ency-detail-catchphrase" class="ency-detail-catchphrase hidden"></p>
 
     <div class="ency-detail-pill-row">
       <div class="ency-detail-pill">
-        <span class="ency-detail-pill-icon" aria-hidden="true">🏛</span>
+        <svg class="ency-detail-pill-icon" aria-hidden="true"><use href="#icon-ency-landmark"/></svg>
         <span class="ency-detail-pill-text">
           <span id="ency-detail-capital-label" class="ency-detail-pill-label">首都</span>
           <span id="ency-detail-capital-value" class="ency-detail-pill-value"></span>
         </span>
       </div>
       <div class="ency-detail-pill">
-        <span class="ency-detail-pill-icon" aria-hidden="true">🌐</span>
+        <svg class="ency-detail-pill-icon" aria-hidden="true"><use href="#icon-ency-globe"/></svg>
         <span class="ency-detail-pill-text">
           <span class="ency-detail-pill-label">地域</span>
           <span id="ency-detail-region" class="ency-detail-pill-value"></span>
@@ -1215,8 +1240,10 @@
     <button id="ency-detail-map-btn" class="ency-detail-map-btn" type="button">🌍 地図で場所を見る</button>
 
     <div class="ency-detail-section">
-      <h3 class="ency-detail-section-title">📖 国の紹介</h3>
-      <p id="ency-detail-desc" class="ency-detail-desc"></p>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-doc"/></svg><span>国の紹介</span></h3>
+      <div class="ency-detail-section-body">
+        <p id="ency-detail-desc" class="ency-detail-desc"></p>
+      </div>
     </div>
     <p id="ency-detail-note" class="ency-detail-note hidden"></p>
 
@@ -1225,29 +1252,39 @@
          無い場合、JavaScript側でhiddenのままにする(=対応データが未登録の
          197か国・地域では一切表示されず、従来の図鑑詳細画面のまま) ============ -->
     <div id="ency-detail-basicinfo" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title">ℹ️ 基本情報</h3>
-      <div id="ency-detail-basicinfo-grid" class="ency-detail-basicinfo-grid"></div>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-info"/></svg><span>基本情報</span></h3>
+      <div class="ency-detail-section-body">
+        <div id="ency-detail-basicinfo-grid" class="ency-detail-basicinfo-grid"></div>
+      </div>
     </div>
 
     <div id="ency-detail-flagmeaning" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title">🚩 国旗の意味</h3>
-      <ul id="ency-detail-flagmeaning-list" class="ency-detail-flagmeaning-list"></ul>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-flag"/></svg><span>国旗の意味</span></h3>
+      <div class="ency-detail-section-body">
+        <ul id="ency-detail-flagmeaning-list" class="ency-detail-flagmeaning-list"></ul>
+      </div>
     </div>
 
     <div id="ency-detail-trivia" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title">💡 豆知識</h3>
-      <ul id="ency-detail-trivia-list" class="ency-detail-trivia-list"></ul>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-bulb"/></svg><span>豆知識</span></h3>
+      <div class="ency-detail-section-body">
+        <ul id="ency-detail-trivia-list" class="ency-detail-trivia-list"></ul>
+      </div>
     </div>
 
     <div id="ency-detail-food" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title">🍽 食文化</h3>
-      <p id="ency-detail-food-text" class="ency-detail-food-text"></p>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-food"/></svg><span>食文化</span></h3>
+      <div class="ency-detail-section-body">
+        <p id="ency-detail-food-text" class="ency-detail-food-text"></p>
+      </div>
     </div>
 
     <div id="ency-detail-heritage" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title">🏛 代表的な世界遺産<span id="ency-detail-heritage-count" class="ency-detail-heritage-count"></span></h3>
-      <div id="ency-detail-heritage-list" class="ency-detail-heritage-list"></div>
-      <p id="ency-detail-heritage-none" class="ency-detail-heritage-none hidden">登録されている世界遺産はありません</p>
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-landmark"/></svg><span>代表的な世界遺産</span><span id="ency-detail-heritage-count" class="ency-detail-heritage-count"></span></h3>
+      <div class="ency-detail-section-body">
+        <div id="ency-detail-heritage-list" class="ency-detail-heritage-list"></div>
+        <p id="ency-detail-heritage-none" class="ency-detail-heritage-none hidden">登録されている世界遺産はありません</p>
+      </div>
     </div>
 
     <!-- ============ イギリスを構成する4つの国(世界図鑑専用)

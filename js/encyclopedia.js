@@ -83,6 +83,36 @@ const EncyclopediaModule = (() => {
     return `約1/${rounded}`;
   }
 
+  // 世界図鑑モード強化: 共通アイコンSVGスプライト(index.htmlの#icon-ency-*)
+  // を参照する<svg><use>要素を組み立てる。絵文字(端末・フォントによって
+  // 見た目が変わる)を使わないための共通ヘルパー
+  function buildIconSvg(iconId, className) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    if (className) svg.setAttribute("class", className);
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttributeNS("http://www.w3.org/1999/xlink", "href", `#${iconId}`);
+    use.setAttribute("href", `#${iconId}`);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // 国旗の意味で使う色見本(色名→実際のCSS色)。今回のアイスランド
+  // (青・白・赤)以外の色が将来登録された場合にも、共通の仕組みで
+  // 色見本を表示できるよう、代表的な色名をあらかじめ登録しておく。
+  // 対応していない色名(表記ゆれ等)の場合はnullを返し、呼び出し側は
+  // 色見本を出さず通常の文章として安全に表示する
+  const FLAG_COLOR_SWATCHES = {
+    "赤": "#dc2626", "青": "#1d4ed8", "白": "#ffffff", "黒": "#111827",
+    "緑": "#16a34a", "黄": "#facc15", "黄色": "#facc15", "オレンジ": "#f97316",
+    "紫": "#7c3aed", "金": "#d4af37", "金色": "#d4af37", "銀": "#c0c0c0", "銀色": "#c0c0c0",
+    "水色": "#38bdf8", "紺": "#1e3a8a", "紺色": "#1e3a8a", "茶": "#92400e", "茶色": "#92400e",
+    "ピンク": "#ec4899", "灰": "#9ca3af", "灰色": "#9ca3af", "グレー": "#9ca3af",
+  };
+  function colorNameToSwatch(name) {
+    return FLAG_COLOR_SWATCHES[name] || null;
+  }
+
   // 基本情報(人口・面積・公用語・通貨)。4項目のうち実際にデータが
   // 揃っている項目だけをカードとして並べる(一部だけ未入力でも安全)
   function renderBasicInfo(profile) {
@@ -94,7 +124,7 @@ const EncyclopediaModule = (() => {
     if (bi) {
       if (bi.population && typeof bi.population.display === "string" && bi.population.display.trim()) {
         items.push({
-          icon: "👤",
+          icon: "icon-ency-person",
           label: "人口",
           value: bi.population.display,
           sub: bi.population.statYear ? `（${bi.population.statYear}年）` : "",
@@ -103,7 +133,7 @@ const EncyclopediaModule = (() => {
       if (bi.area && typeof bi.area.km2 === "number" && typeof bi.area.display === "string" && bi.area.display.trim()) {
         const ratioText = formatAreaRatio(bi.area.km2);
         items.push({
-          icon: "⛰️",
+          icon: "icon-ency-mountain",
           label: "面積",
           value: bi.area.display,
           sub: ratioText ? `（日本の${ratioText}）` : "",
@@ -111,13 +141,13 @@ const EncyclopediaModule = (() => {
       }
       if (Array.isArray(bi.officialLanguages) && bi.officialLanguages.length) {
         const langs = bi.officialLanguages.filter((l) => typeof l === "string" && l.trim());
-        if (langs.length) items.push({ icon: "💬", label: "公用語", value: langs.join("、"), sub: "" });
+        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), sub: "" });
       }
       if (Array.isArray(bi.currencies) && bi.currencies.length) {
         const valid = bi.currencies.filter((c) => c && typeof c.name === "string" && c.name.trim());
         if (valid.length) {
           const text = valid.map((c) => (c.code ? `${c.name}（${c.code}）` : c.name)).join("、");
-          items.push({ icon: "🪙", label: "通貨", value: text, sub: "" });
+          items.push({ icon: "icon-ency-coin", label: "通貨", value: text, sub: "" });
         }
       }
     }
@@ -130,12 +160,9 @@ const EncyclopediaModule = (() => {
       card.className = "ency-detail-basicinfo-item";
       const labelRow = document.createElement("div");
       labelRow.className = "ency-detail-basicinfo-item-label";
-      const iconSpan = document.createElement("span");
-      iconSpan.setAttribute("aria-hidden", "true");
-      iconSpan.textContent = item.icon;
+      labelRow.appendChild(buildIconSvg(item.icon, "ency-detail-basicinfo-item-icon"));
       const labelText = document.createElement("span");
       labelText.textContent = item.label;
-      labelRow.appendChild(iconSpan);
       labelRow.appendChild(labelText);
       const valueDiv = document.createElement("div");
       valueDiv.className = "ency-detail-basicinfo-item-value";
@@ -169,6 +196,18 @@ const EncyclopediaModule = (() => {
     items.forEach((it) => {
       const li = document.createElement("li");
       if (typeof it.color === "string" && it.color.trim()) {
+        // 既知の色名であれば実際の色を示す色見本を表示する。未対応の色名
+        // (表記ゆれ・将来の新しい色名)の場合はnullが返り、色見本なしの
+        // 通常の文章表示に安全にフォールバックする
+        const swatchColor = colorNameToSwatch(it.color);
+        if (swatchColor) {
+          li.classList.add("ency-detail-flagmeaning-item-swatched");
+          const swatch = document.createElement("span");
+          swatch.className = "ency-detail-flagmeaning-swatch";
+          swatch.style.backgroundColor = swatchColor;
+          swatch.setAttribute("aria-hidden", "true");
+          li.appendChild(swatch);
+        }
         const colorSpan = document.createElement("span");
         colorSpan.className = "ency-detail-flagmeaning-color";
         colorSpan.textContent = `${it.color}：`;
@@ -244,7 +283,10 @@ const EncyclopediaModule = (() => {
       return;
     }
     const shown = sites.slice(0, 3);
-    countEl.textContent = `（${shown.length}件）`;
+    // 「(3件)」のように表記すると、その国の世界遺産の総登録件数だと
+    // 誤解される可能性があるため、「厳選して表示している件数」であることが
+    // 伝わる文言にする
+    countEl.textContent = `（厳選${shown.length}件）`;
     shown.forEach((s) => {
       const item = document.createElement("div");
       item.className = "ency-detail-heritage-item";
@@ -572,6 +614,11 @@ const EncyclopediaModule = (() => {
     // 国・地域ではnullになり、以降の各render関数が自動的に該当
     // セクションを非表示のままにする
     const profile = getProfile(id);
+    // 拡張データ登録国に限り、iPad・PC等の十分な表示幅で上部レイアウト
+    // (国旗+国名を横並び)・コンテナ幅の拡張を有効にする。共通の
+    // チップ/カードへの刷新そのものは198+18件全てに共通のテンプレート
+    // だが、幅の拡張は今はまだ内容が少ない未登録国には適用しない
+    $("ency-detail-wrap").classList.toggle("ency-has-profile", !!profile);
 
     const flagImg = $("ency-detail-flag");
     flagImg.src = entry.flag;

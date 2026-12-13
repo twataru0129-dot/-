@@ -17,7 +17,29 @@
 //   - 世界遺産の件数超過(4件以上)
 //   - 空文字列・空配列の混入
 //
-// 使い方: node tools/validate-encyclopedia-profiles.js
+// 使い方:
+//   node tools/validate-encyclopedia-profiles.js             通常検証(上記)
+//   node tools/validate-encyclopedia-profiles.js --strict     正式登録検証
+//
+// --strict (正式登録時の厳格な品質検証。通常の安全な描画のための検証
+// とは目的が異なる。「描画処理の安全性」と「正式登録データの品質」を
+// 分離するため、既定では実行しない):
+//   - 主要掲載項目(catchphrase・introduction・basicInfo各項目・
+//     flagMeaning・trivia・foodCulture・heritageStatus)の欠損
+//   - 人口の統計年の有無
+//   - 掲載データと出典管理データのID不一致(通常は警告のみだが、
+//     正式登録時は必ず一致している必要があるためエラーに格上げ)
+//   - 主要掲載項目について、出典管理データ(fields.<項目>)に
+//     sourceNameまたはurlが記録されているか
+//   - 出典管理データの各項目が真に「確認済み(confirmed)」かどうか
+//     (confirmed以外は警告として一覧表示し、正式登録前の確認を促す)
+//
+// 豆知識が無い国・公用語/通貨制度が特殊な国など、意図的に項目を
+// 空にする場合は、出典管理データ側に
+//   ENCYCLOPEDIA_PROFILE_SOURCES[id].omittedFields = { trivia: "理由..." }
+// の形で理由を記録しておくことで、--strictのエラーを回避できる
+// (無理に情報を捏造・補完する代わりに、理由を明示的に残す仕組み)
+//
 // 終了コード: 異常が1件でもあれば1、問題なければ0
 //
 // 本ツールはNode専用であり、index.htmlからは読み込まれない
@@ -232,9 +254,12 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
 // ---------- 3. 掲載データと出典管理データのid不一致検証 ----------
 const profileIds = new Set(Object.keys(ENCYCLOPEDIA_PROFILES));
 const sourceIds = new Set(Object.keys(ENCYCLOPEDIA_PROFILE_SOURCES));
+const STRICT = process.argv.includes("--strict");
+
 profileIds.forEach((id) => {
   if (!sourceIds.has(id)) {
-    warn(`id「${id}」はENCYCLOPEDIA_PROFILESにありますが、ENCYCLOPEDIA_PROFILE_SOURCES(出典管理)に対応する出典情報がありません`);
+    const msg = `id「${id}」はENCYCLOPEDIA_PROFILESにありますが、ENCYCLOPEDIA_PROFILE_SOURCES(出典管理)に対応する出典情報がありません`;
+    if (STRICT) err(msg); else warn(msg);
   }
 });
 sourceIds.forEach((id) => {
@@ -242,6 +267,54 @@ sourceIds.forEach((id) => {
     err(`id「${id}」はENCYCLOPEDIA_PROFILE_SOURCES(出典管理)にありますが、ENCYCLOPEDIA_PROFILESに掲載データがありません(孤立した出典情報)`);
   }
 });
+
+// ---------- 4. --strict: 正式登録時の厳格な品質検証 ----------
+if (STRICT) {
+  const MAJOR_FIELDS = ["catchphrase", "introduction", "basicInfo", "flagMeaning", "trivia", "foodCulture", "heritageStatus"];
+  Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
+    const entry = ENCYCLOPEDIA_PROFILES[id];
+    const meta = ENCYCLOPEDIA_PROFILE_SOURCES[id];
+    const ctx = `[strict] ENCYCLOPEDIA_PROFILES.${id}`;
+    const omitted = (meta && meta.omittedFields) || {};
+
+    MAJOR_FIELDS.forEach((field) => {
+      const present = entry[field] !== undefined && entry[field] !== null &&
+        !(Array.isArray(entry[field]) && entry[field].length === 0);
+      if (!present) {
+        if (isNonEmptyString(omitted[field])) {
+          warn(`${ctx}.${field}: 未掲載だが理由が記録されている(出典管理データ): ${omitted[field]}`);
+        } else {
+          err(`${ctx}.${field}: 正式登録には必須ですが欠損しており、省略理由(omittedFields)も記録されていません`);
+        }
+      }
+    });
+
+    if (entry.basicInfo && entry.basicInfo.population && entry.basicInfo.population.statYear === undefined) {
+      if (isNonEmptyString(omitted.populationStatYear)) {
+        warn(`${ctx}.basicInfo.population.statYear: 未記載だが理由が記録されている: ${omitted.populationStatYear}`);
+      } else {
+        err(`${ctx}.basicInfo.population.statYear: 正式登録には統計年の記載が必要です(省略理由も未記録)`);
+      }
+    }
+
+    if (!meta) {
+      err(`${ctx}: ENCYCLOPEDIA_PROFILE_SOURCES(出典管理データ)が存在しません(正式登録には出典の記録が必須)`);
+      return;
+    }
+    const metaFields = meta.fields || {};
+    MAJOR_FIELDS.forEach((field) => {
+      const present = entry[field] !== undefined && entry[field] !== null &&
+        !(Array.isArray(entry[field]) && entry[field].length === 0);
+      if (!present) return; // 欠損自体は上で指摘済み
+      const mf = metaFields[field];
+      if (!mf || (!isNonEmptyString(mf.sourceName) && !isNonEmptyString(mf.url))) {
+        err(`${ctx}.${field}: 掲載されていますが、出典管理データに資料名・URLの記録がありません`);
+      } else if (mf.status && mf.status !== "confirmed") {
+        warn(`${ctx}.${field}: 出典の確認状況が"confirmed"ではありません(status: ${mf.status})。正式登録前に再確認してください`);
+      }
+    });
+  });
+}
 
 // ---------- 結果出力 ----------
 console.log(`検証対象: ENCYCLOPEDIA_PROFILES ${profileIds.size}件 / ENCYCLOPEDIA_PROFILE_SOURCES ${sourceIds.size}件`);

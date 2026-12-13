@@ -162,6 +162,51 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 
+  // ---------- テスト0b: --strict(正式登録検証)の健全性 ----------
+  // 本番のアイスランドデータは「通貨コード一覧の原本が未照合」という
+  // 既知の部分確認(confirmed_partial)のみを警告として報告し、エラーには
+  // ならないこと(=未確認事項を確認済みと偽っていないが、かといって
+  // 正式登録不可能なほど欠損もしていないこと)を確認する。また、
+  // 出典記録の無い欠損項目を実際に検出できること(自己テスト)も確認する
+  try {
+    const out = execFileSync("node", [path.join(ROOT, "tools", "validate-encyclopedia-profiles.js"), "--strict"], { stdio: "pipe" }).toString();
+    check("テスト0b: --strictで本番データはエラー無く通過する", true);
+    check("テスト0b: 既知の部分確認項目(通貨コード一覧原本未照合)が警告として報告される", out.includes("confirmed_partial"));
+  } catch (e) {
+    check("テスト0b: --strictで本番データはエラー無く通過する", false);
+    console.log("テスト0b失敗時の出力:", (e.stdout || "").toString());
+  }
+  {
+    const tmpDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "ency-validate-strict-selftest-"));
+    fs.mkdirSync(path.join(tmpDir, "js"));
+    fs.mkdirSync(path.join(tmpDir, "tools"));
+    fs.copyFileSync(path.join(ROOT, "js", "countries.js"), path.join(tmpDir, "js", "countries.js"));
+    fs.copyFileSync(path.join(ROOT, "js", "map-regions.js"), path.join(tmpDir, "js", "map-regions.js"));
+    fs.copyFileSync(path.join(ROOT, "tools", "validate-encyclopedia-profiles.js"), path.join(tmpDir, "tools", "validate-encyclopedia-profiles.js"));
+    fs.writeFileSync(
+      path.join(tmpDir, "js", "encyclopedia-profiles.js"),
+      `const ENCYCLOPEDIA_PROFILES = { fr: { catchphrase: "t", basicInfo: { population: { display: "t" } }, flagMeaning: { items: [{text:"t"}] }, trivia: ["t"], foodCulture: "t", heritageStatus: "none_confirmed" } };
+       if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOPEDIA_PROFILES; }`
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "js", "encyclopedia-profiles-meta.js"),
+      `const ENCYCLOPEDIA_PROFILE_SOURCES = { fr: { fields: {} } };
+       if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOPEDIA_PROFILE_SOURCES; }`
+    );
+    let caughtStrictGap = false;
+    try {
+      execFileSync("node", [path.join(tmpDir, "tools", "validate-encyclopedia-profiles.js"), "--strict"], { stdio: "pipe" });
+    } catch (e) {
+      caughtStrictGap = true;
+      const out = (e.stdout || "").toString();
+      check("テスト0b: introduction欠損(省略理由なし)を--strictで検出する", out.includes("introduction") && out.includes("欠損"));
+      check("テスト0b: 統計年欠損(省略理由なし)を--strictで検出する", out.includes("statYear"));
+      check("テスト0b: 出典記録の無い掲載項目を--strictで検出する", out.includes("出典管理データに資料名・URLの記録がありません"));
+    }
+    check("テスト0b: 欠損のある正式登録データは--strictで0以外の終了コードになる", caughtStrictGap);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
   const page = await browser.newPage({ viewport: { width: 390, height: 1600 } });
   await seedDefaultProfile(page);
   const consoleErrors = [];
@@ -219,7 +264,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
 
     check("テスト1: 世界遺産セクションが表示されている", is1.heritageHidden === false);
     check("テスト1: 世界遺産が3件", is1.heritageItemCount === 3);
-    check("テスト1: 世界遺産の件数表示が「(3件)」", is1.heritageCount === "（3件）");
+    check("テスト1: 世界遺産の件数表示が「(厳選3件)」(総登録件数との誤認防止)", is1.heritageCount === "（厳選3件）");
     check(
       "テスト1: 世界遺産の名称が点検済み文章データと一致(ゲイシールは含まれない)",
       JSON.stringify(is1.heritageNames) === JSON.stringify(["シングヴェトリル国立公園", "スルツェイ島", "ヴァトナヨークトル国立公園"])
@@ -361,6 +406,81 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       Object.keys(ENCYCLOPEDIA_PROFILES).forEach((k) => { if (!(k in window.__ORIG_PROFILES_BACKUP__)) delete ENCYCLOPEDIA_PROFILES[k]; });
       Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP__);
     });
+
+    // ---------- テスト10: 品質改善ラウンド(見出しデザイン・アイコン統一・
+    // 国旗色見本・横幅拡張・世界遺産件数表記)の確認 ----------
+    await openDetail(page, "is");
+    const refine1 = await page.evaluate(() => {
+      function headingHasEmoji(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (!el) return false;
+        const span = el.querySelector(".ency-detail-section-title span");
+        // 絵文字(サロゲートペア域)が見出しテキストに含まれていないことを確認
+        return span ? /[\u{1F000}-\u{1FFFF}☀-➿]/u.test(span.textContent) : false;
+      }
+      const wrap = document.getElementById("ency-detail-wrap");
+      const swatches = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-swatch")).map(
+        (el) => el.style.backgroundColor
+      );
+      return {
+        sectionIconCount: document.querySelectorAll("#screen-encyclopedia-detail .ency-detail-section-title svg.ency-detail-section-icon").length,
+        anyHeadingHasEmoji: ["ency-detail-basicinfo", "ency-detail-flagmeaning", "ency-detail-trivia", "ency-detail-food", "ency-detail-heritage"].some(headingHasEmoji),
+        pillIconIsSvg: document.querySelectorAll(".ency-detail-pill svg.ency-detail-pill-icon use").length === 2,
+        wrapHasProfileClass: wrap.classList.contains("ency-has-profile"),
+        swatchColors: swatches,
+        heritageCountText: document.getElementById("ency-detail-heritage-count").textContent,
+      };
+    });
+    // 6セクション(国の紹介・基本情報・国旗の意味・豆知識・食文化・世界遺産)
+    // 全てに見出しアイコンが1つずつ(計6個)存在すること
+    check("テスト10: 6セクション全ての見出しにSVGアイコンが存在する(計6個)", refine1.sectionIconCount === 6);
+    check("テスト10: 見出しテキストに絵文字が含まれていない", !refine1.anyHeadingHasEmoji);
+    check("テスト10: 首都・地域ピルのアイコンがSVG(<use>)になっている", refine1.pillIconIsSvg);
+    check("テスト10: 拡張データ登録国ではwrapに.ency-has-profileが付与される", refine1.wrapHasProfileClass);
+    check(
+      "テスト10: 国旗の意味に色見本(青・白・赤)が実際の色で表示される",
+      refine1.swatchColors.length === 3 &&
+        refine1.swatchColors[0].replace(/\s/g, "") === "rgb(29,78,216)" &&
+        refine1.swatchColors[1].replace(/\s/g, "") === "rgb(255,255,255)" &&
+        refine1.swatchColors[2].replace(/\s/g, "") === "rgb(220,38,38)"
+    );
+    check(
+      "テスト10: 世界遺産の件数表記が「総登録件数」と誤認されない文言(厳選N件)になっている",
+      refine1.heritageCountText.includes("厳選") && refine1.heritageCountText.includes("3")
+    );
+
+    // 国旗の意味に未知の色名(表記ゆれ)が来た場合、色見本を出さず安全に
+    // 通常の文章表示へフォールバックすることを一時的なモンキーパッチで確認
+    await page.evaluate(() => {
+      window.__ORIG_PROFILES_BACKUP2__ = JSON.parse(JSON.stringify(ENCYCLOPEDIA_PROFILES));
+      ENCYCLOPEDIA_PROFILES.is.flagMeaning = { items: [{ color: "未知の色あ", text: "テスト説明" }] };
+    });
+    await backToList(page);
+    await openDetail(page, "is");
+    const unknownColorState = await page.evaluate(() => ({
+      swatchCount: document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-swatch").length,
+      text: document.getElementById("ency-detail-flagmeaning-list").textContent,
+    }));
+    check("テスト10: 未対応の色名では色見本を表示せず、文章のみ安全に表示する", unknownColorState.swatchCount === 0 && unknownColorState.text.includes("テスト説明"));
+    await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP2__); });
+
+    // ---------- テスト11: 未登録国(アイルランド)は共通の刷新済みシェル
+    // (ピル・見出し付きカード)を他の198+18件と共通で使うが、拡張
+    // セクション・横幅拡張は適用されない(意図的な仕様。詳細は報告書参照) ----------
+    await backToList(page);
+    await openDetail(page, "ie");
+    const irelandShell = await page.evaluate(() => {
+      const wrap = document.getElementById("ency-detail-wrap");
+      return {
+        hasProfileClass: wrap.classList.contains("ency-has-profile"),
+        pillIconIsSvg: document.querySelectorAll(".ency-detail-pill svg.ency-detail-pill-icon use").length === 2,
+        introHasNavyHeading: !!document.querySelector("#screen-encyclopedia-detail .ency-detail-section .ency-detail-section-title"),
+      };
+    });
+    check("テスト11: 未登録国ではwrapに.ency-has-profileが付かない(横幅拡張の対象外)", irelandShell.hasProfileClass === false);
+    check("テスト11: 未登録国でも共通シェル(ピルのSVGアイコン)は表示される(意図的な共通テンプレート)", irelandShell.pillIconIsSvg);
+    check("テスト11: 未登録国でも「国の紹介」の見出し付きカードは表示される(意図的な共通テンプレート)", irelandShell.introHasNavyHeading);
+    await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
     check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);

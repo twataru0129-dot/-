@@ -47,8 +47,16 @@
 //   //   (未指定/フィールド自体が無い) : 未確認につき、セクション自体を
 //   //                          非表示にする(存在しないと断定しない)
 //   heritageStatus: "listed" | "none_confirmed",
-//   heritageSites: { name: string, description: string }[], // 最大3件
-//   illustrationId: string | null,    // 将来の国別イラスト識別子(予約)
+//   heritageSites: {
+//     name: string,
+//     description: string,
+//     illustrationId?: string | null, // 将来のサイト別イラスト識別子(予約)
+//   }[], // 最大3件
+//   illustrationId: string | null,    // 将来の国全体の代表イラスト識別子
+//                                      // (予約。例: 国旗付近のヒーロー画像)
+//   illustrations: {                  // 将来のセクション別イラスト識別子
+//     food: string | null,            // (予約)。現時点ではいずれのフィールド
+//   },                                 // も描画処理からは一切参照しない
 // };
 // ----------------------------------------------------------
 // ==========================================================
@@ -84,17 +92,21 @@ const ENCYCLOPEDIA_PROFILES = {
       {
         name: "シングヴェトリル国立公園",
         description: "古い議会が開かれた歴史的な場所で、大地の裂け目でも知られています。",
+        illustrationId: null,
       },
       {
         name: "スルツェイ島",
         description: "海底火山の噴火によって誕生した島です。",
+        illustrationId: null,
       },
       {
         name: "ヴァトナヨークトル国立公園",
         description: "巨大な氷河と火山がつくり出す独特の自然が広がっています。",
+        illustrationId: null,
       },
     ],
     illustrationId: null,
+    illustrations: { food: null },
   },
 };
 

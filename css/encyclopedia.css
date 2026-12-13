@@ -324,6 +324,14 @@
   position: static;
   flex-shrink: 0;
 }
+/* .ency-detail-topは常にこのブロックのラッパー。スマホでは縦並び
+   (既存どおり)のまま、拡張データ登録国(.ency-has-profile)かつ十分な
+   表示幅がある場合のみ、下部のmedia queryで横並びに切り替える */
+.ency-detail-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .ency-detail-flag-wrap {
   display: flex;
   justify-content: center;
@@ -337,6 +345,10 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+}
+.ency-detail-top-text {
+  min-width: 0;
+  width: 100%;
 }
 .ency-detail-name {
   text-align: center;
@@ -352,6 +364,20 @@
   font-size: 0.95rem;
   margin: 0 0 18px;
   overflow-wrap: anywhere;
+}
+
+/* ---------- 世界図鑑モード強化: 共通アイコンSVG(index.htmlの#icon-ency-*)
+   の描画スタイル。絵文字を廃止し、青・紺・白を基調とした軽量な線画に
+   統一する。色はcurrentColor経由で各配置先(見出し帯の白文字・ピルの
+   紺文字等)に自動追従する */
+.ency-detail-pill-icon,
+.ency-detail-section-icon,
+.ency-detail-basicinfo-item-icon {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- 世界図鑑モード強化(先行実装: アイスランド) ----------
@@ -370,7 +396,8 @@
   background: rgba(47, 111, 237, 0.08);
   border: 1px solid rgba(47, 111, 237, 0.25);
   border-radius: 999px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 .ency-detail-pill-row {
@@ -393,8 +420,9 @@
 }
 .ency-detail-pill-icon {
   flex-shrink: 0;
-  font-size: 1.1rem;
-  line-height: 1;
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary-dark);
 }
 .ency-detail-pill-text {
   display: flex;
@@ -410,7 +438,8 @@
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--color-primary-dark);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 .ency-detail-supplement {
@@ -451,23 +480,40 @@
    (基本情報・国旗の意味・豆知識・食文化・代表的な世界遺産)で共通して
    使う、白背景・角丸・青系の細い枠線のカード。情報量が異なっても
    高さは内容に応じて自然に伸びる(固定高さを指定しない) */
+/* カード全体は白背景のまま、見出しだけを濃紺の角丸タブ帯にする。
+   タブはカード本体の上端に密着させ(card側の上だけ角丸をリセット)、
+   本文(.ency-detail-section-body)との間に段差ができるようにする */
 .ency-detail-section {
   max-width: 640px;
   margin: 0 auto 18px;
-  padding: 16px 18px;
+  padding: 0;
   background: #fff;
-  border: 1px solid rgba(47, 111, 237, 0.2);
+  border: 1px solid rgba(47, 111, 237, 0.22);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 .ency-detail-section-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 0 10px;
-  font-size: 1rem;
+  gap: 8px;
+  margin: 0;
+  padding: 11px 18px;
+  font-size: 0.98rem;
   font-weight: 800;
-  color: var(--color-primary-dark);
+  color: #fff;
+  background: var(--color-primary-dark);
+  letter-spacing: 0.02em;
+}
+.ency-detail-section-title span { overflow-wrap: anywhere; }
+.ency-detail-section-icon {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #fff;
+}
+.ency-detail-section-body {
+  padding: 16px 18px;
 }
 
 .ency-detail-desc {
@@ -519,18 +565,32 @@
   font-weight: 700;
   color: var(--color-text-sub);
 }
+.ency-detail-basicinfo-item-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-primary-dark);
+}
 .ency-detail-basicinfo-item-value {
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--color-text);
   line-height: 1.4;
-  overflow-wrap: anywhere;
+  /* anywhereだと「レイキャビク」や単位付きの数字(約10.3万km²)の
+     途中で不自然に改行されることがあったため、意味のある区切り
+     (単語境界)以外では基本的に改行しないkeep-allへ変更する。
+     なお、本当にkeep-all単独では折り返せない極端に長い連続文字列
+     (未登録・将来データの異常値等)に備えて、保険としてbreak-wordも
+     併用し横あふれだけは必ず防ぐ */
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 .ency-detail-basicinfo-item-sub {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--color-text-sub);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 /* ---------- 国旗の意味・豆知識(箇条書き) ---------- */
@@ -567,6 +627,28 @@
   font-weight: 800;
   color: var(--color-primary-dark);
 }
+/* 色見本(実際の色)がある項目は、冒頭の丸ドットの代わりに正方形の
+   色見本を表示する。白など明るい色は背景に埋もれないよう細い枠線を
+   必ず付ける */
+.ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-swatched {
+  padding-left: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-swatched::before {
+  display: none;
+}
+.ency-detail-flagmeaning-swatch {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(20, 30, 50, 0.3);
+  transform: translateY(2px);
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.15);
+}
 
 /* ---------- 食文化 ---------- */
 .ency-detail-food-text {
@@ -583,7 +665,7 @@
 .ency-detail-heritage-count {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--color-text-sub);
+  color: rgba(255, 255, 255, 0.78);
 }
 .ency-detail-heritage-list {
   display: grid;
@@ -591,25 +673,30 @@
   gap: 10px;
 }
 .ency-detail-heritage-item {
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   text-align: left;
 }
 .ency-detail-heritage-item-name {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  line-height: 1.4;
   color: var(--color-primary-dark);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 .ency-detail-heritage-item-desc {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--color-text-sub);
-  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  /* 淡いグレー(--color-text-sub)はコントラストが弱いため、本文と
+     同じ濃さの文字色に変更して視認性を確保する */
+  color: var(--color-text);
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 .ency-detail-heritage-none {
   margin: 0;
@@ -620,13 +707,63 @@
 /* iPad・PC相当の十分な表示幅: 基本情報を4列×1段、世界遺産を横並びにする。
    .ency-detail-wrap(max-width:1100px)のうち、本セクション自体は
    max-width:640pxで中央寄せのため、ここでの768pxは画面幅ではなく
-   実際にこのセクションが640px全体を使える幅を確保できる目安 */
+   実際にこのセクションが640px全体を使える幅を確保できる目安。この
+   切り替えは拡張データの有無に関わらず198+18件全てに共通で適用する */
 @media (min-width: 768px) {
   .ency-detail-basicinfo-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .ency-detail-heritage-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 拡張データ登録国限定: iPad・PCでの横幅拡張 ----------
+   国旗+国名+キャッチコピーの横並び化、および各セクションの最大幅拡張は、
+   #ency-detail-wrapに.ency-has-profileが付いている(=その国の拡張
+   データが登録されている)場合に限り有効にする。未登録国は従来どおり
+   480〜640pxの中央寄せ縦並びのまま変更しない。768pxという同じ基準値を
+   採用し、基本情報4列・世界遺産3列への切り替えと同じタイミングで
+   横並びへ移行するようにする(「情報欄の横幅・左右位置を可能な限り
+   統一する」というご要件に対応) */
+@media (min-width: 768px) {
+  .ency-detail-wrap.ency-has-profile .ency-detail-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    max-width: 880px;
+    margin: 0 auto 16px;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-flag-wrap {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-flag {
+    width: 200px;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-top-text {
+    text-align: left;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-name,
+  .ency-detail-wrap.ency-has-profile .ency-detail-english {
+    text-align: left;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-english {
+    margin-bottom: 10px;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-catchphrase {
+    margin: 0;
+    text-align: left;
+    display: inline-block;
+  }
+  .ency-detail-wrap.ency-has-profile .ency-detail-pill-row,
+  .ency-detail-wrap.ency-has-profile .ency-detail-supplement,
+  .ency-detail-wrap.ency-has-profile .ency-detail-map-btn,
+  .ency-detail-wrap.ency-has-profile .ency-detail-section,
+  .ency-detail-wrap.ency-has-profile .ency-detail-note,
+  .ency-detail-wrap.ency-has-profile .ency-detail-uk-constituents,
+  .ency-detail-wrap.ency-has-profile .ency-detail-nav {
+    max-width: 880px;
   }
 }
 
