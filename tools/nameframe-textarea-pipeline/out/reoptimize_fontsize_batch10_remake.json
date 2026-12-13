@@ -1,0 +1,324 @@
+{
+  "419": {
+    "totalCandidates": 1441,
+    "base": {
+      "left": 15.5,
+      "right": 15.5,
+      "top": 50.6,
+      "bottom": 27
+    },
+    "baseFonts": {
+      "c1": 13,
+      "c5": 13,
+      "c8": 13,
+      "c12ja": 13,
+      "c12latin": 13
+    },
+    "shortCandidate": {
+      "area": {
+        "left": 31.5,
+        "right": 31.5,
+        "top": 36.2,
+        "bottom": 20.5
+      },
+      "fonts": {
+        "c1": 26,
+        "c5": 16,
+        "c8": 10,
+        "c12ja": 6,
+        "c12latin": 10
+      }
+    },
+    "longCandidate": {
+      "area": {
+        "left": 18.5,
+        "right": 18.5,
+        "top": 46.9,
+        "bottom": 21.9
+      },
+      "fonts": {
+        "c1": 18,
+        "c5": 18,
+        "c8": 17,
+        "c12ja": 11,
+        "c12latin": 18
+      }
+    },
+    "variantsAdopted": {
+      "short": {
+        "left": 31.5,
+        "right": 31.5,
+        "top": 36.2,
+        "bottom": 20.5
+      },
+      "long": {
+        "left": 18.5,
+        "right": 18.5,
+        "top": 46.9,
+        "bottom": 21.9
+      }
+    },
+    "effectiveFonts": {
+      "c1": {
+        "fontPx": 26,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 18,
+        "variant": "long"
+      },
+      "c8": {
+        "fontPx": 17,
+        "variant": "long"
+      },
+      "c12ja": {
+        "fontPx": 13,
+        "variant": "existing"
+      },
+      "c12latin": {
+        "fontPx": 18,
+        "variant": "long"
+      }
+    }
+  },
+  "420": {
+    "totalCandidates": 609,
+    "base": {
+      "left": 26,
+      "right": 26,
+      "top": 41.8,
+      "bottom": 39.5
+    },
+    "baseFonts": {
+      "c1": 11,
+      "c5": 11,
+      "c8": 11,
+      "c12ja": 9,
+      "c12latin": 11
+    },
+    "shortCandidate": {
+      "area": {
+        "left": 30.5,
+        "right": 30.5,
+        "top": 39.5,
+        "bottom": 25.6
+      },
+      "fonts": {
+        "c1": 21,
+        "c5": 17,
+        "c8": 11,
+        "c12ja": 7,
+        "c12latin": 11
+      }
+    },
+    "longCandidate": {
+      "area": {
+        "left": 25.5,
+        "right": 27.5,
+        "top": 41.8,
+        "bottom": 36.7
+      },
+      "fonts": {
+        "c1": 13,
+        "c5": 13,
+        "c8": 13,
+        "c12ja": 8,
+        "c12latin": 13
+      }
+    },
+    "variantsAdopted": {
+      "short": {
+        "left": 30.5,
+        "right": 30.5,
+        "top": 39.5,
+        "bottom": 25.6
+      },
+      "long": {
+        "left": 25.5,
+        "right": 27.5,
+        "top": 41.8,
+        "bottom": 36.7
+      }
+    },
+    "effectiveFonts": {
+      "c1": {
+        "fontPx": 21,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 17,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 13,
+        "variant": "long"
+      },
+      "c12ja": {
+        "fontPx": 9,
+        "variant": "existing"
+      },
+      "c12latin": {
+        "fontPx": 13,
+        "variant": "long"
+      }
+    }
+  },
+  "421": {
+    "totalCandidates": 952,
+    "base": {
+      "left": 20.5,
+      "right": 24.5,
+      "top": 36.2,
+      "bottom": 39
+    },
+    "baseFonts": {
+      "c1": 15,
+      "c5": 15,
+      "c8": 15,
+      "c12ja": 10,
+      "c12latin": 15
+    },
+    "shortCandidate": {
+      "area": {
+        "left": 29.5,
+        "right": 29.5,
+        "top": 36.2,
+        "bottom": 19.1
+      },
+      "fonts": {
+        "c1": 27,
+        "c5": 18,
+        "c8": 11,
+        "c12ja": 7,
+        "c12latin": 12
+      }
+    },
+    "longCandidate": {
+      "area": {
+        "left": 20.5,
+        "right": 24.5,
+        "top": 36.2,
+        "bottom": 39
+      },
+      "fonts": {
+        "c1": 15,
+        "c5": 15,
+        "c8": 15,
+        "c12ja": 10,
+        "c12latin": 15
+      }
+    },
+    "variantsAdopted": {
+      "short": {
+        "left": 29.5,
+        "right": 29.5,
+        "top": 36.2,
+        "bottom": 19.1
+      }
+    },
+    "effectiveFonts": {
+      "c1": {
+        "fontPx": 27,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 18,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 15,
+        "variant": "existing"
+      },
+      "c12ja": {
+        "fontPx": 10,
+        "variant": "existing"
+      },
+      "c12latin": {
+        "fontPx": 15,
+        "variant": "existing"
+      }
+    }
+  },
+  "425": {
+    "totalCandidates": 855,
+    "base": {
+      "left": 22.5,
+      "right": 24.5,
+      "top": 38.1,
+      "bottom": 41.8
+    },
+    "baseFonts": {
+      "c1": 12,
+      "c5": 12,
+      "c8": 12,
+      "c12ja": 10,
+      "c12latin": 12
+    },
+    "shortCandidate": {
+      "area": {
+        "left": 24.5,
+        "right": 24.5,
+        "top": 34.8,
+        "bottom": 22.3
+      },
+      "fonts": {
+        "c1": 25,
+        "c5": 23,
+        "c8": 14,
+        "c12ja": 9,
+        "c12latin": 15
+      }
+    },
+    "longCandidate": {
+      "area": {
+        "left": 23.5,
+        "right": 24.5,
+        "top": 34.8,
+        "bottom": 25.6
+      },
+      "fonts": {
+        "c1": 23,
+        "c5": 23,
+        "c8": 14,
+        "c12ja": 9,
+        "c12latin": 15
+      }
+    },
+    "variantsAdopted": {
+      "short": {
+        "left": 24.5,
+        "right": 24.5,
+        "top": 34.8,
+        "bottom": 22.3
+      },
+      "long": {
+        "left": 23.5,
+        "right": 24.5,
+        "top": 34.8,
+        "bottom": 25.6
+      }
+    },
+    "effectiveFonts": {
+      "c1": {
+        "fontPx": 25,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 14,
+        "variant": "short"
+      },
+      "c12ja": {
+        "fontPx": 10,
+        "variant": "existing"
+      },
+      "c12latin": {
+        "fontPx": 15,
+        "variant": "short"
+      }
+    }
+  }
+}

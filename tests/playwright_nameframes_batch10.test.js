@@ -44,17 +44,22 @@ const BATCH10_TABLE = [
 // (fix-batch10-residual-pixels.js)により画像が更新されたため、この4件の
 // ハッシュ値を修正後の値に更新した(装飾そのものは一切変更していない。
 // 詳細はPR報告書を参照)。
+// 【PR #158 最終ラウンド】No.419/420/421/425は、ユーザーが新たに制作した
+// 代替アートワーク(中央列の構造的ピンチ問題を解消したもの)へ全面差し替えた
+// ため、この4件のハッシュ値を新画像の値に更新した(tools/
+// nameframe-textarea-pipeline/convert-batch10-remake.jsでcontain-fit変換、
+// 詳細はjs/nameframes.jsの該当コメントを参照)。
 const BATCH10_SHA256 = {
   412: "351d17f46628ded8e4c1d79bbcf93795db8bd8bf1aed1401ec4aa8610495a4af",
   414: "4ea7226ef107ddfe0083cdd1a27309e8979121e2bebee4ff03686ee5100fc2e1",
   415: "f5391e17fcef976ac39bca7b238048ea7c50686665ec2841ca2b2ea92d2f50e6",
-  419: "d0f9a3c18d315be4f0c2e30ec9f601f9e95b20f83eba7aae533aed7a2a20b9e6",
-  420: "fcff8d48270e82c821abc1dec274d889d89855b2221642eaada84823729ac6dc",
-  421: "90545df0afc160b15d950a10941313c3a8fa027e6d6aa274c3c5a16751fd9940",
+  419: "5ea282dfeae0f6063d1240651c40c82c20bb879244fec0c8159f2979c0e692a3",
+  420: "0f243db9290d64a2cb7281b9a3850d06c21ccfa87be9bc39d44428ef81984d02",
+  421: "54ca685b196463f0562a9fefe13064b5e3b29a013df343a791516ba730b4758d",
   422: "d460e27f61db7dbf53e6fc9028670a546223e6a7f0f8e9bb24a6313972ed87ae",
   423: "4c8aa9085d8ed9e0dfa9b22c721c7e9103cd6b4e8c815f388338f605d81a6ba4",
   424: "f351ca91358a9ca0eeb15c971eb0c222c27dd9a5b407f1b9926e78af07e395e1",
-  425: "e5f1a463a37ed0ec729ec23393132681f2a103aabf1230dfe689de52c3b49df2",
+  425: "d8157d78250bffe41b43a7a0cdfbb0b9f6a2a969150044966b698b1ac7a80a5c",
 };
 
 // 【PR #158修正ラウンドで撤廃】No.412/414/415/420は当初、採用アートワーク

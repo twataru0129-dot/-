@@ -1,0 +1,78 @@
+{
+  "419": {
+    "num": 419,
+    "srcDims": "1536x512",
+    "contentBBox": {
+      "minX": 33,
+      "minY": 6,
+      "maxX": 1501,
+      "maxY": 473,
+      "w": 1469,
+      "h": 468
+    },
+    "contentAspect": 3.1389,
+    "outW": 659,
+    "outH": 210,
+    "left": 31,
+    "top": 3,
+    "pillarboxOrLetterbox": "pillarbox (left/right margin)",
+    "outBytes": 127078
+  },
+  "420": {
+    "num": 420,
+    "srcDims": "1536x512",
+    "contentBBox": {
+      "minX": 13,
+      "minY": 13,
+      "maxX": 1520,
+      "maxY": 419,
+      "w": 1508,
+      "h": 407
+    },
+    "contentAspect": 3.7052,
+    "outW": 698,
+    "outH": 188,
+    "left": 11,
+    "top": 14,
+    "pillarboxOrLetterbox": "letterbox (top/bottom margin)",
+    "outBytes": 144956
+  },
+  "421": {
+    "num": 421,
+    "srcDims": "1536x512",
+    "contentBBox": {
+      "minX": 6,
+      "minY": 21,
+      "maxX": 1528,
+      "maxY": 448,
+      "w": 1523,
+      "h": 428
+    },
+    "contentAspect": 3.5584,
+    "outW": 698,
+    "outH": 196,
+    "left": 11,
+    "top": 10,
+    "pillarboxOrLetterbox": "letterbox (top/bottom margin)",
+    "outBytes": 139594
+  },
+  "425": {
+    "num": 425,
+    "srcDims": "1536x512",
+    "contentBBox": {
+      "minX": 14,
+      "minY": 6,
+      "maxX": 1523,
+      "maxY": 419,
+      "w": 1510,
+      "h": 414
+    },
+    "contentAspect": 3.6473,
+    "outW": 698,
+    "outH": 191,
+    "left": 11,
+    "top": 13,
+    "pillarboxOrLetterbox": "letterbox (top/bottom margin)",
+    "outBytes": 134986
+  }
+}
