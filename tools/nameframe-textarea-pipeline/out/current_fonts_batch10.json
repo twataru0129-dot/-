@@ -1,0 +1,142 @@
+{
+  "412": {
+    "fonts": {
+      "c1": 13,
+      "c5": 13,
+      "c8": 12,
+      "c12": 8
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "414": {
+    "fonts": {
+      "c1": 15,
+      "c5": 15,
+      "c8": 13,
+      "c12": 8
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "415": {
+    "fonts": {
+      "c1": 13,
+      "c5": 13,
+      "c8": 11,
+      "c12": 7
+    },
+    "variants": {
+      "c1": "existing",
+      "c5": "existing",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "419": {
+    "fonts": {
+      "c1": 9,
+      "c5": 9,
+      "c8": 9,
+      "c12": 9
+    },
+    "variants": {
+      "c1": "existing",
+      "c5": "existing",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "420": {
+    "fonts": {
+      "c1": 10,
+      "c5": 10,
+      "c8": 10,
+      "c12": 8
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "short",
+      "c12": "existing"
+    }
+  },
+  "421": {
+    "fonts": {
+      "c1": 8,
+      "c5": 8,
+      "c8": 8,
+      "c12": 7
+    },
+    "variants": {
+      "c1": "existing",
+      "c5": "existing",
+      "c8": "existing",
+      "c12": "long"
+    }
+  },
+  "422": {
+    "fonts": {
+      "c1": 15,
+      "c5": 15,
+      "c8": 12,
+      "c12": 8
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "423": {
+    "fonts": {
+      "c1": 21,
+      "c5": 20,
+      "c8": 15,
+      "c12": 10
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "long",
+      "c12": "existing"
+    }
+  },
+  "424": {
+    "fonts": {
+      "c1": 20,
+      "c5": 20,
+      "c8": 15,
+      "c12": 10
+    },
+    "variants": {
+      "c1": "short",
+      "c5": "short",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  },
+  "425": {
+    "fonts": {
+      "c1": 9,
+      "c5": 9,
+      "c8": 9,
+      "c12": 7
+    },
+    "variants": {
+      "c1": "existing",
+      "c5": "existing",
+      "c8": "existing",
+      "c12": "existing"
+    }
+  }
+}

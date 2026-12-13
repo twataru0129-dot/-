@@ -59,3 +59,11 @@ node verification_matrix.js
 - `analyze-batch6.js`: 第6弾10種類の候補比較(左右対称・左右独立×複数の基準行、1/5/8/12文字の実フォントサイズ、ランキング幅での12文字の収まり)。リポジトリルートから `node tools/nameframe-textarea-pipeline/analyze-batch6.js` で実行し、`out/analysis_batch6.json`・`out/overlay_batch6_<番号>.png` を出力
 - `apply_variants.js`: `out/variants_decision.json`の内容を`js/nameframes.js`に機械的に反映する補助スクリプト
 - `calibrate_reference_box.js` / `verification_matrix.js`: 実機相当の計測・検証ツール
+
+## 第10弾 PR #158 修正ラウンド(2026-12)専用スクリプト
+
+- `scan-batch10-defects.js`: 第10弾10種類全件について、中央プレートのalpha/RGB統計・外周残留ピクセル(連結成分ラベリング)を機械的に点検する(読み取り専用)。
+- `fix-batch10-transparency.js`: No.412/414/415/420の中央の不透明な名札プレートを透過処理する(`--write`で実際に書き込み、省略時はドライラン)。`tools/trophy-image-pipeline/lib/foreground-mask.js`の彩度考慮明度判定(`lightMetric: "min-chroma"`)を再利用し、画像中央からの4近傍フラッドフィルで透過対象を特定する。単純な白色一括削除ではない。
+- `fix-batch10-residual-pixels.js`: No.414/415/420の残留ピクセル(本体と非連結な小さい連結成分)を除去する(`--write`で実際に書き込み)。
+- `reoptimize-batch10-fontsize.js`: 第10弾(No.423/424を除く)のtextArea/textAreaVariantsを、画像全域のアンカー行スイープで再探索し、現状のフォントサイズと比較するツール(読み取り専用。結果は手動で`js/nameframes.js`へ転記する)。
+- `measure-batch10-current.js`: 本番の`NameFrameModule.getEffectiveTextArea`で、第10弾10種類の1/5/8/12文字名の実際のフォントサイズを測定する(読み取り専用)。

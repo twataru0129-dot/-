@@ -113,10 +113,14 @@ function areaMaxAlpha(img, area) {
       && d.displayName === BATCH9_TABLE[i].name && d.image === BATCH9_TABLE[i].image);
     check("テスト92: 第9弾10種類のframeId/trophyNumber/trophyId/表示名/画像パスが対応表と完全一致", allMatch);
     const all = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => ({ frameId: d.frameId, trophyId: d.trophyId })));
-    check("テスト92: ネームフレーム総数が90種類(第8弾までの80種類+第9弾10種類)", all.length === 90);
-    check("テスト92: 90種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 90);
-    check("テスト92: 90種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 90);
-    const order = all.slice(80).map((d) => d.frameId);
+    check("テスト92: ネームフレーム総数が100種類(第8弾までの80種類+第9弾10種類+第10弾〈最終弾〉10種類)", all.length === 100);
+    check("テスト92: 100種類のframeIdに重複が無い", new Set(all.map((d) => d.frameId)).size === 100);
+    check("テスト92: 100種類のtrophyIdに重複が無い(1トロフィー1フレーム)", new Set(all.map((d) => d.trophyId)).size === 100);
+    // 第9弾実装当時は最終弾ではなかったため末尾想定でslice(80)としていたが、
+    // 第10弾(最終弾)の追加により第9弾は末尾ではなくなったため、範囲指定
+    // (81〜90番目)に修正した(batch7ファイルが第8弾追加時に受けた修正と
+    // 同じ理由)
+    const order = all.slice(80, 90).map((d) => d.frameId);
     check("テスト92: 第9弾10種類が定義一覧の末尾(81〜90番目)にトロフィー番号順で追加されている(既存80種類の並び順は不変)",
       JSON.stringify(order) === JSON.stringify(BATCH9_TABLE.map((t) => t.frameId)));
     await page.close();
@@ -601,9 +605,15 @@ function areaMaxAlpha(img, area) {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
+    // 第9弾実装当時は最終弾であることを想定しておらず後続バッチの除外
+    // リストを持っていなかったが、第10弾(最終弾)が追加されたため、
+    // batch5〜8ファイルで確立したLATER_BATCH_FRAME_IDS方式に倣い、
+    // 第10弾の10種類をこの時点の「origin/mainとの比較対象=既存80種類」の
+    // 母集団から除く(第10弾はこの時点のorigin/mainにまだ存在しないため)
+    const LATER_BATCH_FRAME_IDS = ["frame_412", "frame_414", "frame_415", "frame_419", "frame_420", "frame_421", "frame_422", "frame_423", "frame_424", "frame_425"];
     const existingIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
-      .filter((id) => !BATCH9_TABLE.some((t) => t.frameId === id));
-    check("テスト101: 第9弾以外の既存フレームが80種類", existingIds.length === 80);
+      .filter((id) => !BATCH9_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id));
+    check("テスト101: 第9弾以外の既存フレームが80種類(第10弾〈最終弾〉の10種類を除く)", existingIds.length === 80);
     let imgOk = true, defOk = true;
     let mainSrc = null;
     try { mainSrc = execSync("git show origin/main:js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8"); } catch (e) { mainSrc = null; }
