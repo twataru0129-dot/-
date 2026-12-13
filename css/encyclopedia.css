@@ -354,38 +354,78 @@
   overflow-wrap: anywhere;
 }
 
-.ency-detail-info-card {
+/* ---------- 世界図鑑モード強化(先行実装: アイスランド) ----------
+   ENCYCLOPEDIA_PROFILES[id]に対応データが無い国・地域では、以下の
+   新規クラスを持つ要素はすべてhiddenのままとなり、一切描画されない。
+   既存198+18件の表示・レイアウトは変更しない */
+.ency-detail-catchphrase {
+  max-width: 480px;
+  margin: 0 auto 16px;
+  padding: 10px 18px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--color-primary-dark);
+  background: rgba(47, 111, 237, 0.08);
+  border: 1px solid rgba(47, 111, 237, 0.25);
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+}
+
+.ency-detail-pill-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto 10px;
+}
+.ency-detail-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
   background: #fff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  padding: 16px 18px;
-  max-width: 480px;
-  margin: 0 auto 18px;
 }
-.ency-detail-capital-line {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
+.ency-detail-pill-icon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.ency-detail-pill-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ency-detail-pill-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+.ency-detail-pill-value {
+  font-size: 0.95rem;
   font-weight: 800;
   color: var(--color-primary-dark);
   overflow-wrap: anywhere;
 }
+
 .ency-detail-supplement {
   list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
+  max-width: 480px;
+  margin: 0 auto 10px;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   color: var(--color-text-sub);
   line-height: 1.6;
 }
 .ency-detail-supplement li { overflow-wrap: anywhere; }
-.ency-detail-region-line {
-  margin: 0;
-  padding-top: 8px;
-  border-top: 1px dashed var(--color-border);
-  font-size: 0.9rem;
-  color: var(--color-text-sub);
-}
 
 /* 世界地図との連携(第2段階): 現在の国・地域を3D地球儀で見る */
 .ency-detail-map-btn {
@@ -406,11 +446,36 @@
   transform: scale(0.97);
 }
 
-.ency-detail-desc {
+/* ---------- 世界図鑑モード強化: 見出し付きセクション共通スタイル ----------
+   「国の紹介」(既存descriptionの再利用)と、新規5セクション
+   (基本情報・国旗の意味・豆知識・食文化・代表的な世界遺産)で共通して
+   使う、白背景・角丸・青系の細い枠線のカード。情報量が異なっても
+   高さは内容に応じて自然に伸びる(固定高さを指定しない) */
+.ency-detail-section {
   max-width: 640px;
-  margin: 0 auto 28px;
+  margin: 0 auto 18px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid rgba(47, 111, 237, 0.2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.ency-detail-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.ency-detail-desc {
+  margin: 0;
   line-height: 1.8;
+  text-align: left;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 /* 首都クイズと共通のcapitalNote(南アフリカ・ボリビア・ナウル等)。
@@ -424,6 +489,145 @@
   font-size: 0.88rem;
   line-height: 1.7;
   color: var(--color-text-sub);
+  text-align: left;
+}
+
+/* ---------- 基本情報: 人口・面積・公用語・通貨 ----------
+   スマホ基準は2列×2段。十分な表示幅(iPad・PC)では4列×1段に
+   切り替える。切り替えの基準は端末種別ではなく、.ency-detail-wrapの
+   実際のコンテンツ幅(min-widthで判定)にする */
+.ency-detail-basicinfo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ency-detail-basicinfo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.ency-detail-basicinfo-item-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+.ency-detail-basicinfo-item-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ency-detail-basicinfo-item-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 国旗の意味・豆知識(箇条書き) ---------- */
+.ency-detail-flagmeaning-list,
+.ency-detail-trivia-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ency-detail-flagmeaning-list li,
+.ency-detail-trivia-list li {
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.ency-detail-flagmeaning-list li::before,
+.ency-detail-trivia-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.ency-detail-flagmeaning-color {
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+/* ---------- 食文化 ---------- */
+.ency-detail-food-text {
+  margin: 0;
+  line-height: 1.8;
+  text-align: left;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 代表的な世界遺産 ----------
+   スマホは縦方向(1列)、十分な幅があれば横に並べる。長い遺産名・
+   説明文でもカードの高さが内容に応じて自然に伸びるようにする */
+.ency-detail-heritage-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+.ency-detail-heritage-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.ency-detail-heritage-item {
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+.ency-detail-heritage-item-name {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--color-primary-dark);
+  overflow-wrap: anywhere;
+}
+.ency-detail-heritage-item-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text-sub);
+  overflow-wrap: anywhere;
+}
+.ency-detail-heritage-none {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+}
+
+/* iPad・PC相当の十分な表示幅: 基本情報を4列×1段、世界遺産を横並びにする。
+   .ency-detail-wrap(max-width:1100px)のうち、本セクション自体は
+   max-width:640pxで中央寄せのため、ここでの768pxは画面幅ではなく
+   実際にこのセクションが640px全体を使える幅を確保できる目安 */
+@media (min-width: 768px) {
+  .ency-detail-basicinfo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ency-detail-heritage-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* イギリスを構成する4つの国(世界図鑑専用、entry.id==="gb"のときだけ表示) */

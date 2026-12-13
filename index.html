@@ -1189,17 +1189,66 @@
     </div>
     <h2 id="ency-detail-name" class="ency-detail-name"></h2>
     <p id="ency-detail-english" class="ency-detail-english"></p>
+    <!-- ============ 世界図鑑モード強化(先行実装: アイスランド)
+         ENCYCLOPEDIA_PROFILES[id].catchphraseが無い国・地域では常にhidden
+         のままにする ============ -->
+    <p id="ency-detail-catchphrase" class="ency-detail-catchphrase hidden"></p>
 
-    <div class="ency-detail-info-card">
-      <p class="ency-detail-capital-line"><span id="ency-detail-capital-label">首都</span>：<span id="ency-detail-capital-value"></span></p>
-      <ul id="ency-detail-supplement" class="ency-detail-supplement hidden"></ul>
-      <p class="ency-detail-region-line">地域：<span id="ency-detail-region"></span></p>
+    <div class="ency-detail-pill-row">
+      <div class="ency-detail-pill">
+        <span class="ency-detail-pill-icon" aria-hidden="true">🏛</span>
+        <span class="ency-detail-pill-text">
+          <span id="ency-detail-capital-label" class="ency-detail-pill-label">首都</span>
+          <span id="ency-detail-capital-value" class="ency-detail-pill-value"></span>
+        </span>
+      </div>
+      <div class="ency-detail-pill">
+        <span class="ency-detail-pill-icon" aria-hidden="true">🌐</span>
+        <span class="ency-detail-pill-text">
+          <span class="ency-detail-pill-label">地域</span>
+          <span id="ency-detail-region" class="ency-detail-pill-value"></span>
+        </span>
+      </div>
     </div>
+    <ul id="ency-detail-supplement" class="ency-detail-supplement hidden"></ul>
 
     <button id="ency-detail-map-btn" class="ency-detail-map-btn" type="button">🌍 地図で場所を見る</button>
 
-    <p id="ency-detail-desc" class="ency-detail-desc"></p>
+    <div class="ency-detail-section">
+      <h3 class="ency-detail-section-title">📖 国の紹介</h3>
+      <p id="ency-detail-desc" class="ency-detail-desc"></p>
+    </div>
     <p id="ency-detail-note" class="ency-detail-note hidden"></p>
+
+    <!-- ============ 世界図鑑モード強化(先行実装: アイスランド)
+         以下5セクションはすべてENCYCLOPEDIA_PROFILES[id]に対応する項目が
+         無い場合、JavaScript側でhiddenのままにする(=対応データが未登録の
+         197か国・地域では一切表示されず、従来の図鑑詳細画面のまま) ============ -->
+    <div id="ency-detail-basicinfo" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title">ℹ️ 基本情報</h3>
+      <div id="ency-detail-basicinfo-grid" class="ency-detail-basicinfo-grid"></div>
+    </div>
+
+    <div id="ency-detail-flagmeaning" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title">🚩 国旗の意味</h3>
+      <ul id="ency-detail-flagmeaning-list" class="ency-detail-flagmeaning-list"></ul>
+    </div>
+
+    <div id="ency-detail-trivia" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title">💡 豆知識</h3>
+      <ul id="ency-detail-trivia-list" class="ency-detail-trivia-list"></ul>
+    </div>
+
+    <div id="ency-detail-food" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title">🍽 食文化</h3>
+      <p id="ency-detail-food-text" class="ency-detail-food-text"></p>
+    </div>
+
+    <div id="ency-detail-heritage" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title">🏛 代表的な世界遺産<span id="ency-detail-heritage-count" class="ency-detail-heritage-count"></span></h3>
+      <div id="ency-detail-heritage-list" class="ency-detail-heritage-list"></div>
+      <p id="ency-detail-heritage-none" class="ency-detail-heritage-none hidden">登録されている世界遺産はありません</p>
+    </div>
 
     <!-- ============ イギリスを構成する4つの国(世界図鑑専用)
          entry.id === "gb" のときだけ.hiddenを外す。js/map-uk-regions.jsの
@@ -1521,6 +1570,10 @@
 <script src="./js/map-uk-regions.js"></script>
 <script src="./js/capital-display.js"></script>
 <script src="./js/encyclopedia-data.js"></script>
+<!-- 世界図鑑モード強化(先行実装: アイスランド)の拡張掲載データ。
+     出典管理専用のjs/encyclopedia-profiles-meta.jsは、通常画面の
+     読み込み対象にしないため、ここでは読み込まない -->
+<script src="./js/encyclopedia-profiles.js"></script>
 <script src="./js/storage.js"></script>
 <script src="./js/trophy.js"></script>
 <script src="./js/sound.js"></script>
