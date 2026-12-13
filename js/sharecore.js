@@ -163,6 +163,74 @@ const ShareCore = (() => {
     });
   }
 
+  // ---------- モーダルを持たない画面向けの、共有/保存の薄いユーティリティ
+  // (2025年12月13日修正②で追加) ----------
+  // createShareController()のhandleShareClick/handleSaveClickと全く同じ
+  // 判断ロジック(navigator.share/navigator.canShareの対応確認、File生成、
+  // AbortError=キャンセルの正常終了扱い、非対応時の保存フォールバック)を、
+  // プレビューモーダルを持たない画面(記念画像作成画面)でも使えるよう
+  // 関数として切り出したもの。createShareController自体の実装・公開APIは
+  // 一切変更していない(既存のプロフィール/結果/ランキングシェアに影響なし)。
+  // 呼び出し元はopts.onStatus(text)で状態表示を、opts.onShareSuccess(kind)
+  // でトロフィー付与等の成功コールバックを受け取れる(ただし呼び出すか
+  // どうかは呼び出し元の判断に委ねる。このファイル自身はトロフィー判定を
+  // 一切行わない)。戻り値は{ status: "shared"|"cancelled"|"saved-ios"|
+  // "saved-download"|"error" }
+  async function shareOrSaveCanvas(canvas, opts) {
+    const options = opts || {};
+    const notifyStatus = (text) => { if (typeof options.onStatus === "function") options.onStatus(text); };
+    const notifySuccess = (kind) => {
+      if (typeof options.onShareSuccess === "function") {
+        try { options.onShareSuccess(kind); } catch (e) { console.warn("onShareSuccessコールバックでエラーが発生しました", e); }
+      }
+    };
+
+    const canShareFiles = (typeof navigator.share === "function" && typeof navigator.canShare === "function");
+    if (canShareFiles) {
+      try {
+        const file = await canvasToFile(canvas, options.filename);
+        if (file && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: options.shareTitle || "世界の国旗クイズ",
+            text: options.buildShareText ? options.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`,
+          });
+          notifyStatus("シェアしました");
+          notifySuccess("share");
+          return { status: "shared" };
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") {
+          // ユーザーによる共有キャンセルは正常な操作。エラー扱いにしない
+          return { status: "cancelled" };
+        }
+        console.error("シェアに失敗しました", e);
+        notifyStatus("シェアに失敗しました。「画像を保存」をお試しください。");
+        return { status: "error" };
+      }
+    }
+    // 非対応環境(navigator.share自体が無い、画像ファイル共有に非対応等)は
+    // 画像保存にフォールバックする
+    notifyStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
+    try {
+      const result = (typeof saveCanvasAsPNG === "function") ? saveCanvasAsPNG(canvas, options.filename) : { status: "error" };
+      if (result.status === "ios") {
+        notifySuccess("save");
+        return { status: "saved-ios", dataUrl: result.dataUrl };
+      }
+      if (result.status === "download") {
+        notifySuccess("save");
+        return { status: "saved-download" };
+      }
+      notifyStatus("画像の保存に失敗しました。もう一度お試しください。");
+      return { status: "error" };
+    } catch (e) {
+      console.error("画像の保存に失敗しました", e);
+      notifyStatus("画像の保存に失敗しました。もう一度お試しください。");
+      return { status: "error" };
+    }
+  }
+
   // ---------- モーダル制御(ローディング/準備完了/エラー、共有/保存/
   // URLコピー、二重生成防止)の汎用コントローラ ----------
   // opts: {
@@ -359,6 +427,6 @@ const ShareCore = (() => {
     CATCHPHRASE, FONT_JP,
     getGameShareUrl, loadImage,
     roundRectPath, drawCover, drawContain, fitTextSize, canvasToFile,
-    createShareController,
+    createShareController, shareOrSaveCanvas,
   };
 })();

@@ -929,6 +929,15 @@ const ProfileModule = {
   // 直接呼ぶだけでは、画面に残っている古いDOMの国旗画像・背景が更新
   // されないまま表示されてしまう)
   function returnFromChangeFlag() {
+    // 2025年12月13日修正: 国旗変更はswitchProfile()と違いページ再読み込みを
+    // 伴わないため(STORAGE_PREFIXは変わらない)、プロフィール名変更(上の
+    // 「決定」ボタンの処理)と同様に、ここでホーム画面のプロフィールボタン
+    // (国旗アイコン・名前)とタイトル画面のヒーロー背景(home-hero-bg、
+    // 月桂樹の表示有無を含む)を明示的に再描画する必要がある。この呼び出しが
+    // 漏れていたため、国旗変更直後にタイトル画面へ戻っても背景が更新されず、
+    // 次回アプリ再起動(renderHomeProfileButton()が起動時に再実行される)まで
+    // 古い背景が残る不具合があった
+    renderHomeProfileButton();
     if (profileCreateReturnTo === "screen-profile-myprofile" && typeof MyProfileModule !== "undefined" && typeof MyProfileModule.open === "function") {
       MyProfileModule.open();
     } else {

@@ -1276,7 +1276,10 @@
 
     <label class="field-label" for="memorial-name">名前を入力してください</label>
     <input id="memorial-name" class="text-input" type="text" placeholder="例：山田 太郎" maxlength="20">
-    <p class="field-note">※名前は端末内だけで使用され、送信されません</p>
+    <!-- 2025年12月13日修正②: シェア機能追加に伴い、「送信されません」が
+         誤解を招かないよう、シェア時の送信先について明記する文言へ変更
+         (名前・画像自体は従来どおり端末内でのみ生成・処理する) -->
+    <p class="field-note">※名前は端末内で画像作成に使用されます。シェアする場合は、選択した共有先に画像が送信されます。</p>
 
     <div class="memorial-type-tabs">
       <button id="tab-medal" class="type-tab active" data-type="medal">メダル画像</button>
@@ -1302,10 +1305,19 @@
       </div>
     </div>
 
+    <!-- 2025年12月13日修正②: 既存の保存ボタンのデザイン・配置・挙動は
+         変更せず、各保存ボタンの直下に対応するシェアボタンを追加する。
+         既存の「結果をシェア」等と統一感を持たせるため、新しいクラスは
+         増やさずbtn btn-secondary(白背景・青枠・青文字)をそのまま使う。
+         .memorial-save-buttonsは既存どおり縦積みのflexのため、ボタンが
+         2個から4個に増えても横方向のはみ出し・重なりは発生しない -->
     <div class="memorial-save-buttons">
       <button id="btn-save-medal" class="btn btn-primary btn-large">🏅 メダル画像を保存</button>
+      <button id="btn-share-medal" class="btn btn-secondary">📤 メダル画像をシェア</button>
       <button id="btn-save-certificate" class="btn btn-primary btn-large">📜 認定証画像を保存</button>
+      <button id="btn-share-certificate" class="btn btn-secondary">📤 認定証画像をシェア</button>
     </div>
+    <p id="memorial-share-status" class="memorial-share-status" aria-live="polite"></p>
     <p id="ios-save-hint" class="ios-save-hint hidden">📱 保存した画像が下に表示されます。長押しして「写真に追加」を選ぶと保存できます。</p>
 
     <div class="memorial-nav-buttons">
