@@ -173,17 +173,20 @@ async function playFindCountryToResult(page) {
     await page.close();
   }
 
-  // ---------- テスト4: 月桂樹が既定背景・国別背景のどちらでも表示される ----------
+  // ---------- テスト4: 月桂樹の表示条件(マージ前最終調整で仕様変更) ----------
+  // 既定の宇宙背景では画像(hero-background.webp)に合成済みの月桂樹を
+  // そのまま使い、国別背景では月桂樹を一切表示しない。どちらの場合も、
+  // 以前追加していた独立SVGレイヤー(.home-hero-laurel)自体は存在しない
+  // (二重表示の解消・不要コードの整理の両方を兼ねて完全撤去した)
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await seedPage(page, [seedProfile("p1", "月桂樹既定", "__no_such_flag__")], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
-    const laurelsDefault = await page.evaluate(() => Array.from(document.querySelectorAll(".home-hero-laurel")).map((el) => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
-    }));
-    check("テスト4: 既定背景時、左右2本の月桂樹が両方とも表示サイズを持つ", laurelsDefault.length === 2 && laurelsDefault.every(Boolean));
+    const laurelCount = await page.evaluate(() => document.querySelectorAll(".home-hero-laurel").length);
+    check("テスト4: 既定背景時、独立した月桂樹SVGレイヤーが存在しない(画像に合成済みのものだけを使う)", laurelCount === 0);
+    const urls = await getTwoLayerUrls(page, "home-hero-bg");
+    check("テスト4: 既定背景時、1枚目も2枚目も既定の地球背景(月桂樹合成済み)である", urls[0] && urls[0].includes("hero-background.webp") && urls[1] && urls[1].includes("hero-background.webp"));
     await page.close();
   }
   {
@@ -191,11 +194,8 @@ async function playFindCountryToResult(page) {
     await seedPage(page, [seedProfile("p1", "月桂樹国別", "jp")], "p1");
     await page.goto(base, { waitUntil: "load" });
     await waitForHomeReady(page);
-    const laurelsCountry = await page.evaluate(() => Array.from(document.querySelectorAll(".home-hero-laurel")).map((el) => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
-    }));
-    check("テスト4: 国別背景(日本)時も、左右2本の月桂樹が両方とも表示サイズを持つ", laurelsCountry.length === 2 && laurelsCountry.every(Boolean));
+    const laurelCount = await page.evaluate(() => document.querySelectorAll(".home-hero-laurel").length);
+    check("テスト4: 国別背景(日本)時も、独立した月桂樹SVGレイヤーが存在しない(月桂樹を一切表示しない)", laurelCount === 0);
     await page.close();
   }
 
@@ -384,6 +384,124 @@ async function playFindCountryToResult(page) {
     });
     check("テスト12: プロフィールシェア画像が正しいサイズ(1080x1350)で生成される(共有ヘルパー経由でも回帰なし)", profileShareResult.w === 1080 && profileShareResult.h === 1350);
     check("テスト12: コンソール/ページエラーが発生していない", errors.length === 0);
+    await page.close();
+  }
+
+  // ---------- テスト13(マージ前最終調整で追加): 国旗画像読み込み失敗時に
+  // 壊れた画像アイコンを表示しない ----------
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await seedPage(page, [seedProfile("p1", "壊れ画像太郎", "__no_such_flag__")], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const flagState = await page.evaluate(() => {
+      const el = document.getElementById("home-profile-flag-img");
+      return { src: el.getAttribute("src"), visibility: getComputedStyle(el).visibility };
+    });
+    check("テスト13: 解決不能なflagIdの場合、ホーム画面の国旗画像は非表示になる(壊れたアイコンを見せない)", flagState.visibility === "hidden");
+    check("テスト13: コンソール/ページエラーが発生していない", errors.length === 0);
+    await page.close();
+  }
+  {
+    // 無限リトライにならないこと(onerrorが1回発火した後、同じsrcへの
+    // 再試行イベントが発生しないこと)を、実際に失敗するURLで確認する
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedPage(page, [seedProfile("p1", "リトライ確認", "jp")], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const errorEventCount = await page.evaluate(() => new Promise((resolve) => {
+      const el = document.getElementById("home-profile-flag-img");
+      let count = 0;
+      el.addEventListener("error", () => { count += 1; });
+      el.src = "./assets/flags/__definitely_missing__.svg";
+      setTimeout(() => resolve(count), 1200);
+    }));
+    check("テスト13: 画像読み込み失敗時にerrorイベントが1回だけ発生し、無限リトライループにならない", errorEventCount === 1);
+    await page.close();
+  }
+
+  // ---------- テスト14(マージ前最終調整で追加): どこかな？結果画面の
+  // 「ランキング」「コレクション」ボタンが1行で収まる ----------
+  // 難易度選択画面の同じ2ボタン(btn-findcountry-ranking-open/
+  // collection-open)は既存の.findcountry-ranking-entryで以前から1行に
+  // 収まっており、折り返し判定の確実な基準として使える。同じクラスを
+  // 付与した結果画面側のボタンも、同じ390px幅でscrollHeightが一致すれば
+  // (=行数が同じであれば)折り返しが発生していないと判定できる
+  {
+    const refPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedPage(refPage, [seedProfile("p1", "折返し確認基準", "jp")], "p1");
+    await refPage.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(refPage);
+    await refPage.click("#btn-mode-findcountry");
+    await refPage.waitForSelector("#screen-findcountry-difficulty.active");
+    const referenceHeights = await refPage.evaluate(() => [
+      document.getElementById("btn-findcountry-ranking-open").scrollHeight,
+      document.getElementById("btn-findcountry-collection-open").scrollHeight,
+    ]);
+    await refPage.close();
+
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedPage(page, [seedProfile("p1", "折返し確認", "jp")], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await playFindCountryToResult(page);
+    const resultHeights = await page.evaluate(() => [
+      document.getElementById("btn-findcountry-result-ranking").scrollHeight,
+      document.getElementById("btn-findcountry-result-collection").scrollHeight,
+    ]);
+    check("テスト14: 「🏆 ランキング」ボタンが、既存の1行表示実績がある同クラスのボタンと同じ高さ(=折り返し無し)", resultHeights[0] === referenceHeights[0]);
+    check("テスト14: 「📚 コレクション」ボタンが、既存の1行表示実績がある同クラスのボタンと同じ高さ(=折り返し無し)", resultHeights[1] === referenceHeights[1]);
+    await page.close();
+  }
+
+  // ---------- テスト15(マージ前最終調整で追加): 結果画面の補助情報・
+  // .btn-plainの文字色が暗色背景に対して十分なコントラストを持つ ----------
+  function relLuminance([r, g, b]) {
+    const f = (c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function contrastRatio(a, b) {
+    const la = relLuminance(a) + 0.05;
+    const lb = relLuminance(b) + 0.05;
+    return la > lb ? la / lb : lb / la;
+  }
+  function parseRgb(str) {
+    const m = str.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const parts = m[1].split(",").map((s) => parseFloat(s));
+    return [parts[0], parts[1], parts[2]];
+  }
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedPage(page, [seedProfile("p1", "コントラスト確認", "jp")], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.evaluate(() => {
+      state.lastResult = { correct: 17, total: 20, rate: 85, titleObj: null, best: "ベストスコア: 18問正解", mode: "flag", wrongIds: [], newTrophyIds: [] };
+      renderResultScreen();
+      showScreen("screen-result");
+    });
+    await page.waitForSelector("#screen-result.active");
+    const bgColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("screen-result")).backgroundColor));
+    const rateColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("result-score-rate")).color));
+    const topBtnColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("btn-result-top")).color));
+    check("テスト15: 「正答率」の文字色が暗色背景に対して十分なコントラスト(4.5:1以上)を持つ", contrastRatio(rateColor, bgColor) >= 4.5);
+    check("テスト15: 「トップへ戻る」ボタンの文字色が暗色背景に対して十分なコントラスト(4.5:1以上)を持つ", contrastRatio(topBtnColor, bgColor) >= 4.5);
+    await page.close();
+  }
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await seedPage(page, [seedProfile("p1", "コントラスト確認2", "jp")], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await playFindCountryToResult(page);
+    const bgColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("screen-findcountry-result")).backgroundColor));
+    const avgTimeColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("findcountry-result-avg-time")).color));
+    const homeBtnColor = parseRgb(await page.evaluate(() => getComputedStyle(document.getElementById("btn-findcountry-result-to-home")).color));
+    check("テスト15: 「平均回答時間」の文字色が暗色背景に対して十分なコントラスト(4.5:1以上)を持つ", contrastRatio(avgTimeColor, bgColor) >= 4.5);
+    check("テスト15: 「ホームへ戻る」ボタンの文字色が暗色背景に対して十分なコントラスト(4.5:1以上)を持つ", contrastRatio(homeBtnColor, bgColor) >= 4.5);
     await page.close();
   }
 

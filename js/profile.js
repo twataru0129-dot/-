@@ -176,6 +176,28 @@ function profileApplyActiveCountryBackgroundLayer(el) {
   profileApplyCountryBackgroundLayer(el, active ? active.flagId : null);
 }
 
+// 国旗アイコン<img>への安全なsrc設定(マージ前最終調整で追加)。
+// 従来はホーム画面のプロフィールボタン・プロフィール選択カード・
+// プロフィール管理画面・マイプロフィール画面の4箇所で、flagIdが解決
+// できない場合に"flag.src = \"\""としていたため、ブラウザの壊れた
+// 画像アイコンが表示される異常系があった(実運用ではプロフィール作成時に
+// isValidProfileFlagIdで検証されるため起こりにくいが、万一flagIdが
+// 解決不能な場合や、国旗ファイル自体の読み込みが何らかの理由で失敗した
+// 場合への保険として、4箇所に共通のこの関数へ置き換える)。
+// エラー時はsrcを再設定せず(無限リトライを防止)、壊れた画像アイコンの
+// 代わりに該当要素を非表示にするだけに留める(新しい代替アイコン画像は
+// 追加しない)。プロフィール自体のデータは一切変更しない
+function profileSetFlagImageSafe(imgEl, flagEntry) {
+  if (!imgEl) return;
+  imgEl.style.visibility = "";
+  imgEl.onerror = function () {
+    imgEl.onerror = null;
+    imgEl.style.visibility = "hidden";
+  };
+  imgEl.src = flagEntry ? flagEntry.flag : "";
+  imgEl.alt = "";
+}
+
 // 地域の表示順(既存のCOUNTRIES.regionと完全に同じキー・既存データの区分と
 // 不整合が生じないようにする)
 const PROFILE_REGION_ORDER = [
@@ -320,6 +342,8 @@ const ProfileModule = {
   resolveCountryBackgroundUrl(flagId) { return profileResolveCountryBackgroundUrl(flagId); },
   applyCountryBackgroundLayer(el, flagId) { return profileApplyCountryBackgroundLayer(el, flagId); },
   applyActiveCountryBackgroundLayer(el) { return profileApplyActiveCountryBackgroundLayer(el); },
+  // マージ前最終調整: 国旗<img>への安全なsrc設定(壊れた画像アイコン対策)
+  setFlagImageSafe(imgEl, flagEntry) { return profileSetFlagImageSafe(imgEl, flagEntry); },
   hasLegacyProfileData,
   validateProfileName,
 
@@ -610,8 +634,7 @@ const ProfileModule = {
     if (!active || !nameEl || !flagEl) return;
     nameEl.textContent = active.name;
     const flag = profileFlagEntry(active.flagId);
-    flagEl.src = flag ? flag.flag : "";
-    flagEl.alt = "";
+    profileSetFlagImageSafe(flagEl, flag);
   }
 
   function initHomeProfileButton() {
@@ -653,8 +676,7 @@ const ProfileModule = {
 
       const flagImg = document.createElement("img");
       flagImg.className = "profile-select-card-flag";
-      flagImg.src = flag ? flag.flag : "";
-      flagImg.alt = "";
+      profileSetFlagImageSafe(flagImg, flag);
       card.appendChild(flagImg);
 
       const main = document.createElement("span");
@@ -982,7 +1004,7 @@ const ProfileModule = {
     const refreshed = ProfileModule.getActiveProfile();
     const flag = profileFlagEntry(refreshed.flagId);
     const flagImg = $("profile-manage-flag-img");
-    if (flagImg) { flagImg.src = flag ? flag.flag : ""; flagImg.alt = ""; }
+    if (flagImg) profileSetFlagImageSafe(flagImg, flag);
     const nameEl = $("profile-manage-name");
     if (nameEl) nameEl.textContent = refreshed.name;
     const trophyEl = $("profile-manage-trophy-text");

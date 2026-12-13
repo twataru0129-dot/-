@@ -139,9 +139,15 @@
   color: var(--tl-gold-strong);
 }
 #screen-findcountry-result .result-visual-content .findcountry-result-planned,
-#screen-findcountry-result .result-visual-content .findcountry-result-answered,
-#screen-findcountry-result .result-visual-content .findcountry-result-avg-time {
+#screen-findcountry-result .result-visual-content .findcountry-result-answered {
   color: var(--tl-text-sub);
+}
+/* マージ前最終調整: 「平均回答時間」は常時表示される補助情報のため、
+   非表示項目(予定問題数・実際の回答数)と同じ控えめな色のままでは
+   暗色背景でコントラスト不足になる。他のチップ(連続正解・残りライフ)と
+   同じ明るい文字色へ上書きする */
+#screen-findcountry-result .result-visual-content .findcountry-result-avg-time {
+  color: var(--tl-text);
 }
 #screen-findcountry-result .result-visual-content .findcountry-result-streak,
 #screen-findcountry-result .result-visual-content .findcountry-result-lives {

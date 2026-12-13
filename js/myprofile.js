@@ -211,8 +211,7 @@ const MyProfileModule = (() => {
     const titleEl = $("myprofile-title");
     if (flagEl) {
       const flag = ProfileModule.flagEntry(active.flagId);
-      flagEl.src = flag ? flag.flag : "";
-      flagEl.alt = "";
+      ProfileModule.setFlagImageSafe(flagEl, flag);
     }
 
     renderNameFrame(active);

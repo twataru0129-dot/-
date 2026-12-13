@@ -283,42 +283,10 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   pointer-events: none;
 }
 
-/* 月桂樹(プロフィール背景活用拡張で追加)。背景画像の上、6国旗・
-   タイトル文字より下のレイヤーとして、左右の縁に固定配置する。
-   既存の.trophy-hero-laurel(トロフィー一覧画面)と同じ形状・配色を
-   踏襲しつつ、タイトルヒーロー向けに一回り大きく表示する */
-/* 縦中央寄せは、右側のみ既存の.trophy-hero-laurel-right(transform:
-   scaleX(-1)、左右反転のみを行う既存クラス)と同じtransformプロパティを
-   奪い合わないよう、transformではなくtop:0/bottom:0+margin:autoで行う */
-/* 既存の.trophy-hero-laurel(width:18px/height:38px等、トロフィー一覧
-   画面用のサイズ)より後ろにこのブロックを置くだけでは、後方の定義が
-   勝つCSS上書きの都合で.home-hero-laurelのサイズ指定が効かなくなる
-   恐れがあるため、".home-hero"を前置して詳細度を上げ、定義順に関係なく
-   確実にこちらのサイズ・位置指定が適用されるようにする */
-.home-hero .home-hero-laurel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  margin: auto 0;
-  width: 26px;
-  height: 108px;
-  color: var(--tl-gold);
-  opacity: 0.8;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
-  pointer-events: none;
-}
-.home-hero .home-hero-laurel-left { left: 10px; }
-.home-hero .home-hero-laurel-right { right: 10px; }
-@media (max-width: 380px) {
-  .home-hero .home-hero-laurel { width: 20px; height: 86px; }
-  .home-hero .home-hero-laurel-left { left: 4px; }
-  .home-hero .home-hero-laurel-right { right: 4px; }
-}
-@media (min-width: 600px) {
-  .home-hero .home-hero-laurel { width: 32px; height: 132px; }
-  .home-hero .home-hero-laurel-left { left: 18px; }
-  .home-hero .home-hero-laurel-right { right: 18px; }
-}
+/* (マージ前最終調整で撤去: 以前はここに月桂樹の独立SVGレイヤー用の
+   .home-hero-laurel系CSSがあったが、「既定の宇宙背景では画像に合成済みの
+   ものをそのまま使う・国別背景では一切表示しない」という仕様に伴い、
+   index.html側のSVG自体を削除したためこのブロックも不要になった) */
 
 .home-flags-row {
   position: relative;
@@ -336,6 +304,24 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
+/* マージ前最終調整: タイトル・キャッチフレーズの背後に、文字の範囲だけに
+   収まる極薄の局所グラデーション(「不透明パネル」ではなく、文字の輪郭に
+   沿って自然に溶け込む楕円グロー)を重ね、明るい国別背景(砂漠・雪・海等)
+   でもコントラストを確保する。背景全体を暗くするものではなく、ヒーロー
+   全体のどの背景色・明度でも常に最低限の明度差を作るための保険として
+   既存の文字シャドウと併用する */
+.home-title-wrap {
+  position: relative;
+}
+.home-title-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px -28px -18px -28px;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 18, 0.4) 0%, rgba(4, 7, 18, 0.22) 55%, rgba(4, 7, 18, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .app-title {
   position: relative;
   font-size: 1.9rem;
@@ -345,8 +331,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* 背景画像の明暗に関わらず視認性を保つための控えめな陰影 */
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+  /* 背景画像の明暗に関わらず視認性を保つための陰影(マージ前最終調整で
+     強化: 輪郭をはっきりさせる近接シャドウ+遠めの柔らかいハローの2層) */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .app-subtitle {
@@ -355,7 +342,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   margin: 10px 0 0;
   font-size: 0.98rem;
   white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  /* マージ前最終調整で強化: 近接シャドウ+遠めのハローの2層 */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 /* 狭い端末では1行固定をやめ、自然な改行を許容する(文言・句読点は変更しない) */
 @media (max-width: 380px) {
@@ -1966,8 +1954,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   color: var(--tl-gold-strong);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
+/* マージ前最終調整: 補助情報(最高記録・正答率)の文字色を、暗色背景
+   専用の控えめな色(--tl-text-sub)から、同じ結果画面の「連続正解」
+   「残りライフ」等ですでに使っている明るい文字色(--tl-text)へ統一し、
+   コントラストを引き上げる(新しい色を増やさず、既存の配色の範囲内で
+   調整する) */
 #screen-result .result-visual-content .result-best-record {
-  color: var(--tl-text-sub);
+  color: var(--tl-text);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 .result-score-fraction {
@@ -2007,7 +2000,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 #screen-result .result-visual-content .result-score-rate {
-  color: var(--tl-text-sub);
+  color: var(--tl-text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 #screen-result .result-visual-content .result-message {
   display: block;
@@ -2018,6 +2012,18 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   background: linear-gradient(135deg, #ffe39a, var(--tl-gold-strong) 60%, var(--tl-gold-deep));
   color: #4a3400;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+/* マージ前最終調整: .btn-plain(「トップへ戻る」「ホームへ戻る」)は、
+   元々ライトテーマの画面を前提に、薄い文字色(--color-text-sub)+薄い
+   枠線(--color-border)で設計されていたため、暗色背景の結果画面に
+   置くと操作可能なボタンに見えない(無効状態に見える)問題があった。
+   結果画面専用に、他の操作ボタン(.btn-secondary、白背景)と並んでも
+   違和感のない明るい文字色・枠線へ上書きする。ボタンの大きさ・
+   タップ領域・既存のクリック処理自体は変更しない */
+#screen-result .result-visual-content .btn-plain,
+#screen-findcountry-result .result-visual-content .btn-plain {
+  color: var(--tl-text);
+  border-color: rgba(238, 241, 251, 0.5);
 }
 
 /* 第3段階A案: 間違えた問題を世界図鑑で復習するボタン。既存の操作

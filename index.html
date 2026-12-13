@@ -21,39 +21,21 @@
 <section id="screen-top" class="screen active">
   <div class="home-screen">
     <header class="home-hero">
-      <!-- プロフィール背景活用拡張: 以前はこの<img>自体が常に既定の
-           地球背景(hero-background.webp)を直接指していたが、アクティブな
-           プロフィールの国別背景に差し替えられるよう、<img>からbackground-
-           image方式のレイヤーに変更した(js/profile.js renderHomeProfileButton
-           →ProfileModule.applyCountryBackgroundLayerが、既存のプロフィール名・
+      <!-- プロフィール背景活用拡張(マージ前最終調整で月桂樹の独立レイヤーは
+           撤去): 以前はこの<img>自体が常に既定の地球背景(hero-background.webp、
+           月桂樹が合成済み)を直接指していたが、アクティブなプロフィールの
+           国別背景に差し替えられるよう、<img>からbackground-image方式の
+           レイヤーに変更した(js/profile.js renderHomeProfileButton→
+           ProfileModule.applyCountryBackgroundLayerが、既存のプロフィール名・
            国旗ボタンの再描画と全く同じタイミングでここを更新する)。
            myprofile.jsのrenderProfileCardBackground()と同じ「2層
            background-image」方式のため、1枚目(国別背景)の読み込みに
-           失敗しても2枚目(既定の地球背景)が自然に見える -->
+           失敗しても2枚目(既定の地球背景、月桂樹合成済み)が自然に見える。
+           月桂樹は「既定の宇宙背景では画像に合成済みのものをそのまま使う・
+           国別背景では一切表示しない」という仕様のため、独立したSVG
+           レイヤーは追加しない(以前の実装では追加していたが、ユーザー
+           レビューで二重表示が指摘され撤去した) -->
       <div id="home-hero-bg" class="home-hero-bg-img" aria-hidden="true"></div>
-
-      <!-- 月桂樹(プロフィール背景活用拡張で追加): 以前は背景画像
-           (hero-background.webp)に月桂樹が合成済みだったため専用の
-           装飾要素を追加していなかったが、背景を国別画像に差し替えると
-           月桂樹ごと消えてしまうため、独立したレイヤーとして分離した。
-           既存のトロフィー一覧画面の月桂樹(.trophy-hero-laurel、
-           index.html内の他の出現箇所と全く同じSVGパス)をそのまま再利用し、
-           新しい装飾デザインを作らない。背景の上・他の要素の下に重ねる
-           ことで、既定背景でも国別背景でも常に同じ見た目で表示される -->
-      <svg class="trophy-hero-laurel home-hero-laurel home-hero-laurel-left" viewBox="0 0 40 80" aria-hidden="true">
-        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
-        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-      </svg>
-      <svg class="trophy-hero-laurel trophy-hero-laurel-right home-hero-laurel home-hero-laurel-right" viewBox="0 0 40 80" aria-hidden="true">
-        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
-        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-      </svg>
 
       <div class="home-profile-row">
         <button id="btn-profile-open" class="home-profile-btn" aria-label="プロフィールを切り替える">
@@ -71,8 +53,15 @@
         <img src="./assets/flags/au.svg" alt="">
         <img src="./assets/flags/ca.svg" alt="">
       </div>
-      <h1 class="app-title home-title">世界の国旗クイズ</h1>
-      <p class="app-subtitle home-subtitle">世界は広い。君はどこまで知っている？</p>
+      <!-- マージ前最終調整: タイトル・キャッチフレーズの文言・既存の
+           金色/白系の文字色は変更せず、明るい国別背景でも読めるよう
+           視認性だけを補強する。このラッパー自体に見た目(背景)は無く、
+           ::beforeで文字のすぐ背後だけに収まるごく薄い局所グラデーション
+           (home-title-wrap-glow)を重ねるための領域確保のみに使う -->
+      <div class="home-title-wrap">
+        <h1 class="app-title home-title">世界の国旗クイズ</h1>
+        <p class="app-subtitle home-subtitle">世界は広い。君はどこまで知っている？</p>
+      </div>
     </header>
 
     <div class="home-menu">
@@ -598,9 +587,14 @@
       </div>
       <div class="result-buttons">
         <button id="btn-findcountry-result-retry" class="btn btn-primary">もう一度遊ぶ</button>
+        <!-- マージ前最終調整: 難易度選択画面の同じ2ボタン(btn-findcountry-
+             ranking-open/collection-open)には既存の.findcountry-ranking-entry
+             (折り返し防止用のpadding/font-size調整)が付与されていたが、
+             結果画面側のこの2ボタンには付け忘れで付与されていなかった。
+             既存のクラスをそのまま追加するだけで、新しいCSSは増やさない -->
         <div class="findcountry-entry-buttons">
-          <button id="btn-findcountry-result-ranking" class="btn btn-secondary">🏆 ランキング</button>
-          <button id="btn-findcountry-result-collection" class="btn btn-secondary">📚 コレクション</button>
+          <button id="btn-findcountry-result-ranking" class="btn btn-secondary findcountry-ranking-entry">🏆 ランキング</button>
+          <button id="btn-findcountry-result-collection" class="btn btn-secondary findcountry-ranking-entry">📚 コレクション</button>
         </div>
         <button id="btn-findcountry-result-share" class="btn btn-secondary">📤 結果をシェア</button>
         <button id="btn-findcountry-result-to-select" class="btn btn-secondary">コース選択へ戻る</button>
