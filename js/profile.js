@@ -133,6 +133,49 @@ function profileFlagEntry(id) {
   return profileFlagList().find((c) => c.id === id) || null;
 }
 
+// ---------- 国別背景(プロフィール背景)の解決(プロフィール背景活用拡張) ----------
+// マイプロフィールカード(js/myprofile.js)・プロフィールシェア画像
+// (js/profileshare.js)・タイトル画面ヒーロー・各クイズ結果画面が共通で
+// 使う、唯一の解決処理。以前はmyprofile.js/profileshare.jsにほぼ同じ
+// ロジックが2重に実装されていたため、ここに一本化する(重複実装を
+// 避けるため、今後背景を使う画面はすべてこの関数/ProfileModule経由の
+// ラッパーを呼ぶこと)。専用の背景選択UIやbackgroundId保存値は追加せず、
+// 既存のflagId(国旗)に完全連動させる(プロフィールの保存形式・背景の
+// 獲得条件/解放条件は一切変更しない。198か国すべて、ロック無しで利用
+// 可能という現状の挙動をそのまま踏襲する)
+const PROFILE_DEFAULT_BACKGROUND_URL = "./assets/home/hero-background.webp";
+function profileResolveCountryBackgroundUrl(flagId) {
+  // profileFlagList()/profileFlagEntry()はプロフィール用に絞ったフィールド
+  // (id/name/region/regionJa/flag/aliases)しか持たずcodeを含まないため、
+  // 既存のjs/app.js(COUNTRIES.find((entry) => entry.id === id))と同じ
+  // 方式で、国データ本体(js/countries.js、既存のグローバル定数)から
+  // 直接codeを引く
+  const entry = (typeof COUNTRIES !== "undefined") ? COUNTRIES.find((c) => c.id === flagId) : null;
+  if (!entry || !entry.code) return PROFILE_DEFAULT_BACKGROUND_URL;
+  return `./assets/profile-backgrounds/${entry.code}.webp`;
+}
+// DOM要素のstyle.backgroundImageに、解決した背景(1枚目)と既定の地球背景
+// (2枚目、常にフォールバックとして重ねる)を設定する。myprofile.js
+// renderProfileCardBackground()で確立済みの「2層background-image」方式
+// (直接代入のみで、JS側の非同期Promiseチェーンを持たない)をそのまま
+// 踏襲する。これにより、1枚目の画像読み込みが失敗した場合でも、1枚目が
+// 透過のまま2枚目(既定背景)が自然に見える形でフォールバックし、追加の
+// エラーハンドリングは不要になる
+function profileApplyCountryBackgroundLayer(el, flagId) {
+  if (!el) return;
+  const url = profileResolveCountryBackgroundUrl(flagId);
+  el.style.backgroundImage = `url("${url}"), url("${PROFILE_DEFAULT_BACKGROUND_URL}")`;
+}
+// 呼び出し元が既にactiveプロフィールを保持していない場合(タイトル画面・
+// 各クイズ結果画面)向けの簡易版: 現在アクティブなプロフィールを自分で
+// 取得してから上と同じ処理を行う。アクティブなプロフィールが存在しない
+// 異常系(通常は起こらない)でも、flagIdにnullを渡して既定背景2枚に
+// フォールバックするだけで、例外は投げない
+function profileApplyActiveCountryBackgroundLayer(el) {
+  const active = ProfileModule.getActiveProfile();
+  profileApplyCountryBackgroundLayer(el, active ? active.flagId : null);
+}
+
 // 地域の表示順(既存のCOUNTRIES.regionと完全に同じキー・既存データの区分と
 // 不整合が生じないようにする)
 const PROFILE_REGION_ORDER = [
@@ -269,6 +312,14 @@ const ProfileModule = {
   flagList() { return profileFlagList(); },
   flagEntry(id) { return profileFlagEntry(id); },
   regionOrder() { return PROFILE_REGION_ORDER.slice(); },
+
+  // プロフィール背景活用拡張: 唯一の国別背景解決処理(重複実装を避ける
+  // ための共有ヘルパー)。js/myprofile.js・js/profileshare.js・タイトル
+  // 画面・各クイズ結果画面のすべてがこれらを経由する
+  DEFAULT_BACKGROUND_URL: PROFILE_DEFAULT_BACKGROUND_URL,
+  resolveCountryBackgroundUrl(flagId) { return profileResolveCountryBackgroundUrl(flagId); },
+  applyCountryBackgroundLayer(el, flagId) { return profileApplyCountryBackgroundLayer(el, flagId); },
+  applyActiveCountryBackgroundLayer(el) { return profileApplyActiveCountryBackgroundLayer(el); },
   hasLegacyProfileData,
   validateProfileName,
 
@@ -548,6 +599,14 @@ const ProfileModule = {
     const active = ProfileModule.getActiveProfile();
     const nameEl = $("home-profile-name");
     const flagEl = $("home-profile-flag-img");
+    // タイトル画面(トップ画面)上部のヒーロー背景(プロフィール背景活用
+    // 拡張): 名前・国旗ボタンと全く同じタイミング(初期表示・プロフィール
+    // 切り替え後の再読み込み・国旗変更後)で再描画する。既存の名前・国旗
+    // ボタンの描画が失敗する異常系(要素が無い等)でも、背景だけは独立して
+    // 更新を試みる(6国旗の行・タイトル文字・月桂樹など、他の要素には
+    // 一切触れない)
+    const heroBgEl = $("home-hero-bg");
+    if (heroBgEl) profileApplyCountryBackgroundLayer(heroBgEl, active ? active.flagId : null);
     if (!active || !nameEl || !flagEl) return;
     nameEl.textContent = active.name;
     const flag = profileFlagEntry(active.flagId);

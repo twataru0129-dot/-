@@ -85,24 +85,18 @@ const MyProfileModule = (() => {
   // background-image:url()と同じ、ブラウザの通常HTTPキャッシュに任せる
   // 方式)。flagIdが解決できない異常系や、画像読み込みに失敗した場合に
   // 備え、第3段階から使っていた既定の地球背景(hero-background.webp)を
-  // フォールバックとして残す
-  const DEFAULT_PROFILE_BG = "./assets/home/hero-background.webp";
-  function resolveCountryBackgroundUrl(flagId) {
-    // ProfileModule.flagEntry()はプロフィール用に絞ったフィールド
-    // (id/name/region/regionJa/flag/aliases)しか持たずcodeを含まないため、
-    // 既存のjs/app.js(COUNTRIES.find((entry) => entry.id === id))と同じ
-    // 方式で、国データ本体(js/countries.js、既存のグローバル定数)から
-    // 直接codeを引く
-    const entry = (typeof COUNTRIES !== "undefined") ? COUNTRIES.find((c) => c.id === flagId) : null;
-    if (!entry || !entry.code) return DEFAULT_PROFILE_BG;
-    return `./assets/profile-backgrounds/${entry.code}.webp`;
-  }
-
+  // フォールバックとして残す。
+  //
+  // プロフィール背景活用拡張: この解決処理自体は、タイトル画面・各クイズ
+  // 結果画面・プロフィールシェア画像(js/profileshare.js)と共通で使う
+  // ため、js/profile.js(ProfileModule.resolveCountryBackgroundUrl/
+  // applyCountryBackgroundLayer)に一本化した。このファイルに残っていた
+  // 同一ロジックの重複実装はそちらへの委譲に置き換える(見た目・既定背景
+  // へのフォールバック仕様は一切変更していない)
   function renderProfileCardBackground() {
     const bg = $("myprofile-card-bg");
     if (!bg) return;
     const active = ProfileModule.getActiveProfile();
-    const url = active ? resolveCountryBackgroundUrl(active.flagId) : DEFAULT_PROFILE_BG;
     // style.backgroundImageへの直接代入はブラウザの画像読み込みに委ねる
     // ため、JS側で非同期のPromiseチェーンを持たない。そのため「素早く
     // 国旗を変更した場合に古い画像が後から上書きしてしまう」競合は
@@ -110,7 +104,7 @@ const MyProfileModule = (() => {
     // 読み込み自体が失敗した場合は、背景が透過のままになるだけで(カード
     // 自体のbackground-colorがフォールバックとして効く)、画面やボタンの
     // 動作には影響しない
-    bg.style.backgroundImage = `url("${url}"), url("${DEFAULT_PROFILE_BG}")`;
+    ProfileModule.applyCountryBackgroundLayer(bg, active ? active.flagId : null);
   }
 
   // 長いプレイヤー名(最大12文字)でも可能な限り省略せず全文を見せるため、

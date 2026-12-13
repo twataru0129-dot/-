@@ -130,6 +130,78 @@
   margin: -8px 0 16px;
 }
 
+/* ---------- プロフィール背景活用拡張: #screen-findcountry-result専用の
+   ダークネイビー×ゴールド上書き ----------
+   #screen-result(style.css)と共通の.result-visual-*(背景2層・半透明
+   パネル)の上に乗る、このテーマ専用のクラスだけの文字色調整。既存の
+   クラス名・id・テキスト内容・表示/非表示ロジックは一切変更しない */
+#screen-findcountry-result .result-visual-content .findcountry-result-course {
+  color: var(--tl-gold-strong);
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-planned,
+#screen-findcountry-result .result-visual-content .findcountry-result-answered,
+#screen-findcountry-result .result-visual-content .findcountry-result-avg-time {
+  color: var(--tl-text-sub);
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-streak,
+#screen-findcountry-result .result-visual-content .findcountry-result-lives {
+  color: var(--tl-text);
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-points {
+  color: var(--tl-gold-strong);
+}
+/* 得点・平均回答時間・最大連続正解・残りライフを、参考画像の金色アイコン
+   チップに近い見た目の「ピル」にする(新しいアイコン要素は追加せず、
+   既存のテキストだけを対象にCSSで装飾する)。親の.result-score-box自体は
+   #screen-findcountry-resultの中だけflexにし、コース名(.findcountry-
+   result-course、hidden中のplanned/answered/score-fraction/rate含む)は
+   全幅行として、得点以下の4項目だけがチップとして横に並ぶ */
+#screen-findcountry-result .result-visual-content .result-score-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-course,
+#screen-findcountry-result .result-visual-content .findcountry-result-planned,
+#screen-findcountry-result .result-visual-content .findcountry-result-answered,
+#screen-findcountry-result .result-visual-content .result-score-fraction,
+#screen-findcountry-result .result-visual-content .result-score-rate {
+  flex: 1 0 100%;
+  margin: 0;
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-points,
+#screen-findcountry-result .result-visual-content .findcountry-result-avg-time,
+#screen-findcountry-result .result-visual-content .findcountry-result-streak,
+#screen-findcountry-result .result-visual-content .findcountry-result-lives {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(231, 196, 104, 0.12);
+  border: 1px solid rgba(231, 196, 104, 0.4);
+  font-size: 0.85rem;
+}
+/* クリア・完全制覇・PRO解放・ランクインの各お知らせは、参考画像の
+   「よくできました！」風リボンに近い金色のピルにする(文言・表示条件は
+   既存どおり。ゲームオーバー表示だけは達成演出ではないため対象外とする) */
+#screen-findcountry-result .result-visual-content .findcountry-result-clear-note,
+#screen-findcountry-result .result-visual-content .findcountry-result-complete-note,
+#screen-findcountry-result .result-visual-content .findcountry-result-pro-unlock-note,
+#screen-findcountry-result .result-visual-content .findcountry-result-rank-badge {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe39a, var(--tl-gold-strong) 60%, var(--tl-gold-deep));
+  color: #4a3400;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+#screen-findcountry-result .result-visual-content .findcountry-result-gameover-note {
+  color: #ff8a93;
+}
+
 /* ---------- 難易度選択画面・結果画面: ランキング/コレクションへの入口 ----------
    2つのボタンを横並びにし、バランスよく配置する */
 .findcountry-entry-buttons {

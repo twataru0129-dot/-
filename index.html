@@ -21,7 +21,39 @@
 <section id="screen-top" class="screen active">
   <div class="home-screen">
     <header class="home-hero">
-      <img class="home-hero-bg-img" src="./assets/home/hero-background.webp" alt="" aria-hidden="true">
+      <!-- プロフィール背景活用拡張: 以前はこの<img>自体が常に既定の
+           地球背景(hero-background.webp)を直接指していたが、アクティブな
+           プロフィールの国別背景に差し替えられるよう、<img>からbackground-
+           image方式のレイヤーに変更した(js/profile.js renderHomeProfileButton
+           →ProfileModule.applyCountryBackgroundLayerが、既存のプロフィール名・
+           国旗ボタンの再描画と全く同じタイミングでここを更新する)。
+           myprofile.jsのrenderProfileCardBackground()と同じ「2層
+           background-image」方式のため、1枚目(国別背景)の読み込みに
+           失敗しても2枚目(既定の地球背景)が自然に見える -->
+      <div id="home-hero-bg" class="home-hero-bg-img" aria-hidden="true"></div>
+
+      <!-- 月桂樹(プロフィール背景活用拡張で追加): 以前は背景画像
+           (hero-background.webp)に月桂樹が合成済みだったため専用の
+           装飾要素を追加していなかったが、背景を国別画像に差し替えると
+           月桂樹ごと消えてしまうため、独立したレイヤーとして分離した。
+           既存のトロフィー一覧画面の月桂樹(.trophy-hero-laurel、
+           index.html内の他の出現箇所と全く同じSVGパス)をそのまま再利用し、
+           新しい装飾デザインを作らない。背景の上・他の要素の下に重ねる
+           ことで、既定背景でも国別背景でも常に同じ見た目で表示される -->
+      <svg class="trophy-hero-laurel home-hero-laurel home-hero-laurel-left" viewBox="0 0 40 80" aria-hidden="true">
+        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+      </svg>
+      <svg class="trophy-hero-laurel trophy-hero-laurel-right home-hero-laurel home-hero-laurel-right" viewBox="0 0 40 80" aria-hidden="true">
+        <path d="M36 4C24 10 16 20 13 32C10 44 11 56 16 68C19 74 23 77 27 78" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <path d="M30 16c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M24 30c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 46c-5 1-9 4-9 8s4 6 9 5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M20 62c-4 2-7 5-6 9s5 5 9 3" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+      </svg>
 
       <div class="home-profile-row">
         <button id="btn-profile-open" class="home-profile-btn" aria-label="プロフィールを切り替える">
@@ -39,9 +71,6 @@
         <img src="./assets/flags/au.svg" alt="">
         <img src="./assets/flags/ca.svg" alt="">
       </div>
-
-      <!-- 月桂樹は背景画像(hero-background.webp)に合成済みのため、
-           CSS/SVGによる月桂樹装飾は重複を避けるため追加しない -->
       <h1 class="app-title home-title">世界の国旗クイズ</h1>
       <p class="app-subtitle home-subtitle">世界は広い。君はどこまで知っている？</p>
     </header>
@@ -537,37 +566,46 @@
      第4段階で得点・ライフ・連続正解・ゲームオーバー表示に対応、
      第4段階追加修正で得点計算・平均回答時間・PRO完全制覇表示を確定、
      第5段階前半でランキング順位表示を追加) ============ -->
+<!-- プロフィール背景活用拡張: #screen-resultと全く同じ.result-visual-*
+     構造(2層背景+固定高さのフェード)を再利用する。どこかな？/どこかな？
+     PROどちらも同じこのDOMを共有しているため、背景の反映もこの1箇所の
+     構造だけで両方に効く(js/findcountry.js renderResultScreen()が、既存の
+     findcountry-result-*の更新と同じタイミングで背景も再描画する) -->
 <section id="screen-findcountry-result" class="screen">
-  <div class="panel">
-    <h2 id="findcountry-result-title" class="screen-title">結果発表</h2>
-    <p id="findcountry-result-gameover-note" class="findcountry-result-gameover-note hidden"></p>
-    <p id="findcountry-result-complete-note" class="findcountry-result-complete-note hidden"></p>
-    <p id="findcountry-result-clear-note" class="findcountry-result-clear-note hidden"></p>
-    <p id="findcountry-result-pro-unlock-note" class="findcountry-result-pro-unlock-note hidden"></p>
-    <p id="findcountry-result-rank-badge" class="findcountry-result-rank-badge hidden"></p>
-    <div class="result-score-box">
-      <p id="findcountry-result-course" class="findcountry-result-course"></p>
-      <!-- 第6段階確定仕様: 予定問題数・実際の回答数・○問中○問正解・正答率は
-           結果画面の見た目から削除する(内部の集計処理・保存データは維持)。
-           表示のみhiddenにし、要素・textContentの更新自体は変更しない -->
-      <p id="findcountry-result-planned" class="findcountry-result-planned hidden"></p>
-      <p id="findcountry-result-answered" class="findcountry-result-answered hidden"></p>
-      <p id="findcountry-result-score-fraction" class="result-score-fraction hidden"></p>
-      <p id="findcountry-result-rate" class="result-score-rate hidden"></p>
-      <p id="findcountry-result-points" class="findcountry-result-points"></p>
-      <p id="findcountry-result-avg-time" class="findcountry-result-avg-time"></p>
-      <p id="findcountry-result-streak" class="findcountry-result-streak"></p>
-      <p id="findcountry-result-lives" class="findcountry-result-lives"></p>
-    </div>
-    <div class="result-buttons">
-      <button id="btn-findcountry-result-retry" class="btn btn-primary">もう一度遊ぶ</button>
-      <div class="findcountry-entry-buttons">
-        <button id="btn-findcountry-result-ranking" class="btn btn-secondary">🏆 ランキング</button>
-        <button id="btn-findcountry-result-collection" class="btn btn-secondary">📚 コレクション</button>
+  <div class="panel result-visual-panel">
+    <div id="findcountry-result-visual-bg" class="result-visual-bg" aria-hidden="true"></div>
+    <div class="result-visual-fade" aria-hidden="true"></div>
+    <div class="result-visual-content">
+      <h2 id="findcountry-result-title" class="screen-title">結果発表</h2>
+      <p id="findcountry-result-gameover-note" class="findcountry-result-gameover-note hidden"></p>
+      <p id="findcountry-result-complete-note" class="findcountry-result-complete-note hidden"></p>
+      <p id="findcountry-result-clear-note" class="findcountry-result-clear-note hidden"></p>
+      <p id="findcountry-result-pro-unlock-note" class="findcountry-result-pro-unlock-note hidden"></p>
+      <p id="findcountry-result-rank-badge" class="findcountry-result-rank-badge hidden"></p>
+      <div class="result-score-box">
+        <p id="findcountry-result-course" class="findcountry-result-course"></p>
+        <!-- 第6段階確定仕様: 予定問題数・実際の回答数・○問中○問正解・正答率は
+             結果画面の見た目から削除する(内部の集計処理・保存データは維持)。
+             表示のみhiddenにし、要素・textContentの更新自体は変更しない -->
+        <p id="findcountry-result-planned" class="findcountry-result-planned hidden"></p>
+        <p id="findcountry-result-answered" class="findcountry-result-answered hidden"></p>
+        <p id="findcountry-result-score-fraction" class="result-score-fraction hidden"></p>
+        <p id="findcountry-result-rate" class="result-score-rate hidden"></p>
+        <p id="findcountry-result-points" class="findcountry-result-points"></p>
+        <p id="findcountry-result-avg-time" class="findcountry-result-avg-time"></p>
+        <p id="findcountry-result-streak" class="findcountry-result-streak"></p>
+        <p id="findcountry-result-lives" class="findcountry-result-lives"></p>
       </div>
-      <button id="btn-findcountry-result-share" class="btn btn-secondary">📤 結果をシェア</button>
-      <button id="btn-findcountry-result-to-select" class="btn btn-secondary">コース選択へ戻る</button>
-      <button id="btn-findcountry-result-to-home" class="btn btn-plain">ホームへ戻る</button>
+      <div class="result-buttons">
+        <button id="btn-findcountry-result-retry" class="btn btn-primary">もう一度遊ぶ</button>
+        <div class="findcountry-entry-buttons">
+          <button id="btn-findcountry-result-ranking" class="btn btn-secondary">🏆 ランキング</button>
+          <button id="btn-findcountry-result-collection" class="btn btn-secondary">📚 コレクション</button>
+        </div>
+        <button id="btn-findcountry-result-share" class="btn btn-secondary">📤 結果をシェア</button>
+        <button id="btn-findcountry-result-to-select" class="btn btn-secondary">コース選択へ戻る</button>
+        <button id="btn-findcountry-result-to-home" class="btn btn-plain">ホームへ戻る</button>
+      </div>
     </div>
   </div>
 </section>
@@ -621,25 +659,36 @@
   </div>
 </section>
 
-<!-- ============ 結果画面 ============ -->
+<!-- ============ 結果画面 ============
+     プロフィール背景活用拡張: アクティブなプロフィールの国別背景(無ければ
+     既定の地球背景)を.result-visual-bg/.result-visual-fadeの2層で敷き、
+     既存の文字・ボタン・data-binding(id)は一切変更しない。背景は
+     .result-visual-bgの固定高さ領域だけに敷き、結果が長くなっても縦方向
+     への不自然な引き伸ばし・繰り返しはしない(js/app.js renderResultScreen
+     が、既存のresult-score-fraction等の更新と同じタイミングで背景も
+     再描画する) ============ -->
 <section id="screen-result" class="screen">
-  <div class="panel">
-    <h2 class="screen-title">結果発表</h2>
-    <div class="result-score-box">
-      <p id="result-score-fraction" class="result-score-fraction">20問中17問正解！</p>
-      <p id="result-score-rate" class="result-score-rate">正答率 85%</p>
-      <p id="result-message" class="result-message">すごい！</p>
-    </div>
-    <div id="result-best-record" class="result-best-record"></div>
-    <button id="btn-result-review" class="btn btn-gold btn-large result-review-btn hidden" type="button"></button>
-    <div class="result-buttons">
-      <button id="btn-result-view-title" class="btn btn-gold hidden">🏅 称号を見る</button>
-      <button id="btn-result-view-trophies" class="btn btn-gold hidden">🏆 新しいトロフィー</button>
-      <button id="btn-result-retry" class="btn btn-primary">もう一度挑戦</button>
-      <button id="btn-result-change-count" class="btn btn-secondary">問題数を変える</button>
-      <button id="btn-result-memorial" class="btn btn-gold hidden">🖼 記念画像を作る</button>
-      <button id="btn-result-share" class="btn btn-secondary">📤 結果をシェア</button>
-      <button id="btn-result-top" class="btn btn-plain">トップへ戻る</button>
+  <div class="panel result-visual-panel">
+    <div id="result-visual-bg" class="result-visual-bg" aria-hidden="true"></div>
+    <div class="result-visual-fade" aria-hidden="true"></div>
+    <div class="result-visual-content">
+      <h2 class="screen-title">結果発表</h2>
+      <div class="result-score-box">
+        <p id="result-score-fraction" class="result-score-fraction">20問中17問正解！</p>
+        <p id="result-score-rate" class="result-score-rate">正答率 85%</p>
+        <p id="result-message" class="result-message">すごい！</p>
+      </div>
+      <div id="result-best-record" class="result-best-record"></div>
+      <button id="btn-result-review" class="btn btn-gold btn-large result-review-btn hidden" type="button"></button>
+      <div class="result-buttons">
+        <button id="btn-result-view-title" class="btn btn-gold hidden">🏅 称号を見る</button>
+        <button id="btn-result-view-trophies" class="btn btn-gold hidden">🏆 新しいトロフィー</button>
+        <button id="btn-result-retry" class="btn btn-primary">もう一度挑戦</button>
+        <button id="btn-result-change-count" class="btn btn-secondary">問題数を変える</button>
+        <button id="btn-result-memorial" class="btn btn-gold hidden">🖼 記念画像を作る</button>
+        <button id="btn-result-share" class="btn btn-secondary">📤 結果をシェア</button>
+        <button id="btn-result-top" class="btn btn-plain">トップへ戻る</button>
+      </div>
     </div>
   </div>
 </section>

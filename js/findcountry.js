@@ -1706,6 +1706,17 @@ const FindCountryModule = (() => {
   function renderResultScreen(ctx) {
     const { d, maxLives, target, answered, correctCount, rate, totalPoints, avgElapsed, isProComplete, isNormalClear, proUnlockJustHappened, findCountryTrophyAwardedIds } = ctx;
 
+    // プロフィール背景活用拡張: アクティブなプロフィールの国別背景(無ければ
+    // 既定の地球背景)を、既存のスコア等と同じこの描画関数内で再描画する。
+    // 通常クリア・ゲームオーバー(ライフ切れ)・出題対象を使い切った終了・
+    // PRO完全制覇・ランクイン演出経由(showRankInScreen→renderResultScreen)の
+    // いずれの経路もすべてこの関数を通るため、個別に呼び出しを追加する
+    // 必要はない(中断(backToCourseSelect/backToHome)はこの結果画面自体に
+    // 到達しないため、既存仕様どおり背景の更新対象にもならない)
+    if (typeof ProfileModule !== "undefined" && typeof ProfileModule.applyActiveCountryBackgroundLayer === "function") {
+      ProfileModule.applyActiveCountryBackgroundLayer($("findcountry-result-visual-bg"));
+    }
+
     $("findcountry-result-title").textContent = quizState.gameOver
       ? "ゲームオーバー"
       : isProComplete
