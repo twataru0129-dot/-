@@ -701,6 +701,15 @@ function finishQuiz() {
 }
 
 function renderResultScreen() {
+  // プロフィール背景活用拡張: アクティブなプロフィールの国別背景(無ければ
+  // 既定の地球背景)を、既存のスコア・メッセージ等と同じこの描画関数内で
+  // 再描画する(通常終了・途中終了・問題数変更後の再挑戦など、この結果
+  // 画面に到達するすべての経路がrenderResultScreen()を経由するため、
+  // 個別の終了パターンごとに呼び出しを追加する必要はない)。クイズ中の
+  // 画面(#screen-quiz)の背景は一切変更しない
+  if (typeof ProfileModule !== "undefined" && typeof ProfileModule.applyActiveCountryBackgroundLayer === "function") {
+    ProfileModule.applyActiveCountryBackgroundLayer($("result-visual-bg"));
+  }
   const { correct, total, rate, titleObj, best, wrongIds, newTrophyIds } = state.lastResult;
   $("result-score-fraction").textContent = `${total}問中${correct}問正解！`;
   $("result-score-rate").textContent = `正答率 ${rate}％`;

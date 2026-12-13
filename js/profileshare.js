@@ -35,13 +35,6 @@ const ProfileShareModule = (() => {
   const CATCHPHRASE = ShareCore.CATCHPHRASE;
   const FONT_JP = ShareCore.FONT_JP;
 
-  // マイプロフィール画面(js/myprofile.js renderProfileCardBackground)と
-  // 全く同じキー→画像URLのテーブル。backgroundIdが正式実装された際も
-  // ここだけ追記すればよく、二重管理にならないようにする
-  const BACKGROUND_IMAGES = {
-    default: "./assets/home/hero-background.webp",
-  };
-
   const getGameShareUrl = ShareCore.getGameShareUrl;
   const loadImage = ShareCore.loadImage;
   const roundRectPath = ShareCore.roundRectPath;
@@ -101,19 +94,18 @@ const ProfileShareModule = (() => {
     const favIds = Array.isArray(active.favoriteTrophyIds) ? active.favoriteTrophyIds.slice(0, 3) : [];
     const favorites = favIds.map(resolveEarnedTrophyDefSafe).filter(Boolean);
 
-    // 国別背景(js/myprofile.js resolveCountryBackgroundUrlと同じ方針):
-    // backgroundIdは使わず、国旗(flagId)に完全連動させる。ProfileModule.
-    // flagEntry()(上のflag)はプロフィール用に絞ったフィールドしか持たず
-    // codeを含まないため、既存のjs/app.jsと同じ方式で国データ本体
-    // (js/countries.js、既存のグローバル定数)から直接codeを引く。
-    // 解決できない異常系のみ既定の地球背景にフォールバックする。国別画像
-    // 自体の読み込みに失敗した場合は、loadImage()がnullを返し、すぐ下の
-    // drawCoverが既存どおりグラデーションへフォールバックするため、ここで
-    // 追加のエラーハンドリングは不要
-    const countryEntry = (typeof COUNTRIES !== "undefined" && active.flagId) ? COUNTRIES.find((c) => c.id === active.flagId) : null;
-    const bgUrl = (countryEntry && countryEntry.code)
-      ? `./assets/profile-backgrounds/${countryEntry.code}.webp`
-      : BACKGROUND_IMAGES.default;
+    // 国別背景: backgroundIdは使わず、国旗(flagId)に完全連動させる。
+    // プロフィール背景活用拡張により、この解決処理はjs/myprofile.js
+    // (マイプロフィールカード)・タイトル画面・各クイズ結果画面と共通の
+    // js/profile.js(ProfileModule.resolveCountryBackgroundUrl)に一本化
+    // した(以前ここにあった同一ロジックの重複実装は削除)。解決できない
+    // 異常系のみ既定の地球背景にフォールバックする点は変わらない。国別
+    // 画像自体の読み込みに失敗した場合は、loadImage()がnullを返し、すぐ
+    // 下のdrawCoverが既存どおりグラデーションへフォールバックするため、
+    // ここで追加のエラーハンドリングは不要
+    const bgUrl = (typeof ProfileModule !== "undefined" && typeof ProfileModule.resolveCountryBackgroundUrl === "function")
+      ? ProfileModule.resolveCountryBackgroundUrl(active.flagId)
+      : "./assets/home/hero-background.webp";
 
     // お気に入りトロフィーが0件の場合、同じ枠に生涯プレイ記録(2×2)を
     // 表示する。マイプロフィール画面のrenderLifetimeStats()と全く同じ

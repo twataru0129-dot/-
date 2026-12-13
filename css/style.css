@@ -259,21 +259,34 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   padding-left: calc(24px + env(safe-area-inset-left));
   padding-right: calc(24px + env(safe-area-inset-right));
 }
-/* 専用背景画像(assets/home/hero-background.webp、深いネイビーの宇宙・
-   世界地図のドットパターン・金色の軌道線・月桂樹・地球の地平線と日の出を
-   1枚にまとめた画像)。object-fit: coverで画面幅に応じて拡大・位置調整し、
-   object-position: center 68%で地平線と日の出(画像下部)を優先的に
-   見せる。タイトル・国旗・キャッチフレーズは背景に合成せず、引き続き
-   独立したHTML要素としてこの上に重ねて表示する */
+/* 背景レイヤー(プロフィール背景活用拡張): 既定では
+   assets/home/hero-background.webp(深いネイビーの宇宙・世界地図のドット
+   パターン・金色の軌道線・地球の地平線と日の出を1枚にまとめた画像)を
+   表示するが、アクティブなプロフィールが国旗を設定している場合は、その
+   国の背景画像(assets/profile-backgrounds/)に置き換わる(js/profile.js
+   ProfileModule.applyCountryBackgroundLayerが2層background-imageとして
+   設定する。1枚目=国別背景、2枚目=既定背景のフォールバック)。
+   以前は<img>のobject-fit: coverで表現していたが、2層合成のために
+   background-image方式の<div>へ変更した(background-size: coverが
+   object-fit: coverと同じ比率を保った拡大・トリミングを行う)。
+   background-position: center 68%で地平線・日の出/各国の背景の見せ場を
+   優先的に見せる点は変更していない。タイトル・国旗・キャッチフレーズは
+   背景に合成せず、引き続き独立したHTML要素としてこの上に重ねて表示する */
 .home-hero-bg-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 68%;
+  background-color: var(--tl-bg);
+  background-size: cover;
+  background-position: center 68%;
   pointer-events: none;
 }
+
+/* (マージ前最終調整で撤去: 以前はここに月桂樹の独立SVGレイヤー用の
+   .home-hero-laurel系CSSがあったが、「既定の宇宙背景では画像に合成済みの
+   ものをそのまま使う・国別背景では一切表示しない」という仕様に伴い、
+   index.html側のSVG自体を削除したためこのブロックも不要になった) */
 
 .home-flags-row {
   position: relative;
@@ -291,6 +304,24 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
+/* マージ前最終調整: タイトル・キャッチフレーズの背後に、文字の範囲だけに
+   収まる極薄の局所グラデーション(「不透明パネル」ではなく、文字の輪郭に
+   沿って自然に溶け込む楕円グロー)を重ね、明るい国別背景(砂漠・雪・海等)
+   でもコントラストを確保する。背景全体を暗くするものではなく、ヒーロー
+   全体のどの背景色・明度でも常に最低限の明度差を作るための保険として
+   既存の文字シャドウと併用する */
+.home-title-wrap {
+  position: relative;
+}
+.home-title-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px -28px -18px -28px;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 18, 0.4) 0%, rgba(4, 7, 18, 0.22) 55%, rgba(4, 7, 18, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .app-title {
   position: relative;
   font-size: 1.9rem;
@@ -300,8 +331,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* 背景画像の明暗に関わらず視認性を保つための控えめな陰影 */
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+  /* 背景画像の明暗に関わらず視認性を保つための陰影(マージ前最終調整で
+     強化: 輪郭をはっきりさせる近接シャドウ+遠めの柔らかいハローの2層) */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .app-subtitle {
@@ -310,7 +342,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   margin: 10px 0 0;
   font-size: 0.98rem;
   white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  /* マージ前最終調整で強化: 近接シャドウ+遠めのハローの2層 */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 /* 狭い端末では1行固定をやめ、自然な改行を許容する(文言・句読点は変更しない) */
 @media (max-width: 380px) {
@@ -1829,6 +1862,74 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 /* ==========================================================
    結果画面
    ========================================================== */
+
+/* ---------- プロフィール背景活用拡張: 共通の背景レイヤー ----------
+   国旗クイズ/首都クイズ(#screen-result)と「世界の国どこかな？」/
+   「どこかな？PRO」(#screen-findcountry-result、同一DOM)の両方で
+   使う共通クラス。元の.panel(max-width:900px/margin:0 auto/
+   padding:24px 20px 60px)の実効レイアウトは、そのまま.result-visual-
+   contentへ移し替えただけで変更していない。.panel自体は他の多くの画面
+   でも使う共有クラスのため、ここでは触れず、.result-visual-panel
+   修飾クラスの追加分だけで完結させる */
+/* .panel自体はコンテンツ分の高さしか持たないため、.panelより下の
+   .screen全体(min-height:100vh/100dvh、既存仕様で高さが余る場合がある)
+   にも、既存の.profile-screen { background: var(--tl-bg); }と全く同じ
+   要領でダークネイビーを敷く。これにより、結果が短い場合でも.panelの
+   下に既定の明るいページ背景(body)が覗く帯ができない */
+#screen-result, #screen-findcountry-result {
+  background: var(--tl-bg);
+}
+.panel.result-visual-panel {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--tl-bg);
+  /* 他の.screenと高さを揃えるため、min-heightはそのまま.screenの
+     min-height:100vh/100dvhに任せる(ここでは上書きしない) */
+}
+/* 背景は固定高さの領域(ヒーロー部)だけに敷き、.result-visual-content側の
+   実際のコンテンツ量に関わらず高さが伸び縮みしないようにする。これにより
+   「結果画面が長くなっても背景を不自然に縦へ引き伸ばしたり繰り返したり
+   しない」という要件を満たす。前景(スコア・ボタン等)はこの固定高さを
+   超えて自由に伸びてよく、その下は.panelのbackground(var(--tl-bg)、
+   無地のネイビー)にそのまま収束する */
+.result-visual-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(460px, 60vh);
+  min-height: 260px;
+  background-color: var(--tl-bg);
+  background-size: cover;
+  background-position: center 42%;
+  z-index: 0;
+}
+.result-visual-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(460px, 60vh);
+  min-height: 260px;
+  background: linear-gradient(180deg, rgba(8, 13, 28, 0.18) 0%, rgba(8, 13, 28, 0.58) 60%, var(--tl-bg) 97%);
+  z-index: 0;
+}
+.result-visual-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+/* 横向き(横長で高さが低い)端末では、固定高さの背景領域がコンテンツに
+   対して相対的に大きくなりすぎるため縮める */
+@media (max-height: 480px) and (orientation: landscape) {
+  .result-visual-bg, .result-visual-fade { height: min(320px, 72vh); min-height: 180px; }
+}
+
 .result-score-box {
   text-align: center;
   background: var(--color-bg-card);
@@ -1836,6 +1937,31 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   padding: 32px 20px;
   box-shadow: var(--shadow-card);
   margin-bottom: 20px;
+}
+/* プロフィール背景活用拡張: 背景画像の上に乗る半透明のダークネイビー系
+   パネル(「視覚的完成度の高い実装」の参考画像どおり、背景が十分に
+   見えるだけの透過度を保ちつつ、白色の文字が常に読める明度差を確保する)。
+   .result-score-box自体のクラスは変更せず、#screen-result/
+   #screen-findcountry-resultの中だけに効く上書きとして追加する */
+#screen-result .result-visual-content .result-score-box,
+#screen-findcountry-result .result-visual-content .result-score-box {
+  background: rgba(10, 15, 30, 0.6);
+  border: 1.5px solid rgba(231, 196, 104, 0.45);
+  box-shadow: var(--tl-shadow);
+}
+#screen-result .result-visual-content .screen-title,
+#screen-findcountry-result .result-visual-content .screen-title {
+  color: var(--tl-gold-strong);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+/* マージ前最終調整: 補助情報(最高記録・正答率)の文字色を、暗色背景
+   専用の控えめな色(--tl-text-sub)から、同じ結果画面の「連続正解」
+   「残りライフ」等ですでに使っている明るい文字色(--tl-text)へ統一し、
+   コントラストを引き上げる(新しい色を増やさず、既存の配色の範囲内で
+   調整する) */
+#screen-result .result-visual-content .result-best-record {
+  color: var(--tl-text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 .result-score-fraction {
   font-size: 1.6rem;
@@ -1864,6 +1990,40 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   gap: 12px;
   max-width: 360px;
   margin: 0 auto;
+}
+
+/* プロフィール背景活用拡張: #screen-result専用の文字色上書き(金色の
+   装飾+白色の文字を基調とし、背景の明暗に関わらず読める濃いめの陰影を
+   付ける)。テキスト自体・要素構成は一切変更しない */
+#screen-result .result-visual-content .result-score-fraction {
+  color: var(--tl-gold-strong);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+#screen-result .result-visual-content .result-score-rate {
+  color: var(--tl-text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+#screen-result .result-visual-content .result-message {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe39a, var(--tl-gold-strong) 60%, var(--tl-gold-deep));
+  color: #4a3400;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+/* マージ前最終調整: .btn-plain(「トップへ戻る」「ホームへ戻る」)は、
+   元々ライトテーマの画面を前提に、薄い文字色(--color-text-sub)+薄い
+   枠線(--color-border)で設計されていたため、暗色背景の結果画面に
+   置くと操作可能なボタンに見えない(無効状態に見える)問題があった。
+   結果画面専用に、他の操作ボタン(.btn-secondary、白背景)と並んでも
+   違和感のない明るい文字色・枠線へ上書きする。ボタンの大きさ・
+   タップ領域・既存のクリック処理自体は変更しない */
+#screen-result .result-visual-content .btn-plain,
+#screen-findcountry-result .result-visual-content .btn-plain {
+  color: var(--tl-text);
+  border-color: rgba(238, 241, 251, 0.5);
 }
 
 /* 第3段階A案: 間違えた問題を世界図鑑で復習するボタン。既存の操作
