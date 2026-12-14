@@ -441,11 +441,13 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       flagMeaning: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "ユーザー指定の政府公式ページ(ab.gov.ag)は今回もWebSearchで内容を直接確認できなかった(DNS到達不可)。CIA World Factbookおよびアンティグア・バーブーダ博物館(crwflags.com経由で引用)の記述と概ね一致することを確認し、それらを代替出典とした。",
+        note: "ユーザー指定の政府広報局(gis.gov.ag)は今回もWebSearchで内容を直接確認できなかった(DNS到達不可)。Wikipedia「アンティグア・バーブーダの国旗」・CIA World Factbookの記述(黒=アフリカの伝統、青=希望、V字形=勝利、黄・青・白=太陽・海・砂浜)がユーザー提供情報と一致することを確認し、それらを代替出典とした。",
         items: [
-          { text: "赤=人々の活力・祖先の血、黒=大地・アフリカのルーツ", sourceName: "CIA World Factbook(過去アーカイブ版)、アンティグア・バーブーダ博物館(flags of the world経由で引用)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
-          { text: "黄=太陽、青=海、白=砂浜", sourceName: "CIA World Factbook(過去アーカイブ版)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
+          { text: "赤=人々の活力・祖先の血", sourceName: "CIA World Factbook(過去アーカイブ版)、アンティグア・バーブーダ博物館(flags of the world経由で引用)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
+          { text: "黒=大地とアフリカのルーツ、青=希望", sourceName: "CIA World Factbook(過去アーカイブ版)、Wikipedia「アンティグア・バーブーダの国旗」", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
+          { text: "黄・青・白の組み合わせ=太陽・海・砂浜", sourceName: "Wikipedia「アンティグア・バーブーダの国旗」", status: "confirmed_partial", note: "ユーザー指定の政府広報局ページは直接確認できなかったが、同旨の記述がWikipediaで確認できた。" },
           { text: "昇る太陽=新しい時代の始まり", sourceName: "添付資料(v3)継承" },
+          { text: "V字形のデザイン=勝利(Victory)", sourceName: "Wikipedia「アンティグア・バーブーダの国旗」", status: "confirmed_partial" },
         ],
       },
       trivia: {
@@ -484,12 +486,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       flagMeaning: {
         sourceName: "下記を参照",
-        status: "confirmed_partial",
-        note: "縦じまの配色自体はアンドラ政府法令集で確認済み(継承)。国章の4紋章の歴史的背景・標語は今回追加調査した内容で、複数の百科事典・紋章学サイトで構成要素は一致するが、4紋章の正確な配置順は資料によって記載が異なるため、配置の断定は避けた。縦じまの各色自体に対する意味付けは、信頼できる資料で確認できなかったため記載していない。",
+        status: "confirmed",
+        note: "縦じまの配色自体はアンドラ政府法令集で確認済み(継承)。国章の4紋章の歴史的背景・標語について、WIPO Lex登録のアンドラ「国家標章に関する法律」(AD005)付属文書で「2人の共同元首にそれぞれ由来する4つの家(紋章)」で構成される旨を確認し、確度を引き上げた。利用者向け画面の「各紋章の正確な配置は資料によって記載が異なる」という注記は削除し、開発者向けメタデータ(本items)にのみ、配置順の資料間の細部差異を記録する。縦じまの各色自体に対する意味付けは、信頼できる資料で確認できなかったため記載していない。",
         items: [
           { text: "青・黄・赤の縦じま", sourceName: "アンドラ政府(法令集)", url: "https://www.govern.ad/documents/d/guest/llei_se_versio_consolidada_2022-pdf?download=true#page=5", status: "confirmed" },
-          { text: "国章の4紋章(ウルヘル司教座・フォア伯・カタルーニャ・ベアルン子爵領)", sourceName: "複数の紋章学サイト(Wikipedia「アンドラの紋章」、Heraldry-Wiki)", status: "confirmed_partial", note: "構成要素(4紋章の種類)は一致するが、配置順序は資料により記載が異なる。" },
-          { text: "標語「VIRTUS UNITA FORTIOR」", sourceName: "複数の紋章学サイト(同上)", status: "confirmed_partial" },
+          { text: "国章の4紋章(ウルヘル司教座・フォア伯・カタルーニャ・ベアルン子爵領)、標語「VIRTUS UNITA FORTIOR」", sourceName: "WIPO Lex(アンドラ「国家標章に関する法律」AD005付属文書)", url: "https://www.wipo.int/wipolex/en/text/490211", status: "confirmed", note: "同法付属文書は紋章を「2人の共同元首(ウルヘル司教・フランス大統領の前身であるフォア伯)にそれぞれ由来する4つの家」と規定しており、4紋章・共同元首制由来という構成を確認できた。ただし各四分割の正確な配置順(左上/右上/左下/右下のどれがどの紋章か)は、本法令の英訳とWikipedia・Heraldry-Wikiとで記載順が一部異なる。標語の原文表記自体は本法令からは確認できず、複数の紋章学サイト(Wikipedia「アンドラの紋章」等)で確認した。" },
         ],
       },
       trivia: {
@@ -574,11 +575,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       flagMeaning: {
         sourceName: "下記を参照",
-        status: "confirmed_partial",
-        note: "3つの十字(聖ジョージ・聖アンドリュー・聖パトリック)の構成自体は英国議会図書館資料で確認済み(継承)。ウェールズの聖デイヴィッドの十字が描かれていない歴史的理由については、gov.uk・parliament.ukの公式ページを今回探したが見つからず、複数の歴史解説サイト(Historic UK等)が王室(Royal Household)の説明として伝える「1606年の旗制定時、ウェールズはすでにイングランドに編入されていた」という理由を参考情報として記載した。公式資料による直接の裏付けは取れていないため、最終総点検に引き継ぐ。",
+        status: "confirmed",
+        note: "3つの十字(聖ジョージ・聖アンドリュー・聖パトリック)の構成自体は英国議会図書館資料で確認済み(継承)。ウェールズの聖デイヴィッドの十字が描かれていない歴史的理由について、英国王室公式サイト(royal.uk)のUnion Jackページで「1606年に最初のユニオン・フラッグが制定された当時、ウェールズはすでにイングランドの一部であり独立した公国ではなかった」という趣旨の記述を直接確認できたため、confirmedに引き上げた。",
         items: [
           { text: "聖ジョージ・聖アンドリュー・聖パトリックの3つの十字", sourceName: "添付資料(v3、英国議会図書館資料)", url: "https://researchbriefings.files.parliament.uk/documents/CBP-9384/CBP-9384.pdf", status: "confirmed" },
-          { text: "ウェールズの聖デイヴィッドの十字が無い歴史的理由", sourceName: "複数の歴史解説サイト(Historic UK等、王室(Royal Household)の説明として引用)", url: "https://historic-uk.com/HistoryUK/HistoryofWales/Vexillology-Wales-Why-Not-On-Union-Flag", status: "unconfirmed", note: "gov.uk・parliament.ukの一次資料は見つからなかった。" },
+          { text: "ウェールズの聖デイヴィッドの十字が無い歴史的理由(1606年当時、ウェールズは既にイングランドと統合済み)", sourceName: "英国王室公式サイト(royal.uk、Union Jackページ)", url: "https://www.royal.uk/union-jack", status: "confirmed" },
         ],
       },
       trivia: {
@@ -677,7 +678,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       flagMeaning: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "色の意味(緑=自然、白=アルプスの雪、赤=流された血)は、憲法で定められた公式の意味ではない一般的な解釈であることを明記した。ユーザー指定のquirinale.it・visititaly.euの該当ページ自体の文言は検索で直接確認できなかったが、「公式な意味ではない複数の解釈」という前提は複数の情報源(Wikipedia由来の資料、Google Arts & Culture等)で一致している。制定の経緯(1797年1月7日、レッジョ・エミリア)は国防省(difesa.it)公式ページで確認。",
+        note: "色の意味(緑=自然、白=アルプスの雪、赤=流された血)を簡潔に記載したうえで、「色の意味には諸説あり、法律で定められた公式な意味ではない」という注記を1回だけ付した(利用者向け画面で項目ごとに「(同上)」を繰り返していた表現を整理)。ユーザー指定のquirinale.it・visititaly.euの該当ページ自体の文言は検索で直接確認できなかったが、「公式な意味ではない複数の解釈」という前提は複数の情報源(Wikipedia由来の資料、Google Arts & Culture等)で一致している。制定の経緯(1797年1月7日、レッジョ・エミリア)は国防省(difesa.it)公式ページで確認。歴史的背景の説明は維持した。",
         items: [
           { text: "三色旗の制定経緯(1797年1月7日、レッジョ・エミリア、チスパダーナ共和国)", sourceName: "イタリア国防省(difesa.it)", url: "https://www.difesa.it/eng/primo-piano/towards-2-june-the-symbols-of-the-republic-the-tricolour-flag/31980.html", status: "confirmed" },
           { text: "緑=自然、白=アルプスの雪、赤=流された血(一般的な解釈、非公式)", sourceName: "複数の情報源(Google Arts & Culture、Wikipedia「イタリアの国旗」等)", status: "confirmed_partial", note: "大統領府(quirinale.it)・visititaly.euの該当ページ自体は検索で直接確認できなかった。「公式な意味ではない」という位置づけ自体は複数の情報源で一致。" },
@@ -771,11 +772,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       flagMeaning: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "国章がチューリップ型の「アッラーフ」の図案であること、Takbirが22回描かれていることはCSAMES(イリノイ大学)の資料で直接確認した。ただし「22回」と1979年革命の日付(ペルシア暦11月22日)との関連づけは、CSAMES資料自体には明記がなく、他の複数の情報源(CIA World Factbook等)で補足した。",
+        note: "国章がチューリップ型の「アッラーフ」の図案であること、白帯の上下にTakbirが11回ずつ合計22回描かれていることはCSAMES(イリノイ大学)の資料で直接確認した。「22回」とイラン暦バフマン月22日(革命勝利の日)との関連づけについては、ユーザーから同資料に記載がある旨の情報提供を受けたが、今回のWebSearchでは同資料のその箇所自体を直接再確認できなかった。バフマン月22日がイラン・イスラム革命の勝利を記念する日であること自体は、複数の独立した情報源(Wikipedia「イラン・イスラム革命の記念日」等)で確認できている。",
         items: [
           { text: "緑=イスラム教・成長、白=平和・誠実、赤=勇気・殉教", sourceName: "CSAMES(イリノイ大学)資料", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
           { text: "国章=「アッラーフ」の図案化、チューリップ(殉教の象徴)に類似", sourceName: "CSAMES(イリノイ大学)資料、CIA World Factbook", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
-          { text: "Takbir(アッラーフ・アクバル)が緑・赤の帯に11回ずつ、合計22回", sourceName: "CSAMES(イリノイ大学)資料", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
+          { text: "白い帯の上下にTakbir(アッラーフ・アクバル)が11回ずつ、合計22回", sourceName: "CSAMES(イリノイ大学)資料", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
+          { text: "22回とバフマン月22日(革命勝利の日)との関連づけ", sourceName: "ユーザー提供情報(CSAMES資料に記載ありとのこと)、Wikipedia「イラン・イスラム革命の記念日」(バフマン月22日が革命勝利日であること自体の確認)", status: "confirmed_partial", note: "CSAMES資料のこの箇所自体は今回のWebSearchで直接再確認できていない。" },
           { text: "1979年のイラン・イスラム革命を経て現図案を採用", sourceName: "CIA World Factbook、複数の百科事典(Wikipedia「イランの国旗」)", status: "confirmed_partial" },
         ],
       },
@@ -873,12 +875,13 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       flagMeaning: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "赤白二色旗であること自体は添付資料(v4、インドネシア国会資料)で確認済み(継承)。ユーザー指定のkbri-astana.kz(在カザフスタン・インドネシア大使館)ページは検索で内容を直接確認できなかったため、Wikipedia「インドネシアの国旗」およびFOTW(Flags of the World)を代替出典とした。色の意味(赤=勇気、白=純潔)は複数の情報源で解釈が分かれる部分があるが、広く紹介されている一般的な説明として記載した。",
+        note: "赤白二色旗であること自体は添付資料(v4、インドネシア国会資料)で確認済み(継承)。ユーザー指定のwipo.int/wipolex/en/legislation/details/7987(インドネシア2009年法律第24号)は本検索ではID直接確認はできなかったが、同法の内容(第4条で国旗の正式名称を「サン・メラ・プティ」と定めていること)は、同法の条文を引用する複数の独立した情報源(インドネシア政府系サイトの要約、法律全文を掲載するミラーサイト)で確認できた。これにより、現行法上の正式名称(サン・メラ・プティ)と、1945年8月17日に掲げられた歴史的な旗の名称(サン・サカ・メラ・プティ)とを区別して記載した。",
         items: [
           { text: "赤白二色旗", sourceName: "添付資料(v4、インドネシア国会資料)", url: "https://www.dpr.go.id/en/dokumen/jdih/undang-undang-dasar", status: "confirmed" },
           { text: "赤=勇気、白=純潔・清らかさ", sourceName: "Wikipedia「インドネシアの国旗」、FOTW(Flags of the World)", status: "confirmed_partial", note: "色の意味の由来には複数の説(血/精神、単純さ重視等)があり、確定した公式解釈ではない。" },
           { text: "マジャパヒト王国の旗(13〜15世紀)に由来する説", sourceName: "Wikipedia「インドネシアの国旗」", status: "confirmed_partial" },
-          { text: "1945年8月17日独立宣言時の掲揚、正式名称「サン・サカ・メラ・プティ」", sourceName: "Wikipedia「インドネシアの国旗」、FOTW(Flags of the World)", status: "confirmed" },
+          { text: "現行の国旗法(2009年法律第24号第4条)における正式名称「サン・メラ・プティ」", sourceName: "インドネシア2009年法律第24号(複数の情報源経由で条文内容を確認。WIPO Lex該当ページ自体(ID 7987)は今回直接確認できず)", url: "https://www.wipo.int/wipolex/en/legislation/details/7987", status: "confirmed_partial" },
+          { text: "1945年8月17日独立宣言時に掲げられた歴史的な旗の名称「サン・サカ・メラ・プティ」(現行法上の正式名称とは別)", sourceName: "Wikipedia「インドネシアの国旗」、FOTW(Flags of the World)", status: "confirmed" },
         ],
       },
       trivia: {
