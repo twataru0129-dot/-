@@ -414,6 +414,377 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+
+  // ---------------- 第2弾: 10か国 ----------------
+  // 添付資料(world_encyclopedia_batch02_v4.json / .md / review_v4.md)を
+  // 一次出典とし、今回新たに追加した豆知識2〜3項目目・世界遺産2〜3件目に
+  // ついては、実装時にWebSearchで個別に再確認したUNESCO世界遺産センター
+  // 個別ページ・政府資料等を出典として追加記録する。
+  // SIX ISO 4217原本との直接照合、既存出典の全件再検証は、添付資料どおり
+  // 「最終総点検」に引き継ぐ未確認事項として記録する(今回は着手しない)。
+  ag: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アンティグア・バーブーダ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/antigua/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(添付資料v4継承)", statYear: 2023, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 440, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "アンティグア・バーブーダ政府(国家シンボルページ)", url: "https://www.ab.gov.ag/detail_template.php?page=aboutAB%2Four_national_symbols", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目(独立)は外務省基礎データ、2件目(レドンダ島)はBirdLife International(国際的な鳥類保護団体、国際機関そのものではない)の情報に基づく。",
+        items: [
+          { text: "1981年にイギリスから独立しました。", sourceName: "外務省(アンティグア・バーブーダ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/antigua/data.html" },
+          { text: "レドンダ島の生態系再生", sourceName: "BirdLife International(Redondaファクトシート)", url: "https://datazone.birdlife.org/site/factsheet/redonda-iba-antigua-and-barbuda/details" },
+        ],
+      },
+      foodCulture: { sourceName: "Visit Antigua & Barbuda(添付資料v3継承)", url: "https://www.visitantiguabarbuda.com/wp-content/uploads/ANU-2020-ITA-ING.pdf", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ)",
+        status: "confirmed",
+        note: "アンティグア・バーブーダの登録物件は本件1件のみ(締約国一覧ページで確認)。3件への拡充は行っていない。",
+        items: [{ name: "Antigua Naval Dockyard and Related Archaeological Sites", category: "文化遺産", year: 2016, url: "https://whc.unesco.org/en/list/1499/" }],
+      },
+    },
+  },
+  ad: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アンドラ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/andorra/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(添付資料v4継承)", statYear: 2024, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 468, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、アンドラ憲法)", url: "https://bopa.mca.ad/en/constitucio/1993", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "アンドラ政府(法令集)", url: "https://www.govern.ad/documents/d/guest/llei_se_versio_consolidada_2022-pdf?download=true#page=5", status: "confirmed" },
+      trivia: {
+        sourceName: "アンドラ憲法(共同元首条項)",
+        url: "https://bopa.mca.ad/en/constitucio/1993/art-43",
+        status: "confirmed",
+        note: "追加の豆知識(アンドラ・ラ・ベリャが欧州最高所の首都、自国に空港が無い等)は旅行情報サイトのみが情報源で、政府・国際機関による裏付けを確認できなかったため、今回は掲載を見送った。未確認事項として最終総点検に引き継ぐ。",
+      },
+      foodCulture: { sourceName: "Visit Andorra(添付資料v4継承)", url: "https://visitandorra.com/en/activities/andorran-gastronomy/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ)",
+        status: "confirmed",
+        note: "アンドラの登録物件は本件1件のみ(締約国一覧ページで確認)。3件への拡充は行っていない。",
+        items: [{ name: "Madriu-Perafita-Claror Valley", category: "文化遺産", year: 2004, url: "https://whc.unesco.org/en/list/1160/" }],
+      },
+    },
+  },
+  ye: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(イエメン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/yemen/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。首都表記は既存アプリ(外務省表記はサヌア)の表記を維持。",
+        subfields: {
+          population: { sourceName: "世界銀行(添付資料v4継承)", statYear: 2024, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 555000, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、WIPO法令データベース)", url: "https://www.wipo.int/wipolex/en/legislation/details/19992", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v4、WIPO法令データベース)", url: "https://www.wipo.int/wipolex/en/legislation/details/19992", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      trivia: { sourceName: "UNESCO(ソコトラ関連文書、添付資料v3継承)", url: "https://whc.unesco.org/document/168954", status: "confirmed" },
+      foodCulture: { sourceName: "在ポーランド・イエメン大使館(添付資料v4継承)", url: "https://embassy-of-yemen.pl/en/home/visit-yemen/tourism-in-yemen/must-try/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "サナア旧市街・シバームの旧市街は2015年以降「危機にさらされている世界遺産」に登録されている。掲載文にもその旨を明記した。",
+        items: [
+          { name: "Socotra Archipelago", category: "自然遺産", year: 2008, url: "https://whc.unesco.org/en/list/1263/" },
+          { name: "Old City of Sana'a", category: "文化遺産", year: 1986, url: "https://whc.unesco.org/en/list/385/", note: "2015年より危機遺産リストに登録。" },
+          { name: "Old Walled City of Shibam", category: "文化遺産", year: 1982, url: "https://whc.unesco.org/en/list/192/", note: "2015年より危機遺産リストに登録。" },
+        ],
+      },
+    },
+  },
+  gb: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(イギリス基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/uk/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "英国統計局(添付資料v4継承)", statYear: 2025, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 243000, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "英国統計局(2021年国勢調査、添付資料v4継承)", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/languageenglandandwales/census2021", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3、英国議会図書館資料)", url: "https://researchbriefings.files.parliament.uk/documents/CBP-9384/CBP-9384.pdf", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        items: [
+          { text: "4つの構成国", sourceName: "英国議会図書館(添付資料v4継承)", url: "https://commonslibrary.parliament.uk/research-briefings/CBP-10649/" },
+          { text: "ロンドン地下鉄は世界初(1863年開業)", sourceName: "Guinness World Records", url: "https://www.guinnessworldrecords.com/world-records/first-underground-railway-system" },
+        ],
+      },
+      foodCulture: { sourceName: "VisitBritain(添付資料v3継承)", url: "https://www.visitbritain.com/en/things-to-do/eat-local-foodie-map-britain", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed_partial",
+        note: "バース市街の正確な登録年(1987年)・参照番号(428)はWebSearchの要約情報に基づき、個別ページ本文を直接開いての再確認はしていない。最終総点検で直接確認することを推奨する。",
+        items: [
+          { name: "City of Bath", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/428/" },
+          { name: "Stonehenge, Avebury and Associated Sites", category: "文化遺産", year: 1986, url: "https://whc.unesco.org/en/list/373/" },
+          { name: "Giant's Causeway and Causeway Coast", category: "自然遺産", year: 1986, url: "https://whc.unesco.org/en/list/369/" },
+        ],
+      },
+    },
+  },
+  il: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: {
+        sourceName: "外務省(イスラエル基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/israel/data.html",
+        note: "エルサレムの首都としての地位、および面積に係争地(東エルサレム・ゴラン高原)を含む旨の注記は、添付資料(review_v4)の記載をそのまま採用した。日本政府の立場を独自に解釈・拡張していない。",
+        status: "confirmed",
+      },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "イスラエル中央統計局(添付資料v4継承)", statYear: 2026, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 22000, comparisonBasisKm2: 377973.68, note: "東エルサレム・ゴラン高原を含む(添付資料の注記どおり)。", status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "イスラエル政府(国旗・紋章ページ)", url: "https://www.gov.il/en/pages/the-flag-and-the-emblem", status: "confirmed" },
+      trivia: {
+        sourceName: "死海の標高に関する科学情報サイト",
+        url: "https://www.livescience.com/planet-earth/geology/whats-earths-lowest-point-on-land",
+        note: "政府・国際機関の一次資料ではなく、科学ニュースサイトの情報である点に留意。地理的な客観事実(測定値)であり解釈を含まないため採用したが、最終総点検でより確度の高い出典への差し替えを検討する。元のv4豆知識(マサダ)は世界遺産欄と重複するため置き換えた。",
+        status: "confirmed_partial",
+      },
+      foodCulture: { sourceName: "イスラエル政府(添付資料v3継承)", url: "https://www.gov.il/BlobFolder/generalpage/facts-about-israel-2018/en/English_ABOUT_ISRAEL_PDF_Israel%20Lifestyle%202018.pdf", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "エルサレム旧市街(ヨルダンが推薦した特殊な登録状況にある)は、政治的複雑さを避けるため選定対象から除外した。アッコ旧市街・テルアビブの白い都市はいずれも地位をめぐる論点が無い物件として選定。",
+        items: [
+          { name: "Masada", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/1040/" },
+          { name: "Old City of Acre", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/1042/" },
+          { name: "White City of Tel-Aviv – the Modern Movement", category: "文化遺産", year: 2003, url: "https://whc.unesco.org/en/list/1096/" },
+        ],
+      },
+    },
+  },
+  it: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(イタリア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/italy/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "IMF(添付資料v4継承)", statYear: 2024, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 302000, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、イタリア共和国法)", url: "https://www.normattiva.it/eli/id/1999/12/20/099G0557/ORIGINAL", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "イタリア上院(憲法第12条解説ページ)", url: "https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-12", status: "confirmed" },
+      trivia: {
+        sourceName: "イタリア文化省(パンテオン、添付資料v4継承)",
+        url: "https://cultura.gov.it/luogo/pantheon",
+        status: "confirmed",
+        note: "2項目目以降の追加豆知識については、政府・国際機関による裏付け資料を今回の調査で見つけられなかった(旅行・雑学サイトのみ)。無理に掲載せず、1件のままとした。未確認事項として最終総点検に引き継ぐ。",
+      },
+      foodCulture: { sourceName: "Italia.it(添付資料v3継承)", url: "https://www.italia.it/it/italia/cosa-fare/tipologie-di-pizza-italia", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "イタリアは世界で最も登録件数が多い国(約59件)とされ、代表的な3件としてローマ・ヴェネツィア・フィレンツェを選定した。",
+        items: [
+          { name: "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura", category: "文化遺産", year: 1980, url: "https://whc.unesco.org/en/list/91/" },
+          { name: "Venice and its Lagoon", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/394/" },
+          { name: "Historic Centre of Florence", category: "文化遺産", year: 1982, url: "https://whc.unesco.org/en/list/174/" },
+        ],
+      },
+    },
+  },
+  iq: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(イラク基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/iraq/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(添付資料v4継承)", statYear: 2024, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 438300, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、WIPO法令データベース)", url: "https://www.wipo.int/wipolex/fr/text/230001", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v4、国連人権報告書)", url: "https://digitallibrary.un.org/record/4095402/files/HRI_CORE_IRQ_2025-EN.pdf", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      trivia: { sourceName: "添付資料v4継承(今回新規確認分のUNESCO関連情報とも整合)", status: "confirmed" },
+      foodCulture: { sourceName: "Visit Iraq(添付資料v4継承)", url: "https://visitiraq.co/stories/food-and-dining-in-iraq", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "ハトラは2015年より危機遺産リストに登録されている。",
+        items: [
+          { name: "Babylon", category: "文化遺産", year: 2019, url: "https://whc.unesco.org/en/list/278/" },
+          { name: "Hatra", category: "文化遺産", year: 1985, url: "https://whc.unesco.org/en/list/277/", note: "2015年より危機遺産リストに登録。" },
+          { name: "Erbil Citadel", category: "文化遺産", year: 2014, url: "https://whc.unesco.org/en/list/1437/" },
+        ],
+      },
+    },
+  },
+  ir: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(イラン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/iran/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "世界人口白書(添付資料v4継承)", statYear: 2025, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 1648195, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v4、UNESCO文書)", url: "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "元のv4豆知識(ペルセポリスの建設年)は世界遺産欄と重複するため置き換えた。",
+        items: [
+          { text: "ペルシャ式カナートは別の世界遺産として登録", sourceName: "UNESCO 世界遺産センター(個別ページ)", url: "https://whc.unesco.org/en/list/1506/" },
+          { text: "ファールス・カーシャーンの絨毯織りはUNESCO無形文化遺産", sourceName: "UNESCO無形文化遺産(決定文書)", url: "https://ich.unesco.org/en/decisions/5.COM/6.22" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料v3継承(ノルウェー保健局、宗教・文化的配慮に関する資料)", url: "https://www.helsedirektoratet.no/faglige-rad/ernaering-kosthold-og-maltider-i-helse-og-omsorgstjenesten/religiose-og-kulturelle-kostholdshensyn", note: "イラン政府の一次資料ではない点に留意。", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Persepolis", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/114/" },
+          { name: "Pasargadae", category: "文化遺産", year: 2004, url: "https://whc.unesco.org/en/list/1106/" },
+          { name: "Meidan Emam, Esfahan", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/115/" },
+        ],
+      },
+    },
+  },
+  in: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: {
+        sourceName: "外務省(インド基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/india/data.html",
+        note: "面積に係争地を含む旨の注記は、添付資料(review_v4)の記載をそのまま採用した。",
+        status: "confirmed",
+      },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(添付資料v4継承)", statYear: 2024, status: "confirmed" },
+          area: { sourceName: "インド政府資料(添付資料v4継承)", rawValueKm2: 3287469, comparisonBasisKm2: 377973.68, note: "パキスタン・中国との係争地を含む(添付資料の注記どおり)。", status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、インド法令データベース)", url: "https://www.indiacode.nic.in/indiacode/handle/123456789/1526?view_type=browse", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3、インド内務省 国旗規程)", url: "https://origin1504-mha.nic.in/files/whats_new_documents/FlagCodeofIndia_english_07012019_0.pdf", note: "出典PDF本文の詳細な色別意味は今回未照合のため、記述のみに留め、意味の創作は行っていない。", status: "confirmed_partial" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "元のv4豆知識(タージ・マハルの由来)は世界遺産欄と重複するため置き換えた。",
+        items: [
+          { text: "22の指定言語・2011年国勢調査で121言語", sourceName: "インド国会図書館(議会資料)", url: "https://eparlib.nic.in/bitstream/123456789/650464/1/149656.pdf" },
+          { text: "世界最長の成文憲法(395条・約14万5千語)", sourceName: "インド政府広報局(PIB)", url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112551.pdf" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料v3継承(ノルウェー保健局、宗教・文化的配慮に関する資料)", url: "https://www.helsedirektoratet.no/faglige-rad/ernaering-kosthold-og-maltider-i-helse-og-omsorgstjenesten/religiose-og-kulturelle-kostholdshensyn", note: "インド政府の一次資料ではない点に留意。", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "下記を参照(タージ・マハル管理公社、UNESCO)",
+        status: "confirmed",
+        items: [
+          { name: "Taj Mahal", category: "文化遺産", year: 1983, url: "https://whc.unesco.org/en/list/252/" },
+          { name: "Agra Fort", category: "文化遺産", year: 1983, url: "https://whc.unesco.org/en/list/251/", note: "インド政府タージ・マハル公式サイト(tajmahal.gov.in)でも確認。" },
+          { name: "Ajanta Caves", category: "文化遺産", year: 1983, url: "https://whc.unesco.org/en/list/242/", note: "インド政府タージ・マハル公式サイト(tajmahal.gov.in)でも確認。" },
+        ],
+      },
+    },
+  },
+  id: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(インドネシア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/indonesia/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は添付資料(v4)の出典を継承。首都表記(ジャカルタ)は外務省資料・既存国マスターと一致。",
+        subfields: {
+          population: { sourceName: "インドネシア政府統計(添付資料v4継承)", statYear: 2023, status: "confirmed" },
+          area: { sourceName: "添付資料(v4)", rawValueKm2: 1920000, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "添付資料(v4、インドネシア国会資料)", url: "https://www.dpr.go.id/en/dokumen/jdih/undang-undang-dasar", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v4、インドネシア国会資料)", url: "https://www.dpr.go.id/en/dokumen/jdih/undang-undang-dasar", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "元のv4豆知識(コモドオオトカゲ)は世界遺産欄と重複するため置き換えた。2件目(新首都ヌサンタラ)は政府の決定を報じた現地報道に基づくもので、政府一次資料への直接リンクではない点に留意。首都は既存国マスターどおりジャカルタのまま変更していない。",
+        items: [
+          { text: "インドネシアの島の数(約17,001島、2024年)", sourceName: "インドネシア中央統計庁(BPS)データに基づく集計(databoks/katadata)", url: "https://databoks.katadata.co.id/en/demographics/statistics/f5e84554c4fe3bf/indonesia-has-16000-islands-the-majority-of-which-are-located-in-the-east" },
+          { text: "新首都ヌサンタラへの移転法と、2026年5月の憲法裁判所判断", sourceName: "The Jakarta Post(現地報道、政府・司法の決定を報じたもの)", url: "https://www.thejakartapost.com/indonesia/2026/05/15/court-ruling-raises-further-questions-over-nusantaras-future.html" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料v3継承(インドネシア観光省系サイト)", url: "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/makanan-khas-minangkabau", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Komodo National Park", category: "自然遺産", year: 1991, url: "https://whc.unesco.org/en/list/609/" },
+          { name: "Borobudur Temple Compounds", category: "文化遺産", year: 1991, url: "https://whc.unesco.org/en/list/592/" },
+          { name: "Prambanan Temple Compounds", category: "文化遺産", year: 1991, url: "https://whc.unesco.org/en/list/642/" },
+        ],
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
