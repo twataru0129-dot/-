@@ -741,6 +741,49 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト20: 第1弾(アンゴラ)の国旗の意味が引き続き表示される", aoAfterBatch02.flagMeaningHidden === false);
     await backToList(page);
 
+    // ---------- テスト21: マージ前最終品質改善②: インドのサフラン色の
+    // 色見本(#FF9933)が表示され、色名+コロンが折り返されないこと ----------
+    await openDetail(page, "in");
+    const inFlagLabelCheck = await page.evaluate(() => {
+      const labels = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-label"));
+      return labels.map((label) => {
+        const rectCount = label.getClientRects().length;
+        const swatch = label.querySelector(".ency-detail-flagmeaning-swatch");
+        const colorSpan = label.querySelector(".ency-detail-flagmeaning-color");
+        return {
+          rectCount,
+          hasSwatch: !!swatch,
+          swatchColor: swatch ? getComputedStyle(swatch).backgroundColor : null,
+          colorText: colorSpan ? colorSpan.textContent : null,
+        };
+      });
+    });
+    check(
+      "テスト21: インドの国旗の意味で「サフラン色：」のラベルが色見本付きで1行(折り返し無し)に表示される",
+      inFlagLabelCheck.length >= 1 && inFlagLabelCheck[0].rectCount === 1 && inFlagLabelCheck[0].hasSwatch && inFlagLabelCheck[0].colorText === "サフラン色："
+    );
+    check(
+      "テスト21: サフラン色の色見本の背景色がFLAG_COLOR_SWATCHESの#ff9933(rgb(255,153,51))と一致する",
+      inFlagLabelCheck.length >= 1 && inFlagLabelCheck[0].swatchColor === "rgb(255, 153, 51)"
+    );
+    check(
+      "テスト21: 白・緑のラベルも含め、全ての色ラベルが1行(折り返し無し)に表示される",
+      inFlagLabelCheck.length === 3 && inFlagLabelCheck.every((l) => l.rectCount === 1 && l.hasSwatch)
+    );
+    await page.setViewportSize({ width: 320, height: 1600 });
+    const inOverflow320 = await page.evaluate(() => {
+      const vw = window.innerWidth;
+      const bad = [];
+      document.querySelectorAll("#screen-encyclopedia-detail *").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > vw + 1) bad.push(el.tagName);
+      });
+      return bad;
+    });
+    check("テスト21: 320px幅でもインドの国旗の意味セクションに横オーバーフローが発生しない", inOverflow320.length === 0);
+    await page.setViewportSize({ width: 390, height: 1600 });
+    await backToList(page);
+
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
     check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     if (consoleErrors.length) console.log("検出されたエラー:", consoleErrors);
