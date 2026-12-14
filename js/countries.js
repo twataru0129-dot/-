@@ -2225,6 +2225,7 @@ const COUNTRIES = [
     "englishName": "Eswatini",
     "capital": "ムババーネ",
     "capitalNote": "王室・立法の首都はロバンバです。",
+    "capitalNoteCoveredBySupplement": true,
     "capitalInfoLabel": "行政首都",
     "code": "SZ",
     "mapCode": "SWZ",

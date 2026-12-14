@@ -694,6 +694,316 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+
+  // ---------------- 第3弾: 10か国(表示順22〜31) ----------------
+  ug: {
+    catchphrase: "豊かな森と野生動物が息づく国",
+    introduction: "東アフリカに位置する内陸国。山地や熱帯の森が広がり、多様な野生動物が暮らしている。",
+    basicInfo: {
+      population: { display: "約5,002万人", statYear: 2024 },
+      area: { km2: 241000, display: "約24.1万km²" },
+      officialLanguages: ["英語(公用語)", "スワヒリ語(第2公用語)"],
+      currencies: [{ name: "ウガンダ・シリング", code: "UGX" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黒", text: "アフリカの伝統と肥沃な大地を象徴するとされる。" },
+        { color: "黄", text: "明るい太陽を象徴するとされる。" },
+        { color: "赤", text: "すべての人を結ぶ血のつながりを象徴するとされる。" },
+        { text: "中央に描かれた国鳥ホオジロカンムリヅルは、国が前進する姿を象徴するとされる。" },
+      ],
+    },
+    trivia: [
+      "ウガンダの都市ジンジャは、ナイル川の水源地の一つとされ、観光名所になっています。",
+      "首都カンパラの南西にあるカヤブウェ村を、赤道線が通っています。",
+    ],
+    foodCulture: "マトケ(調理用バナナを蒸してつぶした料理)、ロレックス(チャパティで卵を巻いた軽食)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ブウィンディ原生国立公園", description: "マウンテンゴリラなどが生息する豊かな森林です。", illustrationId: null },
+      { name: "ルウェンゾリ山地国立公園", description: "氷河を頂く山々と独自の生態系が広がる国立公園です。", illustrationId: null },
+      { name: "カスビのブガンダ王国歴代国王の墓", description: "ブガンダ王国の歴代国王が眠る墓所で、伝統的な建築文化を伝えています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ua: {
+    catchphrase: "青い空と黄金の麦畑が広がる国",
+    introduction: "ヨーロッパ東部に位置する国。広い国土と豊かな農地を持ち、歴史ある都市や伝統的な食文化が受け継がれている。",
+    basicInfo: {
+      population: { display: "約3,773万人", statYear: 2023 },
+      area: { km2: 603700, display: "約60.4万km²" },
+      officialLanguages: ["ウクライナ語(国家語)"],
+      currencies: [{ name: "フリヴニャ", code: "UAH" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "雲のない空を表すとされる。" },
+        { color: "黄", text: "実った小麦畑を表すとされる。" },
+        { text: "ウクライナ内務省は、この2色を平和・自由・生命の色としても紹介している(法律で定められた意味ではない)。" },
+      ],
+    },
+    trivia: [
+      "卵の殻に伝統文様を描く「ピサンカ」は、2024年にUNESCO無形文化遺産に登録されました。",
+      "ウクライナは、国土のすべてがヨーロッパ大陸に含まれる国としては最大の面積を持つとされています。",
+    ],
+    foodCulture: "ボルシチ(ビーツを使ったスープ。家庭や地域によって作り方が異なる)、ヴァレーヌィクィ(じゃがいもや肉、果物などを包んだ茹で餃子)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "キーウの聖ソフィア大聖堂と関連修道院建築群、キーウ・ペチェールシク大修道院", description: "中世のキリスト教文化を伝える建築群です。危機遺産にも登録されています。", illustrationId: null },
+      { name: "リヴィウ歴史地区", description: "中世からの街並みが残る西部の歴史都市です。危機遺産にも登録されています。", illustrationId: null },
+      { name: "オデーサ歴史地区", description: "黒海に面した港町の歴史的な街並みです。2023年の登録と同時に危機遺産にも登録されています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  uz: {
+    catchphrase: "シルクロードの歴史が残るオアシスの国",
+    introduction: "中央アジアの内陸国。サマルカンドやブハラなど、東西の文化交流によって栄えた歴史都市が残る。",
+    basicInfo: {
+      population: { display: "約3,710万人", statYear: 2025 },
+      area: { km2: 448969, display: "約44.9万km²" },
+      officialLanguages: ["ウズベク語(国家語)"],
+      currencies: [{ name: "スム", code: "UZS" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空と水を象徴するとされる。" },
+        { color: "白", text: "平和と幸運を象徴するとされる。" },
+        { color: "緑", text: "自然、新しい生命、豊作を象徴するとされる。" },
+        { color: "赤", text: "青・白・緑の帯を区切る細い線で、生命力を象徴するとされる。" },
+        { text: "三日月は独立した新しい共和国を表し、12個の星は古くからの文化や暦、伝統を象徴するとされる。1991年に制定された。" },
+      ],
+    },
+    trivia: [
+      "ウズベキスタンは、隣国もすべて内陸国である「二重内陸国」であり、世界に2か国しかないその一つです(もう一つはリヒテンシュタイン)。",
+      "首都タシケントには、1977年に開業した中央アジア初の地下鉄があります。",
+    ],
+    foodCulture: "パロフ(米、肉、野菜などを炊き合わせる料理)、サムサ(具を包んで焼いたパイ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "サマルカンド―文化交差路", description: "東西の文化が交わった歴史都市です。", illustrationId: null },
+      { name: "ブハラ歴史地区", description: "モスクや神学校などが残る歴史都市です。", illustrationId: null },
+      { name: "イチャン・カラ", description: "城壁に囲まれたヒヴァの旧市街です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  uy: {
+    catchphrase: "草原と海辺に暮らしの文化が根づく国",
+    introduction: "南アメリカ南東部にあり、ブラジルとアルゼンチンに隣接する。大西洋に面し、牧畜やサッカー文化でも知られる。",
+    basicInfo: {
+      population: { display: "約339万人", statYear: 2024 },
+      area: { km2: 176000, display: "約17.6万km²" },
+      officialLanguages: ["スペイン語(主要言語)"],
+      currencies: [{ name: "ウルグアイ・ペソ", code: "UYU" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "白の帯(5本)。" },
+        { color: "青", text: "青の帯(4本)。" },
+        { text: "白と青を合わせた9本の帯は、建国期の9つの行政区を表すとされる。" },
+        { text: "左上の「五月の太陽」は自由と独立の象徴で、直線と曲線の光が交互に16本伸びている。" },
+        { text: "現在の9本の帯のデザインは1830年に制定された。" },
+      ],
+    },
+    trivia: [
+      "アルゼンチンとの間に広がるラ・プラタ川は、川として扱った場合は世界で最も幅が広い川とされています。",
+      "電力の大部分を水力・風力・バイオマスなどの再生可能エネルギーでまかなっており、近年は9割以上に達する年もあります。",
+    ],
+    foodCulture: "アサード(炭火などで焼いた肉料理)、マテ茶。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "コロニア・デル・サクラメントの歴史地区", description: "植民地時代の街並みが残る歴史地区です。", illustrationId: null },
+      { name: "フライ・ベントスの産業景観", description: "食肉加工業で栄えた産業遺産です。", illustrationId: null },
+      { name: "建築家エラディオ・ディエステの作品-アトランティダの教会", description: "独特の曲面構造を持つレンガ造りの教会です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ec: {
+    catchphrase: "アンデスの山々と個性豊かな島々の国",
+    introduction: "南アメリカ北西部に位置し、アンデス山脈や太平洋の島々を持つ。ガラパゴス諸島には独自の生態系が広がる。",
+    basicInfo: {
+      population: { display: "約1,828万人", statYear: 2025 },
+      area: { km2: 256000, display: "約25.6万km²" },
+      officialLanguages: ["スペイン語(公用語)", "キチュワ語・シュアール語(異文化間交流の公用語)"],
+      currencies: [{ name: "米ドル", code: "USD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黄", text: "金や豊かな天然資源を象徴するとされる。" },
+        { color: "青", text: "海と空を象徴するとされる。" },
+        { color: "赤", text: "自由を求めた人々の犠牲を象徴するとされる。" },
+        { text: "中央の国章には、力を象徴するコンドル、アンデスのチンボラソ山、グアヤス川、蒸気船(そのマストは航海と商業の象徴)などが描かれている。" },
+      ],
+    },
+    trivia: [
+      "首都キトはアンデス山中の標高約2,850メートルにある都市です。",
+      "国名「エクアドル」はスペイン語で「赤道」を意味し、国土を赤道が通ることに由来します。",
+      "エクアドルは世界有数のバナナ輸出国として知られています。",
+    ],
+    foodCulture: "セビーチェ(魚介類をライムなどの柑橘類で味付けした料理)、エンセボジャード(魚のスープ料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ガラパゴス諸島", description: "固有の生物が多く暮らす島々と周辺海域です。", illustrationId: null },
+      { name: "キト市街", description: "歴史ある教会や街並みが残る首都の旧市街です。", illustrationId: null },
+      { name: "クエンカの歴史地区", description: "スペイン植民地時代の街並みが残る高原の歴史都市です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  eg: {
+    catchphrase: "ナイルの流れと古代文明の遺産が残る国",
+    introduction: "アフリカ北東部を中心に広がる国。砂漠とナイル川の流域に、古代文明の歴史を伝える建造物が多く残っている。",
+    basicInfo: {
+      population: { display: "約1億1,836万人", statYear: 2025 },
+      area: { km2: 1000000, display: "約100万km²" },
+      officialLanguages: ["アラビア語(公用語)"],
+      currencies: [{ name: "エジプト・ポンド", code: "EGP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "力と希望、国のために犠牲となった人々の血を象徴するとされる。" },
+        { color: "白", text: "明るい未来を象徴するとされる。" },
+        { color: "黒", text: "抑圧や占領に抗した歴史を象徴するとされる。" },
+        { text: "中央の金色のワシは「サラディンのワシ」と呼ばれる国章である。現在の国旗は1984年に採用された。" },
+      ],
+    },
+    trivia: [
+      "スエズ運河は地中海と紅海を結ぶ人工の水路です。",
+      "1799年に発見されたロゼッタ・ストーンは、古代エジプトのヒエログリフ(象形文字)解読の手がかりとなりました。",
+    ],
+    foodCulture: "コシャリ(米、パスタ、豆などを合わせ、トマトソースや揚げ玉ねぎをかける料理)、フール・メダメス(そら豆を煮込んだ料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "メンフィスとその墓地遺跡―ギザからダハシュールまでのピラミッド地帯", description: "古代エジプトのピラミッドや墓が残る地域です。", illustrationId: null },
+      { name: "古代都市テーベとその墓地遺跡", description: "神殿や王家の谷などが残る古代都市の遺跡です。", illustrationId: null },
+      { name: "ヌビアの遺跡群-アブ・シンベルからフィラエまで", description: "アブ・シンベル神殿群など、巨大な岩窟神殿が残る地域です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ee: {
+    catchphrase: "中世の街並みとデジタル技術が共存する国",
+    introduction: "バルト海に面する北ヨーロッパの国。首都タリンには中世の街並みが残り、行政のデジタル化も進めてきた。",
+    basicInfo: {
+      population: { display: "約137万人", statYear: 2025 },
+      area: { km2: 45000, display: "約4.5万km²" },
+      officialLanguages: ["エストニア語(公用語)"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空や未来、真実を表すとされる。" },
+        { color: "黒", text: "大地や過去を表すとされる。" },
+        { color: "白", text: "雪や希望を表すとされる。" },
+        { text: "色の意味には一つの決まった解釈はない。" },
+        { text: "1884年に学生団体の旗として祝福され、1918年に国旗となった。" },
+      ],
+    },
+    trivia: [
+      "2002年にデジタルIDの発行が始まるなど、行政手続きのデジタル化を早くから進めてきました。",
+      "2014年からは、エストニアに住んでいなくてもオンラインで会社設立などの行政サービスを利用できる「e-Residency」制度を世界で初めて開始しました。実際に居住する権利を与えるものではありません。",
+    ],
+    foodCulture: "黒パン(ライ麦を使った色の濃いパン)、カマ(大麦やライ麦などの穀物粉を発酵乳に混ぜたデザート)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "タリン歴史地区(旧市街)", description: "城壁や塔、中世の街並みが残る歴史地区です。", illustrationId: null },
+      { name: "シュトルーヴェの測地弧", description: "18世紀から19世紀にかけて地球の大きさを測るために設けられた測量地点群で、10か国にまたがって登録されています。エストニア国内には3地点が含まれます。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sz: {
+    catchphrase: "山々に囲まれた南部アフリカの王国",
+    introduction: "南アフリカとモザンビークに囲まれた、アフリカ南部の内陸の王国。山がちな地形と伝統的な王室文化が息づいている。",
+    basicInfo: {
+      population: { display: "約124万人", statYear: 2024 },
+      area: { km2: 17000, display: "約1.7万km²" },
+      officialLanguages: ["スワティ語", "英語(公用語)"],
+      currencies: [{ name: "リランゲニ", code: "SZL" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "平和と安定を象徴するとされる。" },
+        { color: "赤", text: "過去の戦いを象徴するとされる。" },
+        { color: "黄", text: "鉱物資源の豊かさを象徴するとされる。" },
+        { text: "中央の盾の黒と白は、異なる人々が平和に共存することを表すとされる。盾、2本の槍、羽飾りのついた杖は国を守る意思を象徴するとされる。" },
+      ],
+    },
+    trivia: [
+      "2018年に国名をスワジランドからエスワティニへ変更しました。",
+      "毎年、若い女性たちが葦(あし)を持ち寄って王母に献上する伝統行事「ウムランガ」が行われています。",
+    ],
+    foodCulture: "パップ(トウモロコシの粉で作る主食)、煮込み料理。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  et: {
+    catchphrase: "高原と多彩な文化が息づくアフリカの国",
+    introduction: "アフリカ東部の内陸国。広い高原を持ち、多くの民族や言語、独自の歴史と食文化が受け継がれている。",
+    basicInfo: {
+      population: { display: "約1億3,206万人", statYear: 2024 },
+      area: { km2: 1097000, display: "約109.7万km²" },
+      officialLanguages: ["アムハラ語(連邦の作業言語)ほか4言語"],
+      officialLanguagesNote: "2020年にオロモ語、ティグリニャ語、ソマリ語、アファル語が連邦政府の作業言語に追加された。",
+      currencies: [{ name: "ブル", code: "ETB" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "勤労、豊かな大地、発展を象徴するとされる。" },
+        { color: "黄", text: "希望、正義、平等を象徴するとされる。" },
+        { color: "赤", text: "自由と平等のための犠牲と勇気を象徴するとされる。" },
+        { color: "青", text: "中央の円の色で、平和を表すとされる。" },
+        { text: "円の中の星を形作る線は民族や宗教の平等、星は人々の団結、周囲の光は明るい未来を表すとされる。" },
+      ],
+    },
+    trivia: [
+      "首都アディスアベバにはアフリカ連合(AU)の本部があります。",
+      "エチオピアで使われる暦は、グレゴリオ暦よりも7〜8年遅れており、1年を13か月で数えます。",
+    ],
+    foodCulture: "インジェラ(発酵させた生地を薄く焼いた主食)、ドロ・ワット(鶏肉の煮込み)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ラリベラの岩窟教会群", description: "岩を掘り下げて造られた教会群です。", illustrationId: null },
+      { name: "シミエン国立公園", description: "険しい山岳地帯に、ワリアアイベックスなどの固有種が暮らす自然公園です。", illustrationId: null },
+      { name: "アクスム", description: "古代アクスム王国の巨大なオベリスクなどが残る遺跡群です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  er: {
+    catchphrase: "紅海と近代建築の街並みを持つ国",
+    introduction: "アフリカ北東部に位置し、紅海に面する。首都アスマラには20世紀の近代建築が多く残っている。",
+    basicInfo: {
+      population: { display: "約361万人", statYear: 2025 },
+      area: { km2: 117600, display: "約11.8万km²" },
+      officialLanguages: ["ティグリニャ語・アラビア語・英語など(主要言語)"],
+      currencies: [{ name: "ナクファ", code: "ERN" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "農業と牧畜を象徴するとされる。" },
+        { color: "青", text: "紅海の恵みを象徴するとされる。" },
+        { color: "赤", text: "独立を求めた戦いで流された血を象徴するとされる。" },
+        { text: "金色のオリーブの輪にある30枚の葉は、独立までの約30年間の武力闘争を表すとされる。" },
+      ],
+    },
+    trivia: [
+      "エリトリアは1993年5月24日にエチオピアから独立しました。",
+      "紅海に浮かぶダハラク諸島には、大小合わせて100以上の島々があるとされています。",
+    ],
+    foodCulture: "インジェラ(薄焼きの主食)とズィグニ(肉や野菜などの煮込み料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アスマラ―アフリカのモダニズム都市", description: "20世紀の都市計画と近代建築が残る街並みです。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは

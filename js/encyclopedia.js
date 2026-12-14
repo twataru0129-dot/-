@@ -142,7 +142,12 @@ const EncyclopediaModule = (() => {
       }
       if (Array.isArray(bi.officialLanguages) && bi.officialLanguages.length) {
         const langs = bi.officialLanguages.filter((l) => typeof l === "string" && l.trim());
-        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), sub: "" });
+        // officialLanguagesNoteは既存のsub表示機構(人口の統計年、面積の
+        // 日本比)を再利用した汎用の補足説明。簡潔な表示と情報の完全性を
+        // 両立させたい国(例: エチオピアの2020年追加言語)だけが設定する
+        // 任意項目で、未設定の国の表示には一切影響しない
+        const langsNote = (typeof bi.officialLanguagesNote === "string" && bi.officialLanguagesNote.trim()) ? bi.officialLanguagesNote : "";
+        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), sub: langsNote });
       }
       if (Array.isArray(bi.currencies) && bi.currencies.length) {
         const valid = bi.currencies.filter((c) => c && typeof c.name === "string" && c.name.trim());
@@ -678,9 +683,16 @@ const EncyclopediaModule = (() => {
 
     // 首都クイズで使っている既存のcapitalNote(南アフリカ・ボリビア・
     // ナウル等19件)をそのまま表示する。capitals配列による補足(上の
-    // ency-detail-supplement)とは別の情報のため、どちらも維持する
+    // ency-detail-supplement)とは別の情報であることが大半のため、
+    // 原則としてどちらも維持する。ただし、国マスター側で明示的に
+    // capitalNoteCoveredBySupplement: trueが指定されている国(エスワ
+    // ティニのみ、2026-12マージ前レビューで対応)に限り、capitals配列の
+    // 補足(例:「王室・立法：ロバンバ」)と内容が完全に重複するため、
+    // この緑色の注記を二重表示しない。capitalNote自体は削除しておらず、
+    // 首都クイズ(js/app.js)の表示には一切影響しない
     const noteEl = $("ency-detail-note");
-    if (entry.capitalNote) {
+    const noteRedundant = !!entry.capitalNoteCoveredBySupplement && supplementEntries.length > 0;
+    if (entry.capitalNote && !noteRedundant) {
       noteEl.textContent = entry.capitalNote;
       noteEl.classList.remove("hidden");
     } else {
