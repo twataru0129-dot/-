@@ -1375,10 +1375,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "第4弾品質改善で3件目を差し替えた。旧3件目(グレート・バリア・リーフの規模)は世界遺産欄の掲載内容と重複していたため、単孔類(卵を産む哺乳類)の事実に置き換えた。",
         items: [
           { text: "1901年の連邦結成(6植民地)", sourceName: "外務省(オーストラリア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/australia/data.html", status: "confirmed" },
           { text: "1901年の国旗デザイン公募(32,823件、14歳の少年を含む5人が選出)", sourceName: "オーストラリア首相内閣省公式サイト", url: "https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/australian-national-flag", status: "confirmed" },
-          { text: "グレート・バリア・リーフが世界最大規模のサンゴ礁生態系であること", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/154", status: "confirmed_partial" },
+          { text: "カモノハシ・ハリモグラなど卵を産む哺乳類(単孔類)が生息すること", sourceName: "オーストラリア博物館公式サイト", url: "https://australian.museum/learn/animals/mammals/", status: "confirmed" },
         ],
       },
       foodCulture: { sourceName: "オーストラリア政府観光サイト", url: "https://www.australia.com/en-us/things-to-do/food-and-drinks/typical-aussie-foods-to-try.html", status: "confirmed_partial" },
@@ -1463,7 +1464,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed_partial",
         items: [
           { text: "乳香の交易と現在も続く採取", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1010/", status: "confirmed_partial" },
-          { text: "伝統的な灌漑設備アフラジ", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1207/", status: "confirmed_partial" },
+          { text: "アフラジ灌漑における日時計を用いた時間単位の水利権配分(athar/rubu'a/baddah等)", sourceName: "UNESCO世界遺産登録申請書・UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1207/", status: "confirmed_partial", note: "世界遺産欄の説明(水を集めて配る仕組み)とは別の観点(日時計による時間単位の配分方法)を追加し、重複を解消した(第4弾品質改善)。" },
         ],
       },
       foodCulture: { sourceName: "オマーン政府観光サイト", url: "https://visitoman.om/en/idea/62015096/prepare-oman-s-no-1-underground-traditional-dish-oman", status: "confirmed_partial" },
@@ -1503,10 +1504,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "1件目(アムステルダムが首都だが政府機関はハーグにある)は、既存の国マスター由来のcapitalNote表示と内容が重なる。削除せず掲載しているが、画面上は両方が表示される点を記録しておく。",
+        note: "第4弾品質改善で1件目を差し替えた。旧1件目(アムステルダムが首都だが政府機関はハーグにある)は既存のcapitalNote表示・基本情報と内容が重複していたため、国土の低地性という別の事実に置き換えた。",
         items: [
-          { text: "首都アムステルダムと政府機関所在地ハーグの違い", sourceName: "外務省(オランダ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/netherlands/data.html", status: "confirmed" },
-          { text: "キンデルダイクの風車群と排水の役割", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/818/", status: "confirmed_partial" },
+          { text: "国土の約26%が海面より低い位置にあること", sourceName: "オランダ環境評価庁(PBL)", url: "https://www.pbl.nl/en/correction-wording-flood-risks-for-the-netherlands-in-ipcc-report", status: "confirmed" },
+          { text: "キンデルダイクの風車群(19基、1738〜1740年ごろ建設、現在も稼働可能な状態で保存)", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/818/", status: "confirmed_partial" },
         ],
       },
       foodCulture: { sourceName: "アムステルダム観光公式サイト", url: "https://www.iamsterdam.com/en/whats-on/calendar/attractions-and-sights/tours/traditional-dutch-syrup-waffel-making-workshop", status: "confirmed_partial" },
@@ -1619,9 +1620,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "第4弾品質改善で2件目を差し替えた。旧2件目(国旗の通称「ゴールデン・アローヘッド」)はflagMeaning欄と関連性が高く重複感があったため、国名の語源という別の事実に置き換えた。1件目は南米で唯一の英語公用語国である旨をより明確な表現に修正した。",
         items: [
-          { text: "南アメリカで英語を公用語とする国であること", sourceName: "外務省(ガイアナ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guyana/data.html", status: "confirmed" },
-          { text: "国旗の通称「ゴールデン・アローヘッド」", sourceName: "ガイアナ土地測量委員会公式サイト", url: "https://factpage.glsc.gov.gy/basics/golden-arrowhead/", status: "confirmed" },
+          { text: "南アメリカの独立国で唯一、英語を公用語とする国であること", sourceName: "外務省(ガイアナ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guyana/data.html", status: "confirmed" },
+          { text: "国名「ガイアナ」は先住民族の言葉で「多くの水の土地」を意味するとされること", sourceName: "駐英ガイアナ高等弁務官事務所公式サイト", url: "https://londonhc.mission.gov.gy/about-guyana", status: "confirmed" },
           { text: "カイエトゥール滝(高さ約226m)", sourceName: "ガイアナ保護区域委員会公式サイト", url: "https://www.pac.gov.gy/kaieteur-national-park/", status: "confirmed" },
         ],
       },
@@ -1655,8 +1657,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "第4弾品質改善で1件目を差し替えた。旧1件目(首都名の変遷)は既存のcapitalNote表示と内容が重複していたため、バイコヌール宇宙基地の歴史的事実に置き換えた。",
         items: [
-          { text: "首都名の変遷(アスタナ→2019年ヌルスルタン→2022年アスタナ)", sourceName: "外務省(カザフスタン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/kazakhstan/data.html", status: "confirmed" },
+          { text: "バイコヌール宇宙基地からのスプートニク1号打ち上げ・ガガーリンの人類初宇宙飛行", sourceName: "欧州宇宙機関(ESA)公式サイト", url: "https://www.esa.int/pt/articles/about-us/directorates/science/baikonur-cosmodrome", status: "confirmed" },
           { text: "アスタナの都市計画に黒川紀章が関わったこと", sourceName: "外務省(カザフスタン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/kazakhstan/data.html", status: "confirmed" },
         ],
       },
@@ -1690,14 +1693,15 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "カタール内務省公式サイト、外務省",
         url: "https://portal.moi.gov.qa/wps/portal/MOIInternet/aboutqatar/qatarataglimpse",
         status: "confirmed",
-        note: "白・えんじ色(アル・アダム)の意味、9つのギザギザの由来(1916年の対英条約で9番目の湾岸条約国)は内務省本文で確認し、歴史的経緯の説明は内務省の見解として帰属させている。色見本は既存qa.svgの実際の塗り色(#8d1b3d)を実測して登録し、Pantone指定の公式色値とは区別している。",
+        note: "白・えんじ色(アル・アダム)の意味、9つのギザギザの由来(1916年の対英条約で9番目の湾岸条約国)は内務省本文で確認し、歴史的経緯の説明は内務省の見解として帰属させている。色見本は既存qa.svgの実際の塗り色(#8d1b3d)を実測して登録し、Pantone指定の公式色値とは区別している。第4弾品質改善で、ギザギザの形状description(9つの二等辺三角形)とその由来を説明する2項目を、情報を失わずに1文へ統合した(項目数4→3)。",
       },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "第4弾品質改善で2件目を差し替えた。旧2件目(アル・ズバラの歴史)は世界遺産欄の掲載内容と重複していたため、UNESCO無形文化遺産「マジュリス」の事実に置き換えた(世界遺産と無形文化遺産は別区分として明確に区別している)。",
         items: [
           { text: "カタール国立博物館の建築モチーフ(砂漠のバラ)", sourceName: "カタール政府観光サイト", url: "https://visitqatar.com/intl-en/plan-your-trip/fast-facts", status: "confirmed_partial" },
-          { text: "アル・ズバラの歴史(真珠採取・交易の港町)", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1402", status: "confirmed_partial" },
+          { text: "伝統文化「マジュリス」のUNESCO無形文化遺産登録(2015年、他の湾岸諸国と共同)", sourceName: "UNESCO無形文化遺産該当ページ", url: "https://ich.unesco.org/en/RL/majlis-a-cultural-and-social-space-01076", status: "confirmed" },
         ],
       },
       foodCulture: { sourceName: "カタール政府観光サイト", url: "https://visitqatar.com/intl-en/about-qatar/cuisine", status: "confirmed_partial" },
