@@ -1716,6 +1716,438 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  ca: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カナダ基礎データ)、カナダ統計局",
+        url: "https://www.mofa.go.jp/mofaj/area/canada/data.html",
+        status: "confirmed",
+        note: "人口はカナダ統計局の2026年7月1日時点推計(2026年9月公表)。推計時点と公表時点が異なる点に注意。",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "カナダ政府(カナダ遺産省)公式サイト",
+        url: "https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html",
+        status: "confirmed_partial",
+        note: "1965年2月15日の採用、国旗の日、赤白の伝統色、カエデの葉の11突起がデザイン上のものであり州・準州の数ではない点、遠くからでも風になびいても識別しやすい単純化されたデザインである点は、カナダ政府公式サイト(国旗ページ・ハーゲン紋章登録・活動キットの検索抜粋)で確認。赤と白・カエデの葉は、州・準州の数との関連付けを避けるため個別の色見本を使わず文章表示とした。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(国土面積が世界第2位)は国の紹介欄の「世界有数の広い国」と重複していたため、海岸線の長さという別の事実に置き換えた。",
+        items: [
+          { text: "カナダの海岸線が約24万kmで世界最長とされること", sourceName: "カナダ統計局", url: "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo01-eng.htm", status: "confirmed" },
+          { text: "国旗中央の白い正方形の比率", sourceName: "カナダ政府公式サイト", url: "https://www.canada.ca/en/canadian-heritage/campaigns/national-flag-canada-day/teachers-corner/activity-kit-13/quiz-13.html", status: "confirmed_partial" },
+          { text: "2月15日の国旗の日", sourceName: "カナダ政府公式サイト", url: "https://www.canada.ca/en/canadian-heritage/campaigns/national-flag-canada-day/about.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カナダ政府観光サイト(Destination Canada)", url: "https://travel.destinationcanada.com/en-ca/things-to-do/authentic-quebec-foods-you-need-to-try", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別ページ・カナダ政府(Parks Canada)公式サイト",
+        url: "https://whc.unesco.org/en/statesparties/ca",
+        status: "confirmed_partial",
+        note: "登録総数22件(2025〜2026年の検索結果でも一貫して22件と確認)。本文では原則どおり代表3件のみを掲載。",
+        items: [
+          { name: "Canadian Rocky Mountain Parks", category: "自然遺産", year: 1984, url: "https://whc.unesco.org/en/list/304/" },
+          { name: "Historic District of Old Québec", category: "文化遺産", year: 1985, url: "https://whc.unesco.org/en/list/300/" },
+          { name: "Dinosaur Provincial Park", category: "自然遺産", year: 1979, url: "https://whc.unesco.org/en/list/71/" },
+        ],
+      },
+    },
+  },
+
+  ga: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ガボン基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/gabon/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "The World Factbook(検索抜粋)",
+        url: "https://www.thefactbook.org/gabon/2023",
+        status: "confirmed_partial",
+        note: "緑(森林・天然資源)・黄(赤道・太陽)・青(大西洋)の色の意味と1960年の独立採用は検索抜粋で確認。政府一次資料(大統領府サイト)の本文直接取得はできていない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(赤道が国土を横切ること)は国の紹介欄・国旗の意味(黄=赤道)と重複していたため、オクロの天然原子炉という別の事実に置き換えた。",
+        items: [
+          { text: "オクロ鉱山で1972年に発見された、約20億年前の天然核分裂反応の痕跡", sourceName: "IAEA(国際原子力機関)公式資料", url: "https://www.iaea.org/sites/default/files/17304780204.pdf", status: "confirmed" },
+          { text: "コンゴ盆地の熱帯林を有すること", sourceName: "外務省(ガボン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gabon/data.html", status: "confirmed" },
+          { text: "首都リーブルビルの名称の由来", sourceName: "ガボン大統領府公式サイト(検索抜粋)", url: "https://presidence.ga/la-culture-du-gabon/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "ガボン大統領府公式サイト(検索抜粋)", url: "https://presidence.ga/la-culture-du-gabon/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/ga",
+        status: "confirmed_partial",
+        note: "登録総数2件(実数どおり掲載)。",
+        items: [
+          { name: "Ivindo National Park", category: "自然遺産", year: 2021, url: "https://whc.unesco.org/en/list/1591/" },
+          { name: "Ecosystem and Relict Cultural Landscape of Lopé-Okanda", category: "複合遺産", year: 2007, url: "https://whc.unesco.org/en/list/1147/" },
+        ],
+      },
+    },
+  },
+
+  cm: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed", note: "品質改善でスマートフォン(390px)幅での不自然な1文字改行(「風景」の「景」のみ改行)を解消するため文言を調整。" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カメルーン基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/cameroon/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "The World Factbook(検索抜粋)",
+        url: "https://www.thefactbook.org/cameroon/flag?edition=2020",
+        status: "confirmed_partial",
+        note: "緑・赤・黄の意味、中央の黄色の星が「統一の星」であることは検索抜粋で確認。星の説明は色見本と重複しないよう、文章のみの項目として掲載している。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で3件目を差し替えた。旧3件目(多様な自然環境)は国の紹介欄とほぼ同一の文章だったため、1990年ワールドカップの実績という別の事実に置き換えた。",
+        items: [
+          { text: "フランス語・英語が公用語であること", sourceName: "外務省(カメルーン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cameroon/data.html", status: "confirmed" },
+          { text: "カメルーン山の存在", sourceName: "The World Factbook(検索抜粋)", url: "https://www.thefactbook.org/cameroon", status: "confirmed_partial" },
+          { text: "サッカー代表「不屈のライオン」が1990年ワールドカップでアフリカ勢初のベスト8入りを果たしたこと", sourceName: "FIFA公式サイト", url: "https://www.plus.fifa.com/en/showcase/77f30080-2fea-4da3-b655-66b019a3186f", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カメルーン政府観光サイト(検索抜粋)", url: "https://visitcameroon.com/dining/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO決定記録(47回世界遺産委員会、2025年7月)・UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/list/1745",
+        status: "confirmed_partial",
+        note: "登録総数3件(2025年7月の第47回世界遺産委員会で追加されたマンダラ山脈のディ・ギッド・ビィの文化的景観を含む)。この2025年追加は、本セッションでWeb検索により複数の一次・準一次情報源(UNESCO決定ページ、カメルーン・トリビューン紙等)で確認し、分類はUNESCO決定の基準(iii)による文化遺産(「複合遺産」とする一部報道とは異なる)を採用した。",
+        items: [
+          { name: "Dja Faunal Reserve", category: "自然遺産", year: 1987, url: "https://whc.unesco.org/en/list/407/" },
+          { name: "Sangha Trinational", category: "自然遺産", year: 2012, url: "https://whc.unesco.org/en/list/1380/" },
+          { name: "Diy-Gid-Biy Cultural Landscape of the Mandara Mountains", category: "文化遺産", year: 2025, url: "https://whc.unesco.org/en/list/1745/", note: "2025年7月、第47回世界遺産委員会で登録。UNESCO決定は基準(iii)による文化的景観(cultural landscape)として記載。" },
+        ],
+      },
+    },
+  },
+
+  kr: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(韓国基礎データ)、韓国データ統計省・2025年人口住宅総調査(政府広報Korea.net、2026年7月公表)",
+        url: "https://www.mofa.go.jp/mofaj/area/korea/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "大韓民国行政安全部公式サイト",
+        url: "https://www.mois.go.kr/eng/sub/a03/nationalSymbol/screen.do",
+        status: "confirmed_partial",
+        note: "白(平和)・太極(陰陽の調和)・四隅の卦(乾坤坎離)・採用年(1883年/1949年)は行政安全部公式サイトの検索抜粋で確認。四隅の卦は単独の「色」ではないため、文章のみの項目として掲載している。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ハングルが15世紀、世宗の時代に作られたこと", sourceName: "韓国観光公社公式サイト(検索抜粋)", url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229195", status: "confirmed_partial" },
+          { text: "キムジャンの2013年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産決定ページ", url: "https://ich.unesco.org/en/decisions/8.COM/8.23", status: "confirmed" },
+          { text: "オンドルの伝統的な暖房方式", sourceName: "韓国観光公社公式サイト(検索抜粋)", url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229195", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "韓国観光公社公式サイト", url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229195", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/kr",
+        status: "confirmed_partial",
+        note: "登録総数17件。本文では原則どおり代表3件のみを掲載。キムジャン(無形文化遺産)は世界遺産の登録総数には含めていない。",
+        items: [
+          { name: "Changdeokgung Palace Complex", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/816/" },
+          { name: "Seokguram Grotto and Bulguksa Temple", category: "文化遺産", year: 1995, url: "https://whc.unesco.org/en/list/736/" },
+          { name: "Jeju Volcanic Island and Lava Tubes", category: "自然遺産", year: 2007, url: "https://whc.unesco.org/en/list/1142/" },
+        ],
+      },
+    },
+  },
+
+  gm: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ガンビア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/gambia/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "Flag Institute(検索抜粋)",
+        url: "https://www.flaginstitute.org/wp/flag-facts/flag-week-gambia/",
+        status: "confirmed_partial",
+        note: "赤(太陽・サバンナ)・青(ガンビア川)・緑(森林・農業)・白い細線(平和と統一)・1965年独立時採用の経緯は検索抜粋で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(セネガルに囲まれガンビア川沿いに国土が延びること)は国の紹介欄とほぼ同一の文章だったため、ユーザー指定のとおりアフリカ大陸本土最小国という事実に置き換えた。",
+        items: [
+          { text: "島国を除くアフリカ大陸本土の国の中で最も面積が小さい国とされること", sourceName: "ガンビア貿易・産業・地域統合・雇用省公式サイト", url: "https://motie.gov.gm/guide-to-business-policy/", status: "confirmed" },
+          { text: "2月18日の独立記念日", sourceName: "外務省(ガンビア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gambia/data.html", status: "confirmed" },
+          { text: "落花生が食文化と関わりの深い作物であること", sourceName: "ガンビア政府観光サイト(検索抜粋)", url: "https://visitgambia.com/gambia/travel-guides/food-drink/gambian-food-guide-what-to-eat-and-where-to-try-it", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "ガンビア政府観光サイト(検索抜粋)", url: "https://visitgambia.com/gambia/travel-guides/food-drink/gambian-food-guide-what-to-eat-and-where-to-try-it", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/gm",
+        status: "confirmed_partial",
+        note: "登録総数2件(実数どおり掲載)。",
+        items: [
+          { name: "Kunta Kinteh Island and Related Sites", category: "文化遺産", year: 2003, url: "https://whc.unesco.org/en/list/761/" },
+          { name: "Stone Circles of Senegambia", category: "文化遺産", year: 2006, url: "https://whc.unesco.org/en/list/1226/" },
+        ],
+      },
+    },
+  },
+
+  kh: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カンボジア基礎データ)、国連人口基金",
+        url: "https://www.mofa.go.jp/mofaj/area/cambodia/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "カンボジア王国大使館公式サイト(検索抜粋)",
+        url: "https://www.embassyofcambodia.org.nz/king/",
+        status: "confirmed_partial",
+        note: "青(王室)・赤(国家)・白(宗教・アンコール・ワット)・1993年王制復活時の再採用は検索抜粋で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "アンコール・ワットが世界遺産アンコールの構成要素であること", sourceName: "外務省(カンボジア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cambodia/data.html", status: "confirmed" },
+          { text: "トンレサップ湖が雨季に拡大し漁業を支えること", sourceName: "外務省(カンボジア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cambodia/data.html", status: "confirmed" },
+          { text: "クメール文字が独自の文字体系であること", sourceName: "外務省(カンボジア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cambodia/data.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カンボジア政府観光サイト(検索抜粋)", url: "https://www.angkortourism.org/khmer-dishes-to-try/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO決定記録(2023年Koh Ker登録を含む)・UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/list/1667/",
+        status: "confirmed_partial",
+        note: "登録総数5件。本文では原則どおり代表3件(アンコール/プレア・ヴィヒア/コー・ケー)のみを掲載。コー・ケーの2023年9月(第45回世界遺産委員会)登録は、本セッションでWeb検索によりUNESCO決定ページ(45 COM 8B.8)で確認した。5件目として2025年7月に追加された「カンボジアの記憶の地(クメール・ルージュ関連の負の遺産)」は、主題のデリケートさを踏まえ代表3件には選ばず、管理用メタにのみ記録する。",
+        items: [
+          { name: "Angkor", category: "文化遺産", year: 1992, url: "https://whc.unesco.org/en/list/668/" },
+          { name: "Temple of Preah Vihear", category: "文化遺産", year: 2008, url: "https://whc.unesco.org/en/list/1224/" },
+          { name: "Koh Ker: Archaeological Site of Ancient Lingapura or Chok Gargyar", category: "文化遺産", year: 2023, url: "https://whc.unesco.org/en/list/1667/" },
+          { name: "Sambor Prei Kuk, Archaeological Site of Ancient Ishanapura", category: "文化遺産", year: 2017, url: "https://whc.unesco.org/en/list/1532/", note: "代表3件には含めていないが登録総数5件に算入。" },
+          { name: "Cambodian Memorial Sites: From Centres of Repression to Places of Peace and Reflection", category: "文化遺産", year: 2025, url: "https://whc.unesco.org/en/list/1748/", note: "2025年7月登録。クメール・ルージュ関連の負の遺産で、主題のデリケートさから代表3件には選定していない。登録総数5件には算入。" },
+        ],
+      },
+    },
+  },
+
+  kp: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(北朝鮮基礎データ)、国連人口部推計",
+        url: "https://www.mofa.go.jp/mofaj/area/n_korea/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "The World Factbook(検索抜粋)",
+        url: "https://www.thefactbook.org/north-korea/flag?edition=2006",
+        status: "confirmed_partial",
+        note: "色・図柄の意味はいずれも「〜とされる」「〜と説明される」という留保付きの表現とし、断定を避けている。政治的な価値判断を含む記述は行わず、客観的な事実の説明にとどめた。1948年の採用年は検索抜粋で確認。品質改善で、情報量の少ない末尾の一文(「色や図柄は、国旗の象徴として説明されているものである」)を削除した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(朝鮮半島北部に位置し...)は国の紹介欄とほぼ同一の文章だったため、ルンギョンド5月1日競技場の規模という別の事実に置き換えた。収容人数は公式発表値(15万人)を採用し、実測に基づく異なる集計(約11.4万人等)もあることを留意点として記録する。",
+        items: [
+          { text: "ルンギョンド5月1日競技場が公式発表で15万人収容とされる世界有数の規模であること", sourceName: "ギネス世界記録(2014年認定)", url: "https://www.guinnessworldrecords.com/world-records/77483-largest-football-soccer-stadium", status: "confirmed_partial" },
+          { text: "開城が高麗王朝の都として栄えたこと", sourceName: "外務省(北朝鮮基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/n_korea/data.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "平壌冷麺のUNESCO無形文化遺産登録ページ・観光メディア(検索抜粋)", url: "https://ich.unesco.org/en/RL/pyongyang-raengmyon-custom-01695", status: "confirmed_partial", note: "平壌冷麺の無形文化遺産登録(2022年)と、世界遺産(有形)の登録件数は明確に区別して扱っている。" },
+      heritageStatus: {
+        sourceName: "UNESCO決定記録(2025年金剛山登録を含む)・UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/list/1642/",
+        status: "confirmed_partial",
+        note: "登録総数3件(高句麗古墳群2004年、開城2013年、金剛山2025年)。金剛山の2025年7月(第47回世界遺産委員会)登録は、本セッションでWeb検索によりUNESCO決定ページ・複数報道で確認した。金剛山は自然と文化の両方の価値を評価された複合(mixed/serial)登録であり、北朝鮮にとって初の自然遺産としての側面を持つ。平壌冷麺の無形文化遺産登録とは明確に区別している。",
+        items: [
+          { name: "Complex of Koguryo Tombs", category: "文化遺産", year: 2004, url: "https://whc.unesco.org/en/list/1091/" },
+          { name: "Historic Monuments and Sites in Kaesong", category: "文化遺産", year: 2013, url: "https://whc.unesco.org/en/list/1278/" },
+          { name: "Mt. Kumgang – Diamond Mountain from the Sea", category: "複合遺産", year: 2025, url: "https://whc.unesco.org/en/list/1642/", note: "2025年7月、第47回世界遺産委員会で登録。自然・文化の両方の価値が評価された複合(mixed/serial)の登録。" },
+        ],
+      },
+    },
+  },
+
+  mk: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(北マケドニア基礎データ)、北マケドニア国家統計局・2025年12月31日推計",
+        url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+          officialLanguages: { sourceName: "北マケドニア公用語委員会公式サイト(検索抜粋)", url: "https://apj.gov.mk/posts/nevertheless-the-albanian-language-is-also-official", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "学術誌(MDPI)掲載論文(検索抜粋)",
+        url: "https://www.mdpi.com/2313-5778/5/4/94",
+        status: "confirmed_partial",
+        note: "赤・黄の色、八本の光線を持つ太陽(自由の太陽)、1995年の旗変更の経緯(旧旗の太陽を巡るギリシャとの対立)、2019年の国名変更とは別の出来事である点は検索抜粋で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で2件目を差し替えた。旧2件目(オフリド湖をアルバニアと共有)は国の紹介欄・世界遺産欄と3重に重複していたため、マザー・テレサの出生地という別の事実に置き換えた。",
+        items: [
+          { text: "バルカン半島の内陸に位置する海のない国であること", sourceName: "外務省(北マケドニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html", status: "confirmed" },
+          { text: "マザー・テレサが現在の首都スコピエで生まれたこと", sourceName: "バチカンニュース(ローマ教皇庁公式メディア)", url: "https://www.vaticannews.va/en/pope/news/2019-05/pope-francis-north-macedonia-skopje-memorial-house-mother-teresa0.html", status: "confirmed" },
+          { text: "2019年の憲法上の国名変更", sourceName: "外務省(北マケドニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "北マケドニア政府観光サイト(検索抜粋)", url: "https://northmacedoniatourism.com/plan/food-guide", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/mk",
+        status: "confirmed_partial",
+        note: "登録総数2件、いずれも越境共有の登録(オフリド地域はアルバニアと、古代・原生ブナ林は欧州複数国と共有)。本セッションでWeb検索により、北マケドニアの構成資産が2021年に古代・原生ブナ林へ追加されたことを確認した。",
+        items: [
+          { name: "Natural and Cultural Heritage of the Ohrid region", category: "複合遺産", year: 1979, url: "https://whc.unesco.org/en/list/99/", note: "アルバニアとの越境共有遺産。" },
+          { name: "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe", category: "自然遺産", year: 2007, url: "https://whc.unesco.org/en/list/1133/", note: "欧州の複数国が共有する遺産。北マケドニアの構成資産(マヴロヴォ国立公園内)は2021年に追加。" },
+        ],
+      },
+    },
+  },
+
+  gn: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ギニア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/guinea/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+          officialLanguages: { sourceName: "ギニア財務・予算省公式サイト(2025年憲法)", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed_partial", note: "品質改善で表記を整理。2025年憲法第5条により、国内の諸言語とフランス語がともに公用語で、フランス語は作業言語でもあることを示すため、officialLanguages配列側に「(公用語)」「(公用語・作業言語)」を明記し、補足ノートは出典の年のみに簡潔化した。" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "The World Factbook(検索抜粋)",
+        url: "https://start.csail.mit.edu/mirror/cia.gov/library/publications/the-world-factbook/fields/2081.html?regionCode=%3C",
+        status: "confirmed_partial",
+        note: "赤(独立の犠牲・労働)・黄(太陽・資源・公正)・緑(植生・団結)の意味、1958年の独立採用、マリの旗との配色の違い(赤と緑が逆)は検索抜粋で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "フータ・ジャロン高原がガンビア川などの源流であること", sourceName: "外務省(ギニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guinea/data.html", status: "confirmed" },
+          { text: "ボーキサイトが重要な鉱産物であること", sourceName: "外務省(ギニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guinea/data.html", status: "confirmed" },
+          { text: "ギニアビサウ・赤道ギニア・パプアニューギニアとは異なる国であること", sourceName: "編集部確認(国名の一般的な混同への注意喚起)", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "学術論文(検索抜粋、PMC/NPH)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7976851/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/gn",
+        status: "confirmed_partial",
+        note: "登録総数1件(実数どおり掲載)。コートジボワールとの越境共有遺産。",
+        items: [
+          { name: "Mount Nimba Strict Nature Reserve", category: "自然遺産", year: 1981, url: "https://whc.unesco.org/en/list/155/", note: "コートジボワールとの越境共有遺産。" },
+        ],
+      },
+    },
+  },
+
+  gw: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ギニアビサウ基礎データ)、世界銀行(外務省2026年公表資料)",
+        url: "https://www.mofa.go.jp/mofaj/area/guinea_b/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "The World Factbook(検索抜粋)",
+        url: "https://www.thefactbook.org/guinea-bissau",
+        status: "confirmed_partial",
+        note: "赤(独立闘争の血)・黄(太陽)・緑(希望)・黒い星(アフリカの連帯、ガーナ国旗の影響)、1973年独立宣言・1974年ポルトガル承認の経緯は検索抜粋で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(ビジャゴス諸島の生態系)は国の紹介欄・世界遺産欄と3重に重複していたため、ビサウ・カーニバルという別の文化的事実に置き換えた。",
+        items: [
+          { text: "首都ビサウで、各地域の仮面が練り歩くカーニバルが毎年開かれること", sourceName: "UN Tourism(国連世界観光機関)公式サイト", url: "https://unwto.org/africa/news/2019-07-10/festivities-carnival-guinea-bissau", status: "confirmed" },
+          { text: "カシューナッツが重要な農産物・輸出品であること", sourceName: "世界銀行(検索抜粋)", url: "https://www.worldbank.org/en/country/guineabissau/publication/economic-update-unpacking-tax-performance-in-guinea-bissau", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "ギニアビサウ大使館公式サイト(検索抜粋)", url: "https://embaixadagbruss.ru/en/cultura-e-turismo/gastronomia", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO決定記録(2025年ビジャゴス諸島登録)・UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/list/1431/",
+        status: "confirmed_partial",
+        note: "登録総数1件、ギニアビサウ初の世界遺産。2025年7月(第47回世界遺産委員会)の登録を、本セッションでWeb検索によりUNESCO決定ページ・複数報道で確認した。基準(ix)(x)による自然遺産。",
+        items: [
+          { name: "Coastal and Marine Ecosystems of the Bijagós Archipelago – Omatí Minhô", category: "自然遺産", year: 2025, url: "https://whc.unesco.org/en/list/1431/", note: "2025年7月登録。ギニアビサウ初の世界遺産で、基準(ix)(x)による自然遺産。" },
+        ],
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
