@@ -386,6 +386,270 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+
+  // ---------------- 第2弾: 10か国 ----------------
+  ag: {
+    catchphrase: "カリブ海に輝く太陽と島々",
+    introduction:
+      "カリブ海の島国。アンティグア島とバーブーダ島を中心に、観光業が盛んです。",
+    basicInfo: {
+      population: { display: "約9.3万人", statYear: 2023 },
+      area: { km2: 440, display: "約440km²" },
+      officialLanguages: ["英語"],
+      currencies: [{ name: "東カリブ・ドル", code: "XCD" }],
+    },
+    flagMeaning: {
+      items: [{ text: "昇る太陽は新しい時代の始まりを表すとされる。" }],
+    },
+    trivia: [
+      "1981年にイギリスから独立しました。",
+      "無人島レドンダ島では2016年以降、大規模な生態系の再生が進められ、現在ではカリブ海有数の自然保護区になっています。",
+    ],
+    foodCulture: "ファンジー（トウモロコシ粉を練った料理）、ペッパーポット（煮込み料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アンティグアの海軍造船所と関連考古遺跡群", description: "歴史的な港湾施設と、関連する考古遺跡群です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ad: {
+    catchphrase: "ピレネーの山々に抱かれた小国",
+    introduction:
+      "フランスとスペインの間にある山岳国。観光やサービス業が経済を支えています。",
+    basicInfo: {
+      population: { display: "約8.19万人", statYear: 2024 },
+      area: { km2: 468, display: "約468km²" },
+      officialLanguages: ["カタルーニャ語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "青・黄・赤の縦じまの中央に国章が描かれている。" },
+        { text: "国章には、アンドラの歴史に関わる4つの紋章が組み合わされている。" },
+      ],
+    },
+    trivia: ["フランス大統領とスペインのウルヘル司教が共同元首を務めます。", "国土の90%以上は、森林や牧草地、山岳地帯などの自然地域が占めているとされています。"],
+    foodCulture: "エスクデリャ（肉や野菜の煮込み料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "マドリウ・ペラフィタ・クラロ渓谷", description: "山岳地帯に広がる文化的景観です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ye: {
+    catchphrase: "交易の歴史を刻むアラビアの国",
+    introduction:
+      "アラビア半島南部に位置し、古くからインドやアフリカを結ぶ交易で栄えました。",
+    basicInfo: {
+      population: { display: "約4,060万人", statYear: 2024 },
+      area: { km2: 555000, display: "約55.5万km²" },
+      officialLanguages: ["アラビア語"],
+      currencies: [{ name: "イエメン・リアル", code: "YER" }],
+    },
+    flagMeaning: {
+      items: [{ text: "赤・白・黒の横じまからなる。" }],
+    },
+    trivia: ["ソコトラ島には傘のような形をしたリュウケツジュが生育しています。", "コーヒーの銘柄「モカ」の名前は、積出港として栄えたイエメンの港町モカ(ムハー)に由来するとされています。"],
+    foodCulture: "サルタ（肉や野菜などの煮込み料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ソコトラ諸島", description: "独特の動植物が暮らす島々です。", illustrationId: null },
+      { name: "サナア旧市街", description: "何世紀も前からの日干しレンガ造りの高層住宅が立ち並ぶ旧市街で、危機遺産にも登録されています。", illustrationId: null },
+      { name: "シバームの旧市街", description: "日干しレンガの高層建築が集まる旧市街で、危機遺産にも登録されています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  gb: {
+    catchphrase: "四つの地域が織りなす歴史と文化",
+    introduction:
+      "ヨーロッパ北西部の島々に位置する連合王国。歴史的な都市や多彩な地域文化があります。",
+    basicInfo: {
+      population: { display: "約6,949万人", statYear: 2025 },
+      area: { km2: 243000, display: "約24.3万km²" },
+      officialLanguages: ["英語(主な言語。ウェールズ語なども使用)"],
+      currencies: [{ name: "英ポンド", code: "GBP" }],
+    },
+    flagMeaning: {
+      items: [{ text: "聖ジョージ、聖アンドリュー、聖パトリックの十字を組み合わせたユニオン・フラッグである。" }],
+    },
+    trivia: [
+      "イングランド、スコットランド、ウェールズ、北アイルランドから成り立ちます。",
+      "1863年に開業したロンドン地下鉄は、世界初の地下鉄道です。",
+    ],
+    foodCulture: "フィッシュ・アンド・チップス（魚のフライと揚げたジャガイモ）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バース市街", description: "古代ローマの浴場跡と歴史的な街並みが残る都市です。", illustrationId: null },
+      { name: "ストーンヘンジ、エイヴベリーと関連する遺跡群", description: "巨石を円形に並べた先史時代の記念物群です。", illustrationId: null },
+      { name: "ジャイアンツ・コーズウェイとその海岸", description: "玄武岩の柱状節理が連なる、海岸沿いの自然景観です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  il: {
+    catchphrase: "地中海と砂漠に広がる歴史の地",
+    introduction:
+      "地中海東岸に位置し、多様な宗教や文化の歴史が重なる地域です。イスラエルはエルサレムを首都としていますが、日本政府はその地位の最終的な決定は当事者間の交渉によるべきとの立場をとっています。掲載する面積には、日本が併合を承認していない東エルサレムおよびゴラン高原を含みます。",
+    basicInfo: {
+      population: { display: "約1,026万人", statYear: 2026 },
+      area: { km2: 22000, display: "約2.2万km²" },
+      officialLanguages: ["ヘブライ語", "アラビア語(特別な地位)"],
+      currencies: [{ name: "新シェケル", code: "ILS" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "青と白は、ユダヤ教の祈りの際に使われる肩掛け(タリート)に由来するとされる。" },
+        { text: "中央にはダビデの星が描かれている。" },
+      ],
+    },
+    trivia: ["死海の水面は海抜マイナス約430mにあり、その水際の陸地は地球上で最も標高が低い場所とされています。", "ヘブライ語は、19世紀末から20世紀にかけて、祈りのための言語から日常生活で話される言語へと近代的に復興されました。"],
+    foodCulture: "フムス（ひよこ豆のペースト）、シャクシュカ（トマトソースで卵を煮る料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "マサダ", description: "砂漠にそびえる古代の要塞跡です。", illustrationId: null },
+      { name: "アッコ旧市街", description: "十字軍からオスマン帝国時代に至る、港町の歴史的建造物群です。", illustrationId: null },
+      { name: "テルアビブの白い都市-近代運動", description: "1930年代以降に建設された、近代建築(モダニズム建築)が集まる街区です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  it: {
+    catchphrase: "古代の街並みと芸術が息づく国",
+    introduction:
+      "地中海に突き出す半島を中心とする国。古代ローマの歴史や芸術、豊かな食文化で知られます。",
+    basicInfo: {
+      population: { display: "約5,897万人", statYear: 2024 },
+      area: { km2: 302000, display: "約30.2万km²" },
+      officialLanguages: ["イタリア語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [{ text: "緑・白・赤の縦じまからなる三色旗である。" }],
+    },
+    trivia: ["ローマのパンテオンには直径約43メートルの大きなドームがあります。", "イタリアのオペラ歌唱の伝統は、2023年にUNESCO無形文化遺産に登録されました。"],
+    foodCulture: "ピザ（生地に具材をのせて焼く料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ローマ歴史地区、教皇庁の治外法権を有する建造物群とサン・パオロ・フオーリ・レ・ムーラ大聖堂", description: "古代から中世にかけての歴史が積み重なる都市地区です。", illustrationId: null },
+      { name: "ヴェネツィアとその潟", description: "潟(ラグーン)に浮かぶ、運河と歴史的建造物からなる都市です。", illustrationId: null },
+      { name: "フィレンツェ歴史地区", description: "ルネサンス文化が花開いた都市の歴史地区です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  iq: {
+    catchphrase: "古代文明が花開いた二つの大河の国",
+    introduction:
+      "チグリス川とユーフラテス川が流れ、古代メソポタミア文明が発展した地域です。",
+    basicInfo: {
+      population: { display: "約4,604万人", statYear: 2024 },
+      area: { km2: 438300, display: "約43.8万km²" },
+      officialLanguages: ["アラビア語", "クルド語"],
+      currencies: [{ name: "イラク・ディナール", code: "IQD" }],
+    },
+    flagMeaning: {
+      items: [{ text: "赤・白・黒の横じまに、緑色のアラビア文字が描かれている。" }],
+    },
+    trivia: ["古代メソポタミアではくさび形文字が使われました。", "南部には、乾燥した大地に広がる湿地「アフワール」があり、古代都市文明発祥の地の面影を伝えるとして2016年に世界遺産に登録されました。"],
+    foodCulture: "マスグーフ（魚の焼き料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バビロン", description: "古代メソポタミアの都市遺跡です。", illustrationId: null },
+      { name: "ハトラ", description: "砂漠に残る古代都市の遺跡で、危機遺産にも登録されています。", illustrationId: null },
+      { name: "エルビルの城塞", description: "数千年にわたり人が住み続けてきたとされる、丘の上の城塞都市です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ir: {
+    catchphrase: "ペルシャの歴史と文化を受け継ぐ国",
+    introduction:
+      "西アジアに位置し、古代ペルシャの王朝が栄えた歴史を持ちます。",
+    basicInfo: {
+      population: { display: "約9,240万人", statYear: 2025 },
+      area: { km2: 1648195, display: "約164.8万km²" },
+      officialLanguages: ["ペルシャ語"],
+      currencies: [{ name: "イラン・リアル", code: "IRR" }],
+    },
+    flagMeaning: {
+      items: [{ text: "緑・白・赤の横じまに、国章と宗教的な文字が描かれている。" }],
+    },
+    trivia: [
+      "ペルシャ式の地下水路「カナート」も、別の物件として世界遺産に登録されています。",
+      "ファールスやカーシャーンの伝統的なじゅうたん織りの技術は、UNESCO無形文化遺産に登録されています。",
+    ],
+    foodCulture: "米料理やケバブ（肉の焼き料理）が食べられています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ペルセポリス", description: "古代ペルシャ帝国の宮殿遺跡です。", illustrationId: null },
+      { name: "パサルガダエ", description: "アケメネス朝ペルシャ最初の都であり、キュロス大王の墓も残ります。", illustrationId: null },
+      { name: "イスファハーンのイマーム広場", description: "歴史的なモスクや宮殿に囲まれた広場です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  in: {
+    catchphrase: "多彩な言葉と文化が交わる大国",
+    introduction:
+      "南アジアに位置し、多くの言語や宗教、地域ごとの文化を持つ国です。掲載する面積はインド政府資料によるもので、パキスタン・中国との係争地を含みます。",
+    basicInfo: {
+      population: { display: "約14億5,094万人", statYear: 2024 },
+      area: { km2: 3287469, display: "約328.7万km²" },
+      officialLanguages: ["ヒンディー語(連邦公用語)", "英語(連邦の公務でも使用)"],
+      currencies: [{ name: "インド・ルピー", code: "INR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "サフラン色は、強さと勇気を象徴するとされる。" },
+        { color: "白", text: "平和と真実を象徴するとされる。" },
+        { color: "緑", text: "大地の豊かさと成長を象徴するとされる。" },
+        { text: "中央に描かれたアショーカ・チャクラ(法輪)は、24本のスポークを持つ。" },
+      ],
+    },
+    trivia: [
+      "憲法で認定されている言語は22言語あり、2011年の国勢調査では121の言語が記録されています。",
+      "インド憲法は、採択時点で395条・約14万5千語からなる、世界で最も長い成文憲法の一つとされています。",
+    ],
+    foodCulture: "米と豆のカレーなど、地域によって多様な食文化があります。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "タージ・マハル", description: "白い大理石でつくられた霊廟です。", illustrationId: null },
+      { name: "アーグラ城塞", description: "赤砂岩で築かれた、ムガル帝国時代の城塞です。", illustrationId: null },
+      { name: "アジャンター石窟群", description: "岩山を掘ってつくられた、仏教の石窟寺院群です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  id: {
+    catchphrase: "島々がつなぐ多彩な自然と文化",
+    introduction:
+      "東南アジアの島々からなる国。多様な民族や文化があり、古くから海上交易が発展しました。",
+    basicInfo: {
+      population: { display: "約2億7,900万人", statYear: 2023 },
+      area: { km2: 1920000, display: "約192万km²" },
+      officialLanguages: ["インドネシア語(国語)"],
+      currencies: [{ name: "ルピア", code: "IDR" }],
+    },
+    flagMeaning: {
+      items: [{ text: "赤と白の横じまからなる二色旗である。" }],
+    },
+    trivia: [
+      "インドネシア政府統計(2024年)によると、国内の島の数は約17,001とされています。",
+      "2022年に新首都ヌサンタラへの移転を定める法律が制定されましたが、2026年5月の憲法裁判所の判断により、大統領令による正式な移転が行われるまではジャカルタが引き続き首都としての地位を持つとされています。",
+    ],
+    foodCulture: "ルンダン（香辛料を使った肉料理）が親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "コモド国立公園", description: "大型のトカゲ、コモドオオトカゲが暮らす島々です。", illustrationId: null },
+      { name: "ボロブドゥール寺院遺跡群", description: "9世紀ごろに建てられた、仏教の石造寺院遺跡です。", illustrationId: null },
+      { name: "プランバナン寺院遺跡群", description: "10世紀ごろに建てられた、ヒンドゥー教の寺院遺跡群です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
