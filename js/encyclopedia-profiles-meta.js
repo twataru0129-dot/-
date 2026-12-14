@@ -438,7 +438,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "アンティグア・バーブーダ政府(国家シンボルページ)", url: "https://www.ab.gov.ag/detail_template.php?page=aboutAB%2Four_national_symbols", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "ユーザー指定の政府公式ページ(ab.gov.ag)は今回もWebSearchで内容を直接確認できなかった(DNS到達不可)。CIA World Factbookおよびアンティグア・バーブーダ博物館(crwflags.com経由で引用)の記述と概ね一致することを確認し、それらを代替出典とした。",
+        items: [
+          { text: "赤=人々の活力・祖先の血、黒=大地・アフリカのルーツ", sourceName: "CIA World Factbook(過去アーカイブ版)、アンティグア・バーブーダ博物館(flags of the world経由で引用)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
+          { text: "黄=太陽、青=海、白=砂浜", sourceName: "CIA World Factbook(過去アーカイブ版)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/antigua-and-barbuda/flag" },
+          { text: "昇る太陽=新しい時代の始まり", sourceName: "添付資料(v3)継承" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -473,7 +482,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "アンドラ政府(法令集)", url: "https://www.govern.ad/documents/d/guest/llei_se_versio_consolidada_2022-pdf?download=true#page=5", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "縦じまの配色自体はアンドラ政府法令集で確認済み(継承)。国章の4紋章の歴史的背景・標語は今回追加調査した内容で、複数の百科事典・紋章学サイトで構成要素は一致するが、4紋章の正確な配置順は資料によって記載が異なるため、配置の断定は避けた。縦じまの各色自体に対する意味付けは、信頼できる資料で確認できなかったため記載していない。",
+        items: [
+          { text: "青・黄・赤の縦じま", sourceName: "アンドラ政府(法令集)", url: "https://www.govern.ad/documents/d/guest/llei_se_versio_consolidada_2022-pdf?download=true#page=5", status: "confirmed" },
+          { text: "国章の4紋章(ウルヘル司教座・フォア伯・カタルーニャ・ベアルン子爵領)", sourceName: "複数の紋章学サイト(Wikipedia「アンドラの紋章」、Heraldry-Wiki)", status: "confirmed_partial", note: "構成要素(4紋章の種類)は一致するが、配置順序は資料により記載が異なる。" },
+          { text: "標語「VIRTUS UNITA FORTIOR」", sourceName: "複数の紋章学サイト(同上)", status: "confirmed_partial" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -508,7 +526,15 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v4、WIPO法令データベース)", url: "https://www.wipo.int/wipolex/en/legislation/details/19992", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "ユーザー指定のflaginstitute.orgページは検索で詳細を直接確認できなかったため、CIA World Factbook(アーカイブ版)を主な出典とした。",
+        items: [
+          { text: "赤=闘争で流された血、白=明るい未来、黒=過去の抑圧", sourceName: "CIA World Factbook(過去アーカイブ版)", url: "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/yemen/flag" },
+          { text: "アラブ解放旗に由来する三色旗", sourceName: "Flag Institute(検索結果スニペットで確認)、CIA World Factbook", url: "https://www.flaginstitute.org/wp/2015/05/flag-of-yemen/" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -546,7 +572,15 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3、英国議会図書館資料)", url: "https://researchbriefings.files.parliament.uk/documents/CBP-9384/CBP-9384.pdf", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "3つの十字(聖ジョージ・聖アンドリュー・聖パトリック)の構成自体は英国議会図書館資料で確認済み(継承)。ウェールズの聖デイヴィッドの十字が描かれていない歴史的理由については、gov.uk・parliament.ukの公式ページを今回探したが見つからず、複数の歴史解説サイト(Historic UK等)が王室(Royal Household)の説明として伝える「1606年の旗制定時、ウェールズはすでにイングランドに編入されていた」という理由を参考情報として記載した。公式資料による直接の裏付けは取れていないため、最終総点検に引き継ぐ。",
+        items: [
+          { text: "聖ジョージ・聖アンドリュー・聖パトリックの3つの十字", sourceName: "添付資料(v3、英国議会図書館資料)", url: "https://researchbriefings.files.parliament.uk/documents/CBP-9384/CBP-9384.pdf", status: "confirmed" },
+          { text: "ウェールズの聖デイヴィッドの十字が無い歴史的理由", sourceName: "複数の歴史解説サイト(Historic UK等、王室(Royal Household)の説明として引用)", url: "https://historic-uk.com/HistoryUK/HistoryofWales/Vexillology-Wales-Why-Not-On-Union-Flag", status: "unconfirmed", note: "gov.uk・parliament.ukの一次資料は見つからなかった。" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed",
@@ -589,7 +623,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "イスラエル政府(国旗・紋章ページ)", url: "https://www.gov.il/en/pages/the-flag-and-the-emblem", status: "confirmed" },
+      flagMeaning: { sourceName: "イスラエル政府(国旗・紋章ページ)", url: "https://www.gov.il/en/pages/the-flag-and-the-emblem", note: "ダビデの星の説明を「ユダヤ教と結び付く伝統的な象徴」と補足(出典の趣旨の範囲内での表現の充実)。", status: "confirmed" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -640,7 +674,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "イタリア上院(憲法第12条解説ページ)", url: "https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-12", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "色の意味(緑=自然、白=アルプスの雪、赤=流された血)は、憲法で定められた公式の意味ではない一般的な解釈であることを明記した。ユーザー指定のquirinale.it・visititaly.euの該当ページ自体の文言は検索で直接確認できなかったが、「公式な意味ではない複数の解釈」という前提は複数の情報源(Wikipedia由来の資料、Google Arts & Culture等)で一致している。制定の経緯(1797年1月7日、レッジョ・エミリア)は国防省(difesa.it)公式ページで確認。",
+        items: [
+          { text: "三色旗の制定経緯(1797年1月7日、レッジョ・エミリア、チスパダーナ共和国)", sourceName: "イタリア国防省(difesa.it)", url: "https://www.difesa.it/eng/primo-piano/towards-2-june-the-symbols-of-the-republic-the-tricolour-flag/31980.html", status: "confirmed" },
+          { text: "緑=自然、白=アルプスの雪、赤=流された血(一般的な解釈、非公式)", sourceName: "複数の情報源(Google Arts & Culture、Wikipedia「イタリアの国旗」等)", status: "confirmed_partial", note: "大統領府(quirinale.it)・visititaly.euの該当ページ自体は検索で直接確認できなかった。「公式な意味ではない」という位置づけ自体は複数の情報源で一致。" },
+          { text: "「トリコローレ」の呼称", sourceName: "添付資料(v3)継承" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed",
@@ -678,7 +721,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v4、国連人権報告書)", url: "https://digitallibrary.un.org/record/4095402/files/HRI_CORE_IRQ_2025-EN.pdf", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "ユーザー指定のUN Digital Library文書(4095402)は検索で内容を直接確認できなかったため、同じ内容を確認できるCIA World Factbookを主な出典とした。横じまの配色自体は添付資料(v4、国連人権報告書)の記載を継承。",
+        items: [
+          { text: "赤=闘争・流された血、白=明るい未来、黒=過去の抑圧", sourceName: "CIA World Factbook", url: "https://www.cia.gov/the-world-factbook/countries/iraq/flag" },
+          { text: "緑色のアラビア文字「アッラーフ・アクバル」", sourceName: "CIA World Factbook、Wikipedia「イラクの国旗」", url: "https://www.cia.gov/the-world-factbook/countries/iraq/flag" },
+          { text: "アラブ解放旗由来、汎アラブ色、2008年採用(議会承認)", sourceName: "CIA World Factbook、Wikipedia「イラクの国旗」(2008年法律第9号)", url: "https://www.cia.gov/the-world-factbook/countries/iraq/flag" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed",
@@ -716,7 +768,17 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v4、UNESCO文書)", url: "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "国章がチューリップ型の「アッラーフ」の図案であること、Takbirが22回描かれていることはCSAMES(イリノイ大学)の資料で直接確認した。ただし「22回」と1979年革命の日付(ペルシア暦11月22日)との関連づけは、CSAMES資料自体には明記がなく、他の複数の情報源(CIA World Factbook等)で補足した。",
+        items: [
+          { text: "緑=イスラム教・成長、白=平和・誠実、赤=勇気・殉教", sourceName: "CSAMES(イリノイ大学)資料", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
+          { text: "国章=「アッラーフ」の図案化、チューリップ(殉教の象徴)に類似", sourceName: "CSAMES(イリノイ大学)資料、CIA World Factbook", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
+          { text: "Takbir(アッラーフ・アクバル)が緑・赤の帯に11回ずつ、合計22回", sourceName: "CSAMES(イリノイ大学)資料", url: "https://csames.illinois.edu/system/files/2020-12/Flag_Iran.pdf" },
+          { text: "1979年のイラン・イスラム革命を経て現図案を採用", sourceName: "CIA World Factbook、複数の百科事典(Wikipedia「イランの国旗」)", status: "confirmed_partial" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed",
@@ -768,6 +830,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           { text: "同内容(大使館公式資料)", sourceName: "在ハルツーム・インド大使館(国家シンボルページ、ユーザー提供)", url: "https://eoikhartoum.gov.in/national-symbols.php", status: "confirmed_partial", note: "当該URLは今回のWebFetchでは直接確認できなかった(DNS到達不可)が、内容はBIS公式ブログの記述と一致しており、インド政府機関が広く用いる定型表現であることを確認した。" },
           { text: "アショーカ・チャクラ(24本スポーク)", sourceName: "複数の百科事典・旗章学サイト(Wikipedia「インドの国旗」、FOTW)", status: "confirmed_partial", note: "政府一次資料でのスポーク数の直接確認はできていないが、複数の独立した参考資料で一致しているため採用。" },
           { text: "Flag Code of India原本(インド内務省、2019年版)", sourceName: "添付資料(v3)", url: "https://origin1504-mha.nic.in/files/whats_new_documents/FlagCodeofIndia_english_07012019_0.pdf", status: "unconfirmed", note: "原本PDF本文における色別意味の記載箇所は、今回も独自に再照合できていない。未確認事項として最終総点検に引き継ぐ。" },
+          { text: "サフラン色の色見本(#FF9933)", sourceName: "複数の配色リファレンスサイト(Schemecolor等)", status: "confirmed_partial", note: "#FF9933は「deep saffron」として広く使われている近似値だが、Flag Code of India原本は色名(India saffron/Kesari)のみを規定しており、公式の数値仕様としては確認できていない。一部のサイトは別の値(#FF671F)を公式値として掲載しており、値そのものに複数の説があることに留意。既存の色見本共通辞書(FLAG_COLOR_SWATCHES)に「サフラン色」:#FF9933を追加した。" },
         ],
       },
       trivia: {
@@ -807,7 +870,17 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v4、インドネシア国会資料)", url: "https://www.dpr.go.id/en/dokumen/jdih/undang-undang-dasar", status: "confirmed" },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "赤白二色旗であること自体は添付資料(v4、インドネシア国会資料)で確認済み(継承)。ユーザー指定のkbri-astana.kz(在カザフスタン・インドネシア大使館)ページは検索で内容を直接確認できなかったため、Wikipedia「インドネシアの国旗」およびFOTW(Flags of the World)を代替出典とした。色の意味(赤=勇気、白=純潔)は複数の情報源で解釈が分かれる部分があるが、広く紹介されている一般的な説明として記載した。",
+        items: [
+          { text: "赤白二色旗", sourceName: "添付資料(v4、インドネシア国会資料)", url: "https://www.dpr.go.id/en/dokumen/jdih/undang-undang-dasar", status: "confirmed" },
+          { text: "赤=勇気、白=純潔・清らかさ", sourceName: "Wikipedia「インドネシアの国旗」、FOTW(Flags of the World)", status: "confirmed_partial", note: "色の意味の由来には複数の説(血/精神、単純さ重視等)があり、確定した公式解釈ではない。" },
+          { text: "マジャパヒト王国の旗(13〜15世紀)に由来する説", sourceName: "Wikipedia「インドネシアの国旗」", status: "confirmed_partial" },
+          { text: "1945年8月17日独立宣言時の掲揚、正式名称「サン・サカ・メラ・プティ」", sourceName: "Wikipedia「インドネシアの国旗」、FOTW(Flags of the World)", status: "confirmed" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
