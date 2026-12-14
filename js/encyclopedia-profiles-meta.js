@@ -107,6 +107,313 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+
+  // ---------------- 第1弾: 10か国 ----------------
+  // world_encyclopedia_batch01_final_candidate.md の添付資料を出典とする。
+  // 同資料の最終点検記録に基づき、以下を共通の確認状況として扱う:
+  //   - 基礎(人口・面積・通貨名)・国旗・食文化は前回確認記録を継承
+  //     (今回全件の再取得はしていない)→ status: "confirmed"
+  //     (前回確認済みの記録を正式な出典として踏襲するため)
+  //   - 通貨コードのSIX XML原本との直接照合は今回も未完了
+  //     → currencies.status: "confirmed_partial"(アイスランドと同様)
+  //   - 豆知識・世界遺産の個別出典は今回新たに確認したもの
+  ie: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アイルランド基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/ireland/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "IMF(前回確認記録を継承)", note: "2025年推計。今回の再取得はしていない。", status: "confirmed" },
+          area: { sourceName: "外務省(アイルランド基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/ireland/data.html", rawValueKm2: 70300, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(アイルランド基礎データ)(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(アイスランドと同様)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承", status: "confirmed" },
+      trivia: { sourceName: "アイルランド企業・貿易・雇用省(国家紋章ページ)", url: "https://enterprise.gov.ie/en/what-we-do/innovation-research-development/intellectual-property/trade-marks/state-emblems/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "Visit Dublin(前回確認記録を継承)", url: "https://www.visitdublin.com/guides/irish-food", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Brú na Bóinne - Archaeological Ensemble of the Bend of the Boyne", url: "https://whc.unesco.org/en/list/659/" },
+          { name: "Sceilg Mhichíl", url: "https://whc.unesco.org/en/list/757/" },
+        ],
+      },
+    },
+  },
+  az: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アゼルバイジャン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/azerbaijan/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "UNFPA(前回確認記録を継承)", note: "2025年推計。今回の再取得はしていない。", status: "confirmed" },
+          area: { sourceName: "外務省(アゼルバイジャン基礎データ)", rawValueKm2: 86600, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "アゼルバイジャン大統領府(国家シンボルページ)(前回確認記録を継承)", url: "https://president.az/en/pages/view/azerbaijan/symbols", status: "confirmed" },
+      trivia: { sourceName: "UNESCO 世界遺産(ゴブスタン個別ページ)", url: "https://whc.unesco.org/en/list/1076/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "UNESCO無形文化遺産(ドルマ)(前回確認記録を継承)", url: "https://ich.unesco.org/en/state/azerbaijan-AZ", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Walled City of Baku with the Shirvanshah's Palace and Maiden Tower", url: "https://whc.unesco.org/en/list/958/" },
+          { name: "Gobustan Rock Art Cultural Landscape", url: "https://whc.unesco.org/en/list/1076/" },
+        ],
+      },
+    },
+  },
+  af: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アフガニスタン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/afghanistan/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "UNFPA", url: "https://www.unfpa.org/data/world-population/AF", note: "2025年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アフガニスタン基礎データ)", rawValueKm2: 652225, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", note: "2004〜2021年のイスラム共和国時代の公用語(ダリー語・パシュトー語)。", status: "confirmed" },
+          currencies: { sourceName: "国連(ISO一覧転載)", url: "https://data.un.org/legacy/en/iso/af.html", note: "SIX原本との直接照合は未完了。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "前回確認記録を継承(国旗自体の色構成)",
+        note: "2004〜2021年のイスラム共和国時代の国旗を使用している旨と、2021年以降の実効支配当局の旗との違いは、指示書7項に基づき明記。既存アプリの国旗画像は今回変更していない。",
+        status: "confirmed",
+      },
+      trivia: { sourceName: "UNESCO 世界遺産(ジャム個別ページ)", url: "https://whc.unesco.org/en/list/211/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: {
+        sourceName: "旅行事業者サイト(前回記録)",
+        url: "https://lets-visit-afghanistan.com/en/food-and-drinks",
+        note: "政府機関・学術機関ではなく旅行事業者の情報である点に留意。",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Minaret and Archaeological Remains of Jam", url: "https://whc.unesco.org/en/list/211/" },
+          { name: "Cultural Landscape and Archaeological Remains of the Bamiyan Valley", url: "https://whc.unesco.org/en/list/208/" },
+        ],
+      },
+    },
+  },
+  us: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アメリカ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/usa/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "米国勢調査局(前回確認記録を継承)", note: "2026年2月推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アメリカ基礎データ)", rawValueKm2: 9833517, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: {
+            sourceName: "ホワイトハウス(大統領令)",
+            url: "https://www.whitehouse.gov/presidential-actions/2025/03/designating-english-as-the-official-language-of-the-united-states/",
+            note: "2025年3月の大統領令により英語が公式言語に指定された。制度変更が比較的新しいため、表示文言に発令年を明記している。",
+            status: "confirmed",
+          },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "米国政府公式サイト(historical documents)(前回確認記録を継承)", url: "https://www.usa.gov/historical-documents", status: "confirmed" },
+      trivia: { sourceName: "米国政府公式サイト", url: "https://www.usa.gov/historical-documents", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "VisitTheUSA(前回確認記録を継承)", url: "https://www.visittheusa.com/trip/take-a-culinary-journey-across-the-usa/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [{ name: "Grand Canyon National Park", url: "https://whc.unesco.org/en/list/75/" }],
+      },
+    },
+  },
+  ae: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(UAE基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/uae/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "IMF(前回確認記録を継承)", note: "2023年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(UAE基礎データ)", rawValueKm2: 83600, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "UAE政府公式サイト(前回確認記録を継承)", url: "https://u.ae/en/about-the-uae/culture/food", note: "出典URLは政府公式ポータル内の掲載ページ。", status: "confirmed" },
+      trivia: { sourceName: "UAE政府公式サイト(7首長国)", url: "https://u.ae/en/about-the-uae/the-seven-emirates", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "UAE政府公式サイト(前回確認記録を継承)", url: "https://u.ae/en/about-the-uae/culture/food", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Faya Palaeolandscape", url: "https://whc.unesco.org/en/list/1735/" },
+          { name: "Wadi Wurayah", url: "https://whc.unesco.org/en/list/1724/" },
+        ],
+      },
+    },
+  },
+  dz: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アルジェリア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/algeria/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(前回確認記録を継承)", note: "2024年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アルジェリア基礎データ)", rawValueKm2: 2380000, comparisonBasisKm2: 377973.68, note: "概数(約2,380,000 km²)。", status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承", status: "confirmed" },
+      trivia: { sourceName: "外務省(アルジェリア基礎データ)", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: {
+        sourceName: "UNESCO無形文化遺産(クスクス)(前回確認記録を継承)",
+        url: "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [{ name: "Tassili n'Ajjer", url: "https://whc.unesco.org/en/list/179/" }],
+      },
+    },
+  },
+  ar: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アルゼンチン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/argentine/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(前回確認記録を継承)", note: "2023年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アルゼンチン基礎データ)", rawValueKm2: 2780000, comparisonBasisKm2: 377973.68, note: "概数(約2,780,000 km²)。", status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承", note: "色の由来には複数の説があり、単一の公式解釈は確認できていない旨を掲載文に明記。", status: "confirmed" },
+      trivia: { sourceName: "UNESCO 世界遺産(イグアス個別ページ)", url: "https://whc.unesco.org/en/list/303/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "Argentina.travel(前回確認記録を継承)", url: "https://www.argentina.travel/novedades/typical-argentinian-dishes-ideal-for-sharing", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [{ name: "Iguazu National Park", url: "https://whc.unesco.org/en/list/303/" }],
+      },
+    },
+  },
+  al: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アルバニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/albania/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "国勢調査(前回確認記録を継承)", note: "2023年。", status: "confirmed" },
+          area: { sourceName: "外務省(アルバニア基礎データ)", rawValueKm2: 28700, comparisonBasisKm2: 377973.68, note: "概数(約28,700 km²)。", status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承", status: "confirmed" },
+      trivia: { sourceName: "アルバニア政府(公式祝日カレンダー)", url: "https://dppi.gov.al/en/kalendari-i-festave-zyrtare-per-vitin-2025/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "観光情報サイト(前回記録)", url: "https://albaniatourism.org/albanian-food-and-drink/", note: "政府機関・学術機関ではなく観光情報サイトの情報である点に留意。", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Butrint", url: "https://whc.unesco.org/en/list/570/" },
+          { name: "Historic Centres of Berat and Gjirokastra", url: "https://whc.unesco.org/en/list/569/" },
+        ],
+      },
+    },
+  },
+  am: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アルメニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/armenia/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "UNFPA(前回確認記録を継承)", note: "2025年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アルメニア基礎データ)", rawValueKm2: 29800, comparisonBasisKm2: 377973.68, status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承", status: "confirmed" },
+      trivia: { sourceName: "UNESCO無形文化遺産(アルメニア文字)", url: "https://ich.unesco.org/en/RL/armenian-letter-art-and-its-cultural-expressions-01513", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: {
+        sourceName: "UNESCO無形文化遺産(ラヴァシュ)(前回確認記録を継承)",
+        url: "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [{ name: "Monasteries of Haghpat and Sanahin", url: "https://whc.unesco.org/en/list/777/" }],
+      },
+    },
+  },
+  ao: {
+    confirmedDate: "2026-12-13",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "外務省(アンゴラ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/angola/data.html", status: "confirmed" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認。他は前回確認記録を継承。",
+        subfields: {
+          population: { sourceName: "世界銀行(前回確認記録を継承)", note: "2024年推計。", status: "confirmed" },
+          area: { sourceName: "外務省(アンゴラ基礎データ)", rawValueKm2: 1247000, comparisonBasisKm2: 377973.68, note: "概数(約1,247,000 km²)。", status: "confirmed" },
+          officialLanguages: { sourceName: "外務省(前回確認記録を継承)", status: "confirmed" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "前回確認記録を継承(憲法上の国旗の説明)", status: "confirmed" },
+      trivia: { sourceName: "UNESCO 世界遺産(ンバンザ・コンゴ個別ページ)", url: "https://whc.unesco.org/en/list/1511/", note: "今回新規確認。", status: "confirmed" },
+      foodCulture: { sourceName: "在日アンゴラ共和国大使館(前回確認記録を継承)", url: "https://www.angola.or.jp/angolan_cuisine-en/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [{ name: "Mbanza Kongo, Vestiges of the Capital of the former Kingdom of Kongo", url: "https://whc.unesco.org/en/list/1511/" }],
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
