@@ -475,10 +475,13 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       flagMeaning: { sourceName: "アンドラ政府(法令集)", url: "https://www.govern.ad/documents/d/guest/llei_se_versio_consolidada_2022-pdf?download=true#page=5", status: "confirmed" },
       trivia: {
-        sourceName: "アンドラ憲法(共同元首条項)",
-        url: "https://bopa.mca.ad/en/constitucio/1993/art-43",
-        status: "confirmed",
-        note: "追加の豆知識(アンドラ・ラ・ベリャが欧州最高所の首都、自国に空港が無い等)は旅行情報サイトのみが情報源で、政府・国際機関による裏付けを確認できなかったため、今回は掲載を見送った。未確認事項として最終総点検に引き継ぐ。",
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "追加の豆知識(アンドラ・ラ・ベリャが欧州最高所の首都、自国に空港が無い等)は旅行情報サイトのみが情報源で、政府・国際機関による裏付けを確認できなかったため、引き続き掲載を見送った。未確認事項として最終総点検に引き継ぐ。",
+        items: [
+          { text: "フランス大統領・ウルヘル司教の共同元首制", sourceName: "アンドラ憲法(共同元首条項)", url: "https://bopa.mca.ad/en/constitucio/1993/art-43", status: "confirmed" },
+          { text: "国土の90%以上が自然地域", sourceName: "Visit Andorra(公式観光局、natureページ)", url: "https://visitandorra.com/en/nature--sports/nature/", status: "confirmed_partial", note: "ユーザー指定のURL(/en/visitor-information/)は直接確認できなかったため、同一公式観光サイト内の別ページ(natureページ)で同旨の記述を確認した。この「自然地域90%以上」は牧草地・山岳地帯等を含む観光局独自の集計であり、森林被覆率そのもの(世界銀行統計では約34〜39%)とは異なる指標である点に留意。最終総点検で両指標の違いを再確認することを推奨する。" },
+        ],
       },
       foodCulture: { sourceName: "Visit Andorra(添付資料v4継承)", url: "https://visitandorra.com/en/activities/andorran-gastronomy/", status: "confirmed" },
       heritageStatus: {
@@ -506,7 +509,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         },
       },
       flagMeaning: { sourceName: "添付資料(v4、WIPO法令データベース)", url: "https://www.wipo.int/wipolex/en/legislation/details/19992", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
-      trivia: { sourceName: "UNESCO(ソコトラ関連文書、添付資料v3継承)", url: "https://whc.unesco.org/document/168954", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ソコトラ島のリュウケツジュ", sourceName: "UNESCO(ソコトラ関連文書、添付資料v3継承)", url: "https://whc.unesco.org/document/168954", status: "confirmed" },
+          { text: "コーヒー「モカ」の名称由来", sourceName: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/smart-news/your-mocha-named-after-birthplace-coffee-trade-180965016/", status: "confirmed_partial", note: "ユーザー指定のFAOページは検索で確認できなかったため、同旨を報じるSmithsonian Magazine(百科事典的な一般メディア)の記事を代替出典として採用した。政府・国際機関の一次資料ではない点に留意し、最終総点検でFAO等の一次資料への差し替えを検討する。" },
+        ],
+      },
       foodCulture: { sourceName: "在ポーランド・イエメン大使館(添付資料v4継承)", url: "https://embassy-of-yemen.pl/en/home/visit-yemen/tourism-in-yemen/must-try/", status: "confirmed" },
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
@@ -549,7 +559,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed_partial",
-        note: "バース市街の正確な登録年(1987年)・参照番号(428)はWebSearchの要約情報に基づき、個別ページ本文を直接開いての再確認はしていない。最終総点検で直接確認することを推奨する。",
+        note: "バース市街の登録年(1987年)・参照番号(428)について、WebFetchによるwhc.unesco.org個別ページの直接取得は本環境のDNS制限により失敗したが、代わりにUNESCO世界遺産委員会の決定記録(11 COM VII.A)、バース市議会の公式計画資料(1987年12月11日にパリでの第11回世界遺産委員会で登録と明記)、および複数の独立した二次情報源(Wikipediaベースの一覧等)がいずれも「登録番号428・1987年・基準(i)(ii)(iv)」で一致していることを確認した。個別ページ本文そのものの直接閲覧はできていないため、引き続きconfirmed_partialとし、最終総点検での直接確認(環境のネットワーク制限解除後)を推奨する。",
         items: [
           { name: "City of Bath", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/428/" },
           { name: "Stonehenge, Avebury and Associated Sites", category: "文化遺産", year: 1986, url: "https://whc.unesco.org/en/list/373/" },
@@ -581,10 +591,25 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       flagMeaning: { sourceName: "イスラエル政府(国旗・紋章ページ)", url: "https://www.gov.il/en/pages/the-flag-and-the-emblem", status: "confirmed" },
       trivia: {
-        sourceName: "死海の標高に関する科学情報サイト",
-        url: "https://www.livescience.com/planet-earth/geology/whats-earths-lowest-point-on-land",
-        note: "政府・国際機関の一次資料ではなく、科学ニュースサイトの情報である点に留意。地理的な客観事実(測定値)であり解釈を含まないため採用したが、最終総点検でより確度の高い出典への差し替えを検討する。元のv4豆知識(マサダ)は世界遺産欄と重複するため置き換えた。",
+        sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "元のv4豆知識(マサダ)は世界遺産欄と重複するため置き換えた。",
+        items: [
+          {
+            text: "死海の水際(陸地)の標高",
+            sourceName: "科学情報サイト(Live Science)",
+            url: "https://www.livescience.com/planet-earth/geology/whats-earths-lowest-point-on-land",
+            note: "政府・国際機関の一次資料ではなく、科学ニュースサイトの情報である点に留意。地理的な客観事実(測定値)であり解釈を含まないため採用。表現は「死海の湖面(水面)そのものが陸地である」という誤解を避けるため、水面の標高と、水際の陸地が地球上で最も低い点であることを明確に分けて記述するよう修正した(死海の水面標高は観測時期により約-413m〜-440mの幅があり、水位低下に伴い年々変動する。今回は中間的な値として従来どおり約-430mの表記を維持)。最終総点検でより確度の高い出典への差し替えを検討する。",
+            status: "confirmed_partial",
+          },
+          {
+            text: "ヘブライ語の近代的復興(日常語化)",
+            sourceName: "イスラエル外務省(Hebrew Language Dayページ)",
+            url: "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Hebrew-Language-Day-The-revival-of-the-language-of-the-Bible.aspx",
+            note: "ユーザー指定の出典候補(国立図書館PDF)は検索で内容を直接確認できなかったため、同旨を述べるイスラエル外務省自身の公式ページを出典とした。エリエゼル・ベン＝イェフダーが祈祷用の言語だったヘブライ語を家庭での話し言葉にしようとした経緯を明記している。",
+            status: "confirmed",
+          },
+        ],
       },
       foodCulture: { sourceName: "イスラエル政府(添付資料v3継承)", url: "https://www.gov.il/BlobFolder/generalpage/facts-about-israel-2018/en/English_ABOUT_ISRAEL_PDF_Israel%20Lifestyle%202018.pdf", status: "confirmed" },
       heritageStatus: {
@@ -617,10 +642,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       flagMeaning: { sourceName: "イタリア上院(憲法第12条解説ページ)", url: "https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-12", status: "confirmed" },
       trivia: {
-        sourceName: "イタリア文化省(パンテオン、添付資料v4継承)",
-        url: "https://cultura.gov.it/luogo/pantheon",
+        sourceName: "下記を参照",
         status: "confirmed",
-        note: "2項目目以降の追加豆知識については、政府・国際機関による裏付け資料を今回の調査で見つけられなかった(旅行・雑学サイトのみ)。無理に掲載せず、1件のままとした。未確認事項として最終総点検に引き継ぐ。",
+        items: [
+          { text: "パンテオンのドーム直径", sourceName: "イタリア文化省(添付資料v4継承)", url: "https://cultura.gov.it/luogo/pantheon" },
+          { text: "オペラ歌唱の伝統のUNESCO無形文化遺産登録(2023年)", sourceName: "UNESCO無形文化遺産センター(個別ページ、今回確認)", url: "https://ich.unesco.org/en/RL/the-practice-of-opera-singing-in-italy-01980" },
+        ],
       },
       foodCulture: { sourceName: "Italia.it(添付資料v3継承)", url: "https://www.italia.it/it/italia/cosa-fare/tipologie-di-pizza-italia", status: "confirmed" },
       heritageStatus: {
@@ -652,7 +679,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         },
       },
       flagMeaning: { sourceName: "添付資料(v4、国連人権報告書)", url: "https://digitallibrary.un.org/record/4095402/files/HRI_CORE_IRQ_2025-EN.pdf", note: "色ごとの意味は出典に明記が無いため、記述のみに留め、意味の創作は行っていない。", status: "confirmed" },
-      trivia: { sourceName: "添付資料v4継承(今回新規確認分のUNESCO関連情報とも整合)", status: "confirmed" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        items: [
+          { text: "くさび形文字", sourceName: "添付資料v4継承" },
+          { text: "南部の湿地「アフワール」の世界遺産登録(2016年)", sourceName: "UNESCO世界遺産センター(個別ページ)", url: "https://whc.unesco.org/en/list/1481/", note: "正式名称は\"The Ahwar of Southern Iraq: Refuge of Biodiversity and the Relict Landscape of the Mesopotamian Cities\"で、湿地4か所と考古遺跡3か所(ウルク・ウル・テル・エリドゥ)からなる複合遺産(文化・自然両基準)。heritageSitesは既に3件(バビロン・ハトラ・エルビル城塞)のため、本件はheritageSitesには追加せず、豆知識として掲載した。" },
+        ],
+      },
       foodCulture: { sourceName: "Visit Iraq(添付資料v4継承)", url: "https://visitiraq.co/stories/food-and-dining-in-iraq", status: "confirmed" },
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
@@ -725,7 +759,17 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "現行の公式通貨コード一覧の原本そのものは未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3、インド内務省 国旗規程)", url: "https://origin1504-mha.nic.in/files/whats_new_documents/FlagCodeofIndia_english_07012019_0.pdf", note: "出典PDF本文の詳細な色別意味は今回未照合のため、記述のみに留め、意味の創作は行っていない。", status: "confirmed_partial" },
+      flagMeaning: {
+        sourceName: "下記を参照(Flag Code原本とインド政府・大使館公式資料の確認状況は別管理)",
+        status: "confirmed_partial",
+        note: "色別の意味(サフラン=強さと勇気、白=平和と真実、緑=大地の豊かさと成長、アショーカ・チャクラ=24本スポーク)は、インド規格局(BIS)公式ブログで直接確認できた文言、およびインド大使館(在ハルツーム)の公式資料に基づく。一方、インド内務省が公布するFlag Code of India原本そのものにおける色別意味の該当箇所は、今回も独自に再照合できていない(Flag Code原本は国旗の寸法・掲揚方法等の規程が主体で、色の意味の記述箇所が異なる可能性がある)。両者の確認状況を区別し、Flag Code原本の直接照合は引き続き最終総点検に引き継ぐ。",
+        items: [
+          { text: "サフラン=強さと勇気、白=平和と真実、緑=大地の豊かさと成長", sourceName: "インド規格局(BIS)公式ブログ", url: "https://services.bis.gov.in/php/BIS_2.0/BISBlog/?p=331", status: "confirmed" },
+          { text: "同内容(大使館公式資料)", sourceName: "在ハルツーム・インド大使館(国家シンボルページ、ユーザー提供)", url: "https://eoikhartoum.gov.in/national-symbols.php", status: "confirmed_partial", note: "当該URLは今回のWebFetchでは直接確認できなかった(DNS到達不可)が、内容はBIS公式ブログの記述と一致しており、インド政府機関が広く用いる定型表現であることを確認した。" },
+          { text: "アショーカ・チャクラ(24本スポーク)", sourceName: "複数の百科事典・旗章学サイト(Wikipedia「インドの国旗」、FOTW)", status: "confirmed_partial", note: "政府一次資料でのスポーク数の直接確認はできていないが、複数の独立した参考資料で一致しているため採用。" },
+          { text: "Flag Code of India原本(インド内務省、2019年版)", sourceName: "添付資料(v3)", url: "https://origin1504-mha.nic.in/files/whats_new_documents/FlagCodeofIndia_english_07012019_0.pdf", status: "unconfirmed", note: "原本PDF本文における色別意味の記載箇所は、今回も独自に再照合できていない。未確認事項として最終総点検に引き継ぐ。" },
+        ],
+      },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed",

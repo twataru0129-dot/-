@@ -701,12 +701,12 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     // ---------- テスト19: 第2弾(10か国)の掲載内容が実装データと一致する ----------
     const batch02Expected = {
       ag: { name: "アンティグア・バーブーダ", capital: "セントジョンズ", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 1, triviaCount: 2, lang: /英語/, currency: /東カリブ・ドル/, currencyCode: /XCD/ },
-      ad: { name: "アンドラ", capital: "アンドラ・ラ・ベリャ", region: "ヨーロッパ", heritageCount: 1, triviaCount: 1, lang: /カタルーニャ語/, currency: /ユーロ/, currencyCode: /EUR/ },
-      ye: { name: "イエメン", capital: "サナア", region: "アジア", heritageCount: 3, triviaCount: 1, lang: /アラビア語/, currency: /イエメン・リアル/, currencyCode: /YER/ },
+      ad: { name: "アンドラ", capital: "アンドラ・ラ・ベリャ", region: "ヨーロッパ", heritageCount: 1, triviaCount: 2, lang: /カタルーニャ語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      ye: { name: "イエメン", capital: "サナア", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /イエメン・リアル/, currencyCode: /YER/ },
       gb: { name: "イギリス", capital: "ロンドン", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /英語/, currency: /英ポンド/, currencyCode: /GBP/ },
-      il: { name: "イスラエル", capital: "エルサレム", region: "アジア", heritageCount: 3, triviaCount: 1, lang: /ヘブライ語/, currency: /新シェケル/, currencyCode: /ILS/ },
-      it: { name: "イタリア", capital: "ローマ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 1, lang: /イタリア語/, currency: /ユーロ/, currencyCode: /EUR/ },
-      iq: { name: "イラク", capital: "バグダッド", region: "アジア", heritageCount: 3, triviaCount: 1, lang: /アラビア語/, currency: /イラク・ディナール/, currencyCode: /IQD/ },
+      il: { name: "イスラエル", capital: "エルサレム", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ヘブライ語/, currency: /新シェケル/, currencyCode: /ILS/ },
+      it: { name: "イタリア", capital: "ローマ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /イタリア語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      iq: { name: "イラク", capital: "バグダッド", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /イラク・ディナール/, currencyCode: /IQD/ },
       ir: { name: "イラン", capital: "テヘラン", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ペルシャ語/, currency: /イラン・リアル/, currencyCode: /IRR/ },
       in: { name: "インド", capital: "ニューデリー", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ヒンディー語/, currency: /インド・ルピー/, currencyCode: /INR/ },
       id: { name: "インドネシア", capital: "ジャカルタ", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /インドネシア語/, currency: /ルピア/, currencyCode: /IDR/ },
