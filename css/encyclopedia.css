@@ -626,6 +626,7 @@
 .ency-detail-flagmeaning-color {
   font-weight: 800;
   color: var(--color-primary-dark);
+  white-space: nowrap;
 }
 /* 色見本(実際の色)がある項目は、冒頭の丸ドットの代わりに正方形の
    色見本を表示する。白など明るい色は背景に埋もれないよう細い枠線を
@@ -634,10 +635,21 @@
   padding-left: 0;
   display: flex;
   align-items: baseline;
+  flex-wrap: nowrap;
   gap: 8px;
 }
 .ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-swatched::before {
   display: none;
+}
+/* 色見本+色名+コロンの単位。198か国規模で色名の文字数が様々でも
+   (「赤」「オレンジ」等)、この単位自体が折り返したり、横に長い
+   説明文に押されて潰れたりしないよう、常に1行・等倍幅を維持する */
+.ency-detail-flagmeaning-label {
+  display: inline-flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  gap: 8px;
+  white-space: nowrap;
 }
 .ency-detail-flagmeaning-swatch {
   flex-shrink: 0;
@@ -648,6 +660,15 @@
   border: 1px solid rgba(20, 30, 50, 0.3);
   transform: translateY(2px);
   box-shadow: 0 1px 2px rgba(20, 30, 50, 0.15);
+}
+/* 説明文側だけを可変幅にし、ラベルの幅に関わらず自然に折り返す。
+   折り返した2行目以降も、このdescブロック自身の左端(=ラベル直後の
+   位置)に揃う(flexアイテムはブロック化されるため、自身の内容は
+   常に自身のボックスの左端から流れる) */
+.ency-detail-flagmeaning-desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* ---------- 食文化 ---------- */
@@ -716,8 +737,20 @@
   .ency-detail-basicinfo-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  /* 掲載件数が198か国規模で1〜3件と様々になるため、件数に関わらず
+     常に3列固定にすると、1件・2件の国で右側に大きな余白が生じて
+     いた(実機不具合として報告・修正)。js側で付与する
+     data-count属性(実際の表示件数)に応じて列数を切り替える。
+     件数が無い(未登録国・属性未設定)場合は従来どおり3列のまま
+     (以前からの挙動を変えない安全側のフォールバック) */
   .ency-detail-heritage-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ency-detail-heritage-list[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ency-detail-heritage-list[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -81,14 +81,19 @@ async function dumpDetail(page) {
 }
 
 async function dismissAwardIfShown(page) {
-  const active = await page.$eval(".screen.active", (el) => el.id);
-  if (active === "screen-trophy-award") {
-    await page.click("#btn-trophy-award-continue");
-    await page.waitForTimeout(100);
-    const next = await page.$eval(".screen.active", (el) => el.id);
-    if (next === "screen-trophy-legend") {
+  // 第1弾(10か国)の追加により、図鑑の新規国を連続して閲覧すると複数の
+  // トロフィー(award)が連続して付与されることがあるため、award→legend→
+  // award→... と何度でも続く可能性を考慮し、ループで最後まで消化する
+  for (let i = 0; i < 10; i += 1) {
+    const active = await page.$eval(".screen.active", (el) => el.id);
+    if (active === "screen-trophy-award") {
+      await page.click("#btn-trophy-award-continue");
+      await page.waitForTimeout(100);
+    } else if (active === "screen-trophy-legend") {
       await page.click("#btn-trophy-legend-continue");
       await page.waitForTimeout(100);
+    } else {
+      break;
     }
   }
 }
@@ -103,9 +108,21 @@ async function openDetail(page, countryId) {
   await page.waitForSelector("#screen-trophy-award.active, #screen-encyclopedia-detail.active", { timeout: 15000 });
   await dismissAwardIfShown(page);
   await page.waitForSelector("#screen-encyclopedia-detail.active");
+  // 世界図鑑のトロフィー通知は、詳細画面が確定した直後にsetTimeout(0)で
+  // 遅延dispatchされる仕様(js/encyclopedia.js)のため、詳細画面が一瞬
+  // activeになった直後に遅れてaward画面へ切り替わることがある。
+  // 1tick待ってから再度award/legendを消化し、取りこぼしを防ぐ
+  await page.waitForTimeout(50);
+  await dismissAwardIfShown(page);
 }
 
 async function backToList(page) {
+  // 詳細画面表示後、遅延してトロフィーのaward画面に遷移することがある
+  // ため(第1弾10か国の連続閲覧でも発生しうる)、戻るボタンを押す直前にも
+  // 一度award/legend画面を消化してから操作する。openDetail側で既に1回
+  // 待機・消化済みだが、安全のためここでも同様に待機してから再確認する
+  await page.waitForTimeout(50);
+  await dismissAwardIfShown(page);
   await page.click("#btn-ency-detail-back");
   await page.waitForSelector("#screen-encyclopedia-list.active");
 }
@@ -271,11 +288,14 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     );
     check("テスト1: 世界遺産「ゲイシール」が掲載されていない", !is1.heritageNames.includes("ゲイシール") && !is1.heritageNames.some((n) => n.includes("ゲイシール")));
 
-    // ---------- テスト2: 未登録国(アイルランド)は従来表示を完全維持 ----------
+    // ---------- テスト2: 未登録国(ロシア)は従来表示を完全維持 ----------
+    // 第1弾(10か国)にはアイルランド(ie)が含まれるようになったため、
+    // 「未登録国」の固定テスト対象は、今後しばらく図鑑データの追加
+    // 対象にならない見込みのロシア(ru、五十音順で末尾に近い)に変更した
     await backToList(page);
-    await openDetail(page, "ie");
+    await openDetail(page, "ru");
     const ie = await dumpDetail(page);
-    check("テスト2: アイルランドの国名が正しく表示される", ie.name === "アイルランド");
+    check("テスト2: ロシアの国名が正しく表示される", ie.name === "ロシア");
     check("テスト2: 未登録国ではキャッチコピーが非表示", ie.catchphraseHidden === true && ie.catchphrase === "");
     check("テスト2: 未登録国では基本情報セクションが非表示", ie.basicInfoHidden === true);
     check("テスト2: 未登録国では国旗の意味セクションが非表示", ie.flagMeaningHidden === true);
@@ -288,13 +308,13 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await backToList(page);
     await openDetail(page, "is");
     await backToList(page);
-    await openDetail(page, "ie");
+    await openDetail(page, "ru");
     const ieAfterIs = await dumpDetail(page);
-    check("テスト3: アイスランド→アイルランドの切替後、拡張セクションが残留していない", ieAfterIs.basicInfoItems.length === 0 && ieAfterIs.triviaItems.length === 0 && ieAfterIs.heritageItemCount === 0);
+    check("テスト3: アイスランド→ロシアの切替後、拡張セクションが残留していない", ieAfterIs.basicInfoItems.length === 0 && ieAfterIs.triviaItems.length === 0 && ieAfterIs.heritageItemCount === 0);
     await backToList(page);
     await openDetail(page, "is");
     const isAfterIe = await dumpDetail(page);
-    check("テスト3: アイルランド→アイスランドの切替後、再び全項目が正しく復元される", isAfterIe.heritageItemCount === 3 && isAfterIe.triviaItems.length === 3 && isAfterIe.basicInfoItems.length === 4);
+    check("テスト3: ロシア→アイスランドの切替後、再び全項目が正しく復元される", isAfterIe.heritageItemCount === 3 && isAfterIe.triviaItems.length === 3 && isAfterIe.basicInfoItems.length === 4);
     await backToList(page);
 
     // ---------- テスト4: 世界遺産3状態(listed/none_confirmed/未確認)の切り替えを
@@ -539,11 +559,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト10: 未対応の色名では色見本を表示せず、文章のみ安全に表示する", unknownColorState.swatchCount === 0 && unknownColorState.text.includes("テスト説明"));
     await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP2__); });
 
-    // ---------- テスト11: 未登録国(アイルランド)は共通の刷新済みシェル
+    // ---------- テスト11: 未登録国(ロシア)は共通の刷新済みシェル
     // (ピル・見出し付きカード)を他の198+18件と共通で使うが、拡張
     // セクション・横幅拡張は適用されない(意図的な仕様。詳細は報告書参照) ----------
     await backToList(page);
-    await openDetail(page, "ie");
+    await openDetail(page, "ru");
     const irelandShell = await page.evaluate(() => {
       const wrap = document.getElementById("ency-detail-wrap");
       return {
@@ -555,6 +575,126 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト11: 未登録国ではwrapに.ency-has-profileが付かない(横幅拡張の対象外)", irelandShell.hasProfileClass === false);
     check("テスト11: 未登録国でも共通シェル(ピルのSVGアイコン)は表示される(意図的な共通テンプレート)", irelandShell.pillIconIsSvg);
     check("テスト11: 未登録国でも「国の紹介」の見出し付きカードは表示される(意図的な共通テンプレート)", irelandShell.introHasNavyHeading);
+    await backToList(page);
+
+    // ---------- テスト15: 第1弾(10か国)の掲載内容が添付資料と一致する ----------
+    const batch01Expected = {
+      ie: { name: "アイルランド", capital: "ダブリン", region: "ヨーロッパ", heritageCount: 2, lang: /アイルランド語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      az: { name: "アゼルバイジャン", capital: "バクー", region: "アジア", heritageCount: 2, lang: /アゼルバイジャン語/, currency: /マナト/, currencyCode: /AZN/ },
+      af: { name: "アフガニスタン", capital: "カブール", region: "アジア", heritageCount: 2, lang: /ダリー語/, currency: /アフガニ/, currencyCode: /AFN/ },
+      us: { name: "アメリカ", capital: "ワシントンD.C.", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 1, lang: /英語/, currency: /米ドル/, currencyCode: /USD/ },
+      ae: { name: "アラブ首長国連邦", capital: "アブダビ", region: "アジア", heritageCount: 2, lang: /アラビア語/, currency: /UAEディルハム/, currencyCode: /AED/ },
+      dz: { name: "アルジェリア", capital: "アルジェ", region: "アフリカ", heritageCount: 1, lang: /アラビア語/, currency: /アルジェリア・ディナール/, currencyCode: /DZD/ },
+      ar: { name: "アルゼンチン", capital: "ブエノスアイレス", region: "南アメリカ", heritageCount: 1, lang: /スペイン語/, currency: /アルゼンチン・ペソ/, currencyCode: /ARS/ },
+      al: { name: "アルバニア", capital: "ティラナ", region: "ヨーロッパ", heritageCount: 2, lang: /アルバニア語/, currency: /レク/, currencyCode: /ALL/ },
+      am: { name: "アルメニア", capital: "エレバン", region: "アジア", heritageCount: 1, lang: /アルメニア語/, currency: /ドラム/, currencyCode: /AMD/ },
+      ao: { name: "アンゴラ", capital: "ルアンダ", region: "アフリカ", heritageCount: 1, lang: /ポルトガル語/, currency: /クワンザ/, currencyCode: /AOA/ },
+    };
+    for (const [id, exp] of Object.entries(batch01Expected)) {
+      await openDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト15[${id}]: 国名が一致`, d.name === exp.name);
+      check(`テスト15[${id}]: 首都が一致(既存国マスターを維持)`, d.capital === exp.capital);
+      check(`テスト15[${id}]: 地域が一致(既存国マスターを維持)`, d.region === exp.region);
+      check(`テスト15[${id}]: キャッチコピーが表示される`, d.catchphraseHidden === false && typeof d.catchphrase === "string" && d.catchphrase.length > 0);
+      check(`テスト15[${id}]: 基本情報が4項目`, d.basicInfoItems.length === 4);
+      check(`テスト15[${id}]: 公用語/主な言語の表示`, exp.lang.test(d.basicInfoItems[2]));
+      check(`テスト15[${id}]: 通貨名の表示`, exp.currency.test(d.basicInfoItems[3]));
+      check(`テスト15[${id}]: 通貨コードの表示`, exp.currencyCode.test(d.basicInfoItems[3]));
+      check(`テスト15[${id}]: 国旗の意味セクションが表示される`, d.flagMeaningHidden === false);
+      check(`テスト15[${id}]: 豆知識が1件`, d.triviaItems.length === 1);
+      check(`テスト15[${id}]: 食文化セクションが表示される`, d.foodHidden === false);
+      check(`テスト15[${id}]: 世界遺産件数が添付資料と一致`, d.heritageItemCount === exp.heritageCount);
+      await backToList(page);
+    }
+
+    // ---------- テスト16: 第1弾追加後もENCYCLOPEDIA_PROFILESの登録件数は
+    // 11件(アイスランド+10か国)のみで、無関係な国が巻き込まれていない ----------
+    const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が11件(アイスランド+第1弾10か国)", profileKeyCount === 11);
+
+    // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
+    // が折り返されず、色見本・色名・説明文が適切に配置される ----------
+    await openDetail(page, "ao");
+    const flagLabelCheck = await page.evaluate(() => {
+      const labels = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-label"));
+      return labels.map((label) => {
+        const r = label.getBoundingClientRect();
+        // getClientRects()が複数行にまたがる場合、折り返しが発生している
+        const rectCount = label.getClientRects().length;
+        const swatch = label.querySelector(".ency-detail-flagmeaning-swatch");
+        const colorSpan = label.querySelector(".ency-detail-flagmeaning-color");
+        return {
+          rectCount,
+          hasSwatch: !!swatch,
+          colorText: colorSpan ? colorSpan.textContent : null,
+          width: Math.round(r.width),
+        };
+      });
+    });
+    check(
+      "テスト17: アンゴラの国旗の意味で色ラベル(色見本+色名+コロン)が全て1行(折り返し無し)で表示される",
+      flagLabelCheck.length === 3 && flagLabelCheck.every((l) => l.rectCount === 1 && l.hasSwatch)
+    );
+    check(
+      "テスト17: 色名とコロンが分離せず1つの文字列として保持されている(赤：/黒：/黄色：)",
+      JSON.stringify(flagLabelCheck.map((l) => l.colorText)) === JSON.stringify(["赤：", "黒：", "黄色："])
+    );
+    const descAlignCheck = await page.evaluate(() => {
+      const items = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-swatched"));
+      return items.map((li) => {
+        const label = li.querySelector(".ency-detail-flagmeaning-label");
+        const desc = li.querySelector(".ency-detail-flagmeaning-desc");
+        const labelRect = label.getBoundingClientRect();
+        const descRect = desc.getBoundingClientRect();
+        // descのleftがlabelのrightの直後(gap程度の差)にあり、かつ
+        // labelとdescが同じ行(縦位置がほぼ一致)にあることを確認する
+        return {
+          sameRow: Math.abs(labelRect.top - descRect.top) < 3,
+          descStartsAfterLabel: descRect.left >= labelRect.right - 1,
+        };
+      });
+    });
+    check(
+      "テスト17: 色ラベルと説明文が同じ行に、ラベル直後から配置されている",
+      descAlignCheck.every((d) => d.sameRow && d.descStartsAfterLabel)
+    );
+    await page.setViewportSize({ width: 320, height: 1600 });
+    const overflow320Ao = await page.evaluate(() => {
+      const vw = window.innerWidth;
+      const bad = [];
+      document.querySelectorAll("#screen-encyclopedia-detail *").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > vw + 1) bad.push(el.tagName);
+      });
+      return bad;
+    });
+    check("テスト17: 320px幅でも国旗の意味セクションに横オーバーフローが発生しない(アンゴラ、色ラベル8件)", overflow320Ao.length === 0);
+    await page.setViewportSize({ width: 390, height: 1600 });
+    await backToList(page);
+
+    // ---------- テスト18: 第1弾品質改善②: 世界遺産のカード列数が
+    // 実際の掲載件数(1〜3件)に応じて変化する(iPad・PC幅) ----------
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    async function heritageColumnCount(page, id) {
+      await openDetail(page, id);
+      const cols = await page.evaluate(() => {
+        const list = document.getElementById("ency-detail-heritage-list");
+        return getComputedStyle(list).gridTemplateColumns.split(" ").length;
+      });
+      await backToList(page);
+      return cols;
+    }
+    check("テスト18: 世界遺産1件(アメリカ)はPC幅で1列(全幅)になる", (await heritageColumnCount(page, "us")) === 1);
+    check("テスト18: 世界遺産2件(アイルランド)はPC幅で2列になる", (await heritageColumnCount(page, "ie")) === 2);
+    check("テスト18: 世界遺産3件(アイスランド)はPC幅で3列になる", (await heritageColumnCount(page, "is")) === 3);
+    await page.setViewportSize({ width: 390, height: 1600 });
+    await openDetail(page, "us");
+    const mobileCols = await page.evaluate(() => {
+      const list = document.getElementById("ency-detail-heritage-list");
+      return getComputedStyle(list).gridTemplateColumns.split(" ").length;
+    });
+    check("テスト18: スマートフォン幅(390px)では件数に関わらず常に1列", mobileCols === 1);
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
