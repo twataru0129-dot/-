@@ -2148,6 +2148,348 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+
+  // ---------------- 第6弾: 10か国(表示順52〜61) ----------------
+  cy: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・国旗の意味に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(キプロス基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/cyprus/data.html",
+        status: "confirmed_partial",
+        note: "人口約137万人は世界銀行の国単位値。外務省は2024年の世界銀行値について島の南北を合わせた値と説明しているが、2025年値の厳密な集計範囲は未確認。過大・過小いずれにも断定しない表記とした。",
+        subfields: {
+          currencies: { sourceName: "IBAN/SIX ISO 4217参照一覧。SIX公式XML原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "キプロス政府公式サイト・官報(国家象徴)",
+        url: "https://www.gov.cy/presidency/en/about/state-symbols/",
+        status: "confirmed_partial",
+        note: "1960年制定、白地・銅色の島・オリーブの枝(平和)という基本構成を確認。白地自体への個別の意味づけは政府資料で断定できなかったため、画面では白地を背景としてのみ説明し、独立した解釈は加えていない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ニコシアの国連緩衝地帯", sourceName: "国連キプロス平和維持隊(UNFICYP)公式サイト", url: "https://unficyp.unmissions.org/en/press-releases/unficyp-press-statement", status: "confirmed_partial" },
+          { text: "2004年EU加盟・2008年ユーロ導入", sourceName: "欧州連合公式サイト", url: "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Visit Cyprus公式サイト、キプロス政府刊行物", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cy",
+        status: "confirmed",
+        note: "登録総数3件は確認済み。個別ページの全文直接取得はできず、検索結果による確認(confirmed_partial)。",
+      },
+    },
+  },
+  cu: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(キューバ基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/cuba/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "キューバ政府観光ポータル",
+        url: "https://www.cuba.travel/sobre-cuba/sociedad-de-cuba",
+        status: "confirmed",
+        note: "3本の青(植民地時代の3区分)・2本の白(純粋・高潔)・赤い三角形(自由・平等・友愛、独立の犠牲)・白い星(自由)を確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "アルメンドロネス(クラシックカー)", sourceName: "キューバ政府観光ポータル", url: "https://www.cuba.travel/en/destinations/la-havana-cuba/transportation", status: "confirmed_partial" },
+          { text: "国鳥トコロロの羽色が国旗と重なること", sourceName: "キューバ政府観光ポータル", url: "https://www.cuba.travel/sobre-cuba/sociedad-de-cuba", status: "confirmed_partial" },
+          { text: "ルンバの2016年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産決定記録", url: "https://ich.unesco.org/en/Decisions/11.COM/10.b.7", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Visitar Cuba公式サイト", url: "https://www.visitarcuba.org/comida-cubana", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cu",
+        status: "confirmed",
+        note: "登録総数9件のうち、代表3件(ハバナ旧市街・ビニャーレス渓谷・アレハンドロ デ フンボルト国立公園)を掲載。個別ページの全文直接取得は不可(confirmed_partial)。",
+      },
+    },
+  },
+  gr: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ギリシャ基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/greece/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "ギリシャ外務省公式サイト",
+        url: "https://www.mfa.gr/missionsabroad/en/about-greece/government-and-politics/state-symbols.html",
+        status: "confirmed",
+        note: "青(空・海)・白(独立闘争の純粋さ)・9本の横縞(標語の9音節)・白い十字(キリスト教)、国歌の原詩が158連であることを外務省本文で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "古代オリンピアの競技祭と1896年アテネ第1回近代オリンピック", sourceName: "国際オリンピック委員会公式サイト", url: "https://www.olympics.com/ioc/history", status: "confirmed" },
+          { text: "国歌原詩「自由への賛歌」が158連であること", sourceName: "ギリシャ外務省公式サイト", url: "https://www.mfa.gr/missionsabroad/en/about-greece/government-and-politics/state-symbols.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Discover Greece(ギリシャ観光局系)公式サイト", url: "https://www.discovergreece.com/travel-ideas/best-of/top-9-greek-dishes-you-can-find-athens", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/gr",
+        status: "confirmed",
+        note: "登録総数21件のうち、代表3件(アテネのアクロポリス・オリンピアの考古遺跡・メテオラ)を掲載。",
+      },
+    },
+  },
+  ki: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(キリバス基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/kiribati/data.html",
+        status: "confirmed_partial",
+        note: "首都表記「タラワ」は既存の国マスター(js/countries.js)・首都クイズの表示名と一致させた。行政の中心は実際には南タラワだが、既存表示名は変更していない。",
+      },
+      flagMeaning: {
+        sourceName: "1989年National Identity Act(二次資料抜粋)、The Flag Institute系資料",
+        url: "https://www.crwflags.net/fotw/Flags/ki.html",
+        status: "confirmed_partial",
+        note: "赤(空)・波(太平洋、3本=3つの諸島)・太陽(17条の光線=ギルバート諸島16島+バナバ島)・グンカンドリ(力・自由・伝統舞踊)という構成要素は複数の二次資料で一致。法令原本(PDF)の直接取得はできなかった。【2026-12-14追記】ユーザー指示により再点検。色・象徴・数の意味を一通り網羅しており、公式解釈と二次資料由来の情報が「とされる」表現で適切に区別されていることを確認。追加修正は行わなかった。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        items: [
+          { text: "ライン諸島のUTC+14採用", sourceName: "timeanddate.com", url: "https://www.timeanddate.com/time/zone/kiribati", status: "confirmed" },
+          { text: "赤道と180度経線をまたぐ4つの半球", sourceName: "timeanddate.com", url: "https://www.timeanddate.com/time/zone/kiribati", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "学術誌(Frontiers in Sustainable Food Systems)、NCBI掲載論文", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ki",
+        status: "confirmed",
+        note: "登録1件(フェニックス諸島保護地域)。1件という少数の登録件数でもカード幅が適切に表示されることをスクリーンショットで確認。",
+      },
+    },
+  },
+  kg: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(キルギス基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/kyrgyz/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "キルギス政府ポータル(検索抜粋)、検察庁公式デザイン説明、ユーザー提供の2023年改正後参考画像(2点)",
+        url: "https://egov.kg/en/ministry/interior/1572",
+        status: "confirmed_partial",
+        note: "【再修正版・2026-12-14追記】1回目の画像更新(下記firstUpdateNote参照)では、光線部分のみを直線多角形として再構築し、中央のトゥンドゥク部分は『変更がない』という目視判断に基づき旧ファイルのパスをそのまま流用した。ユーザーから『トゥンドゥクも含め正式な図柄を確認すべきで、旧国旗のパスを流用すべきでない』との指摘、および『前回より正確』とされる2枚目の参考画像(ユーザー提供)の提供を受け、以下の方法で全面的に再実装した。 方法: AIによる図柄生成や目分量の模写、パラメータの当て推量は一切行わず、2枚目の参考画像(1920×1152px)に対して、本セッションが実装した決定論的な画像処理アルゴリズム(マーチングスクエア法によるラスター→ベクトル輪郭抽出、Ramer-Douglas-Peucker法による頂点数の削減)を適用し、太陽光線・リング・トゥンドゥクの交差パターンを含む意匠全体を、参考画像のピクセルデータから直接・機械的に抽出した。中心座標・光線数(40本、9度間隔)・先端/基部半径は参考画像から実測した値を用い、アプリの座標系(640×480、中心320,240)へは等倍(縦横比を変えない)でスケーリングした(1枚目の画像で生じていた、画像全体を640×480に不均等に引き伸ばしたことによる太陽の楕円化という問題点も、本修正で解消した)。この結果、トゥンドゥクの交差パターンは参考画像から独立に再取得されたものとなり、旧ファイルのパスは一切流用していない。目視比較では、再実装後の意匠は参考画像と視覚的に高い精度で一致することを確認した(比較画像を報告書に添付)。 技術仕様の限界: 2023年の法律自体には国旗の詳細な技術仕様(厳密な寸法等)が規定されておらず、閣僚会議による正式な仕様の策定・公表は別途行われる予定とされる(本セッションのWeb検索結果に基づく)。ユーザー指定の公式参照URL(prokuror.kg、archive.kabar.kg、Wikimedia Commons)は、本セッションのネットワークアクセス許可の対象外で直接確認できておらず、この点は引き続きconfirmed_partialとして記録する。新画像の出典・ライセンス: ユーザー提供のPNG画像(2枚目)を、本セッションが上記の決定論的アルゴリズムで機械的に処理して得たSVGであり、第三者の著作物の複製ではない。日付の確認(Web検索による、再確認済み): 2023年11月28日に議員が改正案を提出、同年12月20日に議会が第二読会・第三読会で可決、12月22日に大統領が署名、2024年1月8日に新国旗が正式に掲揚された。",
+        firstUpdateNote: "【1回目の画像更新時の記録・2026-12-14】第6弾初回実装時点では assets/flags/kg.svg が2023年法改正「前」の旧意匠(波状光線)のままであることを確認し、画像は変更せずに報告した(詳細は下記oldNote参照)。その後ユーザーより改正後の参考PNG画像(1枚目)の提供を受け、(1)既存kg.svgの光線部分パスと、リング+トゥンドゥク部分パスを分離し、(2)リング+トゥンドゥク部分は画像比較で変更がないという目視判断に基づきそのまま維持し、(3)光線部分のみを、中心(320,240)・内側基部半径89.2・外側先端半径145.0・40本を9度間隔で均等配置という寸法パラメータに基づく直線の多角形として再構築した。この方法は、ユーザーの再指摘により『トゥンドゥクの検証が不十分』『旧ファイルの流用に当たる』と判断され、上記の【再修正版】で全面的に置き換えられた。",
+        oldNote: "【当初の調査記録・2026-12-14】2023年12月22日、法改正(第208号)により太陽光線の意匠が波状から直線状へ正式に変更された(議会66対8で可決、サドゥイル・ジャパロフ大統領が署名)。本セッションで実際の assets/flags/kg.svg をPlaywrightで拡大レンダリングして確認した結果、光線の輪郭が二次曲線(q命令)で描かれ、縁がわずかに凹んだ波状の形状であることを視覚的に確認した。これは2023年の法改正「前」の旧意匠(波状光線、通称「ひまわり」)と一致し、改正後の直線状の光線ではない。影響範囲調査の結果: js/countries.jsのキルギス記述に国旗意匠への言及はなし。謎解き(questionId: 山国の白い帽子)はカルパック帽に関する設問で国旗意匠とは無関係。国旗クイズは画像のみを正誤判定に使うため、法的な意匠変更そのものはゲームロジックに影響しない。プロフィールアイコン・ランキング・シェア画像・記念画像・認定証もすべて同一の country.flag パス(js/countries.js)を参照する単一ソース構成であり、別途画像を保持する箇所はない。Service Workerは本アプリに存在せず、オフラインキャッシュによる新旧画像混在のリスクはない(通常のブラウザHTTPキャッシュの範囲内)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        items: [
+          { text: "マナス叙事詩のUNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産一覧", url: "https://ich.unesco.org/en/RL/kyrgyz-epic-trilogy-manas-semetey-seytek-00876", status: "confirmed" },
+          { text: "イシク・クル湖の標高・不凍性", sourceName: "Ramsar条約登録情報(RSIS)", url: "https://rsis.ramsar.org/ris/1231", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Visit Kyrgyzstan公式サイト", url: "https://www.visitkyrgyzstan.org/culture/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/kg",
+        status: "confirmed",
+        note: "登録総数3件(スライマン・トー聖山、シルクロード長安-天山回廊、西天山)すべてを掲載。",
+      },
+    },
+  },
+  gt: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(グアテマラ基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/guatemala/data.html",
+        status: "confirmed_partial",
+        note: "首都表記「グアテマラシティ」は既存の国マスター(js/countries.js)の表示名と一致させた。外務省の表記は「グアテマラ市」だが、既存アプリの表示名は変更していない。",
+      },
+      flagMeaning: {
+        sourceName: "グアテマラ政府広報局、議会(国章解説)",
+        url: "https://www.prensa.gob.gt/comunicado/conmemoran-el-dia-de-la-bandera",
+        status: "confirmed",
+        note: "水色(空・太平洋とカリブ海・正義・忠誠)・白(平和・純粋・誠実)・ケツァル(自由)・巻物(1821年9月15日独立)・剣(正義・主権)・銃(力)・月桂樹(勝利)を確認。【2026-12-14追記】ユーザー指示により再点検。5項目で色・国鳥・巻物・紋章要素を網羅しており、追加修正は行わなかった。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国鳥ケツァルが通貨名の由来であること", sourceName: "外務省(グアテマラ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guatemala/data.html", status: "confirmed" },
+          { text: "マリンバが国の象徴の一つであること", sourceName: "グアテマラ議会公式サイト", url: "https://www.congreso.gob.gt/noticias_congreso/12046/2024/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "Visit Guatemala公式サイト", url: "https://visitguatemala.gt/en/blog/traditional-guatemalan-dishes/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/gt",
+        status: "confirmed",
+        note: "登録総数4件のうち、代表3件(ティカル国立公園・アンティグア グアテマラ・タカリク アバフ国立考古公園〈2023年登録〉)を掲載。",
+      },
+    },
+  },
+  kw: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(クウェート基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/kuwait/data.html",
+        status: "confirmed_partial",
+        note: "国内行政統計の2025年6月値とは集計方法・基準が異なり得るため、世界銀行値に統一。",
+      },
+      flagMeaning: {
+        sourceName: "在日クウェート大使館公式サイト",
+        url: "https://www.kuwait-embassy.or.jp/E_outline_06.html",
+        status: "confirmed_partial",
+        note: "4色がアラブの詩に由来することは大使館公式サイトで確認。各色の個別の意味(緑=豊かな土地、白=正しい行い、赤=犠牲、黒=戦い)は現地紙による詩の解釈記事を参照した二次確認。【2026-12-14追記】品質改善により、各色の説明文から「国旗の4色はアラブの詩にちなむ」という全体説明を分離し、独立した補足項目とした。各色の意味自体(緑・白・赤・黒の個別説明)は変更していない。出典・確認状況も変更なし。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "1938年ブルガン油田での石油発見", sourceName: "クウェート政府電子政府ポータル", url: "https://www.e.gov.kw/sites/kgoEnglish/Pages/ApplicationPages/NewsDetail.aspx?nid=34659295", status: "confirmed" },
+          { text: "クウェート・タワーが給水設備でもあること", sourceName: "UNESCO暫定リスト掲載情報", url: "https://whc.unesco.org/en/tentativelists/5933/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "クウェート在住者向け料理紹介サイト、Journey Kuwait", url: "https://www.kuwaitmalaysia.com/p/kuwaiti-cuisine.html", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/kw",
+        status: "confirmed",
+        note: "UNESCO正式登録は0件。暫定リスト(クウェート・タワー等)は正式な世界遺産登録ではないため、登録件数には含めていない。「登録されている世界遺産はありません」の既存表示(none_confirmed)を使用。",
+      },
+    },
+  },
+  gd: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(グレナダ基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/grenada/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "在中国グレナダ大使館公式サイト",
+        url: "https://gndembassyprc.mofa.gov.gd/about/",
+        status: "confirmed_partial",
+        note: "赤(勇気・活力、団結)・黄(知恵・暖かさ)・緑(植物・農業)・ナツメグ(農業・スパイスの島)は大使館資料で確認。7つの星の内訳(外側6+中央1)は大使館資料による説明。政府ページ(gov.gd)には7教区という異なる説明も見られたため、断定せず大使館資料の説明を採用し、相違は本メタ情報にのみ記録する。【2026-12-14追記】ユーザー指示により再点検。5項目で色・星・ナツメグを網羅しており、追加修正は行わなかった。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "本島・カリアク島・プチ マルティニーク島からなる三つの島の国であること", sourceName: "在米グレナダ大使館公式サイト、CIA The World Factbookアーカイブ", url: "https://grenadaembassyusa.org/about-grenada/", status: "confirmed_partial", note: "本セッションのWeb検索で、在中国大使館サイト(gndembassyprc.mofa.gov.gd)への直接アクセスができなかったため、在米大使館公式サイトおよびCIA The World Factbookアーカイブで同内容(本島+カリアク島+プチ・マルティニーク島の三島構成)を確認した。" },
+          { text: "海中彫刻公園", sourceName: "Pure Grenada(観光局公式サイト)", url: "https://www.puregrenada.com/underwatersculpturepark/?v=0b3b97fa6688", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Tourism Grenada公式サイト", url: "https://tourismgrenada.com/food-and-spices/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/gd",
+        status: "confirmed",
+        note: "UNESCO正式登録は0件。既存のnone_confirmed表示を使用。",
+      },
+    },
+  },
+  hr: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(クロアチア基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/croatia/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "クロアチア憲法(議会公式サイト)、国土整備・建設・国有財産省、本セッションのWeb検索(市松模様の歴史)",
+        url: "https://www.sabor.hr/en/information-access/important-legislation/constitution-republic-croatia-consolidated-text",
+        status: "confirmed_partial",
+        note: "赤・白・青の3色構成、市松模様「シャホヴニツァ」(25マス)、5つの小さな盾(古いクロアチアの紋章・ドゥブロヴニク共和国・ダルマチア・イストリア・スラヴォニア)は憲法・政府資料で確認。各色への個別の意味づけ(赤=勇気等)は公式資料で確認できなかったため、創作せず掲載していない。【2026-12-14追記・再点検】ユーザー指示により再確認。市松模様の最古の確認例は1495〜1499年頃(インスブルックの塔に描かれた紋章)とする複数の二次資料(Wikipedia等)があるが、出典間で年代に揺れがあり一次資料(学術文献)は未確認のため「15世紀末ごろ」と幅を持たせた表現にした。1990年12月21日に現在の国章(市松模様を含む)として正式採用されたことも同じ検索で確認し、新たな項目として追加した。【2026-12-14再修正】ユーザーより、クロアチアの独立宣言は1991年であり「1990年に独立回復後」という表現は事実と整合しないとの指摘を受け、「1990年に現在の国章として正式に採用された」という、独立回復の文脈を含まない表現に訂正した。1990年に採用されたのは当時のユーゴスラビア構成共和国としてのクロアチア社会主義共和国の国章であり(独立宣言は1991年6月25日)、年代自体は複数の二次資料で確認済みだが、文言が不正確な歴史的含意を持たないよう修正した。各色の個別解釈に関する学説(近年の俗説で、根拠が薄いとする指摘が複数の二次資料にある)は、確証が得られないため今回も掲載を見送った。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "クロアチア兵士の首布がネクタイの起源の一つとされること", sourceName: "クロアチア政府観光系メール配信サイト", url: "https://mail.croatia.eu/index.php/en/home-en/society-and-way-of-life/did-you-know", status: "confirmed_partial" },
+          { text: "2023年のユーロ導入", sourceName: "欧州中央銀行公式サイト", url: "https://www.ecb.europa.eu/euro/intro/html/index.en.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "ミシュランガイド公式サイト、クロアチア観光局公式サイト", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/hr",
+        status: "confirmed",
+        note: "登録総数10件のうち、代表3件(ドゥブロブニク旧市街・プリトヴィツェ湖群国立公園・スプリットの歴史的建造物群)を掲載。",
+      },
+    },
+  },
+  ke: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第6弾研究staging)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ケニア基礎データ)、世界銀行(人口)",
+        url: "https://www.mofa.go.jp/mofaj/area/kenya/data.html",
+        status: "confirmed_partial",
+      },
+      flagMeaning: {
+        sourceName: "在スウェーデンケニア大使館公式サイト、ケニア憲法",
+        url: "https://kenyaembassystockholm.com/index.php/about-kenya/the-flag/",
+        status: "confirmed_partial",
+        note: "4色(黒=国民、赤=独立の犠牲、緑=肥沃な土地、白=平和)は大使館資料で確認。盾と槍の意味(自由を守ることの象徴)はCIA The World Factbookアーカイブによる補足情報。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "長距離ランナーを多数輩出していること", sourceName: "世界陸連(World Athletics)公式サイト", url: "https://www.worldathletics.org/personal-best/performance/kenyan-distance-running-reasons-success", status: "confirmed_partial" },
+          { text: "ナイロビ国立公園で高層ビルと野生動物が同時に見られること", sourceName: "ケニア野生生物公社(KWS)公式サイト", url: "https://kws.go.ke/park/nairobi-national-park/", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "Lonely Planet公式サイト", url: "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-kenya", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ke",
+        status: "confirmed",
+        note: "登録総数8件のうち、代表3件(ケニア山国立公園/自然林・大地溝帯のケニア湖沼群・ラム旧市街)を掲載。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)

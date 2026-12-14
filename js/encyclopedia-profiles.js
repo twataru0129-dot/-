@@ -1644,6 +1644,310 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+
+  // ---------------- 第6弾: 10か国(表示順52〜61) ----------------
+  cy: {
+    catchphrase: "地中海に浮かぶ、銅とオリーブの島",
+    introduction: "地中海の東部に位置する島国。古くからヨーロッパとアジアを結ぶ交易の舞台となり、古代遺跡や山間の教会が残る。島は現在も南北に分断されている。",
+    basicInfo: {
+      population: { display: "約137万人", statYear: 2025 },
+      area: { km2: 9251, display: "約0.9万km²" },
+      officialLanguages: ["ギリシャ語", "トルコ語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "白地に、銅色の島の輪郭とオリーブの枝を描いている。" },
+        { text: "銅色の島の輪郭は、キプロス島の形と、古くから産出する銅を表す。" },
+        { color: "緑", text: "交差する2本のオリーブの枝は平和の象徴とされる。" },
+      ],
+    },
+    trivia: [
+      "ニコシアには国連が管理する緩衝地帯があり、島の南北を隔てている。",
+      "2004年にEUに加盟し、2008年にユーロを導入した。",
+    ],
+    foodCulture: "ハルーミ(加熱しても溶けにくく、焼いて食べられるチーズ)、スブラ(大きく切った肉を串に刺し、炭火で焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "パフォス", description: "古代ローマ時代の邸宅跡に、神話などを描いた美しい床モザイクが残る。", illustrationId: null },
+      { name: "トロードス地方の壁画教会群", description: "トロードス山地に点在する宗教建築に、ビザンツ時代以降の壁画が残る。", illustrationId: null },
+      { name: "ヒロキティア", description: "紀元前7000年ごろから人々が暮らした新石器時代の集落跡。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cu: {
+    catchphrase: "カリブ海に響く、音楽と野球の国",
+    introduction: "カリブ海に浮かぶ島国。スペインやアフリカに由来する文化が交わり、独自の音楽や踊りが育まれた。首都ハバナには歴史的な街並みが残る。",
+    basicInfo: {
+      population: { display: "約1,094万人", statYear: 2025 },
+      area: { km2: 109884, display: "約11万km²" },
+      officialLanguages: ["スペイン語"],
+      currencies: [{ name: "キューバ・ペソ", code: "CUP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "3本の青い帯は、植民地時代の西部・中部・東部の3地域を表すとされる。" },
+        { color: "白", text: "2本の白い帯は純粋さと高潔さを表す。" },
+        { color: "赤", text: "三角形は自由・平等・友愛への願いを込め、独立のために払われた犠牲を表す。" },
+        { text: "赤い三角形の中に輝く白い一つ星は、自由を象徴する。" },
+      ],
+    },
+    trivia: [
+      "ハバナでは「アルメンドロネス」と呼ばれる年代物の車が今も街を走っている。",
+      "国鳥トコロロは青・白・赤の羽を持ち、国旗の色に重なる。",
+      "音楽と踊りが一体となったルンバは、2016年にUNESCO無形文化遺産に登録された。",
+    ],
+    foodCulture: "ロパ・ビエハ(ほぐした牛肉を野菜などと煮込む料理)、モロス・イ・クリスティアノス(米と黒豆を組み合わせた料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ハバナ旧市街とその要塞群", description: "16世紀初めに築かれた港町。歴史的な街並みと要塞が残る。", illustrationId: null },
+      { name: "ビニャーレス渓谷", description: "石灰岩の山々がそびえ、タバコ栽培などの伝統的な農業が受け継がれる景観。", illustrationId: null },
+      { name: "アレハンドロ・デ・フンボルト国立公園", description: "キューバ東部の山岳地帯に広がり、この島にしか生息しない動植物が多い。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  gr: {
+    catchphrase: "神話とオリンピックのふるさと",
+    introduction: "地中海沿岸に広がり、エーゲ海などに多くの島を持つ国。古代ギリシャの哲学、演劇、政治思想は後世に大きな影響を与えた。",
+    basicInfo: {
+      population: { display: "約1,041万人", statYear: 2025 },
+      area: { km2: 131957, display: "約13.2万km²" },
+      officialLanguages: ["現代ギリシャ語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空と海を表す。" },
+        { color: "白", text: "独立を求める闘いの純粋さを表す。" },
+        { text: "9本の横縞は、独立の標語「自由か死か」のギリシャ語の9音節を表すとされる。" },
+        { text: "白い十字はキリスト教を象徴する。" },
+      ],
+    },
+    trivia: [
+      "古代の競技祭はオリンピアで行われ、1896年にはアテネで第1回近代オリンピックが開かれた。",
+      "国歌のもとになった「自由への賛歌」は158連からなる長い詩で、国歌として毎回すべてを歌うわけではない。",
+    ],
+    foodCulture: "ムサカ(ナスやひき肉などを重ね、ソースをかけて焼く料理)、スブラキ(小さく切った肉を串に刺して焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アテネのアクロポリス", description: "古代ギリシャの文化を伝える丘の上の遺跡。パルテノン神殿などが残る。", illustrationId: null },
+      { name: "オリンピアの考古遺跡", description: "古代オリンピックが行われた地。競技と信仰に関わる遺跡が残る。", illustrationId: null },
+      { name: "メテオラ", description: "岩山の上に築かれた修道院群と、特徴的な自然景観が評価された複合遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ki: {
+    catchphrase: "太平洋に広がる、朝日の島々",
+    introduction: "赤道付近の太平洋に島々が広がる国。多くの島が標高の低い環礁で、海は暮らしや食文化と深く結びついている。海面上昇への対応も重要な課題である。",
+    basicInfo: {
+      population: { display: "約13.6万人", statYear: 2025 },
+      area: { km2: 730, display: "約730km²" },
+      officialLanguages: ["キリバス語", "英語"],
+      currencies: [{ name: "オーストラリア・ドル", code: "AUD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "上半分の赤は空を表す。" },
+        { text: "青と白の波は太平洋を表し、3本の白い波は3つの諸島を表すとされる。" },
+        { color: "黄色", text: "赤道付近の太陽を表し、17本の光線はギルバート諸島の16島とバナバ島にちなむとされる。" },
+        { text: "グンカンドリ(軍艦鳥)は、力や自由、伝統舞踊との関わりを表す。" },
+      ],
+    },
+    trivia: [
+      "ライン諸島はUTC+14を採用しており、世界でも特に早く新しい日を迎える地域の一つ。",
+      "赤道と180度経線の両方をまたぐため、北・南・東・西の4つの半球に島々がある。",
+    ],
+    foodCulture: "ココナツクリームで魚を調理する料理や、湿地で育つ大型のタロイモの仲間「ババイ」が親しまれている。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "フェニックス諸島保護地域", description: "サンゴ礁や島々、海山を含む広大な海域。多様な海の生き物が暮らす。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  kg: {
+    catchphrase: "天山山脈と遊牧文化の国",
+    introduction: "中央アジアの内陸国。高い山々と草原が広がり、移動式住居ユルタなどの遊牧文化が受け継がれている。",
+    basicInfo: {
+      population: { display: "約734万人", statYear: 2025 },
+      area: { km2: 198500, display: "約19.9万km²" },
+      officialLanguages: ["キルギス語（国語）", "ロシア語（公用語）"],
+      currencies: [{ name: "ソム", code: "KGS" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "勇気と勇敢さを象徴する。" },
+        { color: "黄色", text: "太陽の40本の光線は、古くからの40部族の結束を表すとされる。" },
+        { text: "中央の「トゥンドゥク」はユルタの屋根にある天窓を表し、人々の結びつきや共通のふるさとを象徴するとされる。" },
+        { text: "2023年12月の法改正により、太陽の光線の形が波状から直線状に改められ、2024年1月に新しい国旗が正式に掲げられた。" },
+      ],
+    },
+    trivia: [
+      "英雄マナスと子孫の物語を語り継ぐ叙事詩は、UNESCO無形文化遺産に登録されている。",
+      "イシク・クル湖は標高約1,600mの山間に広がる湖で、冬にも湖全体が凍りにくい。",
+    ],
+    foodCulture: "ベシュバルマク(ゆでた肉を切り分け、麺などと一緒に食べる料理)、クムス(馬の乳を発酵させた伝統的な飲み物)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "スライマン・トー聖山", description: "シルクロードの要衝オシュにそびえる、信仰の歴史を伝える聖なる山。", illustrationId: null },
+      { name: "シルクロード：長安－天山回廊の交易路網", description: "古代の都市や交易の跡を残す、中国・カザフスタン・キルギスの共同登録遺産。", illustrationId: null },
+      { name: "西天山", description: "中央アジアに広がる山岳地帯。カザフスタン・ウズベキスタンとの共同登録。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  gt: {
+    catchphrase: "マヤ文明と色鮮やかな織物の国",
+    introduction: "中央アメリカに位置し、火山や森林、マヤ文明の遺跡がある。現在も多くのマヤ系言語が使われ、地域ごとの織物や伝統文化が受け継がれている。",
+    basicInfo: {
+      population: { display: "約1,869万人", statYear: 2025 },
+      area: { km2: 108889, display: "約10.9万km²" },
+      officialLanguages: ["スペイン語（公用語）", "マヤ系言語など"],
+      currencies: [{ name: "ケツァル", code: "GTQ" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "空や太平洋とカリブ海、正義・忠誠などを表す。" },
+        { color: "白", text: "平和や純粋さ、誠実さなどを表す。" },
+        { text: "国鳥ケツァルは、鮮やかな羽を持ち、自由の象徴とされる。" },
+        { text: "中央の巻物は、1821年9月15日の独立を記念する。" },
+        { text: "剣は正義と主権、銃は力、月桂樹は勝利を表すとされる。" },
+      ],
+    },
+    trivia: [
+      "国鳥ケツァルは、グアテマラの通貨の名前にもなっている。",
+      "マリンバは木製の音板をたたいて演奏する楽器で、国の象徴の一つとされる。",
+    ],
+    foodCulture: "ペピアン(肉や野菜などを、香辛料や種子を使ったソースで煮込む料理)、タマル(トウモロコシなどの生地を葉で包み、蒸して作る料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ティカル国立公園", description: "マヤ文明の神殿や宮殿の遺跡と、多様な生き物が暮らす森林を守る複合遺産。", illustrationId: null },
+      { name: "アンティグア・グアテマラ", description: "スペイン植民地時代の教会や街並みが残る歴史都市。", illustrationId: null },
+      { name: "タカリク・アバフ国立考古公園", description: "古代の交易路に位置し、メソアメリカの文化交流を伝える考古遺跡。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  kw: {
+    catchphrase: "砂漠とペルシャ湾を結ぶ国",
+    introduction: "アラビア半島の北東に位置する国。海上交易や真珠採りの歴史があり、石油の開発によって経済が発展してきた。",
+    basicInfo: {
+      population: { display: "約487万人", statYear: 2025 },
+      area: { km2: 17818, display: "約1.8万km²" },
+      officialLanguages: ["アラビア語"],
+      currencies: [{ name: "クウェート・ディナール", code: "KWD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "豊かな土地を表すとされる。" },
+        { color: "白", text: "正しい行いを表すとされる。" },
+        { color: "赤", text: "剣や国を守るための犠牲を表すとされる。" },
+        { color: "黒", text: "戦いを表すとされる。" },
+        { text: "この4色の組み合わせは、アラブの詩にちなむとされる。" },
+      ],
+    },
+    trivia: [
+      "1938年にブルガン油田で石油が発見され、国の経済発展につながった。",
+      "クウェート・タワーは街の象徴であると同時に、都市の給水設備の一部として建てられた。",
+    ],
+    foodCulture: "マチブース(香辛料で味付けした米を肉や魚と食べる料理)、ムタッバク・サマク(魚と香辛料入りの米を組み合わせた料理)。",
+    heritageStatus: "none_confirmed",
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  gd: {
+    catchphrase: "スパイスの香りが広がるカリブの島国",
+    introduction: "カリブ海の南東部にある島国。ナツメグやカカオなどが栽培され、緑豊かな山地や海岸が広がる。",
+    basicInfo: {
+      population: { display: "約11.7万人", statYear: 2025 },
+      area: { km2: 340, display: "約340km²" },
+      officialLanguages: ["英語（公用語）", "クレオール語など"],
+      currencies: [{ name: "東カリブ・ドル", code: "XCD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "勇気と活力を表す。外枠には団結への願いも込められているとされる。" },
+        { color: "黄色", text: "知恵や暖かさを表す。" },
+        { color: "緑", text: "豊かな植物と農業を表す。" },
+        { text: "7つの星のうち、外側の6つは6つの教区、中央の星は首都セントジョージズを表すとされる。" },
+        { text: "ナツメグは名産の香辛料で、島の農業や「スパイスの島」という呼び名を象徴する。" },
+      ],
+    },
+    trivia: [
+      "グレナダ本島のほか、カリアク島やプチ・マルティニーク島を含む「三つの島からなる国」としても知られる。",
+      "海中彫刻公園には海底に設置された作品があり、潜って鑑賞できる。",
+    ],
+    foodCulture: "オイルダウン(パンノキの実、肉や野菜などをココナツミルクで煮込む料理)、カラルー・スープ(カラルーと呼ばれる葉野菜を使ったスープ)。",
+    heritageStatus: "none_confirmed",
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  hr: {
+    catchphrase: "アドリア海に輝く城壁と島々",
+    introduction: "アドリア海沿岸に位置し、歴史ある港町や多くの島々を持つ。内陸部には森林や湖が広がる。海岸部と内陸部で異なる風景や食文化が楽しめる。",
+    basicInfo: {
+      population: { display: "約388万人", statYear: 2025 },
+      area: { km2: 56594, display: "約5.7万km²" },
+      officialLanguages: ["クロアチア語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "赤・白・青の3色の横縞で構成される。" },
+        { text: "中央の市松模様「シャホヴニツァ」は、赤と白の25マスからなる歴史的なクロアチアの紋章である。" },
+        { text: "市松模様の上にある5つの小さな盾は、古いクロアチアの紋章、ドゥブロヴニク共和国、ダルマチア、イストリア、スラヴォニアを表すとされる。" },
+        { text: "市松模様は15世紀末ごろから存在が確認されており、1990年に現在の国章として正式に採用された。" },
+      ],
+    },
+    trivia: [
+      "17世紀のクロアチア兵士が首に巻いた布が、現代のネクタイの起源の一つとされる。",
+      "2023年に通貨がクーナからユーロに変わった。",
+    ],
+    foodCulture: "黒リゾット(イカ墨で米を黒く色づけた、アドリア海沿岸の料理)、ペカ(釣り鐘型のふたを使い、肉やタコなどを蒸し焼きにする伝統的な調理法・料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ドゥブロブニク旧市街", description: "アドリア海沿岸の歴史都市。城壁と歴史的な街並みが残る。", illustrationId: null },
+      { name: "プリトヴィツェ湖群国立公園", description: "石灰質の堆積物がつくる段差を、水が流れ落ちる湖と滝の景観。", illustrationId: null },
+      { name: "ディオクレティアヌス宮殿を含むスプリットの歴史的建造物群", description: "ローマ皇帝ディオクレティアヌスの宮殿と、その周辺に発展した歴史地区。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ke: {
+    catchphrase: "野生動物と大地を駆ける国",
+    introduction: "東アフリカに位置し、赤道をまたぐ国。サバンナ、高い山、インド洋に面した海岸など多様な自然が広がり、地域ごとの文化や言語も豊かである。",
+    basicInfo: {
+      population: { display: "約5,753万人", statYear: 2025 },
+      area: { km2: 583000, display: "約58.3万km²" },
+      officialLanguages: ["スワヒリ語", "英語"],
+      currencies: [{ name: "ケニア・シリング", code: "KES" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黒", text: "ケニアの人々を表す。" },
+        { color: "赤", text: "独立のために払われた犠牲を表す。" },
+        { color: "緑", text: "肥沃な土地を表す。" },
+        { color: "白", text: "平和を表す。" },
+        { text: "伝統的な盾と交差する2本の槍は、自由を守ることの象徴とされる。" },
+      ],
+    },
+    trivia: [
+      "世界で活躍する長距離ランナーを数多く輩出している。",
+      "ナイロビ国立公園では、街の高層ビルを背景に野生動物が暮らす景色を見られることがある。",
+    ],
+    foodCulture: "ウガリ(トウモロコシ粉などを湯で練り、かために仕上げる主食)、ニャマ・チョマ(肉を焼いて食べる料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ケニア山国立公園／自然林", description: "ケニア山の高山景観と森林を守る遺産。高地には氷河がつくった小さな湖もある。", illustrationId: null },
+      { name: "大地溝帯のケニア湖沼群", description: "大地溝帯にある3つの湖。フラミンゴなど多くの鳥類が集まる。", illustrationId: null },
+      { name: "ラム旧市街", description: "アフリカ・アラビア・インドなどの文化が交わった、スワヒリ文化の歴史都市。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
