@@ -202,17 +202,35 @@ const EncyclopediaModule = (() => {
         const swatchColor = colorNameToSwatch(it.color);
         if (swatchColor) {
           li.classList.add("ency-detail-flagmeaning-item-swatched");
+          // 色見本+色名+コロンを1つの折り返さないラベルにまとめ、
+          // 198か国規模で色名の長さ(例:「赤」「オレンジ」)が様々でも、
+          // 色名とコロンの間で改行されたり(過去の不具合)、横に長い
+          // 説明文に押されてラベル自体が潰れたりしないようにする。
+          // 説明文は別要素(flex:1)にして、ラベルの幅に関わらず
+          // 自然に折り返し、折り返した行の開始位置も揃うようにする
+          const label = document.createElement("span");
+          label.className = "ency-detail-flagmeaning-label";
           const swatch = document.createElement("span");
           swatch.className = "ency-detail-flagmeaning-swatch";
           swatch.style.backgroundColor = swatchColor;
           swatch.setAttribute("aria-hidden", "true");
-          li.appendChild(swatch);
+          label.appendChild(swatch);
+          const colorSpan = document.createElement("span");
+          colorSpan.className = "ency-detail-flagmeaning-color";
+          colorSpan.textContent = `${it.color}：`;
+          label.appendChild(colorSpan);
+          li.appendChild(label);
+          const descSpan = document.createElement("span");
+          descSpan.className = "ency-detail-flagmeaning-desc";
+          descSpan.textContent = it.text;
+          li.appendChild(descSpan);
+        } else {
+          const colorSpan = document.createElement("span");
+          colorSpan.className = "ency-detail-flagmeaning-color";
+          colorSpan.textContent = `${it.color}：`;
+          li.appendChild(colorSpan);
+          li.appendChild(document.createTextNode(it.text));
         }
-        const colorSpan = document.createElement("span");
-        colorSpan.className = "ency-detail-flagmeaning-color";
-        colorSpan.textContent = `${it.color}：`;
-        li.appendChild(colorSpan);
-        li.appendChild(document.createTextNode(it.text));
       } else {
         li.textContent = it.text;
       }
@@ -262,6 +280,7 @@ const EncyclopediaModule = (() => {
     const noneEl = $("ency-detail-heritage-none");
     const countEl = $("ency-detail-heritage-count");
     listEl.innerHTML = "";
+    delete listEl.dataset.count;
     noneEl.classList.add("hidden");
     countEl.textContent = "";
 
@@ -287,6 +306,11 @@ const EncyclopediaModule = (() => {
     // 誤解される可能性があるため、「厳選して表示している件数」であることが
     // 伝わる文言にする
     countEl.textContent = `（厳選${shown.length}件）`;
+    // iPad・PC幅での列数をCSS側(data-count属性セレクタ)に伝える。
+    // 件数に関わらず常に3列固定だと、1件・2件の国で広い余白が生じる
+    // ため、実際の掲載件数に応じて列数を調整する(198か国規模で
+    // 件数が様々になることへの対応)
+    listEl.dataset.count = String(shown.length);
     shown.forEach((s) => {
       const item = document.createElement("div");
       item.className = "ency-detail-heritage-item";

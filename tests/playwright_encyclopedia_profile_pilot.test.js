@@ -613,6 +613,90 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
     check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が11件(アイスランド+第1弾10か国)", profileKeyCount === 11);
 
+    // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
+    // が折り返されず、色見本・色名・説明文が適切に配置される ----------
+    await openDetail(page, "ao");
+    const flagLabelCheck = await page.evaluate(() => {
+      const labels = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-label"));
+      return labels.map((label) => {
+        const r = label.getBoundingClientRect();
+        // getClientRects()が複数行にまたがる場合、折り返しが発生している
+        const rectCount = label.getClientRects().length;
+        const swatch = label.querySelector(".ency-detail-flagmeaning-swatch");
+        const colorSpan = label.querySelector(".ency-detail-flagmeaning-color");
+        return {
+          rectCount,
+          hasSwatch: !!swatch,
+          colorText: colorSpan ? colorSpan.textContent : null,
+          width: Math.round(r.width),
+        };
+      });
+    });
+    check(
+      "テスト17: アンゴラの国旗の意味で色ラベル(色見本+色名+コロン)が全て1行(折り返し無し)で表示される",
+      flagLabelCheck.length === 3 && flagLabelCheck.every((l) => l.rectCount === 1 && l.hasSwatch)
+    );
+    check(
+      "テスト17: 色名とコロンが分離せず1つの文字列として保持されている(赤：/黒：/黄色：)",
+      JSON.stringify(flagLabelCheck.map((l) => l.colorText)) === JSON.stringify(["赤：", "黒：", "黄色："])
+    );
+    const descAlignCheck = await page.evaluate(() => {
+      const items = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-swatched"));
+      return items.map((li) => {
+        const label = li.querySelector(".ency-detail-flagmeaning-label");
+        const desc = li.querySelector(".ency-detail-flagmeaning-desc");
+        const labelRect = label.getBoundingClientRect();
+        const descRect = desc.getBoundingClientRect();
+        // descのleftがlabelのrightの直後(gap程度の差)にあり、かつ
+        // labelとdescが同じ行(縦位置がほぼ一致)にあることを確認する
+        return {
+          sameRow: Math.abs(labelRect.top - descRect.top) < 3,
+          descStartsAfterLabel: descRect.left >= labelRect.right - 1,
+        };
+      });
+    });
+    check(
+      "テスト17: 色ラベルと説明文が同じ行に、ラベル直後から配置されている",
+      descAlignCheck.every((d) => d.sameRow && d.descStartsAfterLabel)
+    );
+    await page.setViewportSize({ width: 320, height: 1600 });
+    const overflow320Ao = await page.evaluate(() => {
+      const vw = window.innerWidth;
+      const bad = [];
+      document.querySelectorAll("#screen-encyclopedia-detail *").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > vw + 1) bad.push(el.tagName);
+      });
+      return bad;
+    });
+    check("テスト17: 320px幅でも国旗の意味セクションに横オーバーフローが発生しない(アンゴラ、色ラベル8件)", overflow320Ao.length === 0);
+    await page.setViewportSize({ width: 390, height: 1600 });
+    await backToList(page);
+
+    // ---------- テスト18: 第1弾品質改善②: 世界遺産のカード列数が
+    // 実際の掲載件数(1〜3件)に応じて変化する(iPad・PC幅) ----------
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    async function heritageColumnCount(page, id) {
+      await openDetail(page, id);
+      const cols = await page.evaluate(() => {
+        const list = document.getElementById("ency-detail-heritage-list");
+        return getComputedStyle(list).gridTemplateColumns.split(" ").length;
+      });
+      await backToList(page);
+      return cols;
+    }
+    check("テスト18: 世界遺産1件(アメリカ)はPC幅で1列(全幅)になる", (await heritageColumnCount(page, "us")) === 1);
+    check("テスト18: 世界遺産2件(アイルランド)はPC幅で2列になる", (await heritageColumnCount(page, "ie")) === 2);
+    check("テスト18: 世界遺産3件(アイスランド)はPC幅で3列になる", (await heritageColumnCount(page, "is")) === 3);
+    await page.setViewportSize({ width: 390, height: 1600 });
+    await openDetail(page, "us");
+    const mobileCols = await page.evaluate(() => {
+      const list = document.getElementById("ency-detail-heritage-list");
+      return getComputedStyle(list).gridTemplateColumns.split(" ").length;
+    });
+    check("テスト18: スマートフォン幅(390px)では件数に関わらず常に1列", mobileCols === 1);
+    await backToList(page);
+
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
     check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     if (consoleErrors.length) console.log("検出されたエラー:", consoleErrors);
