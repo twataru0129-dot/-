@@ -944,9 +944,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "マージ前レビューで、UNESCO公式の国別一覧(https://whc.unesco.org/en/statesparties/ug/)でウガンダの登録総数が3件であることが指摘され、当初掲載していなかった「カスビのブガンダ王国歴代国王の墓」(ref.1022)を追加した。背景調査フォークによる再確認(whc.unesco.org/en/list/1022/、States Parties一覧)でも登録総数3件(漏れなし)であることを確認済み。同遺産は2010年の火災で一時危機遺産リストに登録されたが、再建を経て2023年に危機遺産リストから除外されている。",
         items: [
           { name: "Bwindi Impenetrable National Park", category: "自然遺産", year: 1994, url: "https://whc.unesco.org/en/list/682/" },
           { name: "Rwenzori Mountains National Park", category: "自然遺産", year: 1994, url: "https://whc.unesco.org/en/list/684/" },
+          { name: "Tombs of Buganda Kings at Kasubi", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/1022/", note: "2010年の火災で一時危機遺産リスト入りしたが、2023年に除外済み。" },
         ],
       },
     },
@@ -990,6 +992,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "ウクライナの登録総数は8件(背景調査フォークで再確認、statesparties/ua一覧準拠)。本文では原則どおり代表3件のみを掲載しており、選定した3件自体の正式登録は確認済み。",
         items: [
           { name: "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra", category: "文化遺産", year: 1990, url: "https://whc.unesco.org/en/list/527/" },
           { name: "L'viv – the Ensemble of the Historic Centre", category: "文化遺産", year: 1998, url: "https://whc.unesco.org/en/list/865/", note: "2023年より危機遺産リストにも登録。" },
@@ -1014,20 +1017,21 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青・白・緑の意味、赤い細線、三日月、12個の星の象徴性はv3の出典を継承。一次資料への直接再照合は最終総点検に引き継ぐ。" },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青・白・緑の意味、赤い細線、三日月、12個の星の象徴性はv3の出典を継承。マージ前レビューで、赤い細線を独立した色見本付き項目として分離した(内容は変更していない)。一次資料への直接再照合は最終総点検に引き継ぐ。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "v3原案の豆知識(パロフのICH登録)は食文化欄と重複するため置き換えた。「サムサ」を「ノン」と同格の『日常的な食べ物』と表現していた初版は、背景調査フォークの指摘(サムサは軽食であり毎日食べる主食とは言えない)を受けて、ノンを主食・サムサを人気の軽食と明確に区別する表現に修正した。",
+        note: "v3原案の豆知識(パロフのICH登録)は食文化欄と重複するため置き換えた。「サムサ」を「ノン」と同格の『日常的な食べ物』と表現していた初版は、背景調査フォークの指摘(サムサは軽食であり毎日食べる主食とは言えない)を受けて、ノンを主食・サムサを人気の軽食と明確に区別する表現に修正した。マージ前レビューで、サムサと食文化欄の重複がなお残っていたため、2件目をタシケット地下鉄(1977年開業)の豆知識に差し替えた。",
         items: [
           { text: "隣国もすべて内陸国である「二重内陸国」(世界に2か国、もう一つはリヒテンシュタイン)", sourceName: "一般的な地理統計の整理", url: "https://www.worldatlas.com/articles/doubly-landlocked-countries.html", status: "confirmed_partial", note: "カスピ海を「海」とみなすか「湖」とみなすかにより、二重内陸国の数え方に異説がある(ウズベキスタンを除外する説も存在)。広く流布している通説として掲載。" },
-          { text: "「ノン」が日常の主食であり、「サムサ」が日々親しまれる軽食であること", sourceName: "一般的な食文化解説(Wikipedia等)", status: "confirmed_partial" },
+          { text: "首都タシケントの地下鉄(1977年開業、中央アジア初)", sourceName: "ウズベキスタン政府観光公式サイト(uzbekistan.travel)", url: "https://uzbekistan.travel/en/i/tashkent/", status: "confirmed_partial" },
         ],
       },
       foodCulture: { sourceName: "添付資料(v3)継承(パロフ) + 追加調査(サムサ)", status: "confirmed_partial" },
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "ウズベキスタンの登録総数は資料により5〜8件(背景調査フォークで再確認、新規登録が続いているため変動あり)。本文では原則どおり代表3件のみを掲載しており、選定した3件(最も古く著名な登録)自体の正式登録は確認済み。",
         items: [
           { name: "Historic Centre of Samarkand – Crossroad of Cultures", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/603/" },
           { name: "Historic Centre of Bukhara", category: "文化遺産", year: 1993, url: "https://whc.unesco.org/en/list/602/" },
@@ -1052,7 +1056,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3、大使館系ページ+公教育機関系ページ継承)", status: "confirmed_partial", note: "9本の帯=9県、五月の太陽の16本の光条(直線と波線が交互)という説明は、v3で大使館系ページと公教育機関系ページの双方を突き合わせて確定したもの。" },
+      flagMeaning: { sourceName: "添付資料(v3、大使館系ページ+公教育機関系ページ継承)", status: "confirmed_partial", note: "9本の帯=9県、五月の太陽の16本の光条(直線と波線が交互)という説明は、v3で大使館系ページと公教育機関系ページの双方を突き合わせて確定したもの。マージ前レビューで、白・青それぞれの帯に根拠のない別の意味を割り当てないよう、両色を『9本の帯全体で9県を象徴する』という同一の説明を持つ色見本付き項目として整理した(内容・出典は変更していない)。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -1066,11 +1070,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
-        note: "添付資料(v3)は「登録1件(コロニア・デル・サクラメント)」としていたが、背景調査フォークによる再調査の結果、ウルグアイは実際には3件登録されていることを確認し、原則3件表示のルールに基づき2件を追加した。",
+        note: "添付資料(v3)は「登録1件(コロニア・デル・サクラメント)」としていたが、背景調査フォークによる再調査の結果、ウルグアイは実際には3件登録されていることを確認し、原則3件表示のルールに基づき2件を追加した。マージ前レビューで改めて正式なUNESCO一次資料(whc.unesco.org/en/list/1612、決議44 COM 8B.30)で再確認し、アトランティダの教会(ref.1612)の確認状況をconfirmed_partialからconfirmedに引き上げた(登録総数3件で漏れなし)。",
         items: [
           { name: "Historic Quarter of the City of Colonia del Sacramento", category: "文化遺産", year: 1995, url: "https://whc.unesco.org/en/list/747/" },
           { name: "Fray Bentos Industrial Landscape", category: "文化遺産", year: 2015, url: "https://whc.unesco.org/en/list/1464/" },
-          { name: "Work of Engineer Eladio Dieste: Church of Atlántida", category: "文化遺産", year: 2021, url: "https://whc.unesco.org/en/list/1612/" },
+          { name: "Work of Engineer Eladio Dieste: Church of Atlántida", category: "文化遺産", year: 2021, url: "https://whc.unesco.org/en/list/1612/", status: "confirmed" },
         ],
       },
     },
@@ -1105,6 +1109,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "エクアドルの登録総数は5件(背景調査フォークで再確認、statesparties/ec一覧準拠)。本文では原則どおり代表3件のみを掲載しており、選定した3件自体の正式登録は確認済み。",
         items: [
           { name: "Galápagos Islands", category: "自然遺産", year: 1978, url: "https://whc.unesco.org/en/list/1/" },
           { name: "City of Quito", category: "文化遺産", year: 1978, url: "https://whc.unesco.org/en/list/2/" },
@@ -1143,6 +1148,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "エジプトの登録総数は7件(背景調査フォークで再確認、statesparties/EG一覧準拠)。本文では原則どおり代表3件のみを掲載しており、選定した3件(1979年登録の3件)自体の正式登録は確認済み。",
         items: [
           { name: "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/86/" },
           { name: "Ancient Thebes with its Necropolis", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/87/" },
@@ -1167,23 +1173,23 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "添付資料(v3、ユーロ採用国)", status: "confirmed" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青=空・未来・真実、黒=大地・過去、白=雪・希望という一般的解釈と、1884年の学生団体旗から1918年の国旗化に至る歴史的経緯はv3の出典を継承。公式に固定された単一の解釈ではない旨を明記。" },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青=空・未来・真実、黒=大地・過去、白=雪・希望という一般的解釈と、1884年の学生団体旗から1918年の国旗化に至る歴史的経緯はv3の出典を継承。公式に固定された単一の解釈ではない旨を明記。マージ前レビューで、3色をそれぞれ色見本付き項目として分離した(内容・出典は変更していない)。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
         items: [
           { text: "2002年の電子IDカード導入", sourceName: "添付資料(v3)継承" },
-          { text: "2014年の電子居住権制度(e-Residency)の世界初導入", sourceName: "e-Residency公式サイト、PBS報道", url: "https://www.e-resident.gov.ee/the-story/", status: "confirmed", note: "2014年12月1日開始。世界初の制度であることについて競合する主張は確認されなかった。" },
+          { text: "2014年の電子居住権制度(e-Residency)の世界初導入", sourceName: "e-Residency公式サイト、PBS報道", url: "https://www.e-resident.gov.ee/the-story/", status: "confirmed", note: "2014年12月1日開始。世界初の制度であることについて競合する主張は確認されなかった。マージ前レビューで、e-Residencyが実際の居住権(ビザ・在留資格)を付与するものではないことを明記した(e-Residency公式ヘルプページ learn.e-resident.gov.ee で確認)。" },
         ],
       },
       foodCulture: { sourceName: "添付資料(v3)継承(黒パン) + 追加調査(カマ)", status: "confirmed_partial", note: "カマは公式観光機関(visitestonia.com)のページは今回確認できず、一般的な食文化解説に基づく。" },
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
-        status: "confirmed_partial",
-        note: "シュトルーヴェの測地弧はエストニア・リトアニア・ラトビア等10か国にまたがる越境資産で、エストニアはその34地点のうち一部を保有する越境共有資産であることをv3の出典から継承しているが、背景調査フォークでは『エストニアが保有する地点数が3』という具体的な数値そのものはUNESCO一次ページで再確認できなかった(越境資産であること自体は確認済み)。この点数の正確な数値は最終総点検で再確認する。",
+        status: "confirmed",
+        note: "シュトルーヴェの測地弧はエストニア・リトアニア・ラトビア等10か国にまたがる越境資産で、エストニアはその34地点のうち一部を保有する越境共有資産であることをv3の出典から継承していた。マージ前レビューで、背景調査フォークがUNESCO一次資料でエストニア国内の該当地点(Võivere、Simuna、Tartu天文台の3地点)を確認し、『地点数が3』という数値をconfirmed_partialからconfirmedに引き上げた。",
         items: [
           { name: "Historic Centre (Old Town) of Tallinn", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/822/" },
-          { name: "Struve Geodetic Arc", category: "文化遺産", year: 2005, url: "https://whc.unesco.org/en/list/1187/", note: "10か国にまたがる越境資産。エストニアが保有する具体的な地点数は未確定(最終総点検で再確認)。" },
+          { name: "Struve Geodetic Arc", category: "文化遺産", year: 2005, url: "https://whc.unesco.org/en/list/1187/", status: "confirmed", note: "10か国にまたがる越境資産。エストニア国内の該当地点はVõivere、Simuna、Tartu天文台の3地点(背景調査フォークがUNESCO一次資料で確認)。" },
         ],
       },
     },
@@ -1193,7 +1199,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     confirmedDate: "2026-12-14",
     fields: {
       catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
-      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(v3)を基に編集部で要約", status: "confirmed_partial", note: "マージ前レビューで、ロバンバの王室・立法の役割についての説明が、既存国マスター由来の首都チップ・補足表示・capitalNote注記と重複していたため、紹介文からは当該記述を削除した(国マスター側の表示は変更していない。必要な情報は既存の首都チップ等で引き続き確認できる)。" },
       basicInfo: {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
@@ -1233,15 +1239,15 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
-        note: "言語表記は、憲法上の連邦政府の作業言語(アムハラ語)と、2020年に追加された作業言語(オロモ語・ティグリニャ語・ソマリ語・アファル語)を明確に区別して記載している。",
+        note: "言語表記は、憲法上の連邦政府の作業言語(アムハラ語)と、2020年に追加された作業言語(オロモ語・ティグリニャ語・ソマリ語・アファル語)を明確に区別して記載している。マージ前レビューで、基本情報カード内での改行過多を避けるため表示文言を短縮したが(「アムハラ語(連邦の作業言語)」「オロモ語など4言語(2020年追加)」)、憲法上の作業言語と2020年追加分の区別そのものは維持している。4言語の正式名称はこのmetaおよびintroduction相当の記述で引き続き確認できる。",
         subfields: {
           population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 1097000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
-          officialLanguages: { sourceName: "添付資料(v3、エチオピア憲法上の連邦作業言語規定+2020年追加分)", status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3、エチオピア憲法上の連邦作業言語規定+2020年追加分)", status: "confirmed_partial", note: "2020年追加の4言語の正式名称: オロモ語・ティグリニャ語・ソマリ語・アファル語。" },
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "緑・黄・赤の意味、青い円(平和)・星を形作る線(民族宗教の平等)・星(団結)・光(明るい未来)の説明はv3の出典を継承。" },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "緑・黄・赤の意味、青い円(平和)・星を形作る線(民族宗教の平等)・星(団結)・光(明るい未来)の説明はv3の出典を継承。マージ前レビューで、青い円についても色見本付き項目として分離した(内容・出典は変更していない)。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -1254,6 +1260,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
+        note: "エチオピアの登録総数は12〜13件(背景調査フォークで再確認、statesparties/ET一覧準拠)。本文では原則どおり代表3件のみを掲載しており、選定した3件自体の正式登録は確認済み。",
         items: [
           { name: "Rock-Hewn Churches, Lalibela", category: "文化遺産", year: 1978, url: "https://whc.unesco.org/en/list/18/" },
           { name: "Simien National Park", category: "自然遺産", year: 1978, url: "https://whc.unesco.org/en/list/9/" },
@@ -1275,7 +1282,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         subfields: {
           population: { sourceName: "添付資料(v3)継承", statYear: 2025, status: "confirmed_partial" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 117600, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
-          officialLanguages: { sourceName: "添付資料(v3、主要言語としての表記)", status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3、主要言語としての表記)", status: "confirmed_partial", note: "マージ前レビューで、「主要言語」という限定が3言語全体にかかることが明確になるよう、1つの文字列にまとめて表記した(断定的な『公用語』という表記は使用していない)。" },
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },

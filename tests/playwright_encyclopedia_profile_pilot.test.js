@@ -786,7 +786,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
 
     // ---------- テスト22: 第3弾(10か国)の掲載内容が実装データと一致する ----------
     const batch03Expected = {
-      ug: { name: "ウガンダ", capital: "カンパラ", region: "アフリカ", heritageCount: 2, triviaCount: 2, lang: /英語/, currency: /ウガンダ・シリング/, currencyCode: /UGX/ },
+      ug: { name: "ウガンダ", capital: "カンパラ", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /英語/, currency: /ウガンダ・シリング/, currencyCode: /UGX/ },
       ua: { name: "ウクライナ", capital: "キーウ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /ウクライナ語/, currency: /フリヴニャ/, currencyCode: /UAH/ },
       uz: { name: "ウズベキスタン", capital: "タシケント", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ウズベク語/, currency: /スム/, currencyCode: /UZS/ },
       uy: { name: "ウルグアイ", capital: "モンテビデオ", region: "南アメリカ", heritageCount: 3, triviaCount: 2, lang: /スペイン語/, currency: /ウルグアイ・ペソ/, currencyCode: /UYU/ },
