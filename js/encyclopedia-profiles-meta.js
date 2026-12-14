@@ -1734,13 +1734,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "カナダ政府(カナダ遺産省)公式サイト",
         url: "https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html",
         status: "confirmed_partial",
-        note: "1965年2月15日の採用、国旗の日、赤白の伝統色、カエデの葉の11突起がデザイン上のものであり州・準州の数ではない点は、カナダ政府公式サイト(国旗ページ・ハーゲン紋章登録・活動キットの検索抜粋)で確認。赤と白・カエデの葉は、州・準州の数との関連付けを避けるため個別の色見本を使わず文章表示とした。",
+        note: "1965年2月15日の採用、国旗の日、赤白の伝統色、カエデの葉の11突起がデザイン上のものであり州・準州の数ではない点、遠くからでも風になびいても識別しやすい単純化されたデザインである点は、カナダ政府公式サイト(国旗ページ・ハーゲン紋章登録・活動キットの検索抜粋)で確認。赤と白・カエデの葉は、州・準州の数との関連付けを避けるため個別の色見本を使わず文章表示とした。",
       },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(国土面積が世界第2位)は国の紹介欄の「世界有数の広い国」と重複していたため、海岸線の長さという別の事実に置き換えた。",
         items: [
-          { text: "国土面積が世界第2位であること", sourceName: "カナダ政府公式サイト", url: "https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html", status: "confirmed_partial" },
+          { text: "カナダの海岸線が約24万kmで世界最長とされること", sourceName: "カナダ統計局", url: "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo01-eng.htm", status: "confirmed" },
           { text: "国旗中央の白い正方形の比率", sourceName: "カナダ政府公式サイト", url: "https://www.canada.ca/en/canadian-heritage/campaigns/national-flag-canada-day/teachers-corner/activity-kit-13/quiz-13.html", status: "confirmed_partial" },
           { text: "2月15日の国旗の日", sourceName: "カナダ政府公式サイト", url: "https://www.canada.ca/en/canadian-heritage/campaigns/national-flag-canada-day/about.html", status: "confirmed" },
         ],
@@ -1782,8 +1783,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(赤道が国土を横切ること)は国の紹介欄・国旗の意味(黄=赤道)と重複していたため、オクロの天然原子炉という別の事実に置き換えた。",
         items: [
-          { text: "赤道が国土を横切ること", sourceName: "外務省(ガボン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gabon/data.html", status: "confirmed" },
+          { text: "オクロ鉱山で1972年に発見された、約20億年前の天然核分裂反応の痕跡", sourceName: "IAEA(国際原子力機関)公式資料", url: "https://www.iaea.org/sites/default/files/17304780204.pdf", status: "confirmed" },
           { text: "コンゴ盆地の熱帯林を有すること", sourceName: "外務省(ガボン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gabon/data.html", status: "confirmed" },
           { text: "首都リーブルビルの名称の由来", sourceName: "ガボン大統領府公式サイト(検索抜粋)", url: "https://presidence.ga/la-culture-du-gabon/", status: "confirmed_partial" },
         ],
@@ -1805,7 +1807,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   cm: {
     confirmedDate: "2026-12-14",
     fields: {
-      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed", note: "品質改善でスマートフォン(390px)幅での不自然な1文字改行(「風景」の「景」のみ改行)を解消するため文言を調整。" },
       introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
       basicInfo: {
         sourceName: "外務省(カメルーン基礎データ)",
@@ -1824,10 +1826,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で3件目を差し替えた。旧3件目(多様な自然環境)は国の紹介欄とほぼ同一の文章だったため、1990年ワールドカップの実績という別の事実に置き換えた。",
         items: [
           { text: "フランス語・英語が公用語であること", sourceName: "外務省(カメルーン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cameroon/data.html", status: "confirmed" },
           { text: "カメルーン山の存在", sourceName: "The World Factbook(検索抜粋)", url: "https://www.thefactbook.org/cameroon", status: "confirmed_partial" },
-          { text: "多様な自然環境を持つこと", sourceName: "外務省(カメルーン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/cameroon/data.html", status: "confirmed" },
+          { text: "サッカー代表「不屈のライオン」が1990年ワールドカップでアフリカ勢初のベスト8入りを果たしたこと", sourceName: "FIFA公式サイト", url: "https://www.plus.fifa.com/en/showcase/77f30080-2fea-4da3-b655-66b019a3186f", status: "confirmed" },
         ],
       },
       foodCulture: { sourceName: "カメルーン政府観光サイト(検索抜粋)", url: "https://visitcameroon.com/dining/", status: "confirmed_partial" },
@@ -1910,8 +1913,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(セネガルに囲まれガンビア川沿いに国土が延びること)は国の紹介欄とほぼ同一の文章だったため、ユーザー指定のとおりアフリカ大陸本土最小国という事実に置き換えた。",
         items: [
-          { text: "セネガルに囲まれガンビア川沿いに国土が延びること", sourceName: "外務省(ガンビア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gambia/data.html", status: "confirmed" },
+          { text: "島国を除くアフリカ大陸本土の国の中で最も面積が小さい国とされること", sourceName: "ガンビア貿易・産業・地域統合・雇用省公式サイト", url: "https://motie.gov.gm/guide-to-business-policy/", status: "confirmed" },
           { text: "2月18日の独立記念日", sourceName: "外務省(ガンビア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/gambia/data.html", status: "confirmed" },
           { text: "落花生が食文化と関わりの深い作物であること", sourceName: "ガンビア政府観光サイト(検索抜粋)", url: "https://visitgambia.com/gambia/travel-guides/food-drink/gambian-food-guide-what-to-eat-and-where-to-try-it", status: "confirmed_partial" },
         ],
@@ -1992,13 +1996,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "The World Factbook(検索抜粋)",
         url: "https://www.thefactbook.org/north-korea/flag?edition=2006",
         status: "confirmed_partial",
-        note: "色・図柄の意味はいずれも「〜とされる」「〜と説明される」という留保付きの表現とし、断定を避けている。政治的な価値判断を含む記述は行わず、客観的な事実の説明にとどめた。1948年の採用年は検索抜粋で確認。",
+        note: "色・図柄の意味はいずれも「〜とされる」「〜と説明される」という留保付きの表現とし、断定を避けている。政治的な価値判断を含む記述は行わず、客観的な事実の説明にとどめた。1948年の採用年は検索抜粋で確認。品質改善で、情報量の少ない末尾の一文(「色や図柄は、国旗の象徴として説明されているものである」)を削除した。",
       },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(朝鮮半島北部に位置し...)は国の紹介欄とほぼ同一の文章だったため、ルンギョンド5月1日競技場の規模という別の事実に置き換えた。収容人数は公式発表値(15万人)を採用し、実測に基づく異なる集計(約11.4万人等)もあることを留意点として記録する。",
         items: [
-          { text: "朝鮮半島北部に位置し中国・ロシア・韓国と陸上で接すること", sourceName: "外務省(北朝鮮基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/n_korea/data.html", status: "confirmed" },
+          { text: "ルンギョンド5月1日競技場が公式発表で15万人収容とされる世界有数の規模であること", sourceName: "ギネス世界記録(2014年認定)", url: "https://www.guinnessworldrecords.com/world-records/77483-largest-football-soccer-stadium", status: "confirmed_partial" },
           { text: "開城が高麗王朝の都として栄えたこと", sourceName: "外務省(北朝鮮基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/n_korea/data.html", status: "confirmed" },
         ],
       },
@@ -2040,9 +2045,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で2件目を差し替えた。旧2件目(オフリド湖をアルバニアと共有)は国の紹介欄・世界遺産欄と3重に重複していたため、マザー・テレサの出生地という別の事実に置き換えた。",
         items: [
           { text: "バルカン半島の内陸に位置する海のない国であること", sourceName: "外務省(北マケドニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html", status: "confirmed" },
-          { text: "オフリド湖をアルバニアと共有し固有種が暮らすこと", sourceName: "IUCN世界遺産アウトルック(検索抜粋)", url: "https://worldheritageoutlook.iucn.org/node/968", status: "confirmed_partial" },
+          { text: "マザー・テレサが現在の首都スコピエで生まれたこと", sourceName: "バチカンニュース(ローマ教皇庁公式メディア)", url: "https://www.vaticannews.va/en/pope/news/2019-05/pope-francis-north-macedonia-skopje-memorial-house-mother-teresa0.html", status: "confirmed" },
           { text: "2019年の憲法上の国名変更", sourceName: "外務省(北マケドニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html", status: "confirmed" },
         ],
       },
@@ -2071,7 +2077,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
-          officialLanguages: { sourceName: "ギニア財務・予算省公式サイト(2025年憲法)", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed_partial" },
+          officialLanguages: { sourceName: "ギニア財務・予算省公式サイト(2025年憲法)", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed_partial", note: "品質改善で表記を整理。2025年憲法第5条により、国内の諸言語とフランス語がともに公用語で、フランス語は作業言語でもあることを示すため、officialLanguages配列側に「(公用語)」「(公用語・作業言語)」を明記し、補足ノートは出典の年のみに簡潔化した。" },
         },
       },
       flagMeaning: {
@@ -2124,8 +2130,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
+        note: "品質改善で1件目を差し替えた。旧1件目(ビジャゴス諸島の生態系)は国の紹介欄・世界遺産欄と3重に重複していたため、ビサウ・カーニバルという別の文化的事実に置き換えた。",
         items: [
-          { text: "ビジャゴス諸島の生態系が広がること", sourceName: "世界銀行(検索抜粋)", url: "https://www.worldbank.org/en/country/guineabissau/publication/economic-update-unpacking-tax-performance-in-guinea-bissau", status: "confirmed_partial" },
+          { text: "首都ビサウで、各地域の仮面が練り歩くカーニバルが毎年開かれること", sourceName: "UN Tourism(国連世界観光機関)公式サイト", url: "https://unwto.org/africa/news/2019-07-10/festivities-carnival-guinea-bissau", status: "confirmed" },
           { text: "カシューナッツが重要な農産物・輸出品であること", sourceName: "世界銀行(検索抜粋)", url: "https://www.worldbank.org/en/country/guineabissau/publication/economic-update-unpacking-tax-performance-in-guinea-bissau", status: "confirmed_partial" },
         ],
       },
