@@ -1319,6 +1319,331 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  // ---------------- 第5弾: 10か国(表示順42〜51) ----------------
+  ca: {
+    catchphrase: "カエデの葉が彩る、湖と大自然の国",
+    introduction: "北アメリカ大陸の北部に広がる、世界有数の広い国。ロッキー山脈や数多くの湖、北極圏のツンドラなど、地域によって景色が大きく変わる。先住民族の文化や、英語・フランス語をはじめとする多様な文化が息づいている。",
+    basicInfo: {
+      population: { display: "約4,180万人", statYear: 2026 },
+      area: { km2: 9985000, display: "約998.5万km²" },
+      officialLanguages: ["英語(連邦公用語)", "フランス語(連邦公用語)"],
+      currencies: [{ name: "カナダ・ドル", code: "CAD" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "赤と白は、カナダを代表する伝統的な国の色である。1921年に制定された国章にも関係する。" },
+        { text: "カエデの葉は19世紀からカナダの象徴として使われてきた。国旗の11の突起はデザイン上のもので、州や準州の数ではない。" },
+        { text: "1965年2月15日に現在の国旗を正式に採用した。それ以前はカナダ・レッド・エンサインなどが使われていた。" },
+      ],
+    },
+    trivia: [
+      "国土面積は世界第2位で、ロシアに次ぐ広さを持つ。",
+      "国旗中央の白い部分は正方形で、両側の赤い帯を合わせた幅と同じになっている。",
+      "2月15日は国旗の日。1965年の国旗採用を記念する。",
+    ],
+    foodCulture: "プーティン(ケベック州に由来する料理。フライドポテトにチーズカードとグレービーソースをかける)、メープルシロップ(パンケーキなどにかけて楽しむ、カエデの樹液から作る甘味)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "カナディアン・ロッキー山脈自然公園群", description: "氷河や湖、険しい山々が広がる山岳地帯。", illustrationId: null },
+      { name: "ケベック旧市街の歴史地区", description: "城壁や石造りの建物にフランス系の歴史が残る。", illustrationId: null },
+      { name: "恐竜州立自然公園", description: "多くの恐竜化石が発見された地層が広がる。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  ga: {
+    catchphrase: "赤道の森と大西洋が出会う国",
+    introduction: "アフリカ中西部、大西洋に面する赤道付近の国。広い熱帯雨林が残り、ゴリラや森林性のゾウなど多様な生き物が暮らす。海岸、川、森林が連なる自然環境が特徴である。",
+    basicInfo: {
+      population: { display: "約254万人", statYear: 2024 },
+      area: { km2: 267667, display: "約26.8万km²" },
+      officialLanguages: ["フランス語(公用語)"],
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "国土に広がる熱帯雨林と天然資源を表す。" },
+        { color: "黄", text: "国土を横切る赤道と太陽を表す。" },
+        { color: "青", text: "西側に広がる大西洋を表す。" },
+        { text: "1960年の独立に伴って採用された三色旗で、自然と地理の特徴が色の組み合わせに表れている。" },
+      ],
+    },
+    trivia: [
+      "国土を赤道が横切り、高温多湿な地域が広がる。",
+      "コンゴ盆地に広がる熱帯林の一部を有する。",
+      "首都リーブルビルは、フランス語で「自由の街」という意味を持つ。",
+    ],
+    foodCulture: "ニェンブウェ・チキン(ヤシの実から作る濃厚なソースで鶏肉を煮込む料理)、キャッサバの葉の料理(キャッサバの葉を煮込む料理で、ガボン各地で親しまれる食材の一つ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "イヴィンド国立公園", description: "熱帯林と川、滝がつくる生態系。", illustrationId: null },
+      { name: "ロペ＝オカンダの生態系と残存文化的景観", description: "森林と草原に加え、人類の活動を示す遺跡が残る。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  cm: {
+    catchphrase: "森からサバンナまで、アフリカの多彩な風景",
+    introduction: "中央アフリカの西側に位置し、大西洋沿岸から熱帯雨林、高原、北部の乾燥地帯まで多彩な環境を持つ。言語や文化も多様で、アフリカの縮図と呼ばれることがある。",
+    basicInfo: {
+      population: { display: "約2,912万人", statYear: 2024 },
+      area: { km2: 475440, display: "約47.5万km²" },
+      officialLanguages: ["フランス語(公用語)", "英語(公用語)"],
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "南部の豊かな森林と希望を表す。" },
+        { color: "赤", text: "国家の統一を表す。" },
+        { color: "黄", text: "太陽や幸福、北部に広がるサバンナを表す。" },
+        { text: "中央に描かれる黄色の星は「統一の星」と呼ばれ、国のまとまりを象徴する。" },
+        { text: "縦三色はフランス国旗と共通する構成で、色にはアフリカの連帯を示す汎アフリカ色が使われている。かつては緑の帯に二つの星が描かれていた。" },
+      ],
+    },
+    trivia: [
+      "フランス語と英語が公用語で、旧英領と旧仏領の歴史に関係する。",
+      "大西洋沿岸近くには、カメルーン山という高い火山がそびえる。",
+      "海岸、熱帯林、草原などが一国に広がる、多様な自然環境を持つ。",
+    ],
+    foodCulture: "ンドレ(苦味のある葉野菜を落花生のペーストなどと煮込む料理。肉やエビを加えることもある)、ポワソン・ブレゼ(魚を香辛料などで味付けして焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ジャー動物保護区", description: "熱帯雨林に多様な動植物が暮らす。", illustrationId: null },
+      { name: "サンガ川流域の三か国保護地域", description: "中央アフリカ共和国・コンゴ共和国と共有する熱帯林。", illustrationId: null },
+      { name: "マンダラ山脈のディ・ギッド・ビィの文化的景観", description: "マンダラ山地に石造遺構が点在し、地域の人々の歴史や文化を伝える。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  kr: {
+    catchphrase: "伝統と新しい文化が響き合う国",
+    introduction: "朝鮮半島の南部に位置する国。山地が多く、三方を海に囲まれる。宮殿や寺院、ハングルなどの歴史文化と、音楽、映画、電子産業などの現代文化が共存している。",
+    basicInfo: {
+      population: { display: "約5,182万人", statYear: 2025 },
+      area: { km2: 100000, display: "約10万km²" },
+      officialLanguages: ["韓国語"],
+      currencies: [{ name: "韓国ウォン", code: "KRW" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "明るさ、純粋さ、平和を象徴する。" },
+        { text: "中央の太極は赤(陽)と青(陰)からなり、異なる二つの力が調和し、万物が変化していくという思想を表す。" },
+        { text: "四隅に配置された卦(け)にはそれぞれ意味があり、左上の乾(けん)は天、右下の坤(こん)は地、右上の坎(かん)は水、左下の離(り)は火を象徴する。" },
+        { text: "1883年に朝鮮王朝の国旗として採用された。1949年に大韓民国の国旗として現在の規格が定められた。" },
+      ],
+    },
+    trivia: [
+      "ハングルは、15世紀、世宗の時代に作られた文字体系である。",
+      "キムジャンは、冬に備えてキムチを作り分け合う文化で、2013年にユネスコ無形文化遺産に登録された。",
+      "オンドルは、床下から部屋を暖める伝統的な暖房方式である。",
+    ],
+    foodCulture: "ビビンバ(ご飯に野菜や肉、卵などをのせ、混ぜて食べる料理)、キムチ(白菜や大根などの野菜を塩や調味料で発酵させた食品。唐辛子を使わない種類もある)、サムギョプサル(豚バラ肉を焼き、野菜などと一緒に食べる料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "昌徳宮", description: "自然の地形を生かして造られた王宮と庭園。", illustrationId: null },
+      { name: "石窟庵と仏国寺", description: "新羅時代の仏教美術と建築を伝える。", illustrationId: null },
+      { name: "済州火山島と溶岩洞窟群", description: "火山地形や溶岩洞窟が見られる。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  gm: {
+    catchphrase: "大きな川に沿って伸びる細長い国",
+    introduction: "西アフリカの大西洋岸にあり、ガンビア川に沿って東西に細長く広がる。海に面する西側を除き、周囲をセネガルに囲まれている。川は農業や漁業、生活に深く関わっている。",
+    basicInfo: {
+      population: { display: "約282万人", statYear: 2025 },
+      area: { km2: 11300, display: "約1.1万km²" },
+      officialLanguages: ["英語(公用語)"],
+      currencies: [{ name: "ダラシ", code: "GMD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "太陽とサバンナを表す。" },
+        { color: "青", text: "国を東西に流れるガンビア川を表す。" },
+        { color: "緑", text: "森林と農業を表す。" },
+        { color: "白", text: "青い帯を上下から挟む細い線として配置され、平和と統一を象徴するとされる。この配置が、川沿いに細長く延びる国土を連想させる。" },
+        { text: "1965年2月18日のイギリスからの独立時に採用された。" },
+      ],
+    },
+    trivia: [
+      "大西洋沿岸を除いてセネガルに囲まれ、ガンビア川に沿って国土が東西に延びる。",
+      "2月18日は、1965年にイギリスから独立したことを記念する独立記念日である。",
+      "落花生は、ドモダなどの料理にも使われる、食文化と関わりの深い作物である。",
+    ],
+    foodCulture: "ドモダ(落花生のソースで肉や野菜を煮込み、ご飯と食べる料理)、ベナチン(米を魚や肉、野菜などと一緒に炊き込む料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "クンタ・キンテ島と関連遺跡群", description: "大西洋奴隷貿易の歴史を伝える。", illustrationId: null },
+      { name: "セネガンビアのストーン・サークル", description: "セネガルと共有する、石柱を円形に並べた遺跡群。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  kh: {
+    catchphrase: "アンコールの石塔とメコンの恵み",
+    introduction: "東南アジアのインドシナ半島南部に位置する。かつてのクメール王朝が残したアンコール遺跡があり、メコン川とトンレサップ湖が暮らしや農業を支えている。",
+    basicInfo: {
+      population: { display: "約1,790万人", statYear: 2025 },
+      area: { km2: 181035, display: "約18.1万km²" },
+      officialLanguages: ["クメール語"],
+      currencies: [{ name: "リエル", code: "KHR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "国王・王室を表す。" },
+        { color: "赤", text: "国家を表す。" },
+        { color: "白", text: "宗教を表す。中央にはアンコール・ワットの寺院が描かれ、クメールの歴史と文化を伝える。" },
+        { text: "1993年の王制復活に伴い、青・赤・白にアンコール・ワットを描く旗が再び使われるようになった。" },
+      ],
+    },
+    trivia: [
+      "国旗に描かれるアンコール・ワットは、世界遺産アンコールを構成する寺院の一つである。",
+      "トンレサップ湖は雨季に水域が大きく広がり、漁業を支えている。",
+      "クメール文字は、クメール語の表記に用いられる独自の文字体系である。",
+    ],
+    foodCulture: "フィッシュ・アモック(魚にココナッツミルクや香辛料を合わせ、伝統的にはバナナの葉などで包んで蒸す料理)、クイティウ(米麺を使った汁麺で、朝食としても親しまれる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アンコール", description: "クメール王朝の寺院や都市遺跡が広がる。", illustrationId: null },
+      { name: "プレア・ヴィヒア寺院", description: "山地の崖近くに建つヒンドゥー教寺院。", illustrationId: null },
+      { name: "コー・ケー：古代リンガプラの考古遺跡", description: "古代の王都跡で階段状の大型寺院などが残る。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  kp: {
+    catchphrase: "山々と古都に朝鮮半島の歴史が残る国",
+    introduction: "朝鮮半島の北部に位置し、中国、ロシア、韓国と陸上で接する。山地が多く、平壌や開城には歴史的な遺跡が残る。1948年に現在の国家体制が成立した。",
+    basicInfo: {
+      population: { display: "約2,663万人", statYear: 2026 },
+      area: { km2: 120000, display: "約12万km²" },
+      officialLanguages: ["朝鮮語"],
+      currencies: [{ name: "北朝鮮ウォン", code: "KPW" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "帯の色として、革命の伝統を表すと説明される。" },
+        { color: "白", text: "赤い帯を上下から挟む細い線の色で、純粋さ、強さ、尊厳を象徴するとされる。" },
+        { color: "青", text: "主権、平和、友好を表すとされる。" },
+        { text: "白い円の中には、社会主義を象徴する赤い五角の星が描かれている。" },
+        { text: "1948年に採用された。色や図柄は、国旗の象徴として説明されているものである。" },
+      ],
+    },
+    trivia: [
+      "朝鮮半島の北側に位置し、中国、ロシア、韓国と陸上で接している。",
+      "開城は、かつて高麗王朝の都として栄えた都市である。",
+    ],
+    foodCulture: "平壌冷麺(そば粉などを使った麺を冷たい汁で食べる料理。平壌冷麺の食文化は2022年にユネスコ無形文化遺産に登録された)、平壌オンバン(ご飯に温かい汁をかけ、肉や緑豆のチヂミなどを添える料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "高句麗古墳群", description: "古墳の壁画などが高句麗の文化を伝える。", illustrationId: null },
+      { name: "開城の歴史的建造物と遺跡群", description: "高麗王朝の歴史を示す建物や遺跡。", illustrationId: null },
+      { name: "金剛山（海から望むダイヤモンドの山）", description: "山岳景観と歴史文化が一体となった遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  mk: {
+    catchphrase: "自由の太陽と湖が輝くバルカンの国",
+    introduction: "バルカン半島の内陸に位置する山がちな国。アルバニアと共有するオフリド湖には豊かな自然が残り、周辺の街には教会などの歴史的建築物がある。",
+    basicInfo: {
+      population: { display: "約182万人", statYear: 2025 },
+      area: { km2: 25713, display: "約2.6万km²" },
+      officialLanguages: ["マケドニア語", "アルバニア語"],
+      officialLanguagesNote: "アルバニア語は法令上、使用できる範囲がマケドニア語と異なる。",
+      currencies: [{ name: "デナル", code: "MKD" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "赤と黄は、マケドニアに長く結び付いてきた色である。" },
+        { text: "中心に描かれる、八本の光線を持つ太陽は「自由の太陽」と呼ばれ、国歌にも登場する。光線が旗の端まで伸びるデザインが特徴である。" },
+        { text: "旧旗の太陽の図柄を巡るギリシャとの対立を経て、1995年に現在の旗に変更された。2019年の国名変更とは別の出来事である。" },
+      ],
+    },
+    trivia: [
+      "バルカン半島の内陸に位置する海のない国で、五つの国・地域と接している。",
+      "オフリド湖は、アルバニアと共有する湖で、固有種も暮らしている。",
+      "2019年に、憲法上の国名を北マケドニア共和国へ変更した。",
+    ],
+    foodCulture: "タフチェ・グラフチェ(豆を土鍋などで焼き上げる料理)、アイヴァル(焼いた赤パプリカを中心に作るペーストで、パンなどと一緒に食べる。バルカン各地でも親しまれる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "オフリド地域の自然・文化遺産", description: "湖と歴史的な街並みを含むアルバニアとの共有遺産。", illustrationId: null },
+      { name: "カルパティア山脈などの古代・原生ブナ林", description: "欧州の複数国が共有する遺産で、北マケドニアの構成資産は2021年に追加された。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  gn: {
+    catchphrase: "西アフリカの川を育む高原の国",
+    introduction: "西アフリカの大西洋岸にあり、内陸にフータ・ジャロン高原が広がる。多くの河川の源流域を持ち、森林や山地には多様な生物が暮らす。アルミニウムの原料となるボーキサイトにも恵まれている。",
+    basicInfo: {
+      population: { display: "約1,475万人", statYear: 2024 },
+      area: { km2: 245857, display: "約24.6万km²" },
+      officialLanguages: ["国内の諸言語", "フランス語(作業言語)"],
+      officialLanguagesNote: "2025年憲法第5条に基づく。フランス語のみを公用語とする情報は現行憲法と異なる。",
+      currencies: [{ name: "ギニア・フラン", code: "GNF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "独立のための犠牲や人々の労働を表すとされる。" },
+        { color: "黄", text: "太陽、地下資源などの大地の豊かさ、公正さを表すとされる。" },
+        { color: "緑", text: "豊かな植生と国の団結を表すとされる。" },
+        { text: "1958年のフランスからの独立に結び付く汎アフリカ色の旗である。左から赤・黄・緑の順で、マリの旗とは赤と緑の配置が逆になっている。" },
+      ],
+    },
+    trivia: [
+      "フータ・ジャロン高原には、ガンビア川などの源流がある。",
+      "ボーキサイトはアルミニウムの原料となる鉱石で、ギニアの重要な鉱産物である。",
+      "国名が似ているギニアビサウ、赤道ギニア、パプアニューギニアとは、いずれも異なる国である。",
+    ],
+    foodCulture: "ご飯とソース(米は主要な主食で、肉や魚を使うほか、落花生や葉野菜などのソースを添えて食べる)、フォニオ(西アフリカの小粒の穀物。フータ・ジャロン高原でも栽培され、蒸して肉や野菜のソースと食べる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ニンバ山厳正自然保護区", description: "コートジボワールと共有する山岳生態系。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  gw: {
+    catchphrase: "島々とマングローブが広がる大西洋の国",
+    introduction: "西アフリカの大西洋岸に位置する。沿岸にはマングローブ林やビジャゴス諸島が広がり、潮の満ち引きと深く関わる自然環境が特徴である。独立以前の歴史からポルトガル語が公用語となっている。",
+    basicInfo: {
+      population: { display: "約220万人", statYear: 2024 },
+      area: { km2: 36125, display: "約3.6万km²" },
+      officialLanguages: ["ポルトガル語(公用語)"],
+      currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "独立闘争で流された血を表すとされる。" },
+        { color: "黄", text: "太陽を表す。" },
+        { color: "緑", text: "希望を表す。" },
+        { color: "黒", text: "中央の星の色で、アフリカの連帯を象徴する。赤・黄・緑の汎アフリカ色と星の組み合わせは、ガーナ国旗の影響を受けている。" },
+        { text: "1973年に独立を宣言し、1974年にポルトガルが独立を承認した。国旗は独立運動の歴史と結び付いている。" },
+      ],
+    },
+    trivia: [
+      "ビジャゴス諸島には、島々と干潟、マングローブなどの生態系が広がっている。",
+      "カシューナッツは、ギニアビサウの重要な農産物・輸出品である。",
+    ],
+    foodCulture: "カルド・デ・マンカーラ(落花生のソースで肉や魚を煮込み、米などと食べる料理)、カルド・デ・シャベウ(ヤシ油とオクラ、肉や魚などを使った煮込み料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ビジャゴス諸島の沿岸・海洋生態系（オマティ・ミンオ）", description: "島々、干潟、マングローブが連なる海域。アオウミガメなどの生き物の重要な生息地。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
