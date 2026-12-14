@@ -905,6 +905,400 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+
+  // ---------------- 第3弾: 10か国(表示順22〜31) ----------------
+  // ユーザー提供のv3ドラフト(world_encyclopedia_batch03_v3_package.zip)を
+  // 既存スキーマへ変換した上で、豆知識2〜3件・世界遺産原則3件への拡充を
+  // 行った。拡充分の出典は、UNESCO世界遺産サイトについては背景調査
+  // フォーク(WebSearch経由)で個別に再確認し、トリビア・食文化の追加分は
+  // 筆者自身のWebSearchで直接確認した。全198か国共通の残課題(ISO 4217
+  // SIX原本照合、アイスランド最終統一表記との照合、既存出典の全件再確認)
+  // は、v3レビュー文書(world_encyclopedia_batch03_review_v3.md)の記載
+  // どおり、最終総点検に引き継ぐ。
+  ug: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial", note: "v3ドラフト継承。外務省等の一次資料との直接照合は最終総点検に引き継ぐ。" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 241000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3、ウガンダ政府系サイト継承)", status: "confirmed_partial", note: "黒・黄・赤の意味およびホオジロカンムリヅルの象徴性はv3の出典を継承。一次資料への直接再照合は最終総点検に引き継ぐ。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "v3原案の豆知識(ゴリラ)は世界遺産欄(ブウィンディ)と重複するため置き換えた。",
+        items: [
+          { text: "ジンジャがナイル川源流の一つとされること(1862年スピークによる特定)", sourceName: "観光関連報道・ウガンダ観光局系情報に基づく(背景調査フォークで再確認)", status: "confirmed_partial", note: "歴史的経緯自体は広く確認できるが、政府一次資料への直接リンクは今回確認できなかった。" },
+          { text: "カヤブウェの赤道記念碑", sourceName: "ウガンダ国立博物館・文化財局(Dept. of Museums and Monuments)", url: "https://museums.tourism.go.ug/?p=1386", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Bwindi Impenetrable National Park", category: "自然遺産", year: 1994, url: "https://whc.unesco.org/en/list/682/" },
+          { name: "Rwenzori Mountains National Park", category: "自然遺産", year: 1994, url: "https://whc.unesco.org/en/list/684/" },
+        ],
+      },
+    },
+  },
+
+  ua: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "人口は統計変動が大きい(戦時下の推計)ため、添付資料(v3)の統計年の推計値であることを明記している。",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承(推計値)", statYear: 2023, status: "confirmed_partial", note: "戦時下のため公式統計の確定値ではなく推計値。" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 603700, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3、ウクライナ内務省系資料継承)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "添付資料(v3、ウクライナ内務省系資料継承)",
+        status: "confirmed_partial",
+        note: "青=空、黄=麦畑という一般的解釈に加え、内務省系資料がこの2色を平和・自由・生命の色とも紹介していることをv3から継承。法定の正式な意味ではない旨を明記。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "v3原案の豆知識(ボルシチのICH登録)は食文化欄と重複するため置き換えた。",
+        items: [
+          { text: "「ピサンカ」の2024年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産リスト", url: "https://ich.unesco.org/en/RL/pysanka-ukrainian-tradition-and-art-of-decorating-eggs-02134", status: "confirmed", note: "ウクライナとエストニアの共同登録(2024年12月)。" },
+          { text: "国土のすべてがヨーロッパ大陸に含まれる国としては最大の面積", sourceName: "一般的な地理統計の整理(ロシアを除く「ヨーロッパに完全に含まれる国」という慣用的な区分による)", url: "https://www.worldatlas.com/articles/the-countries-of-europe-by-area.html", status: "confirmed_partial", note: "法的・公式な定義ではなく、地理学上の慣用的な区分に基づく一般的な説明。" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "添付資料(v3)継承(ボルシチ) + 追加調査(ヴァレーヌィクィ)",
+        status: "confirmed_partial",
+        note: "ヴァレーヌィクィは公式観光機関のページではなく一般的な解説記事に基づく。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra", category: "文化遺産", year: 1990, url: "https://whc.unesco.org/en/list/527/" },
+          { name: "L'viv – the Ensemble of the Historic Centre", category: "文化遺産", year: 1998, url: "https://whc.unesco.org/en/list/865/", note: "2023年より危機遺産リストにも登録。" },
+          { name: "The Historic Centre of Odesa", category: "文化遺産", year: 2023, url: "https://whc.unesco.org/en/list/1703/", note: "登録と同時に危機遺産リストにも登録(2023年1月)。" },
+        ],
+      },
+    },
+  },
+
+  uz: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 448969, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青・白・緑の意味、赤い細線、三日月、12個の星の象徴性はv3の出典を継承。一次資料への直接再照合は最終総点検に引き継ぐ。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "v3原案の豆知識(パロフのICH登録)は食文化欄と重複するため置き換えた。「サムサ」を「ノン」と同格の『日常的な食べ物』と表現していた初版は、背景調査フォークの指摘(サムサは軽食であり毎日食べる主食とは言えない)を受けて、ノンを主食・サムサを人気の軽食と明確に区別する表現に修正した。",
+        items: [
+          { text: "隣国もすべて内陸国である「二重内陸国」(世界に2か国、もう一つはリヒテンシュタイン)", sourceName: "一般的な地理統計の整理", url: "https://www.worldatlas.com/articles/doubly-landlocked-countries.html", status: "confirmed_partial", note: "カスピ海を「海」とみなすか「湖」とみなすかにより、二重内陸国の数え方に異説がある(ウズベキスタンを除外する説も存在)。広く流布している通説として掲載。" },
+          { text: "「ノン」が日常の主食であり、「サムサ」が日々親しまれる軽食であること", sourceName: "一般的な食文化解説(Wikipedia等)", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承(パロフ) + 追加調査(サムサ)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Historic Centre of Samarkand – Crossroad of Cultures", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/603/" },
+          { name: "Historic Centre of Bukhara", category: "文化遺産", year: 1993, url: "https://whc.unesco.org/en/list/602/" },
+          { name: "Itchan Kala", category: "文化遺産", year: 1990, url: "https://whc.unesco.org/en/list/543/" },
+        ],
+      },
+    },
+  },
+
+  uy: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 176000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3、大使館系ページ+公教育機関系ページ継承)", status: "confirmed_partial", note: "9本の帯=9県、五月の太陽の16本の光条(直線と波線が交互)という説明は、v3で大使館系ページと公教育機関系ページの双方を突き合わせて確定したもの。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "v3原案の豆知識(マテ茶・アサード文化)は食文化欄と重複するため置き換えた。「電力の約99%」という当初案は、背景調査フォークの指摘により年次実績(2019年ピーク時約98%、2020年93.75%、2021年84.35%、2022年約91%、2023年約90%)を踏まえ「9割以上に達する年もある」という幅のある表現に修正済み(99%という特定数値は不使用)。",
+        items: [
+          { text: "ラ・プラタ川は、川として扱った場合は世界で最も幅が広い川とされる", sourceName: "一般的な地理解説", status: "confirmed_partial", note: "河口部を河川でなく入り江・エスチュアリーとみなす分類も存在するため「川として扱った場合」と限定して記載。" },
+          { text: "電力の大部分を再生可能エネルギーで賄い、近年は9割以上に達する年もある", sourceName: "各種エネルギー統計(macrotrends等、年次変動あり)", status: "confirmed_partial", note: "年による変動が大きい(2019年 piek約98%、2021年84.35%等)ため、特定の一数値ではなく範囲で記載。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "添付資料(v3)は「登録1件(コロニア・デル・サクラメント)」としていたが、背景調査フォークによる再調査の結果、ウルグアイは実際には3件登録されていることを確認し、原則3件表示のルールに基づき2件を追加した。",
+        items: [
+          { name: "Historic Quarter of the City of Colonia del Sacramento", category: "文化遺産", year: 1995, url: "https://whc.unesco.org/en/list/747/" },
+          { name: "Fray Bentos Industrial Landscape", category: "文化遺産", year: 2015, url: "https://whc.unesco.org/en/list/1464/" },
+          { name: "Work of Engineer Eladio Dieste: Church of Atlántida", category: "文化遺産", year: 2021, url: "https://whc.unesco.org/en/list/1612/" },
+        ],
+      },
+    },
+  },
+
+  ec: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 256000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "添付資料(v3、米ドルを公式通貨として採用)", status: "confirmed" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "黄・青・赤の意味、国章(コンドル・チンボラソ山・グアヤス川・蒸気船のカドゥケウス)の説明はv3の出典を継承。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "首都キトの標高(約2,850m)", sourceName: "添付資料(v3)継承" },
+          { text: "国名「エクアドル」が赤道(スペイン語equator)に由来する", sourceName: "一般的な地理解説(語源)", status: "confirmed_partial" },
+          { text: "世界有数のバナナ輸出国", sourceName: "FAO統計に基づく報道(年・統計により順位・シェアは変動)", url: "https://www.fao.org/economic/est/est-commodities/oilcrops/bananas/bananas/en/", status: "confirmed_partial", note: "特定の輸出量・シェア数値は年により変動するため、本文には具体的な%や順位は記載していない。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承(セビーチェ) + 追加調査(エンセボジャード)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Galápagos Islands", category: "自然遺産", year: 1978, url: "https://whc.unesco.org/en/list/1/" },
+          { name: "City of Quito", category: "文化遺産", year: 1978, url: "https://whc.unesco.org/en/list/2/" },
+          { name: "Historic Centre of Santa Ana de los Ríos de Cuenca", category: "文化遺産", year: 1999, url: "https://whc.unesco.org/en/list/863/" },
+        ],
+      },
+    },
+  },
+
+  eg: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "国土面積は約100万km²という概数で記載(添付資料v3自身の注記を継承)。",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3、概数)", rawValueKm2: 1000000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "赤・白・黒の意味、金色のワシ(サラディンのワシ、1984年採用)の説明はv3の出典を継承。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "スエズ運河", sourceName: "添付資料(v3)継承" },
+          { text: "ロゼッタ・ストーンの1799年発見とヒエログリフ解読の手がかり", sourceName: "一般的な歴史解説(Smithsonian、National Geographic等)", status: "confirmed", note: "発見日は7月15日説・19日説があるが、発見年(1799年)・後の解読(シャンポリオン、1822年)は広く一致。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承(コシャリ) + 追加調査(フール・メダメス)", status: "confirmed_partial", note: "エジプトには複数の『国民食』候補(コシャリ・モロヘイヤ・フール・メダメス)があるため、フール・メダメスを唯一の国民食とは断定せず、代表的な家庭料理の一つとして記載。" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/86/" },
+          { name: "Ancient Thebes with its Necropolis", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/87/" },
+          { name: "Nubian Monuments from Abu Simbel to Philae", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/88/" },
+        ],
+      },
+    },
+  },
+
+  ee: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 45000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "添付資料(v3、ユーロ採用国)", status: "confirmed" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青=空・未来・真実、黒=大地・過去、白=雪・希望という一般的解釈と、1884年の学生団体旗から1918年の国旗化に至る歴史的経緯はv3の出典を継承。公式に固定された単一の解釈ではない旨を明記。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "2002年の電子IDカード導入", sourceName: "添付資料(v3)継承" },
+          { text: "2014年の電子居住権制度(e-Residency)の世界初導入", sourceName: "e-Residency公式サイト、PBS報道", url: "https://www.e-resident.gov.ee/the-story/", status: "confirmed", note: "2014年12月1日開始。世界初の制度であることについて競合する主張は確認されなかった。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承(黒パン) + 追加調査(カマ)", status: "confirmed_partial", note: "カマは公式観光機関(visitestonia.com)のページは今回確認できず、一般的な食文化解説に基づく。" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed_partial",
+        note: "シュトルーヴェの測地弧はエストニア・リトアニア・ラトビア等10か国にまたがる越境資産で、エストニアはその34地点のうち一部を保有する越境共有資産であることをv3の出典から継承しているが、背景調査フォークでは『エストニアが保有する地点数が3』という具体的な数値そのものはUNESCO一次ページで再確認できなかった(越境資産であること自体は確認済み)。この点数の正確な数値は最終総点検で再確認する。",
+        items: [
+          { name: "Historic Centre (Old Town) of Tallinn", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/822/" },
+          { name: "Struve Geodetic Arc", category: "文化遺産", year: 2005, url: "https://whc.unesco.org/en/list/1187/", note: "10か国にまたがる越境資産。エストニアが保有する具体的な地点数は未確定(最終総点検で再確認)。" },
+        ],
+      },
+    },
+  },
+
+  sz: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "首都表記は既存国マスター(行政首都ムババーネ、王室・立法の首都ロバンバ)をそのまま使用。プロフィール側で独自の首都表記は設けていない。",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 17000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青・赤・黄の意味、盾(黒・白)と2本の槍・羽飾りの杖の象徴性はv3の出典を継承。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "ウムランガ(リード・ダンス)の説明は、王が花嫁を選ぶ儀礼的側面や服装に関する詳細には触れず、成人儀礼および王母への葦の献上という文化的側面のみに限定して記載した(一般向け百科事典として適切な範囲に抑える編集判断)。",
+        items: [
+          { text: "2018年の国名変更(スワジランドからエスワティニへ)", sourceName: "添付資料(v3)継承" },
+          { text: "ウムランガ(リード・ダンス)— 成人を迎えた女性たちが葦を刈って王母に献上する伝統儀礼", sourceName: "観光関連報道に基づく一般的解説(公式観光局ページは今回未発見)", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター・暫定リスト(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "エスワティニは現時点でUNESCO世界遺産に登録0件。暫定リストのNgwenya Mines(2008年提出)は暫定リスト登録のみで正式登録には至っていないため、登録件数には含めていない。",
+        items: [],
+      },
+    },
+  },
+
+  et: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "言語表記は、憲法上の連邦政府の作業言語(アムハラ語)と、2020年に追加された作業言語(オロモ語・ティグリニャ語・ソマリ語・アファル語)を明確に区別して記載している。",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 1097000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3、エチオピア憲法上の連邦作業言語規定+2020年追加分)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "緑・黄・赤の意味、青い円(平和)・星を形作る線(民族宗教の平等)・星(団結)・光(明るい未来)の説明はv3の出典を継承。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "アフリカ連合(AU)本部の所在地", sourceName: "添付資料(v3)継承" },
+          { text: "エチオピア暦がグレゴリオ暦より7〜8年遅れていること", sourceName: "一般的な暦法解説(新年の起点9月11日/12日と、グレゴリオ暦9月以前・以後での年差の違いによる)", status: "confirmed", note: "仕組み自体(9月11日/12日起点、グレゴリオ暦9月以前は7年差・以後は8年差)は複数の独立した解説で一致。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
+        status: "confirmed",
+        items: [
+          { name: "Rock-Hewn Churches, Lalibela", category: "文化遺産", year: 1978, url: "https://whc.unesco.org/en/list/18/" },
+          { name: "Simien National Park", category: "自然遺産", year: 1978, url: "https://whc.unesco.org/en/list/9/" },
+          { name: "Aksum", category: "文化遺産", year: 1980, url: "https://whc.unesco.org/en/list/15/" },
+        ],
+      },
+    },
+  },
+
+  er: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "言語表記は、断定的な「公用語」規定ではなく「主要言語」という表現に統一し、法定の公用語リストであるかのような誤解を避けている。",
+        subfields: {
+          population: { sourceName: "添付資料(v3)継承", statYear: 2025, status: "confirmed_partial" },
+          area: { sourceName: "添付資料(v3)", rawValueKm2: 117600, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
+          officialLanguages: { sourceName: "添付資料(v3、主要言語としての表記)", status: "confirmed_partial" },
+          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: { sourceName: "添付資料(v3、エリトリア情報省系資料継承)", status: "confirmed_partial", note: "緑・青・赤の意味、金色のオリーブの輪の30枚の葉(独立までの約30年間の武力闘争を象徴)の説明はv3の出典を継承。葉の枚数自体は手描きの単一パスとして描画されているSVGでは機械的に再検証できなかった。" },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "1993年の独立", sourceName: "添付資料(v3)継承" },
+          { text: "紅海に浮かぶダハラク諸島(100以上の島々)", sourceName: "一般的な地理解説", status: "confirmed_partial", note: "島の数は資料により大きく異なる(Wikipedia約126、BirdLife約220等)が、『100以上』はいずれの説とも矛盾しない表現として採用。" },
+        ],
+      },
+      foodCulture: { sourceName: "添付資料(v3)継承", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 世界遺産センター・暫定リスト(個別ページ、今回確認)",
+        status: "confirmed",
+        note: "エリトリアの登録は現時点でアスマラの1件のみ。暫定リストのQohaito Cultural Landscape(2011年提出)は暫定リスト登録のみで正式登録には至っていないため、登録件数には含めていない。",
+        items: [
+          { name: "Asmara: A Modernist African City", category: "文化遺産", year: 2017, url: "https://whc.unesco.org/en/list/1550/" },
+        ],
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
