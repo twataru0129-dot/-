@@ -54,6 +54,265 @@ const EncyclopediaModule = (() => {
     return (typeof ENCYCLOPEDIA_YOMIGANA !== "undefined" && ENCYCLOPEDIA_YOMIGANA[id]) || "";
   }
 
+  // ---------- 世界図鑑モード強化(先行実装: アイスランド) ----------
+  // js/encyclopedia-profiles.js(ENCYCLOPEDIA_PROFILES)が読み込まれて
+  // いない、または対象idのデータが無い場合は必ずnullを返す。呼び出し側は
+  // 全てprofileがnullの場合に該当セクションをhiddenのままにするため、
+  // 198+18件のうち拡張データが未登録の国・地域では、このファイルの
+  // 追加分は一切描画に影響しない
+  function getProfile(id) {
+    if (typeof ENCYCLOPEDIA_PROFILES === "undefined") return null;
+    const p = ENCYCLOPEDIA_PROFILES[id];
+    return (p && typeof p === "object") ? p : null;
+  }
+
+  // プロジェクト指定の統一基準(377,973.68km²)
+  const JAPAN_AREA_KM2 = 377973.68;
+
+  // 日本との面積比較を「約X倍」の形で表示する。比率の大きさに応じて
+  // 小数点以下の桁数を自動調整し、極めて小さい国・地域(比率0.001未満)
+  // では「約0倍」にならないよう分数表記(約1/N)に切り替える
+  function formatAreaRatio(km2) {
+    if (typeof km2 !== "number" || !(km2 > 0)) return "";
+    const ratio = km2 / JAPAN_AREA_KM2;
+    if (ratio >= 0.1) return `約${ratio.toFixed(2)}倍`;
+    if (ratio >= 0.01) return `約${ratio.toFixed(3)}倍`;
+    if (ratio >= 0.001) return `約${ratio.toFixed(4)}倍`;
+    const denom = Math.round(1 / ratio);
+    const rounded = denom < 100 ? denom : Math.round(denom / 100) * 100;
+    return `約1/${rounded}`;
+  }
+
+  // 世界図鑑モード強化: 共通アイコンSVGスプライト(index.htmlの#icon-ency-*)
+  // を参照する<svg><use>要素を組み立てる。絵文字(端末・フォントによって
+  // 見た目が変わる)を使わないための共通ヘルパー
+  function buildIconSvg(iconId, className) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    if (className) svg.setAttribute("class", className);
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttributeNS("http://www.w3.org/1999/xlink", "href", `#${iconId}`);
+    use.setAttribute("href", `#${iconId}`);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // 国旗の意味で使う色見本(色名→実際のCSS色)。今回のアイスランド
+  // (青・白・赤)以外の色が将来登録された場合にも、共通の仕組みで
+  // 色見本を表示できるよう、代表的な色名をあらかじめ登録しておく。
+  // 対応していない色名(表記ゆれ等)の場合はnullを返し、呼び出し側は
+  // 色見本を出さず通常の文章として安全に表示する
+  const FLAG_COLOR_SWATCHES = {
+    "赤": "#dc2626", "青": "#1d4ed8", "白": "#ffffff", "黒": "#111827",
+    "緑": "#16a34a", "黄": "#facc15", "黄色": "#facc15", "オレンジ": "#f97316",
+    "紫": "#7c3aed", "金": "#d4af37", "金色": "#d4af37", "銀": "#c0c0c0", "銀色": "#c0c0c0",
+    "水色": "#38bdf8", "紺": "#1e3a8a", "紺色": "#1e3a8a", "茶": "#92400e", "茶色": "#92400e",
+    "ピンク": "#ec4899", "灰": "#9ca3af", "灰色": "#9ca3af", "グレー": "#9ca3af",
+  };
+  function colorNameToSwatch(name) {
+    return FLAG_COLOR_SWATCHES[name] || null;
+  }
+
+  // 基本情報(人口・面積・公用語・通貨)。4項目のうち実際にデータが
+  // 揃っている項目だけをカードとして並べる(一部だけ未入力でも安全)
+  function renderBasicInfo(profile) {
+    const section = $("ency-detail-basicinfo");
+    const grid = $("ency-detail-basicinfo-grid");
+    grid.innerHTML = "";
+    const bi = profile && profile.basicInfo;
+    const items = [];
+    if (bi) {
+      if (bi.population && typeof bi.population.display === "string" && bi.population.display.trim()) {
+        items.push({
+          icon: "icon-ency-person",
+          label: "人口",
+          value: bi.population.display,
+          sub: bi.population.statYear ? `（${bi.population.statYear}年）` : "",
+        });
+      }
+      if (bi.area && typeof bi.area.km2 === "number" && typeof bi.area.display === "string" && bi.area.display.trim()) {
+        const ratioText = formatAreaRatio(bi.area.km2);
+        items.push({
+          icon: "icon-ency-mountain",
+          label: "面積",
+          value: bi.area.display,
+          sub: ratioText ? `（日本の${ratioText}）` : "",
+        });
+      }
+      if (Array.isArray(bi.officialLanguages) && bi.officialLanguages.length) {
+        const langs = bi.officialLanguages.filter((l) => typeof l === "string" && l.trim());
+        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), sub: "" });
+      }
+      if (Array.isArray(bi.currencies) && bi.currencies.length) {
+        const valid = bi.currencies.filter((c) => c && typeof c.name === "string" && c.name.trim());
+        if (valid.length) {
+          const text = valid.map((c) => (c.code ? `${c.name}（${c.code}）` : c.name)).join("、");
+          items.push({ icon: "icon-ency-coin", label: "通貨", value: text, sub: "" });
+        }
+      }
+    }
+    if (!items.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "ency-detail-basicinfo-item";
+      const labelRow = document.createElement("div");
+      labelRow.className = "ency-detail-basicinfo-item-label";
+      labelRow.appendChild(buildIconSvg(item.icon, "ency-detail-basicinfo-item-icon"));
+      const labelText = document.createElement("span");
+      labelText.textContent = item.label;
+      labelRow.appendChild(labelText);
+      const valueDiv = document.createElement("div");
+      valueDiv.className = "ency-detail-basicinfo-item-value";
+      valueDiv.textContent = item.value;
+      card.appendChild(labelRow);
+      card.appendChild(valueDiv);
+      if (item.sub) {
+        const subDiv = document.createElement("div");
+        subDiv.className = "ency-detail-basicinfo-item-sub";
+        subDiv.textContent = item.sub;
+        card.appendChild(subDiv);
+      }
+      grid.appendChild(card);
+    });
+    section.classList.remove("hidden");
+  }
+
+  // 国旗の意味。色別の説明("青：山の青"のような項目)と、色を持たない
+  // 文章だけの項目(「十字は〜」等)の両方を同じ配列で表現できる構造
+  function renderFlagMeaning(profile) {
+    const section = $("ency-detail-flagmeaning");
+    const list = $("ency-detail-flagmeaning-list");
+    list.innerHTML = "";
+    const items = (profile && profile.flagMeaning && Array.isArray(profile.flagMeaning.items))
+      ? profile.flagMeaning.items.filter((it) => it && typeof it.text === "string" && it.text.trim())
+      : [];
+    if (!items.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    items.forEach((it) => {
+      const li = document.createElement("li");
+      if (typeof it.color === "string" && it.color.trim()) {
+        // 既知の色名であれば実際の色を示す色見本を表示する。未対応の色名
+        // (表記ゆれ・将来の新しい色名)の場合はnullが返り、色見本なしの
+        // 通常の文章表示に安全にフォールバックする
+        const swatchColor = colorNameToSwatch(it.color);
+        if (swatchColor) {
+          li.classList.add("ency-detail-flagmeaning-item-swatched");
+          const swatch = document.createElement("span");
+          swatch.className = "ency-detail-flagmeaning-swatch";
+          swatch.style.backgroundColor = swatchColor;
+          swatch.setAttribute("aria-hidden", "true");
+          li.appendChild(swatch);
+        }
+        const colorSpan = document.createElement("span");
+        colorSpan.className = "ency-detail-flagmeaning-color";
+        colorSpan.textContent = `${it.color}：`;
+        li.appendChild(colorSpan);
+        li.appendChild(document.createTextNode(it.text));
+      } else {
+        li.textContent = it.text;
+      }
+      list.appendChild(li);
+    });
+    section.classList.remove("hidden");
+  }
+
+  // 豆知識。可変長の配列をそのまま箇条書きにする(0件なら非表示)
+  function renderTrivia(profile) {
+    const section = $("ency-detail-trivia");
+    const list = $("ency-detail-trivia-list");
+    list.innerHTML = "";
+    const items = (profile && Array.isArray(profile.trivia))
+      ? profile.trivia.filter((t) => typeof t === "string" && t.trim())
+      : [];
+    if (!items.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    items.forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    section.classList.remove("hidden");
+  }
+
+  // 食文化(1段落の説明文)
+  function renderFoodCulture(profile) {
+    const section = $("ency-detail-food");
+    const textEl = $("ency-detail-food-text");
+    const text = (profile && typeof profile.foodCulture === "string") ? profile.foodCulture.trim() : "";
+    textEl.textContent = text;
+    section.classList.toggle("hidden", !text);
+  }
+
+  // 代表的な世界遺産。「掲載あり(listed)」「無いことを確認済み
+  // (none_confirmed)」「未確認(heritageStatus未指定)」の3状態を
+  // 明確に区別する。未確認の場合はセクション自体を表示しない(存在しない
+  // と断定しないため)。件数は常に最大3件に制限する(データ不整合時の
+  // 安全策。本来の上限チェックはtools/validate-encyclopedia-profiles.js
+  // が別途行う)
+  function renderHeritage(profile) {
+    const section = $("ency-detail-heritage");
+    const listEl = $("ency-detail-heritage-list");
+    const noneEl = $("ency-detail-heritage-none");
+    const countEl = $("ency-detail-heritage-count");
+    listEl.innerHTML = "";
+    noneEl.classList.add("hidden");
+    countEl.textContent = "";
+
+    const status = profile && profile.heritageStatus;
+    if (status === "none_confirmed") {
+      noneEl.classList.remove("hidden");
+      section.classList.remove("hidden");
+      return;
+    }
+    if (status !== "listed") {
+      section.classList.add("hidden");
+      return;
+    }
+    const sites = Array.isArray(profile.heritageSites)
+      ? profile.heritageSites.filter((s) => s && typeof s.name === "string" && s.name.trim())
+      : [];
+    if (!sites.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    const shown = sites.slice(0, 3);
+    // 「(3件)」のように表記すると、その国の世界遺産の総登録件数だと
+    // 誤解される可能性があるため、「厳選して表示している件数」であることが
+    // 伝わる文言にする
+    countEl.textContent = `（厳選${shown.length}件）`;
+    shown.forEach((s) => {
+      const item = document.createElement("div");
+      item.className = "ency-detail-heritage-item";
+      const nameP = document.createElement("p");
+      nameP.className = "ency-detail-heritage-item-name";
+      nameP.textContent = s.name;
+      item.appendChild(nameP);
+      if (typeof s.description === "string" && s.description.trim()) {
+        const descP = document.createElement("p");
+        descP.className = "ency-detail-heritage-item-desc";
+        descP.textContent = s.description;
+        item.appendChild(descP);
+      }
+      listEl.appendChild(item);
+    });
+    section.classList.remove("hidden");
+  }
+
+  // キャッチコピー(1行)。無ければ常に非表示
+  function renderCatchphrase(profile) {
+    const el = $("ency-detail-catchphrase");
+    const text = (profile && typeof profile.catchphrase === "string") ? profile.catchphrase.trim() : "";
+    el.textContent = text;
+    el.classList.toggle("hidden", !text);
+  }
+
   // ---------- 検索の表記ゆれ吸収 ----------
   // カタカナ→ひらがな、全角/半角・大文字小文字の違いを1つの形に揃えてから
   // 比較する。既存の国旗クイズ・首都クイズの出題処理(js/quiz.js)とは
@@ -351,12 +610,22 @@ const EncyclopediaModule = (() => {
     if (!entry) return;
     currentDetailId = id;
     recordEncyclopediaVisitFacts(id);
+    // 世界図鑑モード強化(先行実装: アイスランド)。対応データが無い
+    // 国・地域ではnullになり、以降の各render関数が自動的に該当
+    // セクションを非表示のままにする
+    const profile = getProfile(id);
+    // 拡張データ登録国に限り、iPad・PC等の十分な表示幅で上部レイアウト
+    // (国旗+国名を横並び)・コンテナ幅の拡張を有効にする。共通の
+    // チップ/カードへの刷新そのものは198+18件全てに共通のテンプレート
+    // だが、幅の拡張は今はまだ内容が少ない未登録国には適用しない
+    $("ency-detail-wrap").classList.toggle("ency-has-profile", !!profile);
 
     const flagImg = $("ency-detail-flag");
     flagImg.src = entry.flag;
     flagImg.alt = entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`;
     $("ency-detail-name").textContent = entry.name;
     $("ency-detail-english").textContent = entry.englishName || "";
+    renderCatchphrase(profile);
 
     const { label, value, supplementEntries } = resolveCapitalDisplay(entry);
     $("ency-detail-capital-label").textContent = label;
@@ -374,7 +643,13 @@ const EncyclopediaModule = (() => {
       supplementEl.classList.add("hidden");
     }
     $("ency-detail-region").textContent = entry.regionJa || "";
-    $("ency-detail-desc").textContent = entry.description || "";
+    // 国の紹介文: 拡張データ(profile.introduction)があればそちらを
+    // 優先する。既存COUNTRIES[id].descriptionは一切変更しない
+    // (未登録の197か国・地域は従来どおりdescriptionを表示する)
+    const introText = (profile && typeof profile.introduction === "string" && profile.introduction.trim())
+      ? profile.introduction
+      : (entry.description || "");
+    $("ency-detail-desc").textContent = introText;
 
     // 首都クイズで使っている既存のcapitalNote(南アフリカ・ボリビア・
     // ナウル等19件)をそのまま表示する。capitals配列による補足(上の
@@ -387,6 +662,15 @@ const EncyclopediaModule = (() => {
       noteEl.textContent = "";
       noteEl.classList.add("hidden");
     }
+
+    // 世界図鑑モード強化(先行実装: アイスランド)。5セクションとも、
+    // 国を切り替えるたびに必ず呼び出し、前の国の内容が残らないように
+    // する(各関数の先頭でinnerHTML/textContentを都度リセットしている)
+    renderBasicInfo(profile);
+    renderFlagMeaning(profile);
+    renderTrivia(profile);
+    renderFoodCulture(profile);
+    renderHeritage(profile);
 
     // イギリスを構成する4つの国(世界図鑑専用)。entry.id==="gb"のときだけ
     // 表示し、他の国・地域では必ず非表示にする
