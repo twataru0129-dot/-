@@ -1004,6 +1004,321 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+
+  // ---------------- 第4弾: 10か国(表示順32〜41) ----------------
+  sv: {
+    catchphrase: "火山と太平洋に育まれた中米の国",
+    introduction: "中央アメリカの太平洋側に位置する国。火山の多い地形に、先住民マヤなどの文化やスペインの文化が重なり合ってきた。",
+    basicInfo: {
+      population: { display: "約603万人", statYear: 2024 },
+      area: { km2: 21040, display: "約2.1万km²" },
+      officialLanguages: ["スペイン語"],
+      currencies: [{ name: "米ドル(主に流通)", code: "USD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "太平洋とカリブ海という、中央アメリカを挟む二つの海を表すとされる。" },
+        { color: "白", text: "二つの海の間の土地と、平和・繁栄への願いを表すとされる。" },
+        { text: "中央の国章は旧中央アメリカ連邦に由来する意匠で、五つの火山はかつて一つの連邦を構成した中米五か国の歴史を象徴するとされる。" },
+        { text: "国章内の正三角形は、自由・平等・友愛を表すとされる。" },
+        { text: "国章に描かれたフリジア帽は外国の支配からの解放を、虹は平和を象徴するとされる。帽子の上には、中米の独立を記念する1821年9月15日の日付が記されている。" },
+        { text: "国章下部には「DIOS, UNIÓN, LIBERTAD(神・団結・自由)」の文字があり、周囲には「中央アメリカのエルサルバドル共和国」と記されている。" },
+        { text: "現在の青・白・青の国旗は1912年に採用された。国章を中央に置く政府用の旗など、用途による意匠の違いがある。" },
+      ],
+    },
+    trivia: [
+      "国土は九州のおよそ半分の広さです。",
+      "毎年11月には国民的な料理ププサを祝う日があります。",
+    ],
+    foodCulture: "ププサ(トウモロコシや米の生地にチーズ、豆、肉などを包んで焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ホヤ・デ・セレン考古遺跡", description: "火山灰で埋もれたマヤの農村の遺跡で、日常生活の様子を伝えています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  au: {
+    catchphrase: "大陸いっぱいに広がる大自然",
+    introduction: "広大な大陸と島々からなる国。乾燥した内陸部から熱帯の海まで多彩な自然が広がり、先住民の長い文化の歴史も持つ。",
+    basicInfo: {
+      population: { display: "約2,760万人", statYear: 2025 },
+      area: { km2: 7688287, display: "約768.8万km²" },
+      officialLanguages: ["英語(主要言語)"],
+      currencies: [{ name: "オーストラリア・ドル", code: "AUD" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "左上のユニオンジャック(イギリス国旗)は、イギリスによる入植の歴史を表すとされる。" },
+        { text: "左下の大きな「連邦星」は七つの頂点を持つ星で、六つの頂点は州を、残り一つは準州を表すとされる。1908年に七つ目の頂点が加えられた。" },
+        { text: "右側にある五つの星は、南の空で見られる「南十字星」を表すとされる。四つは七つの頂点を、小さな一つは五つの頂点を持つ。" },
+      ],
+    },
+    trivia: [
+      "1901年に六つの植民地が連邦を結成しました。",
+      "1901年の国旗デザイン公募には32,823件の応募があり、選ばれた5人の中には14歳の少年もいました。",
+      "オーストラリアには、カモノハシやハリモグラなど、哺乳類でありながら卵を産む珍しい動物が暮らしています。",
+    ],
+    foodCulture: "ミートパイ(肉とグレービーソースをパイ生地で包んで焼く、親しまれている軽食)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "グレート・バリア・リーフ", description: "北東部の海に広がる巨大なサンゴ礁です。", illustrationId: null },
+      { name: "ウルル=カタ・ジュタ国立公園", description: "ウルルとカタ・ジュタの岩山が、先住民アナングの文化・信仰と深く結びつく景観です。1987年に自然遺産として登録され、1994年に文化的価値も認められました。", illustrationId: null },
+      { name: "シドニー・オペラハウス", description: "帆のような屋根が特徴の、20世紀を代表する建築です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  at: {
+    catchphrase: "音楽とアルプスが彩る国",
+    introduction: "ヨーロッパ中央部の内陸国。アルプスの山々と、宮殿や音楽文化が息づく街並みが魅力。",
+    basicInfo: {
+      population: { display: "約922万人", statYear: 2026 },
+      area: { km2: 84000, display: "約8.4万km²" },
+      officialLanguages: ["ドイツ語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "上から赤・白・赤の同じ幅の横帯で、オーストリア共和国の色として法律で定められている。" },
+        { text: "一方、オーストリア公レオポルト5世が戦いの後に帯を外すと、血で赤く染まった衣服の、帯で隠れていた部分だけが白く残っていたという伝説が伝わる。史実として確定した由来ではない。" },
+      ],
+    },
+    trivia: [
+      "首都ウィーンにはIAEAなどの国際機関が置かれています。",
+      "ザルツブルクの歴史地区は音楽家モーツァルトゆかりの街として知られています。",
+    ],
+    foodCulture: "ウィーナー・シュニッツェル(薄く伸ばした子牛肉に衣をつけて揚げ焼きにする料理)、ザッハトルテ(チョコレート生地にアンズジャムを挟み、チョコレートで表面を覆ったウィーンのケーキ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "シェーンブルン宮殿と庭園", description: "ハプスブルク家の華やかな宮殿と庭園です。", illustrationId: null },
+      { name: "ザルツブルク市街の歴史地区", description: "バロック建築などが残る歴史ある街並みです。", illustrationId: null },
+      { name: "ハルシュタット=ダッハシュタイン/ザルツカンマーグートの文化的景観", description: "湖と山、長い製塩の歴史がつくり上げた景観です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  om: {
+    catchphrase: "砂漠と海を結ぶ香りの交易路",
+    introduction: "アラビア半島の南東部に位置する国。海上交易の歴史があり、山地や砂漠、海岸が広がる。",
+    basicInfo: {
+      population: { display: "約536万人", statYear: 2026 },
+      area: { km2: 309500, display: "約31万km²" },
+      officialLanguages: ["アラビア語(公用語)", "英語も広く通用"],
+      currencies: [{ name: "オマーン・リアル", code: "OMR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "平和と繁栄への願いを表すとされる。" },
+        { color: "赤", text: "かつての赤一色の旗を受け継ぎ、外国の侵入に抵抗した歴史を表すとされる。" },
+        { color: "緑", text: "土地の豊かさと緑豊かな自然を表すとされる。" },
+        { text: "左上の国章は、さやに入った伝統的な短剣「ハンジャル」と帯、交差する二本の剣で構成され、18世紀の王朝の紋章に由来するとされる。" },
+      ],
+    },
+    trivia: [
+      "乳香は古くから貴重な交易品で、現在も採取されています。",
+      "アフラジ灌漑では、日時計で測った時間の長さをもとに各世帯への用水の配分量を決める、独自の水利権の管理方法が今も受け継がれています。",
+    ],
+    foodCulture: "シュワ(香辛料で味付けした肉を包み、地中の炉で長時間加熱する料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バハラ城塞", description: "土を用いた伝統建築が特徴の、歴史的な城塞です。", illustrationId: null },
+      { name: "乳香の土地", description: "乳香の生産地や交易拠点の遺跡が残っています。", illustrationId: null },
+      { name: "オマーンのアフラジ灌漑施設群", description: "水を集めて農地や集落へ配る、伝統的な仕組みです。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  nl: {
+    catchphrase: "水と風とともに暮らす国",
+    introduction: "北海に面する低地の国。運河や堤防、風車など、水を利用し管理する工夫が発達してきた。",
+    basicInfo: {
+      population: { display: "約1,813万人", statYear: 2025 },
+      area: { km2: 41864, display: "約4.2万km²" },
+      officialLanguages: ["オランダ語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "上から赤・白・青の三色旗で、1937年の王令によって色が定められた。赤・白・青それぞれに個別の理念は割り当てられていない。" },
+        { text: "16世紀にはオレンジ・白・青が使われていたが、17世紀にオレンジが次第に赤に置き換わった。白と青は、オラニエ公家の服飾の色に由来するとされる。" },
+        { text: "王室に関わる特別な日には、国旗にオレンジ色の細長い旗(オランジェ旗)を添える習慣がある。" },
+      ],
+    },
+    trivia: [
+      "オランダの陸地の約26%は海面より低い位置にあり、堤防や排水設備によって土地を守っています。",
+      "キンデルダイクには19基の風車が並び、1738〜1740年ごろに建設されたとされています。現在も稼働できる状態で保存されています。",
+    ],
+    foodCulture: "ストロープワッフル(薄いワッフルで甘いシロップを挟んだ菓子)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "キンデルダイク=エルスハウトの風車網", description: "低地の排水を支えた風車群です。", illustrationId: null },
+      { name: "アムステルダムの17世紀の環状運河地区", description: "計画的に整えられた運河と街並みです。", illustrationId: null },
+      { name: "ワッデン海", description: "干潮時に広大な干潟が現れ、多くの渡り鳥が訪れる海域です。ドイツ・デンマークと共有する自然遺産で、2014年に登録範囲が拡張されました。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  gh: {
+    catchphrase: "黄金とカカオ、黒い星の国",
+    introduction: "西アフリカのギニア湾に面する国。金やカカオで知られ、さまざまな民族の伝統文化が息づく。",
+    basicInfo: {
+      population: { display: "約3,506万人", statYear: 2025 },
+      area: { km2: 238537, display: "約23.9万km²" },
+      officialLanguages: ["英語(公用語)", "各民族語"],
+      currencies: [{ name: "ガーナ・セディ", code: "GHS" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "イギリスからの独立のために命を落とした人々の血を表すとされる。" },
+        { color: "黄色", text: "金などの豊かな鉱物資源を表すとされる。" },
+        { color: "緑", text: "森林や自然資源の豊かさを表すとされる。" },
+        { color: "黒", text: "中央の星の色で、五つの頂点を持つこの星はアフリカの解放を象徴するとされる。マーカス・ガーベイが設立した海運会社「ブラック・スター・ライン」の旗に由来するとされる。" },
+        { text: "赤・黄・緑は汎アフリカ色として知られる。1957年の独立時に、テオドシア・オコーがデザインした旗が採用された。" },
+      ],
+    },
+    trivia: [
+      "サッカー代表の愛称「ブラックスターズ」は国旗の黒い星に由来します。",
+      "1957年3月6日にイギリスから独立しました。",
+      "カカオ豆は主要な輸出品の一つです。",
+    ],
+    foodCulture: "ワーチェ(米と豆を一緒に炊く料理。さまざまな具やソースとともに食べる)、フフ(キャッサバや料理用バナナ、ヤムイモなどを加熱してつき合わせた主食。スープとともに食べる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ヴォルタ州、大アクラ州、中央州、西部州の要塞と城郭群", description: "金の交易と、その後の大西洋奴隷貿易の歴史を伝える、沿岸の要塞・城郭群です。", illustrationId: null },
+      { name: "アシャンティの伝統的建造物群", description: "アシャンティ王国の建築様式を伝える建物です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  cv: {
+    catchphrase: "大西洋に浮かぶ十の島",
+    introduction: "アフリカ西岸の沖合にある島国。火山の島や砂浜があり、アフリカとポルトガルの文化が交わってきた。",
+    basicInfo: {
+      population: { display: "約52.7万人", statYear: 2025 },
+      area: { km2: 4033, display: "約0.4万km²" },
+      officialLanguages: ["ポルトガル語(公用語)", "クレオール語も広く使用"],
+      currencies: [{ name: "カーボベルデ・エスクード", code: "CVE" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "島々を取り囲む大西洋と空を表すとされる。" },
+        { color: "白", text: "平和への願いを表すとされる。" },
+        { color: "赤", text: "国を築くための人々の努力を表すとされる。" },
+        { color: "黄色", text: "円を描く十個の星の色で、十の星はカーボベルデを構成する十の島を表すとされる。" },
+        { text: "中央を横切る白・赤・白の帯は、国づくりの道のりを表すとされる。" },
+      ],
+    },
+    trivia: [
+      "10の大きな島のうち9島に人が暮らしています。",
+      "フォゴ島には噴火を繰り返す火山があります。",
+    ],
+    foodCulture: "カチューパ(トウモロコシや豆を中心に、魚や肉などを加えて煮込む料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "シダーデ・ヴェーリャ、リベイラ・グランデの歴史地区", description: "ヨーロッパの植民都市として発展し、大西洋の交易や奴隷貿易の歴史を伝える街並みです。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  gy: {
+    catchphrase: "緑の大地を進む黄金の矢",
+    introduction: "南アメリカ北部、大西洋に面する国。森林や河川が広がり、アフリカ系、インド系、先住民族などの多様な文化が息づく。",
+    basicInfo: {
+      population: { display: "約83万人", statYear: 2024 },
+      area: { km2: 215000, display: "約21.5万km²" },
+      officialLanguages: ["英語(公用語)", "ガイアナ・クレオール語など"],
+      currencies: [{ name: "ガイアナ・ドル", code: "GYD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "農業と森林に恵まれた国土を表すとされる。" },
+        { color: "白", text: "豊かな川と水資源を表すとされる。" },
+        { color: "黄色", text: "黄金の矢じりの部分で、鉱物資源と未来への前進を表すとされる。" },
+        { color: "黒", text: "赤い三角形を縁取る色で、国民の強さと忍耐力を表すとされる。" },
+        { color: "赤", text: "国づくりに取り組む人々の情熱を表すとされる。" },
+      ],
+    },
+    trivia: [
+      "ガイアナは、南アメリカの独立国で唯一、英語を公用語としている国です。",
+      "ガイアナという国名は、先住民族の言葉で「多くの水の土地」を意味するとされています。",
+      "カイエトゥール滝は高さ約226m。熱帯雨林の中に大きな水の流れが落ちています。",
+    ],
+    foodCulture: "ペッパーポット(肉をキャッサバ由来の調味料カサリープと香辛料でじっくり煮込む、ガイアナの代表的な料理)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  kz: {
+    catchphrase: "青空と大草原を駆ける国",
+    introduction: "中央アジアを中心に広大な草原が広がる国。遊牧文化や東西交易の歴史があり、山地や湖、乾燥地も見られる。",
+    basicInfo: {
+      population: { display: "約2,080万人", statYear: 2025 },
+      area: { km2: 2724900, display: "約272.5万km²" },
+      officialLanguages: ["カザフ語(国語)", "ロシア語(国家機関等で公式に使用)"],
+      currencies: [{ name: "テンゲ", code: "KZT" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "澄んだ空を表し、平和と繁栄の象徴とされる。単色の背景には国の団結という意味もあるとされる。" },
+        { text: "中央の太陽は生命とエネルギー、豊かさを表すとされる。光線は穀物の粒をかたどっているとされる。" },
+        { text: "太陽の下に描かれたワシは、国家の独立と自由、大きな目標に向かう志を表すとされる。" },
+        { text: "旗竿側の文様はカザフの伝統的な装飾模様で、民族の芸術と文化を象徴するとされる。" },
+        { text: "太陽・ワシ・文様はいずれも金色で描かれている。この国旗は独立後の1992年に採用された。" },
+      ],
+    },
+    trivia: [
+      "バイコヌール宇宙基地からは、世界初の人工衛星スプートニク1号や、人類初の宇宙飛行を行ったガガーリンが打ち上げられました。",
+      "首都アスタナの都市計画には日本の建築家・黒川紀章が関わりました。",
+    ],
+    foodCulture: "ベシュバルマク(ゆでた肉と平たい麺を組み合わせた伝統料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ホージャ・アフマド・ヤサヴィー廟", description: "ティムール時代に建てられた大規模な霊廟です。", illustrationId: null },
+      { name: "タンバリの考古的景観にある岩絵群", description: "古代の人々が岩に刻んだ多くの絵が残っています。", illustrationId: null },
+      { name: "サリャルカ:北カザフスタンのステップと湖沼群", description: "草原と湖が広がり、渡り鳥の生息地となっています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+
+  qa: {
+    catchphrase: "砂漠の半島に輝く海と都市",
+    introduction: "アラビア半島からペルシャ湾に突き出た小さな国。真珠採取や海上交易の歴史をもち、天然ガスなどの資源で発展した。",
+    basicInfo: {
+      population: { display: "約337万人", statYear: 2026 },
+      area: { km2: 11427, display: "約1.1万km²" },
+      officialLanguages: ["アラビア語"],
+      currencies: [{ name: "カタール・リアル", code: "QAR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "平和を表すとされる。" },
+        { color: "えんじ色", text: "カタール内務省の説明では、特に19世紀後半の戦いで流された血を表すとされる。「アル・アダム」と呼ばれる深い赤紫系の色である。" },
+        { text: "白とえんじ色の境界には九つの二等辺三角形が並ぶギザギザの意匠があり、内務省の説明によれば1916年のイギリスとの条約に関連し、湾岸の条約関係に加わった九番目の国であることを示すとされる。" },
+      ],
+    },
+    trivia: [
+      "カタール国立博物館の建物は、砂漠のバラと呼ばれる鉱物の形をヒントにしています。",
+      "人々が集まり、交流や話し合いを行う「マジュリス」という伝統文化があり、2015年に他の湾岸諸国とともにUNESCO無形文化遺産に登録されました。",
+    ],
+    foodCulture: "マチブース(米と肉や魚を香辛料で炊き上げる料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アル・ズバラ考古遺跡", description: "真珠採取と海上交易で栄えた、城壁のある港町の遺跡です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは

@@ -109,6 +109,9 @@ const EncyclopediaModule = (() => {
     "水色": "#38bdf8", "紺": "#1e3a8a", "紺色": "#1e3a8a", "茶": "#92400e", "茶色": "#92400e",
     "ピンク": "#ec4899", "灰": "#9ca3af", "灰色": "#9ca3af", "グレー": "#9ca3af",
     "サフラン色": "#ff9933",
+    // カタール(qa.svg)の実際の塗り色を実測した値。「赤」とは別の
+    // 独立した色名として第4弾で追加(既存の赤系統の色は変更していない)
+    "えんじ色": "#8d1b3d",
   };
   function colorNameToSwatch(name) {
     return FLAG_COLOR_SWATCHES[name] || null;

@@ -1306,6 +1306,416 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+
+  // ---------------- 第4弾: 10か国(表示順32〜41) ----------------
+  // ユーザー提供のv3再点検版(world_encyclopedia_batch04_v3_package.zip)を
+  // 既存スキーマへ変換して実装した。v3自身が「取得できなかった原典」を
+  // 明記しているため(品質点検報告書参照)、その区別をそのままconfirmed/
+  // confirmed_partialへ反映している。世界遺産の個別ページ本文の全件
+  // 直接取得・SIX ISO 4217原本の取得は、v3制作段階でも今回の実装時点
+  // でも完了していないため、いずれもconfirmed_partialのまま。
+  sv: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(エルサルバドル基礎データ、本文を再照合)",
+        url: "https://www.mofa.go.jp/mofaj/area/elsalvador/data.html",
+        status: "confirmed",
+        note: "通貨について、米ドルが主要流通通貨であることは確認済みだが、IMF 2025年報告はビットコイン法改正による受入任意化を示しており、現行法上の地位(SVCを含む)は法令原本未照合のため断定していない。",
+        subfields: {
+          currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "在レバノン名誉領事館、大統領府公式検索抜粋",
+        url: "https://www.elsalvadorconsulate-lb.org/content/flag",
+        status: "confirmed_partial",
+        note: "青白の意味・1912年採用・政府用と民間用の区別は名誉領事館本文で確認。大統領府の国章説明(五つの火山、正三角形、フリジア帽、文字)は公式検索抜粋による確認で、直接取得はできていない。実SVG(sv.svg)との意匠照合は目視で実施済み(詳細は実装報告書参照)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国土は九州のおよそ半分の広さ", sourceName: "外務省(エルサルバドル基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/elsalvador/data.html", status: "confirmed" },
+          { text: "毎年11月の国民的な料理ププサを祝う日", sourceName: "エルサルバドル政府観光サイト", url: "https://elsalvador.travel/esp/dia-nacional-de-la-pupusa-destinos-para-disfrutar-de-un-sabor-de-cultura-y-tradicion/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "エルサルバドル政府観光サイト本文", url: "https://elsalvador.travel/about-el-salvador/en/", status: "confirmed" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/sv",
+        status: "confirmed_partial",
+        note: "登録総数1件(ホヤ・デ・セレン考古遺跡のみ)。国別一覧・決定記録・検索抜粋では確認できたが、UNESCO個別ページ本文の直接取得は今回も失敗しており、全文照合は完了していない。",
+        items: [
+          { name: "Joya de Cerén Archaeological Site", category: "文化遺産", year: 1993, url: "https://whc.unesco.org/en/list/675/" },
+        ],
+      },
+    },
+  },
+
+  au: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(オーストラリア基礎データ)、豪州統計局・外務貿易省",
+        url: "https://www.mofa.go.jp/mofaj/area/australia/data.html",
+        status: "confirmed",
+        note: "英語は国として法定公用語と定められているわけではないため、「主要言語」と表記し断定していない。",
+      },
+      flagMeaning: {
+        sourceName: "オーストラリア首相内閣省公式サイト",
+        url: "https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/australian-national-flag",
+        status: "confirmed",
+        note: "ユニオンジャック・連邦星(1908年の7頂点化を含む)・南十字星の構成は首相内閣省本文で確認。色ごとの個別の象徴(「青は○○」等)は公式資料に記載がないため付与していない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "第4弾品質改善で3件目を差し替えた。旧3件目(グレート・バリア・リーフの規模)は世界遺産欄の掲載内容と重複していたため、単孔類(卵を産む哺乳類)の事実に置き換えた。",
+        items: [
+          { text: "1901年の連邦結成(6植民地)", sourceName: "外務省(オーストラリア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/australia/data.html", status: "confirmed" },
+          { text: "1901年の国旗デザイン公募(32,823件、14歳の少年を含む5人が選出)", sourceName: "オーストラリア首相内閣省公式サイト", url: "https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/australian-national-flag", status: "confirmed" },
+          { text: "カモノハシ・ハリモグラなど卵を産む哺乳類(単孔類)が生息すること", sourceName: "オーストラリア博物館公式サイト", url: "https://australian.museum/learn/animals/mammals/", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "オーストラリア政府観光サイト", url: "https://www.australia.com/en-us/things-to-do/food-and-drinks/typical-aussie-foods-to-try.html", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/au",
+        status: "confirmed_partial",
+        note: "登録総数21件。本文では原則どおり代表3件のみを掲載。ウルル="+"カタ・ジュタは1987年に自然遺産として登録され、1994年に文化的価値も追加で認められたという経緯(登録年と価値追加年の区別)を明記している。",
+        items: [
+          { name: "Great Barrier Reef", category: "自然遺産", year: 1981, url: "https://whc.unesco.org/en/list/154/" },
+          { name: "Uluru-Kata Tjuta National Park", category: "複合遺産", year: 1987, url: "https://whc.unesco.org/en/list/447/", note: "1987年に自然遺産として登録され、1994年に文化的価値(複合遺産)が追加された。" },
+          { name: "Sydney Opera House", category: "文化遺産", year: 2007, url: "https://whc.unesco.org/en/list/166/" },
+        ],
+      },
+    },
+  },
+
+  at: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(オーストリア基礎データ)、オーストリア統計局(確定値)",
+        url: "https://www.mofa.go.jp/mofaj/area/austria/data.html",
+        status: "confirmed",
+        note: "人口は2026年1月1日時点のオーストリア統計局確定値(外務省掲載)。",
+        subfields: {
+          currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "EU理事会公式資料(検索抜粋)、オーストリア憲法第8a条(検索抜粋)",
+        url: "https://www.consilium.europa.eu/media/45459/qc0420093enn_002.pdf#page=64",
+        status: "confirmed_partial",
+        note: "赤白赤が共和国の色として法律で定められていることは憲法第8a条の検索抜粋で確認。レオポルト5世の伝説はEU理事会資料の検索抜粋による確認で、史実として確定した由来ではない旨を明記している。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "首都ウィーンへのIAEA等の国際機関所在", sourceName: "外務省(オーストリア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/austria/data.html", status: "confirmed" },
+          { text: "ザルツブルク歴史地区とモーツァルトの関わり", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/784/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "オーストリア政府観光サイト", url: "https://www.austria.info/en-us/inspiration/culinary-vienna/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/at",
+        status: "confirmed_partial",
+        note: "登録総数12件。本文では原則どおり代表3件のみを掲載。",
+        items: [
+          { name: "Palace and Gardens of Schönbrunn", category: "文化遺産", year: 1996, url: "https://whc.unesco.org/en/list/786/" },
+          { name: "Historic Centre of the City of Salzburg", category: "文化遺産", year: 1996, url: "https://whc.unesco.org/en/list/784/" },
+          { name: "Hallstatt-Dachstein / Salzkammergut Cultural Landscape", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/806/" },
+        ],
+      },
+    },
+  },
+
+  om: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(オマーン基礎データ)、オマーン国立情報統計センター",
+        url: "https://www.mofa.go.jp/mofaj/area/oman/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "外務省本文、オマーン外務省・情報省",
+        url: "https://www.fm.gov.om/en/about-oman/state/flag-emblem-and-national-anthem/",
+        status: "confirmed",
+        note: "三色(白・赤・緑)と国章(ハンジャル短剣・帯・交差する剣)の意味は外務省本文で確認。2026年改正の旗仕様は法令英訳の検索抜粋で確認したが、官報原文との照合は未完了。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "乳香の交易と現在も続く採取", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1010/", status: "confirmed_partial" },
+          { text: "アフラジ灌漑における日時計を用いた時間単位の水利権配分(athar/rubu'a/baddah等)", sourceName: "UNESCO世界遺産登録申請書・UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/1207/", status: "confirmed_partial", note: "世界遺産欄の説明(水を集めて配る仕組み)とは別の観点(日時計による時間単位の配分方法)を追加し、重複を解消した(第4弾品質改善)。" },
+        ],
+      },
+      foodCulture: { sourceName: "オマーン政府観光サイト", url: "https://visitoman.om/en/idea/62015096/prepare-oman-s-no-1-underground-traditional-dish-oman", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/om",
+        status: "confirmed_partial",
+        note: "登録総数5件。本文では原則どおり代表3件のみを掲載。",
+        items: [
+          { name: "Bahla Fort", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/433/" },
+          { name: "Land of Frankincense", category: "文化遺産", year: 2000, url: "https://whc.unesco.org/en/list/1010/" },
+          { name: "Aflaj Irrigation Systems of Oman", category: "文化遺産", year: 2006, url: "https://whc.unesco.org/en/list/1207/" },
+        ],
+      },
+    },
+  },
+
+  nl: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(オランダ基礎データ)、オランダ中央統計局",
+        url: "https://www.mofa.go.jp/mofaj/area/netherlands/data.html",
+        status: "confirmed",
+        subfields: {
+          currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "オランダ王室公式サイト",
+        url: "https://www.royal-house.nl/topics/monarchy/flags/flag-of-the-netherlands",
+        status: "confirmed",
+        note: "1937年の王令による色の制定、16〜17世紀のオレンジ・白・青からの変遷、白と青がオラニエ公家の服飾の色に由来する点、オランジェ旗の習慣は王室公式サイト本文で確認。赤・白・青それぞれに独自の理念は割り当てていない(王室サイト自体が特定の意味を付与していない)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "第4弾品質改善で1件目を差し替えた。旧1件目(アムステルダムが首都だが政府機関はハーグにある)は既存のcapitalNote表示・基本情報と内容が重複していたため、国土の低地性という別の事実に置き換えた。",
+        items: [
+          { text: "国土の約26%が海面より低い位置にあること", sourceName: "オランダ環境評価庁(PBL)", url: "https://www.pbl.nl/en/correction-wording-flood-risks-for-the-netherlands-in-ipcc-report", status: "confirmed" },
+          { text: "キンデルダイクの風車群(19基、1738〜1740年ごろ建設、現在も稼働可能な状態で保存)", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/818/", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: { sourceName: "アムステルダム観光公式サイト", url: "https://www.iamsterdam.com/en/whats-on/calendar/attractions-and-sights/tours/traditional-dutch-syrup-waffel-making-workshop", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/nl",
+        status: "confirmed_partial",
+        note: "登録総数13件(オランダ王国全体。カリブ地域の構成国分を含む)。本文では原則どおり代表3件のみを掲載。ワッデン海はドイツ・デンマークとの共同自然遺産で、2009年登録、2014年に登録範囲が拡張された(登録年と拡張年の区別)。",
+        items: [
+          { name: "Mill Network at Kinderdijk-Elshout", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/818/" },
+          { name: "Seventeenth-Century Canal Ring Area of Amsterdam", category: "文化遺産", year: 2010, url: "https://whc.unesco.org/en/list/1349/" },
+          { name: "Wadden Sea", category: "自然遺産", year: 2009, url: "https://whc.unesco.org/en/list/1314/", note: "ドイツ・デンマークとの共同登録。2014年に登録範囲が拡張された。" },
+        ],
+      },
+    },
+  },
+
+  gh: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ガーナ基礎データ)、世界銀行",
+        url: "https://www.mofa.go.jp/mofaj/area/ghana/data.html",
+        status: "confirmed",
+      },
+      flagMeaning: {
+        sourceName: "ガーナ国連代表部公式サイト",
+        url: "https://www.ghanamissionun.org/ghana-flag/",
+        status: "confirmed",
+        note: "赤・黄色・緑・黒い星の意味、黒い星とブラック・スター・ラインの関係、1957年独立時のデザイナー(テオドシア・オコー)は国連代表部本文で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "サッカー代表の愛称「ブラックスターズ」の由来", sourceName: "ガーナ国連代表部公式サイト", url: "https://www.ghanamissionun.org/ghana-flag/", status: "confirmed" },
+          { text: "1957年3月6日の独立", sourceName: "外務省(ガーナ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/ghana/data.html", status: "confirmed" },
+          { text: "カカオ豆が主要輸出品であること", sourceName: "外務省(ガーナ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/ghana/data.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "ガーナ歳入庁広報誌・政府観光サイト(検索抜粋)", url: "https://visitghana.com/the-people-of-kwahu/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/gh",
+        status: "confirmed_partial",
+        note: "登録総数2件(いずれも実数どおり掲載)。",
+        items: [
+          { name: "Forts and Castles, Volta, Greater Accra, Central and Western Regions", category: "文化遺産", year: 1979, url: "https://whc.unesco.org/en/list/34/" },
+          { name: "Asante Traditional Buildings", category: "文化遺産", year: 1980, url: "https://whc.unesco.org/en/list/35/" },
+        ],
+      },
+    },
+  },
+
+  cv: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カーボベルデ基礎データ)、世界銀行",
+        url: "https://www.mofa.go.jp/mofaj/area/capeverde/data.html",
+        status: "confirmed",
+      },
+      flagMeaning: {
+        sourceName: "カーボベルデ政府ポータル(検索抜粋)",
+        url: "https://www.governo.cv/o-arquipelago/simbolos/bandeira/",
+        status: "confirmed_partial",
+        note: "青・白・赤・黄色の星・白赤白の帯の色義は政府ポータルの検索抜粋で確認。象徴ページ本文そのものの直接取得はできていない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "10の大きな島のうち9島に人が暮らすこと", sourceName: "外務省(カーボベルデ関連ページ)", url: "https://www.mofa.go.jp/mofaj/toko/medi/africa/capeverde.html", status: "confirmed" },
+          { text: "フォゴ島の活火山", sourceName: "外務省(外交青書)", url: "https://www.mofa.go.jp/mofaj/gaiko/bluebook/2026/html/chapter2_08_06.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カーボベルデ政府観光サイト、教育省教科書(検索抜粋)", url: "https://www.visit-caboverde.com/en/about-cabo-verde/gastronomy-in-cabo-verde", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/cv",
+        status: "confirmed_partial",
+        note: "登録総数1件(実数どおり掲載)。",
+        items: [
+          { name: "Cidade Velha, Historic Centre of Ribeira Grande", category: "文化遺産", year: 2009, url: "https://whc.unesco.org/en/list/1310/" },
+        ],
+      },
+    },
+  },
+
+  gy: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ガイアナ基礎データ)、世界銀行",
+        url: "https://www.mofa.go.jp/mofaj/area/guyana/data.html",
+        status: "confirmed",
+      },
+      flagMeaning: {
+        sourceName: "ガイアナ土地測量委員会公式サイト",
+        url: "https://factpage.glsc.gov.gy/basics/golden-arrowhead/",
+        status: "confirmed",
+        note: "緑・白・黄色・黒・赤の全色の意味は土地測量委員会本文(通称「ゴールデン・アローヘッド」の公式解説)で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "第4弾品質改善で2件目を差し替えた。旧2件目(国旗の通称「ゴールデン・アローヘッド」)はflagMeaning欄と関連性が高く重複感があったため、国名の語源という別の事実に置き換えた。1件目は南米で唯一の英語公用語国である旨をより明確な表現に修正した。",
+        items: [
+          { text: "南アメリカの独立国で唯一、英語を公用語とする国であること", sourceName: "外務省(ガイアナ基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/guyana/data.html", status: "confirmed" },
+          { text: "国名「ガイアナ」は先住民族の言葉で「多くの水の土地」を意味するとされること", sourceName: "駐英ガイアナ高等弁務官事務所公式サイト", url: "https://londonhc.mission.gov.gy/about-guyana", status: "confirmed" },
+          { text: "カイエトゥール滝(高さ約226m)", sourceName: "ガイアナ保護区域委員会公式サイト", url: "https://www.pac.gov.gy/kaieteur-national-park/", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "ガイアナ政府観光サイト、先住民問題省", url: "https://travelguyana.gy/story/cuisine/", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別ページ本文",
+        url: "https://whc.unesco.org/en/statesparties/gy",
+        status: "confirmed",
+        note: "ガイアナの登録は現時点で0件であることをUNESCO国別ページ本文で確認済み。暫定リスト(5件)は正式登録ではないため、登録件数には含めていない。図鑑データが未実装の国(登録状況不明)とは明確に区別し、「none_confirmed」(0件確認済み)として掲載している。",
+        items: [],
+      },
+    },
+  },
+
+  kz: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カザフスタン基礎データ)、国連人口基金",
+        url: "https://www.mofa.go.jp/mofaj/area/kazakhstan/data.html",
+        status: "confirmed",
+      },
+      flagMeaning: {
+        sourceName: "カザフスタン大統領府公式サイト",
+        url: "https://www.akorda.kz/public/en/state_symbols/kazakhstan_flag",
+        status: "confirmed",
+        note: "水色・太陽・ワシ・伝統文様の意味、1992年の採用年は大統領府本文で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "第4弾品質改善で1件目を差し替えた。旧1件目(首都名の変遷)は既存のcapitalNote表示と内容が重複していたため、バイコヌール宇宙基地の歴史的事実に置き換えた。",
+        items: [
+          { text: "バイコヌール宇宙基地からのスプートニク1号打ち上げ・ガガーリンの人類初宇宙飛行", sourceName: "欧州宇宙機関(ESA)公式サイト", url: "https://www.esa.int/pt/articles/about-us/directorates/science/baikonur-cosmodrome", status: "confirmed" },
+          { text: "アスタナの都市計画に黒川紀章が関わったこと", sourceName: "外務省(カザフスタン基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/kazakhstan/data.html", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カザフスタン政府公式サイト", url: "https://www.gov.kz/article/64578?lang=en", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/kz",
+        status: "confirmed_partial",
+        note: "登録総数7件(2026年のマンギスタウの岩窟モスク等を含む)。本文では原則どおり代表3件のみを掲載。「タンバリ」はUNESCO現行表記Tanbalyに基づく。",
+        items: [
+          { name: "Mausoleum of Khoja Ahmed Yasawi", category: "文化遺産", year: 2003, url: "https://whc.unesco.org/en/list/1103/" },
+          { name: "Petroglyphs within the Archaeological Landscape of Tanbaly", category: "文化遺産", year: 2004, url: "https://whc.unesco.org/en/list/1145/" },
+          { name: "Saryarka - Steppe and Lakes of Northern Kazakhstan", category: "自然遺産", year: 2008, url: "https://whc.unesco.org/en/list/1102/" },
+        ],
+      },
+    },
+  },
+
+  qa: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
+      introduction: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(カタール基礎データ)、カタール国家計画評議会",
+        url: "https://www.mofa.go.jp/mofaj/area/qatar/data.html",
+        status: "confirmed",
+        note: "人口には外国人居住者を含む(カタール国家計画評議会の定義による)。",
+      },
+      flagMeaning: {
+        sourceName: "カタール内務省公式サイト、外務省",
+        url: "https://portal.moi.gov.qa/wps/portal/MOIInternet/aboutqatar/qatarataglimpse",
+        status: "confirmed",
+        note: "白・えんじ色(アル・アダム)の意味、9つのギザギザの由来(1916年の対英条約で9番目の湾岸条約国)は内務省本文で確認し、歴史的経緯の説明は内務省の見解として帰属させている。色見本は既存qa.svgの実際の塗り色(#8d1b3d)を実測して登録し、Pantone指定の公式色値とは区別している。第4弾品質改善で、ギザギザの形状description(9つの二等辺三角形)とその由来を説明する2項目を、情報を失わずに1文へ統合した(項目数4→3)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "第4弾品質改善で2件目を差し替えた。旧2件目(アル・ズバラの歴史)は世界遺産欄の掲載内容と重複していたため、UNESCO無形文化遺産「マジュリス」の事実に置き換えた(世界遺産と無形文化遺産は別区分として明確に区別している)。",
+        items: [
+          { text: "カタール国立博物館の建築モチーフ(砂漠のバラ)", sourceName: "カタール政府観光サイト", url: "https://visitqatar.com/intl-en/plan-your-trip/fast-facts", status: "confirmed_partial" },
+          { text: "伝統文化「マジュリス」のUNESCO無形文化遺産登録(2015年、他の湾岸諸国と共同)", sourceName: "UNESCO無形文化遺産該当ページ", url: "https://ich.unesco.org/en/RL/majlis-a-cultural-and-social-space-01076", status: "confirmed" },
+        ],
+      },
+      foodCulture: { sourceName: "カタール政府観光サイト", url: "https://visitqatar.com/intl-en/about-qatar/cuisine", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        url: "https://whc.unesco.org/en/statesparties/qa",
+        status: "confirmed_partial",
+        note: "登録総数1件(実数どおり掲載)。",
+        items: [
+          { name: "Al Zubarah Archaeological Site", category: "文化遺産", year: 2013, url: "https://whc.unesco.org/en/list/1402/" },
+        ],
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
