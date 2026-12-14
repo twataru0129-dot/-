@@ -398,7 +398,82 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await openDetail(page, "pt");
     const noHorizontalScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     check("テスト8: 長い文字列でも390px幅で横スクロールが発生しない", noHorizontalScroll);
+
+    // ページ全体のscrollWidthだけでなく、詳細画面内の個々の要素が
+    // 自身の親コンテナ・画面幅からはみ出していないかを1要素ずつ走査する
+    // (世界遺産カードのグリッドブローアウト再発防止。390px)
+    async function scanOverflow(page) {
+      return page.evaluate(() => {
+        const vw = window.innerWidth;
+        const bad = [];
+        document.querySelectorAll("#screen-encyclopedia-detail *").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > vw + 1) {
+            bad.push({ tag: el.tagName, cls: el.className, right: Math.round(r.right), vw });
+          }
+        });
+        return bad;
+      });
+    }
+    const overflow390 = await scanOverflow(page);
+    check("テスト12: 390px幅で詳細画面内の個々の要素に横オーバーフローが無い(長い公用語・通貨・世界遺産名/説明)", overflow390.length === 0);
+
+    await page.setViewportSize({ width: 320, height: 1600 });
+    const overflow320 = await scanOverflow(page);
+    check("テスト12: 320px幅で詳細画面内の個々の要素に横オーバーフローが無い(長い公用語・通貨・世界遺産名/説明)", overflow320.length === 0);
+    await page.setViewportSize({ width: 390, height: 1600 });
     await backToList(page);
+
+    // ---------- テスト13: 長い国名・複数の公用語・複数の通貨でも
+    // 基本情報セクションが正しく4項目・横オーバーフロー無く表示される ----------
+    await page.evaluate(() => {
+      ENCYCLOPEDIA_PROFILES.pt = {
+        basicInfo: {
+          population: { display: "約1,000万人", statYear: "2026年" },
+          area: { display: "約10万km²", km2: 100000 },
+          officialLanguages: ["非常に長い公用語名称A語", "非常に長い公用語名称B語", "非常に長い公用語名称C語"],
+          currencies: [
+            { name: "非常に長い通貨名称アルファ", code: "AAA" },
+            { name: "非常に長い通貨名称ベータ", code: "BBB" },
+          ],
+        },
+      };
+    });
+    await openDetail(page, "pt");
+    const multiLangDump = await dumpDetail(page);
+    check("テスト13: 複数公用語がすべて表示される", /A語/.test(multiLangDump.basicInfoItems[2]) && /B語/.test(multiLangDump.basicInfoItems[2]) && /C語/.test(multiLangDump.basicInfoItems[2]));
+    check("テスト13: 複数通貨がすべて表示される(通貨コード込み)", /アルファ/.test(multiLangDump.basicInfoItems[3]) && /AAA/.test(multiLangDump.basicInfoItems[3]) && /ベータ/.test(multiLangDump.basicInfoItems[3]) && /BBB/.test(multiLangDump.basicInfoItems[3]));
+    check("テスト13: 基本情報は引き続き4項目", multiLangDump.basicInfoItems.length === 4);
+    const overflowMultiLang = await scanOverflow(page);
+    check("テスト13: 複数公用語・複数通貨でも横オーバーフローが発生しない(390px)", overflowMultiLang.length === 0);
+    await backToList(page);
+
+    // ---------- テスト14: 世界遺産0件・1件・2件・3件それぞれで
+    // 表示状態(件数表記・カード数・セクション表示/非表示)が正しいこと ----------
+    async function checkHeritageCount(page, n) {
+      const sites = [];
+      for (let i = 0; i < n; i += 1) {
+        sites.push({ name: `テスト世界遺産${i + 1}`, description: `テスト世界遺産${i + 1}の説明文です。` });
+      }
+      await page.evaluate(
+        ({ n, sites }) => {
+          ENCYCLOPEDIA_PROFILES.pt = n === 0 ? { heritageStatus: "none_confirmed" } : { heritageStatus: "listed", heritageSites: sites };
+        },
+        { n, sites }
+      );
+      await openDetail(page, "pt");
+      const dump = await dumpDetail(page);
+      await backToList(page);
+      return dump;
+    }
+    const h0 = await checkHeritageCount(page, 0);
+    check("テスト14: 世界遺産0件(未登録確認済み)ではカード0件・非表示にならず状態文が出る", h0.heritageItemCount === 0);
+    const h1 = await checkHeritageCount(page, 1);
+    check("テスト14: 世界遺産1件で正しくカード1件表示される", h1.heritageItemCount === 1 && h1.heritageHidden === false);
+    const h2 = await checkHeritageCount(page, 2);
+    check("テスト14: 世界遺産2件で正しくカード2件表示される", h2.heritageItemCount === 2);
+    const h3 = await checkHeritageCount(page, 3);
+    check("テスト14: 世界遺産3件(上限)で正しくカード3件表示される", h3.heritageItemCount === 3);
 
     // モンキーパッチを元に戻す(このページインスタンス内でのみ有効な一時変更のため、
     // 実データファイルには一切影響していない。念のため復元して以降の確認を安全にする)

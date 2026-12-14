@@ -396,13 +396,17 @@
   background: rgba(47, 111, 237, 0.08);
   border: 1px solid rgba(47, 111, 237, 0.25);
   border-radius: 999px;
+  /* word-break:keep-allはCJK文字列を一切改行不可にするため、320px等の
+     狭幅では「km²」の「²」だけが孤立する等、かえって不自然な改行の
+     原因になっていた(実機不具合として報告・修正済み)。break-wordのみ
+     残し、通常の(UAX#14準拠の)日本語改行規則にまかせる */
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 
 .ency-detail-pill-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* 世界遺産グリッドと同じ理由(ブローアウト防止)でminmax(0, 1fr)にする */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   max-width: 480px;
   margin: 0 auto 10px;
@@ -439,7 +443,6 @@
   font-weight: 800;
   color: var(--color-primary-dark);
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 
 .ency-detail-supplement {
@@ -576,21 +579,18 @@
   font-weight: 800;
   color: var(--color-text);
   line-height: 1.4;
-  /* anywhereだと「レイキャビク」や単位付きの数字(約10.3万km²)の
-     途中で不自然に改行されることがあったため、意味のある区切り
-     (単語境界)以外では基本的に改行しないkeep-allへ変更する。
-     なお、本当にkeep-all単独では折り返せない極端に長い連続文字列
-     (未登録・将来データの異常値等)に備えて、保険としてbreak-wordも
-     併用し横あふれだけは必ず防ぐ */
+  /* 以前はword-break:keep-allを併用していたが、CJK文字列の改行を
+     一切禁止してしまうため、320px等の極めて狭い幅では「km²」の
+     「²」だけが孤立する等、かえって不自然な改行の原因になっていた
+     (実機不具合として報告・修正済み)。break-wordのみを残し、
+     通常の(UAX#14準拠の)日本語改行規則にまかせる */
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 .ency-detail-basicinfo-item-sub {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--color-text-sub);
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 
 /* ---------- 国旗の意味・豆知識(箇条書き) ---------- */
@@ -669,10 +669,15 @@
 }
 .ency-detail-heritage-list {
   display: grid;
-  grid-template-columns: 1fr;
+  /* 1fr単体だとグリッドトラックの既定の最小幅(auto)が子要素の内容量
+     (本文の長い説明文)によって押し広げられ、カードが親要素からはみ出す
+     「ブローアウト」が発生していた(実機不具合として報告・修正済み)。
+     既存の.ency-grid等と同じくminmax(0, 1fr)で最小幅を0に固定する */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .ency-detail-heritage-item {
+  min-width: 0;
   padding: 12px 14px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -686,7 +691,6 @@
   line-height: 1.4;
   color: var(--color-primary-dark);
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 .ency-detail-heritage-item-desc {
   margin: 0;
@@ -696,7 +700,6 @@
      同じ濃さの文字色に変更して視認性を確保する */
   color: var(--color-text);
   overflow-wrap: break-word;
-  word-break: keep-all;
 }
 .ency-detail-heritage-none {
   margin: 0;
@@ -715,6 +718,36 @@
   }
   .ency-detail-heritage-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 320px等の極めて狭い幅: カード内余白をわずかに詰めて
+   実効文字幅を確保する ----------
+   スマホの基本情報2×2・首都/地域ピルの2列構成はそのまま維持し、
+   列数を変えずにカード内側の余白だけを少し詰める。「レイキャビク」
+   「アイスランド語」等、既存の実データで2行になっても不自然な1文字
+   だけの孤立が起きにくくなるよう、文字サイズは変更せず余白のみ調整
+   する(文字の過度な縮小を避けるため) */
+@media (max-width: 359px) {
+  .ency-detail-basicinfo-item {
+    padding: 6px 6px;
+  }
+  .ency-detail-basicinfo-grid {
+    gap: 5px;
+  }
+  .ency-detail-pill {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .ency-detail-pill-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .ency-detail-pill-row {
+    gap: 6px;
+  }
+  .ency-detail-section-body {
+    padding: 10px 10px;
   }
 }
 
