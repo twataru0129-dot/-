@@ -1031,7 +1031,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
-        note: "ウズベキスタンの登録総数は資料により5〜8件(背景調査フォークで再確認、新規登録が続いているため変動あり)。本文では原則どおり代表3件のみを掲載しており、選定した3件(最も古く著名な登録)自体の正式登録は確認済み。",
+        note: "ウズベキスタンの登録総数: 8件(2026年8月のタシケントのモダニズム建築登録を含む、文化遺産6件+自然遺産2件)。出典: UNESCO公式の国別一覧(https://whc.unesco.org/en/statesparties/UZ/)。確認日時: 2026-12-14。本文では原則どおり代表3件のみを掲載しており、選定した3件(最も古く著名な登録)自体の正式登録は確認済み。",
         items: [
           { name: "Historic Centre of Samarkand – Crossroad of Cultures", category: "文化遺産", year: 2001, url: "https://whc.unesco.org/en/list/603/" },
           { name: "Historic Centre of Bukhara", category: "文化遺産", year: 1993, url: "https://whc.unesco.org/en/list/602/" },
@@ -1056,7 +1056,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3、大使館系ページ+公教育機関系ページ継承)", status: "confirmed_partial", note: "9本の帯=9県、五月の太陽の16本の光条(直線と波線が交互)という説明は、v3で大使館系ページと公教育機関系ページの双方を突き合わせて確定したもの。マージ前レビューで、白・青それぞれの帯に根拠のない別の意味を割り当てないよう、両色を『9本の帯全体で9県を象徴する』という同一の説明を持つ色見本付き項目として整理した(内容・出典は変更していない)。" },
+      flagMeaning: { sourceName: "添付資料(v3、大使館系ページ+公教育機関系ページ継承)", status: "confirmed_partial", note: "9本の帯=9県、五月の太陽の16本の光条(直線と波線が交互)という説明は、v3で大使館系ページと公教育機関系ページの双方を突き合わせて確定したもの。マージ前レビュー第1弾で、白・青それぞれの帯に根拠のない別の意味を割り当てないよう、両色を『9本の帯全体で9県を象徴する』という同一の説明を持つ色見本付き項目として整理。マージ前レビュー第2弾で、白・青それぞれの項目に重複して記載していた『9本の帯=9県』という説明を、両色の後に続く共通の1項目として1回だけ表示する構成に整理した(説明の内容自体は変更していない)。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -1173,7 +1173,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           currencies: { sourceName: "添付資料(v3、ユーロ採用国)", status: "confirmed" },
         },
       },
-      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青=空・未来・真実、黒=大地・過去、白=雪・希望という一般的解釈と、1884年の学生団体旗から1918年の国旗化に至る歴史的経緯はv3の出典を継承。公式に固定された単一の解釈ではない旨を明記。マージ前レビューで、3色をそれぞれ色見本付き項目として分離した(内容・出典は変更していない)。" },
+      flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青=空・未来・真実、黒=大地・過去、白=雪・希望という一般的解釈と、1884年の学生団体旗から1918年の国旗化に至る歴史的経緯はv3の出典を継承。公式に固定された単一の解釈ではない旨を明記。マージ前レビュー第1弾で、3色をそれぞれ色見本付き項目として分離(内容・出典は変更なし)。マージ前レビュー第2弾で、各色項目に重複して記載していた『色の意味には一つの決まった解釈はない』という注意書きを、共通の注意書きとして1回だけ表示する構成に整理した(説明の内容自体は変更していない)。" },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
@@ -1203,7 +1203,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
-        note: "首都表記は既存国マスター(行政首都ムババーネ、王室・立法の首都ロバンバ)をそのまま使用。プロフィール側で独自の首都表記は設けていない。",
+        note: "首都表記は既存国マスター(行政首都ムババーネ、王室・立法の首都ロバンバ)をそのまま使用。プロフィール側で独自の首都表記は設けていない。マージ前レビュー第2弾で、首都カード下部の補足表示(「王室・立法：ロバンバ」)と、国の紹介下部の緑色の注記(capitalNote「王室・立法の首都はロバンバです。」)が同一内容を重複表示していたことが判明した。js/countries.jsのエスワティニの項目にのみ`capitalNoteCoveredBySupplement: true`という汎用フラグを追加し、js/encyclopedia.jsの該当レンダリング処理を、このフラグがtrueかつ補足配列(capitals)が存在する場合に限り緑色注記を非表示にするよう修正した(国ID直接のハードコードではなく、国マスター側のデータフラグによる汎用的な制御)。capitalNote自体のテキストは削除しておらず、首都クイズ(js/app.js)の正誤判定・表示には一切影響しない。他の複数首都国(マレーシア・スリランカ・オランダ・スイス・ベナン・コートジボワール・南アフリカ・ボリビア等)はこのフラグを設定していないため、従来どおり両方の表示を維持している(例として南アフリカも同種の重複構造を持つが、今回のご指示の対象外のため変更していない)。",
         subfields: {
           population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 17000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
@@ -1243,7 +1243,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         subfields: {
           population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 1097000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
-          officialLanguages: { sourceName: "添付資料(v3、エチオピア憲法上の連邦作業言語規定+2020年追加分)", status: "confirmed_partial", note: "2020年追加の4言語の正式名称: オロモ語・ティグリニャ語・ソマリ語・アファル語。" },
+          officialLanguages: { sourceName: "添付資料(v3、エチオピア憲法上の連邦作業言語規定+2020年追加分)", status: "confirmed_partial", note: "2020年追加の4言語の正式名称: オロモ語・ティグリニャ語・ソマリ語・アファル語。マージ前レビュー第2弾で、基本情報カードの表示を「アムハラ語(連邦の作業言語)ほか4言語」に簡潔化し、2020年追加分の正式な4言語名は、既存のsub表示機構(人口の統計年・面積の日本比と同じ仕組み)を汎用的に再利用した新規フィールドofficialLanguagesNote(「2020年にオロモ語、ティグリニャ語、ソマリ語、アファル語が連邦政府の作業言語に追加された。」)として、カード内に補足表示する方式に変更した。この仕組みはエチオピア以外の国には一切影響しない(officialLanguagesNoteを設定した国だけに表示される)。" },
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
         },
       },
@@ -1260,7 +1260,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       heritageStatus: {
         sourceName: "UNESCO 世界遺産センター(個別ページ、今回確認)",
         status: "confirmed",
-        note: "エチオピアの登録総数は12〜13件(背景調査フォークで再確認、statesparties/ET一覧準拠)。本文では原則どおり代表3件のみを掲載しており、選定した3件自体の正式登録は確認済み。",
+        note: "エチオピアの登録総数: 12件。出典: UNESCO公式の国別一覧(https://whc.unesco.org/en/statesparties/ET)。確認日時: 2026-12-14。(Wikipedia等一部の二次資料では11件とする記載もあるが、UNESCO公式の数値を正とした。)本文では原則どおり代表3件のみを掲載しており、選定した3件自体の正式登録は確認済み。",
         items: [
           { name: "Rock-Hewn Churches, Lalibela", category: "文化遺産", year: 1978, url: "https://whc.unesco.org/en/list/18/" },
           { name: "Simien National Park", category: "自然遺産", year: 1978, url: "https://whc.unesco.org/en/list/9/" },
