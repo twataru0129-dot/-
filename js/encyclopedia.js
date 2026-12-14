@@ -108,6 +108,7 @@ const EncyclopediaModule = (() => {
     "紫": "#7c3aed", "金": "#d4af37", "金色": "#d4af37", "銀": "#c0c0c0", "銀色": "#c0c0c0",
     "水色": "#38bdf8", "紺": "#1e3a8a", "紺色": "#1e3a8a", "茶": "#92400e", "茶色": "#92400e",
     "ピンク": "#ec4899", "灰": "#9ca3af", "灰色": "#9ca3af", "グレー": "#9ca3af",
+    "サフラン色": "#ff9933",
   };
   function colorNameToSwatch(name) {
     return FLAG_COLOR_SWATCHES[name] || null;
