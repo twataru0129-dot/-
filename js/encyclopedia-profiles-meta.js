@@ -3611,6 +3611,348 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  rs: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セルビア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/serbia/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの77,474km²と一致(2026-12-15照合)。人口は世界銀行2025年値6,549,143人を万人単位(655万人)に丸めて表示。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。",
+      },
+      flagMeaning: {
+        sourceName: "セルビア政府ポータル(国家シンボル)",
+        url: "https://www.srbija.gov.rs/tekst/en/130128/national-symbols",
+        status: "confirmed_partial",
+        note: "赤・青・白の意味は政府紹介として広く知られる一般的な解釈であり、単一の公式解釈と断定していない。国章の双頭のワシ・王冠・盾は図柄の形状説明として記載。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.omniglot.com/writing/serbian.htm, https://tesla-museum.org/en/museum/history/, https://ich.unesco.org/en/RL/kolo-traditional-folk-dance-01270",
+      },
+      foodCulture: {
+        sourceName: "セルビア政府観光局",
+        url: "https://www.serbia.travel/en/authentic-from-serbia/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/rs",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数は5件だが、このうち一部はコソボ所在の資産であり、代表例として掲載する3件(ストゥデニツァ修道院/ガムジグラード＝ロムリアーナ/スタリ・ラスとソポチャニ)はいずれもセルビア共和国領内に所在する物件に限定した。コソボ所在資産の帰属表記については今回踏み込まない。",
+      },
+    },
+  },
+  kn: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セントクリストファー・ネービス基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/scn/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの260km²と一致(2026-12-15照合)。人口は世界銀行2025年値(千人単位公表値を人数換算した概数)46,920人を万人単位(4.7万人)に丸めて表示。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "セントクリストファー・ネービス政府ポータル",
+        url: "https://www.gov.kn/national-symbols-03/",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.mofa.go.jp/mofaj/area/scn/data.html, https://www.gov.kn/in-skn-key-business-sectors/, https://nia.gov.kn/",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "国民料理(ソルトフィッシュの煮込み)は政府公式サイト、ゴート・ウォーターは観光事業者資料に基づく別の伝統料理として掲載し、重複を避けた。参照した資料: https://www.gov.kn/skn-national-symbols/, https://www.princess.com/en-int/blog/st-kitts-restaurants",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/kn",
+        status: "confirmed_partial",
+        note: "登録総数1件(文化)。",
+      },
+    },
+  },
+  vc: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セントビンセント・グレナディーン基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/svg/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの390km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)99,920人を万人単位に丸めると「約10万人」になる(99,920は厳密には10万人未満)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "セントビンセント・グレナディーン外務省",
+        url: "https://www.foreign.gov.vc/foreign/index.php?Itemid=133&id=90&option=com_content&view=article",
+        status: "confirmed_partial",
+        note: "青・黄・緑・V字ひし形の意味は政府外務省サイトの公開情報に基づく。「アンティル諸島の宝石」というたとえは旧CIA World Factbookアーカイブ由来の補助的な呼び方であり、政府の公式解釈と同列には扱っていない。参照した資料: https://www.gov.vc/index.php/business/regulations/59-visitors/about-svg/28-the-flag, https://thefactbook.org/saint-vincent-and-the-grenadines/flag",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://uwiseismic.com/island-profiles/st-vincent-and-the-grenadines/, https://www.cambridge.org/core/books/abs/west-indies-before-and-since-slave-emancipation/grenadines/D0FA63F1F5E96FFD8E23AB2399485021, https://www.tobagocays.org/about/",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.commonwealthportal.org/country/st-vincent-and-the-grenadines/cultural-insights/cuisine/, https://www.intercontinentalchef.com/cuisines/saint-vincent-and-the-grenadines/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/vc",
+        status: "confirmed_partial",
+        note: "登録総数0件(暫定リスト提案段階)。",
+      },
+    },
+  },
+  lc: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セントルシア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/s_lucia/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの620km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)180,150人を万人単位(18万人)に丸めて表示。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "セントルシア政府公式サイト",
+        url: "https://www.govt.lc/stluciaflag",
+        status: "confirmed_partial",
+        note: "政府説明には「3つの三角形」と「双峰ピトン」の両方の表現があり、三角形の数と実際の山の数(2峰)を一対一に対応させる説明はしていない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://stlucia.org/en_uk/discover-saint-lucia/history-culture/, https://stlucia.org/en/places-to-visit/sulphur-springs/, https://www.elibrary.imf.org/view/journals/002/2002/014/article-A001-en.xml",
+      },
+      foodCulture: {
+        sourceName: "セントルシア政府観光局",
+        url: "https://stlucia.org/en/things-to-do/creole-cooking-classes/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/lc",
+        status: "confirmed_partial",
+        note: "登録総数1件(自然)。",
+      },
+    },
+  },
+  so: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ソマリア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/somali/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの638,000km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)19,654,740人を万人単位(1,965万人)に丸めて表示。言語は2012年ソマリア連邦共和国暫定憲法第5条を確認し、ソマリ語を公用語、アラビア語を同条の規定どおり「第二言語」と記載した(「第二公用語」とは明記していない)。参照: https://www.constituteproject.org/constitution/Somalia_2012。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "水色の国連旗由来説と星の五頂点の地域解釈は地域資料・歴史的な解説に基づくもので、政府の単一の公式見解とは区別している。星の5つの頂点については領土主張として扱わず、現在の国境や行政区分を示すものではないことを明記。参照した資料: https://www.igadregion.org/somalia-flag/, https://villasomalia.gov.so/state-symbols/",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.igadregion.org/where-is-somalia/, https://www.fao.org/somalia/news/details/A-Way-of-Life-The-Story-of-An-Enduring-Bond-Between-a-Somali-Camel-Herder-and-His-Camels/en, https://www.fao.org/4/Y1515B/y1515b15.htm",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://isacpittsburgh.org/anjero/, https://www.nhs.uk/healthier-families/recipes/bariis-iskukaris/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/so",
+        status: "confirmed_partial",
+        note: "登録総数0件(2026-12-15時点で正式登録なし)。",
+      },
+    },
+  },
+  sb: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ソロモン諸島基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/solomon/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの28,900km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)838,640人を万人単位(83.9万人)に丸めて表示。【言語について】1978年憲法本文に「英語を公用語とする」という明文の条項は確認できなかったが、裁判所・国会議事規則(Standing Orders)が英語使用を定めていることと、Ethnologue等の複数の参考資料が英語を公用語とみなしていることから「公用語」と記載した。憲法本文に明文の宣言条項があるかどうかは未確定(2026-12-15時点)。ピジン語は公用語ではなく共通語(lingua franca)として記載。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "旧CIA World Factbookアーカイブおよび歴史資料に基づく解説で、政府の単一の公式見解とは区別している。白い5つの星は旗制定当時の五つの島群の解釈であり、現在の州数とは異なることを明記。参照した資料: https://www.thefactbook.org/solomon-islands/flag?edition=2024, https://www.solomonencyclopaedia.net/biogs/E000285b.htm",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.mofa.go.jp/mofaj/area/solomon/data.html, https://honiarasummit.sig.gov.sb/about-3",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.196flavors.com/solomon-islands-cassava-pudding/, https://www.commonwealthportal.org/country/solomon-islands/cultural-insights/cuisine/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sb",
+        status: "confirmed_partial",
+        note: "登録総数1件(自然)。東レンネルは2013年以降、危機遺産リストにも重複登録されているが、総数1件を二重に数えていない。",
+      },
+    },
+  },
+  th: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(タイ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/thailand/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの510,000km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)71,619,860人を万人単位(7,162万人)に丸めて表示(タイ国内統計の値ではなく第9弾までと同じ世界銀行値を採用)。【言語について】タイ語を国語とする政令(1939年国家慣行通達第9号)はあるが、現行憲法そのものには言語を定める条項が見当たらないとする学術資料があり、「公用語」のタグは付けず「タイ語」とのみ記載した(確定条文は未確認)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "タイ投資委員会(BOI)",
+        url: "https://www.boi.go.th/index.php?page=social_and_culture",
+        status: "confirmed_partial",
+        note: "赤・白・青の意味は政府系機関の説明に基づく。5本の帯の幅比率(中央の青帯が2倍)は図柄の形状説明として記載し、意味の解釈とは区別。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719, https://tgp.go.th/en/good-to-know, https://thailand.go.th/guide-book-detail/009_052",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://ich.unesco.org/en/RL/tomyum-kung-01879, https://www.tourismthailand.org/Attraction/bang-nok-khwaek-floating-market",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/th",
+        status: "confirmed_partial",
+        note: "登録総数9件(2026年の新規登録を含む)。代表例として掲載した3件(古都アユタヤ/スコータイ/ドン・パヤーイェン＝カオ・ヤイ森林群)は1991年・2005年登録の既存物件で、2026年の新規登録物件は含めていない。",
+      },
+    },
+  },
+  tw: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "台湾内政部戸籍統計(2025年12月末)",
+        url: "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250",
+        status: "confirmed_partial",
+        note: "人口23,299,132人は台湾内政部の2025年12月末戸籍統計の確定値(世界銀行の推計値ではない)。面積は外務省基礎データの36,000km²と一致(2026-12-15照合)。【言語について】2019年施行の国家言語発展法(国家語言発展法)は台湾語(ホーロー語)・客家語・先住民族諸語・台湾手話を「国家語言(国家語)」と定めるが、同法は国家語言を「公用語」とは位置づけていない。中国語(華語/マンダリン)は同法が列挙する「国家語言」には明示的に含まれておらず、事実上の共通言語として扱われる。学術資料では台湾に法律上の「公用語」は存在しないとされる。参照: 国家語言発展法(2019年1月9日公布)、https://ejournal.newera.edu.my/mjcs/article/view/49。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "中華民国総統府(英語版)",
+        url: "https://english.president.gov.tw/page/96",
+        status: "confirmed_partial",
+        note: "赤・青・白・青天白日・12本の光線の意味は総統府公式サイトの解説に基づく。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.ysnp.gov.tw/ChildEn/StaticPage/TopograhyKidEn, https://eng.taiwan.net.tw/m1.aspx?sNo=0002040, https://english.ey.gov.tw/Page/878D1F23A9E61177/abfafeac-ad69-44b0-95d3-742b10fbb302",
+      },
+      foodCulture: {
+        sourceName: "台湾観光局(交通部観光署)",
+        url: "https://eng.taiwan.net.tw/m1.aspx?sNo=0029001",
+        status: "confirmed_partial",
+      },
+    },
+    omittedFields: {
+      heritageStatus: "台湾は国連・UNESCO世界遺産条約の枠組み外にあり、世界遺産委員会への正式な登録対象外(not_applicable)。これは「世界遺産が0件であることを確認済み(none_confirmed)」とは意味が異なり、既存スキーマの2値(listed/none_confirmed)のいずれにも当てはまらないため、共通処理・バリデータのスキーマ自体は変更せず、heritageStatusフィールドを意図的に未指定のままにしている。この結果、js/encyclopedia.js のrenderHeritage()は「未確認(heritageStatus未指定)」の既存仕様どおり世界遺産セクション自体を非表示にする(0件や未確認とは断定しない、既存の設計意図に合致する表示)。台湾文化部文化資産局は国内の文化資産を独自に指定しているが、これはUNESCO世界遺産制度とは別の国内制度であり、本フィールドでは扱わない。参照: https://twh.boch.gov.tw/taiwan/index.aspx?lang=ja_jp",
+    },
+  },
+  tj: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(タジキスタン基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/tajikistan/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの142,600km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)10,786,730人を万人単位(1,079万人)に丸めて表示。言語はタジキスタン共和国憲法第2条(1994年制定、2016年改正)を確認し、タジク語を国家語(公用語)、ロシア語を同条の規定どおり「民族間交流言語」と記載した(英訳によって「international communication」「interethnic communication」と訳が割れているが、タジク語原文はエスニック集団間の意の方が近いとする複数資料に基づき後者を採用)。参照: https://www.wipo.int/wipolex/en/legislation/details/23723, https://en.wikipedia.org/wiki/Constitution_of_Tajikistan。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照(旧CIA World Factbookアーカイブ)",
+        status: "confirmed_partial",
+        note: "色・王冠・星の意味は旧World Factbookの解説に基づく歴史的・一般的な解釈として扱い、タジキスタン政府の単一の公式見解とは断定していない。帯の幅比率(白が1.5倍)は外務省資料で確認した形状説明。参照した資料: https://thefactbook.org/tajikistan/flag, https://www.mfa.tj/en/main/tajikistan/state-symbols",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.iranicaonline.org/articles/dushanbe/, https://whc.unesco.org/en/list/1252/, https://www.mofa.go.jp/mofaj/area/tajikistan/data.html",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://ich.unesco.org/en/state/tajikistan-TJ, https://pycon.tj/en/explore/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tj",
+        status: "confirmed_partial",
+        note: "登録総数5件(文化4・自然1)。シルクロード:ザラフシャン＝カラクム回廊は複数国にまたがる越境資産である。",
+      },
+    },
+  },
+  tz: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第10弾実装用ステージングデータ v4)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(タンザニア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/tanzania/data.html",
+        status: "confirmed_partial",
+        note: "面積は外務省基礎データの945,000km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)70,545,870人を万人単位(7,055万人)に丸めて表示。【言語について】1977年憲法本文には言語に関する明文の条項が見当たらないとする資料があり、「公用語」の法的根拠を確定できていない。スワヒリ語は国語、英語は裁判所・行政・高等教育などで広く使われる実務上の言語として、外務省基礎データの表記に合わせ「国語」「公用語」と記載したが、これは実務上の位置づけであり、憲法上の明文規定ではないことに留意。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "在ローマ・タンザニア大使館",
+        url: "https://www.embassyoftanzaniarome.info/about-tanzania/national-symbols",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.thefactbook.org/tanzania/country-name, https://www.un.org/en/observances/kiswahili-day, https://www.mofa.go.jp/mofaj/area/tanzania/data.html",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.thetanzanianguide.com/food-guide/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tz",
+        status: "confirmed_partial",
+        note: "登録総数7件(自然4・文化3)。代表例として自然2件・文化1件を掲載。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
