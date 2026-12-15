@@ -2707,6 +2707,342 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  se: {
+    catchphrase: "森と湖、北欧の暮らしが息づく国",
+    introduction:
+      "北ヨーロッパのスカンディナビア半島に広がり、森林や湖が豊か。南部と北部では季節の日照時間に大きな違いがあり、デザインやものづくりでも知られる。",
+    basicInfo: {
+      population: { display: "約1,060万人", statYear: 2025 },
+      area: { km2: 450000 },
+      officialLanguages: ["スウェーデン語"],
+      currencies: [{ name: "スウェーデン・クローナ", code: "SEK" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "青地に黄色の十字が左寄りに描かれる北欧十字旗。北欧の十字旗はキリスト教の伝統と結びついている。" },
+        { text: "青と黄は歴史的な国の色で、16世紀半ばには現在に近い十字旗が確認されている。正確な起源は分かっていない。" },
+      ],
+    },
+    trivia: [
+      "フィーカはコーヒーなどを飲みながら人と交流する休憩の習慣。シナモンパンは定番のお供で、10月4日にはシナモンパンの日もある。",
+      "ノーベル賞の授賞式は主にストックホルムで行われるが、平和賞だけはノルウェーのオスロで行われる。",
+      "北極圏より北の地域では夏の一定期間、真夜中にも太陽が沈まない。",
+    ],
+    foodCulture:
+      "ショットブッラル(ミートボールにマッシュポテトやリンゴンベリー（コケモモ）のジャムを添える料理)、カネルブッレ(シナモンを使った甘いパン)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ドロットニングホルムの王領地", description: "宮殿と庭園、劇場などを含む王室ゆかりの建築群。", illustrationId: null },
+      { name: "ヴィスビューのハンザ同盟都市", description: "バルト海交易で栄えた中世の城壁都市。", illustrationId: null },
+      { name: "ラポニア地域", description: "北極圏の自然と先住民族サーミのトナカイ放牧文化が共存する地域。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sd: {
+    catchphrase: "二つのナイルと古代王国の記憶",
+    introduction:
+      "アフリカ北東部にあり、北部には砂漠が広がり、東には紅海がある。ナイル川沿いには古代ヌビアの王国の遺跡が残る。",
+    basicInfo: {
+      population: { display: "約5,166万人", statYear: 2025 },
+      area: { km2: 1880000 },
+      officialLanguages: ["アラビア語", "英語"],
+      currencies: [{ name: "スーダン・ポンド", code: "SDG" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "国のために命をささげた人々の犠牲を表す。" },
+        { color: "白", text: "平和と光、希望を表す。" },
+        { color: "黒", text: "スーダンそのものとアフリカとのつながりを表す。" },
+        { color: "緑", text: "成長、繁栄、農業を表す。" },
+        { text: "汎アラブ色を使った現在の旗は1970年5月20日に採用された。" },
+      ],
+    },
+    trivia: [
+      "ハルツームでは白ナイル川と青ナイル川が合流し、ナイル川となって北へ流れる。",
+      "アカシアの樹液から作られるアラビアゴムは、食品や医薬品などに使われる。スーダンはその主要な産地の一つ。",
+      "南スーダンは2011年に独立した別の国で、首都はジュバ。スーダンのハルツームとは異なる。",
+    ],
+    foodCulture:
+      "フール・メダンメス(煮たソラマメに油や香辛料を加えた料理)、キスラ(発酵させたモロコシなどの生地を薄く焼いた主食)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "メロエ島の考古遺跡群", description: "クシュ王国のピラミッドや神殿が残る考古遺跡。", illustrationId: null },
+      { name: "ゲベル・バルカルとナパタ地域の遺跡群", description: "古代ヌビアの宗教・政治の中心地に残る神殿や王墓。", illustrationId: null },
+      { name: "サンガネブ海洋国立公園とドンゴナブ湾・ムッカワル島海洋国立公園", description: "紅海のサンゴ礁と多様な海洋生物を守る地域。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  es: {
+    catchphrase: "多彩な文化が交わるイベリアの国",
+    introduction:
+      "イベリア半島の大部分を占め、地中海と大西洋に面する。地域ごとに言語や食文化、建築の特色があり、島々にも多様な自然が広がる。",
+    basicInfo: {
+      population: { display: "約4,936万人", statYear: 2025 },
+      area: { km2: 506000 },
+      officialLanguages: ["スペイン語(カスティージャ語)", "一部地域でカタルーニャ語・バスク語なども公用語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "赤・黄・赤の三本の横帯を持ち、中央の黄色は赤い帯一本の2倍の幅。1785年に海軍用に選ばれた旗が現在のデザインにつながる。" },
+        { text: "国章の城はカスティーリャ、ライオンはレオン、赤と金の縞はアラゴン、鎖はナバラ、ザクロはグラナダを表す。中央のユリはブルボン家に由来する。" },
+        { text: "両側の柱はヘラクレスの柱。標語PLUS ULTRA（さらに彼方へ）は、ジブラルタル海峡の向こうの世界を想起させる。" },
+      ],
+    },
+    trivia: [
+      "バレンシア州ではバレンシア語、バスク州ではバスク語なども公用語として使われる。地域によって言葉が異なる。",
+      "バルセロナのサグラダ・ファミリアは1882年に建設が始まった。世界遺産に含まれるのは降誕のファサードと地下聖堂である。",
+      "スペイン領のカナリア諸島はアフリカ北西岸沖の大西洋にあり、ヨーロッパ本土から離れている。",
+    ],
+    foodCulture:
+      "パエリア(バレンシア発祥の米料理。伝統的なバレンシア風には鶏肉やウサギ肉、豆類を使い、魚介を使う種類もある)、トルティージャ(ジャガイモと卵を使った厚焼きオムレツ)、ガスパチョ(トマトなどの野菜で作る冷たいスープ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "グラナダのアルハンブラ、ヘネラリーフェ、アルバイシン", description: "イスラム王朝時代の宮殿や庭園、歴史地区。", illustrationId: null },
+      { name: "アントニ・ガウディの作品群", description: "サグラダ・ファミリアの降誕のファサードと地下聖堂など、独創的な建築群。", illustrationId: null },
+      { name: "テイデ国立公園", description: "カナリア諸島にある火山と溶岩地形が特徴の公園。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sr: {
+    catchphrase: "熱帯雨林と多文化が出会う南米の国",
+    introduction:
+      "南アメリカ北東部の大西洋沿岸にあり、内陸には広大な熱帯雨林が広がる。オランダ語を公用語とし、アフリカ、アジア、先住民族など多様な文化が共存している。",
+    basicInfo: {
+      population: { display: "約64万人", statYear: 2025 },
+      area: { km2: 163820 },
+      officialLanguages: ["オランダ語(公用語)", "スラナン・トンゴなど"],
+      currencies: [{ name: "スリナム・ドル", code: "SRD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "希望と土地の豊かさを表すとされる。" },
+        { color: "白", text: "平和・正義・自由を表すとされる。" },
+        { color: "赤", text: "進歩と愛を表すとされる。" },
+        { text: "中央の黄色い五角星は、さまざまな民族が一つの国として結びつくことを象徴する。" },
+      ],
+    },
+    trivia: [
+      "スリナムは南アメリカの独立国で唯一、オランダ語を公用語とする。",
+      "インドネシアのジャワ島から渡った人々の子孫が暮らし、スープや麺料理などにジャワ系の食文化が受け継がれている。",
+      "国土の内陸には広大な熱帯雨林が広がる。中央スリナム自然保護区では熱帯雨林の生態系が世界遺産として保護されている。",
+    ],
+    foodCulture:
+      "ロティ(薄いパンにカレー味の肉や豆、ジャガイモなどを添える料理)、ポム(タヨー（食用の根茎）をすりおろし、鶏肉などと焼くオーブン料理)、サオト(ジャワ系の食文化に由来する鶏肉などのスープ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "パラマリボ歴史地区", description: "ヨーロッパと現地の建築文化が融合した木造建築の歴史地区。", illustrationId: null },
+      { name: "中央スリナム自然保護区", description: "熱帯雨林と豊かな生物多様性を守る広大な保護区。", illustrationId: null },
+      { name: "ヨーデンサヴァンネ考古遺跡", description: "ユダヤ人の歴史的な居住地と墓地の遺跡。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  lk: {
+    catchphrase: "紅茶と古代都市が彩るインド洋の島",
+    introduction:
+      "インドの南東に位置する島国。中央部には高地が広がり、紅茶の栽培が盛んで、古代王国の遺跡や仏教文化も受け継がれている。",
+    basicInfo: {
+      population: { display: "約2,176万人", statYear: 2025 },
+      area: { km2: 65610 },
+      officialLanguages: ["シンハラ語(公用語)", "タミル語(公用語)", "英語(連結語)"],
+      currencies: [{ name: "スリランカ・ルピー", code: "LKR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "剣を持つ金色のライオンはかつての王旗を受け継ぐ図案。ライオンはシンハラ人、剣は国家の主権を表す。" },
+        { color: "オレンジ", text: "タミル人を表す。" },
+        { color: "緑", text: "イスラム教徒の共同体を表す。" },
+        { text: "四隅の菩提樹の葉は仏教を象徴し、慈しみ・思いやり・他者の喜びを共に喜ぶ心・心の平静という四つの徳を表す。" },
+        { color: "黄", text: "外枠はほかの少数派の人々を表し、国のまとまりを示す。" },
+      ],
+    },
+    trivia: [
+      "1972年に国名がセイロンからスリランカになったが、セイロンという名前は現在も紅茶に使われている。",
+      "スリジャヤワルダナプラコッテには国会があり、近くのコロンボは商業の中心として知られる。",
+      "スリランカでは日本と同じように車が道路の左側を走る。",
+    ],
+    foodCulture:
+      "ライス・アンド・カリー(米と複数のカレーや副菜を組み合わせた食事)、ホッパー(米粉などの生地を器のような形に焼いた料理)、コットゥ・ロティ(刻んだロティを野菜や卵などと鉄板で炒める料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "古代都市シーギリヤ", description: "巨大な岩山の頂上に王宮跡が残る遺跡。", illustrationId: null },
+      { name: "聖地キャンディ", description: "仏歯寺を中心に発展した歴史ある仏教の聖地。", illustrationId: null },
+      { name: "スリランカの中央高地", description: "山地林と固有の動植物が残る高地の自然遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sk: {
+    catchphrase: "カルパチアの山々と城が残る国",
+    introduction:
+      "中央ヨーロッパの内陸国。北部にはタトラ山地が広がり、歴史的な城や木造建築が残る。首都はドナウ川沿いに位置する。",
+    basicInfo: {
+      population: { display: "約541万人", statYear: 2025 },
+      area: { km2: 49037 },
+      officialLanguages: ["スロバキア語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "白・青・赤の三色はスラブ諸民族に広く見られる配色。" },
+        { text: "赤い盾に青い三つの丘、その中央に白い二重十字が立つ。十字は歴史的なキリスト教の紋章を受け継いでいる。" },
+        { text: "同じ三色のスロベニアと見分けるには、赤い盾と二重十字を探すとよい。" },
+      ],
+    },
+    trivia: [
+      "1993年1月1日、チェコスロバキアが平和的に分離し、チェコとスロバキアという二つの独立国になった。",
+      "ブラチスラバ市はオーストリアとハンガリーの両方に接する、国境に近い首都。",
+      "スロバキアでは自動車の製造が経済を支える重要な産業になっている。",
+    ],
+    foodCulture:
+      "ブリンゾヴェ・ハルシュキ(ジャガイモの小さな団子に羊乳のチーズを絡めた料理)、カプストニツァ(発酵キャベツを使う具だくさんのスープ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "レヴォチャ、スピシュ城と関連する文化財", description: "中世の城と周辺の歴史都市・宗教建築。", illustrationId: null },
+      { name: "ヴルコリニェツ", description: "伝統的な木造家屋が残る山村。", illustrationId: null },
+      { name: "アグテレク・カルストとスロバキア・カルストの洞窟群", description: "ハンガリーと共有する鍾乳洞などのカルスト地形。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  si: {
+    catchphrase: "アルプスからアドリア海へ",
+    introduction:
+      "中央ヨーロッパの南部にあり、アルプスの山々、カルスト地形、アドリア海沿岸など多様な風景がある。首都には歴史ある建築と川沿いの街並みが広がる。",
+    basicInfo: {
+      population: { display: "約213万人", statYear: 2025 },
+      area: { km2: 20273 },
+      officialLanguages: ["スロベニア語", "一部地域でイタリア語・ハンガリー語も公用語"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "白・青・赤の三色は歴史的なスロベニアの旗を受け継ぐ。" },
+        { text: "青い盾の白い山は国内最高峰トリグラウ山。下の二本の波線は海と川を表す。" },
+        { text: "上部の三つの金色の六角星は中世のツェリェ伯爵家の紋章に由来する。二重十字のスロバキアとは紋章が異なる。" },
+      ],
+    },
+    trivia: [
+      "石灰岩が水に溶けてできる地形を指すカルストは、スロベニアとイタリアにまたがる地方の名に由来する。",
+      "スロベニアは養蜂の伝統を持つ。国連は同国の提案を受け、2017年に5月20日を世界ミツバチの日に定めた。",
+      "スロバキアは内陸国だが、スロベニアはアドリア海に面している。国名が似ていても地理は異なる。",
+    ],
+    foodCulture:
+      "ポティツァ(クルミなどの具材を巻き込んだ伝統的な焼き菓子)、シュトゥルクリ(生地にチーズなどを包んで調理する料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "シュコツィアン洞窟群", description: "地下河川によって作られた巨大な洞窟と峡谷。", illustrationId: null },
+      { name: "リュブリャナのヨジェ・プレチニクの作品群", description: "橋や広場など、人が暮らす都市空間を重視した建築作品。", illustrationId: null },
+      { name: "水銀の遺産：アルマデンとイドリヤ", description: "スペインと共有する歴史的な水銀鉱山の遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sc: {
+    catchphrase: "五色の旗が彩るインド洋の島々",
+    introduction:
+      "インド洋西部に点在する島国で、花こう岩の島やサンゴ礁の島がある。独自の動植物や海洋生態系で知られる。",
+    basicInfo: {
+      population: { display: "約12.3万人", statYear: 2025 },
+      area: { km2: 460 },
+      officialLanguages: ["セーシェル・クレオール語(国語)", "英語(国語)", "フランス語(国語)"],
+      currencies: [{ name: "セーシェル・ルピー", code: "SCR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "島々を囲む海と空を表す。" },
+        { color: "黄", text: "光と生命をもたらす太陽を表す。" },
+        { color: "赤", text: "人々の団結と未来を築く情熱を表す。" },
+        { color: "白", text: "平和と社会の公正を象徴する。" },
+        { color: "緑", text: "島々の土地と自然環境を表す。" },
+        { text: "左下から広がる五色の帯は、新しい未来へ向かう国の姿を象徴している。" },
+      ],
+    },
+    trivia: [
+      "セーシェル固有のヤシ、ココ・デ・メールは植物の中でも最大級の種子を作る。",
+      "アルダブラ環礁には多数の野生のアルダブラゾウガメが暮らしている。",
+      "中心部の島々には花こう岩でできた島が多く、外側には低いサンゴ礁の島々が点在する。",
+    ],
+    foodCulture:
+      "プワソン・グリエ(新鮮な魚を香辛料などで味付けして焼くクレオール料理)、カリ・ズーリット(タコをココナッツミルクと香辛料で煮込むカレー)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アルダブラ環礁", description: "巨大な環礁にアルダブラゾウガメなどが暮らす。", illustrationId: null },
+      { name: "ヴァレ・ド・メ自然保護区", description: "固有のヤシであるココ・デ・メールなどが生育する森。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  gq: {
+    catchphrase: "大陸と島々がつながる熱帯の国",
+    introduction:
+      "アフリカ中西部のギニア湾に面し、大陸部とビオコ島などの島々から成る。2026年には大陸部のシウダ・デ・ラ・パスが新首都となった。",
+    basicInfo: {
+      population: { display: "約194万人", statYear: 2025 },
+      area: { km2: 28051 },
+      officialLanguages: ["スペイン語(公用語)", "フランス語(公用語)", "ポルトガル語(公用語)"],
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "国土の豊かな森林を表す。" },
+        { color: "白", text: "国民が願う平和を表す。" },
+        { color: "赤", text: "独立のために命をささげた人々の犠牲を表す。" },
+        { color: "青", text: "大陸部と島々を結ぶ海を表す。" },
+        { text: "国章の中央にはセイバ（パンヤノキの仲間）が描かれる。上の六つの六角星は大陸部と五つの島の地域、下の標語は「統一・平和・正義」を表す。" },
+      ],
+    },
+    trivia: [
+      "大陸部にあるモンテ・アレン国立公園は国内最大級の熱帯雨林保護区で、ニシローランドゴリラやチンパンジーといった希少な野生動物が生息している。",
+      "赤道ギニアは、アフリカの独立国の中でスペイン語を公用語とする珍しい国。かつてスペインの植民地だった。",
+      "大陸部とビオコ島は赤道より北、アンノボン島は赤道より南にある。国名と地理の関係が面白い。",
+    ],
+    foodCulture:
+      "ペペスープ(魚を唐辛子などで煮込む辛いスープ)、落花生のスープ(落花生を使ってコクを出したスープ)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sn: {
+    catchphrase: "大西洋に面する西アフリカの文化の交差点",
+    introduction:
+      "西アフリカの大西洋沿岸に位置し、サバンナや河川、マングローブなどの自然が広がる。音楽や魚と米を使う料理など豊かな文化を持つ。",
+    basicInfo: {
+      population: { display: "約1,893万人", statYear: 2025 },
+      area: { km2: 197161 },
+      officialLanguages: ["フランス語(公用語)", "ウォロフ語など"],
+      currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "イスラム教では預言者の旗、キリスト教では希望、伝統的な信仰では豊かな実りを表す。" },
+        { color: "黄", text: "人々の働きによる豊かさと、芸術や文化を象徴する。" },
+        { color: "赤", text: "国民が払った犠牲と、国の発展に向けた強い決意を表す。" },
+        { text: "中央の緑の五角星は独立した国の希望を表し、五つの頂点は五大陸に開かれた国であることを示す。" },
+        { text: "緑・黄・赤は汎アフリカ色。中央の星が、同じ配色で星のないマリの国旗との見分け方になる。" },
+      ],
+    },
+    trivia: [
+      "ガンビアは大西洋側の海岸を除くとセネガルに囲まれている。地図では川に沿った細長い形が目印になる。",
+      "首都ダカールのあるカーボベルデ半島は、アフリカ大陸最西端の地点を含む。",
+      "サバールという太鼓は、セネガルの音楽や踊り、祝いの場などと結びついている。",
+    ],
+    foodCulture:
+      "チェブジェン(魚と米、野菜を一緒に調理する料理。2021年にUNESCO無形文化遺産に登録)、ヤッサ(玉ねぎとレモンなどで味付けした鶏肉や魚の料理)、マフェ(落花生のソースで肉や野菜を煮込む料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ゴレ島", description: "大西洋奴隷貿易の歴史を伝える島。", illustrationId: null },
+      { name: "サルーム・デルタ", description: "貝塚や埋葬地が残る河口域の文化的景観。", illustrationId: null },
+      { name: "ジュッジ国立鳥類保護区", description: "渡り鳥が集まるセネガル川流域の湿地。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
