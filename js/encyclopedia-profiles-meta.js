@@ -3968,12 +3968,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "チェコ外務省(ダブリン総領事館ページ)",
         url: "https://mzv.gov.cz/dublin/en/about_the_czech_republic/czech_state_symbols/index.html",
         status: "confirmed_partial",
-        note: "白・赤がボヘミアの紋章色に由来するという解釈、青い三角形が1920年に追加された経緯、1993年分離後の継承とスロバキアとの関係否定の説明は、いずれもチェコ外務省の解説に基づく。",
+        note: "白・赤がボヘミアの紋章色に由来するという解釈、青い三角形が1920年に追加された経緯、1993年分離後の継承とスロバキアとの関係否定の説明は、いずれもチェコ外務省の解説に基づく。【色見本の再確認(2026-12-15)】実際のSVG(assets/flags/cz.svg)の青(#11457e)は既存スウォッチ「青」より「紺」に数値上近いが、本データでは青い三角形の説明を色ラベルなしの本文(text)として実装しており、色見本(color)を表示する項目は白・赤のみである。したがって現状、色見本の表示自体に不整合は生じておらず、スウォッチの付け替えは不要と判断した。",
       },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "1件目はチェコ外務省の解説に基づく。2件目(「ロボット」の語源)は、カレル・チャペックの戯曲『R.U.R.』(1920年発表)を根拠とする複数の独立した資料(NPR、MIT Press、チェコ外務省オタワ掲載記事等)で確認した。プラハの歴史地区に関する項目は、代表的な世界遺産欄(プラハ歴史地区)の説明と内容が重複していたため、本項目に差し替えた。参照した資料: https://mzv.gov.cz/ottawa/en/news_and_events/robot_the_most_famous_czech_word.html",
+        note: "1件目はチェコ外務省の解説に基づく。2件目(「ロボット」の語源)は、カレル・チャペックの戯曲『R.U.R.』(1920年発表)を根拠とする複数の独立した資料(NPR、MIT Press、チェコ外務省オタワ掲載記事等)で確認した。プラハの歴史地区に関する項目は、代表的な世界遺産欄(プラハ歴史地区)の説明と内容が重複していたため、本項目に差し替えた。参照した資料: https://mzv.gov.cz/ottawa/en/news_and_events/robot_the_most_famous_czech_word.html 【重複再点検(2026-12-15)】国旗解説(チェコスロバキア分離への言及)と本項目1件目(1993年の分離)の重複を再確認したが、国旗解説側は「青い三角形がスロバキアとの結びつきを示した経緯」、本項目は「国としての分離の事実」であり、説明する対象が異なるため重複とは判断せず、変更は行っていない。",
       },
       foodCulture: {
         sourceName: "チェコ政府観光局",
@@ -4002,12 +4002,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       flagMeaning: {
         sourceName: "下記を参照(旧CIA World Factbookの解説)",
         status: "confirmed_partial",
-        note: "青・黄・赤の意味は旧World Factbookの解説に基づく歴史的・一般的な解釈として扱い、チャド政府の単一の公式見解とは断定していない。参照した資料: https://www.thefactbook.org/chad/flag?edition=2024&marks=1",
+        note: "青・黄・赤の意味は旧World Factbookの解説に基づく歴史的・一般的な解釈として扱い、チャド政府の単一の公式見解とは断定していない。参照した資料: https://www.thefactbook.org/chad/flag?edition=2024&marks=1 【色見本の再確認(2026-12-15)】実際のSVG(assets/flags/td.svg)の青部分は#002664で、既存スウォッチ「青」(#1d4ed8、色差約126)より「紺」(#1e3a8a、色差約52)に数値上近いことを確認し、既存スキーマ内の「紺」ラベルへ変更した(色の意味を表す本文は変更していない)。共通JS・CSS・色見本辞書自体は変更していない。",
       },
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "参照した資料: https://www.thefactbook.org/chad/flag?edition=2022&marks=1, https://whc.unesco.org/en/list/1400/",
+        note: "参照した資料: https://www.thefactbook.org/chad/flag?edition=2022&marks=1, https://whc.unesco.org/en/list/1400/ 【重複再点検(2026-12-15)】豆知識(ルーマニア国旗との類似・ウニアンガ湖群の地下水)と世界遺産欄(ウニアンガ湖群)の記述を再確認したが、豆知識は「国旗の見分けにくさ」という別の切り口であり、世界遺産欄の説明と重複する具体的記述はないと判断し、変更は行っていない。",
       },
       foodCulture: {
         sourceName: "下記を参照",
@@ -4031,7 +4031,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "外務省(中央アフリカ基礎データ)、世界銀行(人口統計)",
         url: "https://www.mofa.go.jp/mofaj/area/car/data.html",
         status: "confirmed_partial",
-        note: "面積・人口ともにVer.3の値(623,000km²、5,513,282人)を継承。人口は万人単位(551万人)に丸めて表示。【言語について】フランス語が公用語、サンゴ語が国語(1991年以降は公用語としての地位も得たとする資料もある)であることを複数の独立した資料で確認。本実装ではフランス語を「公用語」、サンゴ語を「国語」と区別して記載した。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "面積・人口ともにVer.3の値(623,000km²、5,513,282人)を継承。人口は万人単位(551万人)に丸めて表示。【言語について(2026-12-15再確認)】2023年8月30日公布の現行憲法第1条をFAOLEX(UN/FAO法令データベース、https://faolex.fao.org/docs/pdf/caf233696.pdf)およびペルピニャン大学Digithèque MJP(https://mjp.univ-perp.fr/constit/cf2023.htm)の2つの独立した資料で確認した結果、同条は「サンゴ語を国語とする。公用語はフランス語とサンゴ語である」という趣旨を規定しており、サンゴ語はフランス語と並ぶ公用語かつ国語の両方の地位を持つことが確認できた。これに基づき表記を「サンゴ語(公用語・国語)」に修正した(旧版は「国語」のみとしていたが、公用語としての地位も確認できたため訂正)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
       },
       flagMeaning: {
         sourceName: "下記を参照(旧CIA World Factbookの解説)",
@@ -4065,7 +4065,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "中国国家統計局(2025年末)",
         url: "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
         status: "confirmed_partial",
-        note: "人口1,404,890,000人は中国国家統計局が発表した2025年末の中国本土人口(香港・マカオ・台湾等は含まない)。面積9,600,000km²(外務省基礎データ)とは統計対象範囲が一致しない場合がある点に留意。【言語について】憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定めるが、条文上「公用語」という用語は使われていない。2000年施行の国家通用言語文字法も普通話を「国家通用言語」と位置づけており、学術資料ではこの用語選択が「公用語」宣言を意図的に避けたものだと指摘されている。この区別に基づき、本実装では「公用語」のタグを付けずに記載した。参照: https://melbourneasiareview.edu.au/chinas-official-common-language-gains-further-strength-against-minority-languages/。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "人口1,404,890,000人は中国国家統計局が発表した2025年末の中国本土人口(香港・マカオ・台湾等は含まない)。面積9,600,000km²(外務省基礎データ)とは統計対象範囲が一致しない場合がある点に留意。【言語について】憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定めるが、条文上「公用語」という用語は使われていない。国家通用言語文字法(2000年10月31日の第9期全国人民代表大会常務委員会第18回会議で制定、2000年施行)も普通話を「国家通用言語」と位置づけており、学術資料ではこの用語選択が「公用語」宣言を意図的に避けたものだと指摘されている。参照: https://melbourneasiareview.edu.au/chinas-official-common-language-gains-further-strength-against-minority-languages/ 【2026-12-15追加確認】同法は2025年12月27日、第14期全国人民代表大会常務委員会第19回会議で改正され、2026年1月1日に施行された(新華社・人民日報による権威発布、中国社会科学網や共産党員網でも報道)。改正後の条文(第2条)は普通話・規範漢字を「国家の法定の全国共通言語文字」と位置づける表現が追加されたが、「公用語」という用語は改正後も引き続き使われていない。この区別に基づき、本実装では改正前後を通じて「公用語」のタグを付けずに記載した(法律の成立年2000年・最新改正年2025年・最新施行年2026年を区別して記載)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
       },
       flagMeaning: {
         sourceName: "中国政府系サイト(在EU代表部、国務院新聞弁公室)",
@@ -4075,7 +4075,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "万里の長城・兵馬俑の各項目が、代表的な世界遺産欄の説明と内容が重複していたため、長城については2012年政府調査による全長21,196.18kmの数値、兵馬俑については1974年の発見経緯にそれぞれ差し替えた(「どの農民が発見したか」は複数資料で見解が分かれるため本文に含めていない)。参照した資料: https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html, https://www.history.com/news/5-things-you-may-not-know-about-the-terra-cotta-army",
+        note: "万里の長城・兵馬俑の各項目が、代表的な世界遺産欄の説明と内容が重複していたため、長城については2012年政府調査による全長21,196.18kmの数値、兵馬俑については1974年の発見経緯にそれぞれ差し替えた(「どの農民が発見したか」は複数資料で見解が分かれるため本文に含めていない)。参照した資料: https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html, https://www.history.com/news/5-things-you-may-not-know-about-the-terra-cotta-army 【重複再点検(2026-12-15)】3件目(北京ダック)は食文化欄と全く同じ説明の繰り返しだったため、「四大発明」(羅針盤・火薬・製紙・印刷術)に関する項目へ差し替えた。四大発明という呼称は16世紀以降に広まった後発的な分類であり、各発明の年代には資料間で幅があることに留意し、本文では断定を避け「とされる」という表現にとどめた。参照した資料: https://en.wikipedia.org/wiki/Four_Great_Inventions, https://www.travelchinaguide.com/intro/focus/inventions.htm",
       },
       foodCulture: {
         sourceName: "北京市・上海市公式サイト",
@@ -4143,7 +4143,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "2件目(ラパ・ヌイのモアイ)が、代表的な世界遺産欄(ラパ・ヌイ国立公園)の説明と内容が重複していたため、南北約4,270kmに及ぶ「世界で最も南北に長い国」という地理的特徴に関する項目に差し替えた。参照: https://bigthink.com/strange-maps/how-long-is-chile/(数値は資料により4,270〜4,620kmの幅があり、最も広く引用される4,270kmを採用)。",
+        note: "2件目(ラパ・ヌイのモアイ)が、代表的な世界遺産欄(ラパ・ヌイ国立公園)の説明と内容が重複していたため、南北約4,270kmに及ぶ「世界で最も南北に長い国」という地理的特徴に関する項目に差し替えた。参照: https://bigthink.com/strange-maps/how-long-is-chile/(数値は資料により4,270〜4,620kmの幅があり、最も広く引用される4,270kmを採用)。【重複再点検(2026-12-15)】1件目(北部乾燥〜南部寒冷の気候差)は、紹介文の「地域によって景観が大きく異なる」という記述と主題が近いと再確認し、経済統計に基づく「世界有数の銅生産国」という項目に差し替えた。米国地質調査所(USGS)2024年値ではチリの世界シェアは約24%、チリ銅公社(Cochilco)の2024年値では約23.6%であり、いずれも1983年以降世界最大の生産国との評価が一致している。参照: https://www.usgs.gov/centers/national-minerals-information-center/chile, https://www.mining.com/chile-the-largest-copper-producer-and-the-country-with-the-biggest-reserves-usgs/",
       },
       foodCulture: {
         sourceName: "チリ政府観光局",
