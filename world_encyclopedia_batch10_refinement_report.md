@@ -4,6 +4,10 @@ PR #173(ブランチ `claude/world-encyclopedia-batch10`)に対する、マー�
 
 基準となる実装報告書: `world_encyclopedia_batch10_implementation_report.md`(既存PR #173にコミット済み)。
 
+- ブランチ: `claude/world-encyclopedia-batch10`
+- 本ラウンドの最新コミット: `d90f5d4d90ffbfc42a8cb8edadd9313a03a8adce`(スクリーンショット・404ケース検証・全テストはこのコミットの内容で実施)
+- PR: [#173](https://github.com/twataru0129-dot/-/pull/173)
+
 ## 1. 修正対象と修正内容
 
 ### 1.1 台湾の言語表記の訂正【最優先】
