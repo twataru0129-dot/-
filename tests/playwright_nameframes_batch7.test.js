@@ -491,7 +491,11 @@ function areaMaxAlpha(img, area) {
     } catch (e) { diffOk = false; }
     check("テスト81: js/nameframes.jsは既存行の変更・削除なし(第7弾の定義追加のみ。共通処理・既存定義は無変更)", diffOk);
 
-    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/app.js", "index.html", "css"];
+    // "css"ディレクトリ全体ではなく、上記JSファイルが実際に使うスタイルシートだけを保護する
+    // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
+    // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
+    // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
+    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/app.js", "index.html", "css/style.css", "css/findcountry.css", "css/puzzle.css"];
     let protectedOk = false;
     try {
       const changed = execSync(`git diff --name-only origin/main -- ${PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();

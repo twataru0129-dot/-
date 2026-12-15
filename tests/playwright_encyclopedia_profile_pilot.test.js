@@ -53,8 +53,10 @@ async function dumpDetail(page) {
   return page.evaluate(() => {
     function txt(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : null; }
     function hidden(id) { const el = document.getElementById(id); return el ? el.classList.contains("hidden") : null; }
+    const flagEl = document.getElementById("ency-detail-flag");
     return {
       name: txt("ency-detail-name"),
+      flagSquareClass: flagEl ? flagEl.classList.contains("ency-detail-flag-square") : null,
       english: txt("ency-detail-english"),
       catchphrase: txt("ency-detail-catchphrase"),
       catchphraseHidden: hidden("ency-detail-catchphrase"),
@@ -1156,6 +1158,53 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await openDetail(page, "cd");
     const cdAfterBatch08 = await dumpDetail(page);
     check("テスト33: 第7弾(コンゴ民主共和国)の国旗の意味が引き続き表示される(品質改善後)", cdAfterBatch08.flagMeaningHidden === false);
+    await backToList(page);
+
+    // ---------- テスト34: スイス(ch)限定の正方形国旗表示が、他国・前へ/次へ
+    // 操作・一覧への移動・再表示のいずれでも正しく切り替わること(回帰確認) ----------
+    await openDetail(page, "ch");
+    const chFlagState = await dumpDetail(page);
+    check("テスト34: スイスの国旗にのみ正方形表示クラスが付与される", chFlagState.flagSquareClass === true);
+
+    const nextDisabled1 = await page.$eval("#ency-detail-next", (el) => el.disabled);
+    if (!nextDisabled1) {
+      await page.click("#ency-detail-next");
+      await page.waitForTimeout(80);
+      await dismissAwardIfShown(page);
+      const afterNext = await dumpDetail(page);
+      check("テスト34: 「次へ」でスイス以外に移動すると正方形表示クラスが外れる", afterNext.flagSquareClass === false && afterNext.name !== "スイス");
+
+      await page.click("#ency-detail-prev");
+      await page.waitForTimeout(80);
+      await dismissAwardIfShown(page);
+      const afterPrevBack = await dumpDetail(page);
+      check("テスト34: 「前へ」でスイスに戻ると正方形表示クラスが再び付与される", afterPrevBack.name === "スイス" && afterPrevBack.flagSquareClass === true);
+    } else {
+      console.log("テスト34: スイスが一覧の最後(次へ無効)のため、前へ側で同等の検証を行う");
+      const prevDisabled = await page.$eval("#ency-detail-prev", (el) => el.disabled);
+      check("テスト34: 「次へ」「前へ」の両方が無効という想定外の状態ではない", !prevDisabled);
+      await page.click("#ency-detail-prev");
+      await page.waitForTimeout(80);
+      await dismissAwardIfShown(page);
+      const afterPrev = await dumpDetail(page);
+      check("テスト34: 「前へ」でスイス以外に移動すると正方形表示クラスが外れる", afterPrev.flagSquareClass === false && afterPrev.name !== "スイス");
+
+      await page.click("#ency-detail-next");
+      await page.waitForTimeout(80);
+      await dismissAwardIfShown(page);
+      const afterNextBack = await dumpDetail(page);
+      check("テスト34: 「次へ」でスイスに戻ると正方形表示クラスが再び付与される", afterNextBack.name === "スイス" && afterNextBack.flagSquareClass === true);
+    }
+    await backToList(page);
+
+    await openDetail(page, "sm");
+    const smFlagState = await dumpDetail(page);
+    check("テスト34: サンマリノ(スイス以外)には正方形表示クラスが付与されない", smFlagState.flagSquareClass === false);
+    await backToList(page);
+
+    await openDetail(page, "ch");
+    const chFlagStateReopen = await dumpDetail(page);
+    check("テスト34: 一覧からスイスを再表示しても正方形表示クラスが正しく付与される", chFlagStateReopen.flagSquareClass === true);
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------

@@ -2670,7 +2670,7 @@ const ENCYCLOPEDIA_PROFILES = {
       area: { km2: 41000, display: "約4.1万km²" },
       officialLanguages: ["ドイツ語・フランス語・イタリア語・ロマンシュ語(国語)"],
       officialLanguagesNote:
-        "連邦の公用語はドイツ語・フランス語・イタリア語の3言語。ロマンシュ語は、ロマンシュ語話者との連邦とのやり取りに限り公用語として扱われる。",
+        "連邦の公用語はドイツ語・フランス語・イタリア語の3言語。連邦がロマンシュ語話者とやり取りする際は、ロマンシュ語も公用語として扱われる。",
       currencies: [{ name: "スイス・フラン", code: "CHF" }],
     },
     flagMeaning: {
