@@ -3953,6 +3953,348 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  cz: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(チェコ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/czech/data.html",
+        status: "confirmed_partial",
+        note: "面積はVer.3の78,866km²を継承(外務省基礎データとの今回再照合は未実施)。人口は世界銀行値10,886,878人(Ver.2の原典照合値を継承、今回の再取得なし)を万人単位(1,089万人)に丸めて表示。【言語について】行政手続法(2004年法律第500号)第16条でチェコ語が行政手続の言語と定められていることを確認。憲法・基本権憲章にチェコ語を「公用語」と明記する単独の条項は見当たらないが、同法を法的根拠として「公用語」と記載した。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、「憲法本文に単独の公用語条項はない」という補足はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "チェコ外務省(ダブリン総領事館ページ)",
+        url: "https://mzv.gov.cz/dublin/en/about_the_czech_republic/czech_state_symbols/index.html",
+        status: "confirmed_partial",
+        note: "白・赤がボヘミアの紋章色に由来するという解釈、青い三角形が1920年に追加された経緯、1993年分離後の継承とスロバキアとの関係否定の説明は、いずれもチェコ外務省の解説に基づく。【色見本の再確認(2026-12-15)】実際のSVG(assets/flags/cz.svg)の青(#11457e)は既存スウォッチ「青」より「紺」に数値上近いが、本データでは青い三角形の説明を色ラベルなしの本文(text)として実装しており、色見本(color)を表示する項目は白・赤のみである。したがって現状、色見本の表示自体に不整合は生じておらず、スウォッチの付け替えは不要と判断した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目はチェコ外務省の解説に基づく。2件目(「ロボット」の語源)は、カレル・チャペックの戯曲『R.U.R.』(1920年発表)を根拠とする複数の独立した資料(NPR、MIT Press、チェコ外務省オタワ掲載記事等)で確認した。プラハの歴史地区に関する項目は、代表的な世界遺産欄(プラハ歴史地区)の説明と内容が重複していたため、本項目に差し替えた。参照した資料: https://mzv.gov.cz/ottawa/en/news_and_events/robot_the_most_famous_czech_word.html 【重複再点検(2026-12-15)】国旗解説(チェコスロバキア分離への言及)と本項目1件目(1993年の分離)の重複を再確認したが、国旗解説側は「青い三角形がスロバキアとの結びつきを示した経緯」、本項目は「国としての分離の事実」であり、説明する対象が異なるため重複とは判断せず、変更は行っていない。",
+      },
+      foodCulture: {
+        sourceName: "チェコ政府観光局",
+        url: "https://www.visitczechia.com/en-us/things-to-do/places/gastronomic-tourism/czech-cuisine-and-regional-products/g-czech-cuisine",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cz/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値17件を継承(今回の再取得なし)。代表例として掲載した3件(プラハ歴史地区/チェスキー・クルムロフ歴史地区/テルチ歴史地区)の個別ページURLをVer.3で再確認済み。日本語名称は掲載用表記であり、UNESCO公式の日本語名ではない。",
+      },
+    },
+  },
+  td: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(チャド基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/chad/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともにVer.3の値(1,284,000km²、21,003,705人)を継承。人口は万人単位(2,100万人)に丸めて表示。国一覧マスターの首都表記は「ンジャメナ」だが、Ver.3原本は「ウンジャメナ」と表記しており単なる表記差と判断、マスターの表記を優先した(差分として報告)。【言語について】過去の憲法(1996年・2018年改正版)第9条でフランス語・アラビア語がともに公用語と明記されていることを複数の独立した資料で確認。2023年公布の現行憲法(2025年10月の改正を含む)における該当条文番号は、本セッションのネットワーク制限により一次資料(mjp.univ-perp.fr、extranet.who.int)へ自分自身で直接アクセスして確認することはできなかったが、ユーザーより「Article 10 : les langues officielles sont : le français et l'arabe.」(mjp.univ-perp.fr/constit/td2023.htm、2025年10月8日改正版)の原文引用と、WHO掲載の2023年版憲法PDF(extranet.who.int)との一致が提供された。これに基づき「2023年憲法第10条(2025年10月の改正版においても維持)」と記載した。この条文番号はユーザー提供の原文引用に基づくものであり、本セッション自身による一次資料の直接確認ではない点を記録する。過去の各版(1996年第9条、2018年第9条、2020年版第4条または第5条、2022年暫定憲章第5条)では条文番号が変動しており、2023年版で第10条に変更されたこと自体は版ごとの条文構成の変化として不自然ではない。2025年10月の改正は大統領任期等の統治機構に関するものであり、言語規定(第10条)への影響は確認されていない。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照(旧CIA World Factbookの解説)",
+        status: "confirmed_partial",
+        note: "青・黄・赤の意味は旧World Factbookの解説に基づく歴史的・一般的な解釈として扱い、チャド政府の単一の公式見解とは断定していない。参照した資料: https://www.thefactbook.org/chad/flag?edition=2024&marks=1 【色見本の再確認(2026-12-15)】実際のSVG(assets/flags/td.svg)の青部分は#002664で、既存スウォッチ「青」(#1d4ed8、色差約126)より「紺」(#1e3a8a、色差約52)に数値上近いことを確認し、既存スキーマ内の「紺」ラベルへ変更した(色の意味を表す本文は変更していない)。共通JS・CSS・色見本辞書自体は変更していない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.thefactbook.org/chad/flag?edition=2022&marks=1, https://whc.unesco.org/en/list/1400/ 【重複再点検(2026-12-15)】豆知識(ルーマニア国旗との類似・ウニアンガ湖群の地下水)と世界遺産欄(ウニアンガ湖群)の記述を再確認したが、豆知識は「国旗の見分けにくさ」という別の切り口であり、世界遺産欄の説明と重複する具体的記述はないと判断し、変更は行っていない。",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "個別文化紹介サイト(補助資料)に基づく。政府の一次資料ではない。参照した資料: https://tchadmaculture.com/en/cuisine/boule/, https://tchadmaculture.com/en/cuisine/daraba/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/td/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値2件を継承(今回の再取得なし)。代表例2件の個別ページURLをVer.3で再確認済み。",
+      },
+    },
+  },
+  cf: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(中央アフリカ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/car/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともにVer.3の値(623,000km²、5,513,282人)を継承。人口は万人単位(551万人)に丸めて表示。【言語について(2026-12-15再確認)】2023年8月30日公布の現行憲法第1条をFAOLEX(UN/FAO法令データベース、https://faolex.fao.org/docs/pdf/caf233696.pdf)およびペルピニャン大学Digithèque MJP(https://mjp.univ-perp.fr/constit/cf2023.htm)の2つの独立した資料で確認した結果、同条は「サンゴ語を国語とする。公用語はフランス語とサンゴ語である」という趣旨を規定しており、サンゴ語はフランス語と並ぶ公用語かつ国語の両方の地位を持つことが確認できた。これに基づき表記を「サンゴ語(公用語・国語)」に修正した(旧版は「国語」のみとしていたが、公用語としての地位も確認できたため訂正)。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照(旧CIA World Factbookの解説)",
+        status: "confirmed_partial",
+        note: "各色・図柄の意味は旧World Factbookの解説に基づく歴史的・一般的な解釈として扱い、中央アフリカ政府の単一の公式見解とは断定していない。参照した資料: https://thefactbook.org/central-african-republic",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目はサンゴ語の共通語としての役割(学術資料)。2件目は、代表的な世界遺産欄(サンガ三国保護地域)の説明と内容が重複していたため、首都バンギとウバンギ川の位置関係に関する項目に差し替えた。参照した資料: https://academic.oup.com/reference/62328/reference-article-abstract/553800091, https://en.wikipedia.org/wiki/Ubangi_River(地理的位置関係、政府一次資料は確認できず二次資料に基づく)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "料理文化紹介サイト(補助資料)に基づく。政府の一次資料ではない。参照した資料: https://visiterafriqueunie.com/en/recipes/gozo-koko-sauce-recipe-central-african-republic/, https://cuisineatlas.com/country/central-african-republic/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cf/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値2件を継承(今回の再取得なし)。マノヴォ＝グンダ・サン・フローリス国立公園の危機遺産継続は2026年の委員会決議(https://whc.unesco.org/en/decisions/?id_decision=9043)で確認。",
+      },
+    },
+  },
+  cn: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "中国国家統計局(2025年末)",
+        url: "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
+        status: "confirmed_partial",
+        note: "人口1,404,890,000人は中国国家統計局が発表した2025年末の中国本土人口(香港・マカオ・台湾等は含まない)。面積9,600,000km²(外務省基礎データ)とは統計対象範囲が一致しない場合がある点に留意。【言語について】憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定めるが、条文上「公用語」という用語は使われていない。国家通用言語文字法(2000年10月31日の第9期全国人民代表大会常務委員会第18回会議で制定、2000年施行)も普通話を「国家通用言語」と位置づけており、学術資料ではこの用語選択が「公用語」宣言を意図的に避けたものだと指摘されている。参照: https://melbourneasiareview.edu.au/chinas-official-common-language-gains-further-strength-against-minority-languages/ 【2026-12-15追加確認】同法は2025年12月27日、第14期全国人民代表大会常務委員会第19回会議で改正され、2026年1月1日に施行された(新華社・人民日報による権威発布、中国社会科学網や共産党員網でも報道)。改正後の条文(第2条)は普通話・規範漢字を「国家の法定の全国共通言語文字」と位置づける表現が追加されたが、「公用語」という用語は改正後も引き続き使われていない。この区別に基づき、本実装では改正前後を通じて「公用語」のタグを付けずに記載した(法律の成立年2000年・最新改正年2025年・最新施行年2026年を区別して記載)。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、法改正の日付等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "中国政府系サイト(在EU代表部、国務院新聞弁公室)",
+        status: "confirmed_partial",
+        note: "赤=革命、大きな星=共産党、小さな星=人民という説明は中国政府の公式見解として広く紹介されている。参照した資料: https://eu.china-mission.gov.cn/eng/more/ac/200403/t20040308_8303520.htm, https://english.scio.gov.cn/chinafacts/2017-04/14/content_40621641.htm",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "万里の長城・兵馬俑の各項目が、代表的な世界遺産欄の説明と内容が重複していたため、長城については2012年政府調査による全長21,196.18kmの数値、兵馬俑については1974年の発見経緯にそれぞれ差し替えた(「どの農民が発見したか」は複数資料で見解が分かれるため本文に含めていない)。参照した資料: https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html, https://www.history.com/news/5-things-you-may-not-know-about-the-terra-cotta-army 【重複再点検(2026-12-15)】3件目(北京ダック)は食文化欄と全く同じ説明の繰り返しだったため、「四大発明」(羅針盤・火薬・製紙・印刷術)に関する項目へ差し替えた。四大発明という呼称は16世紀以降に広まった後発的な分類であり、各発明の年代には資料間で幅があることに留意し、本文では断定を避け「とされる」という表現にとどめた。参照した資料: https://en.wikipedia.org/wiki/Four_Great_Inventions, https://www.travelchinaguide.com/intro/focus/inventions.htm",
+      },
+      foodCulture: {
+        sourceName: "北京市・上海市公式サイト",
+        status: "confirmed_partial",
+        note: "参照した資料: https://english.beijing.gov.cn/beijinginfo/culture/202005/t20200525_1908295.html, https://english.shanghai.gov.cn/en-StudentStories/20240205/075f7fd0d9274c91880b121891163a2e.html",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cn/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値61件を継承(今回の再取得なし)。代表例として掲載した3件(万里の長城/秦の始皇帝陵/北京と瀋陽の明・清王朝皇宮)の個別ページURLをVer.3で再確認済み。",
+      },
+    },
+  },
+  tn: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(チュニジア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/tunisia/data.html",
+        status: "confirmed_partial",
+        note: "面積はVer.3の163,610km²を継承。人口は世界銀行2025年値12,348,573人を万人単位(1,235万人)に丸めて表示。【言語について】2022年憲法第6条が「アラビア語を公用語とする」と明記していることを複数の独立した資料で確認。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "チュニジア通信社(TAP)",
+        url: "https://www.tap.info.tn/en/Portal-Top-News-EN/20706239-tunisian-flag",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目は、代表的な世界遺産欄(カルタゴ遺跡)の説明(「地中海交易で栄えた古代都市と、後のローマ時代の遺跡」)と内容が重複していたため、南部のスター・ウォーズ撮影地としての知名度に関する項目に差し替えた。参照: https://www.thenationalnews.com/lifestyle/travel/a-tour-of-tunisia-s-star-wars-sets-1.809080。2件目のハリッサ(UNESCO無形文化遺産)は世界遺産(有形)とは別制度であることを本文中で明記済み(Ver.3から継承)。",
+      },
+      foodCulture: {
+        sourceName: "チュニジア政府観光局",
+        url: "https://www.discovertunisia.com/uk/en/treat-your-taste-buds-in-tunisia",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tn/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値10件を継承(今回の再取得なし)。代表例として掲載した3件(カルタゴ遺跡/エル・ジェムの円形闘技場/チュニス旧市街)の個別ページURLをVer.3で再確認済み。",
+      },
+    },
+  },
+  cl: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(チリ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/chile/data.html",
+        status: "confirmed_partial",
+        note: "面積はVer.3の756,000km²を継承。人口は世界銀行2025年値19,859,921人を万人単位(1,986万人)に丸めて表示。【言語について】現行の1980年憲法(2024年改正版まで)にスペイン語を公用語と定める明文規定は見当たらないとする複数の資料を確認。2022年7月4日付の新憲法草案(constituteproject.org掲載の英訳、第12条)は「国家は多言語国家であり、公用語はスペイン語である。先住民族言語はその民族の領域および人口密集地域において公用語としての地位を持つ」と明記していたが、2022年9月の国民投票で否決され発効していない。本実装ではこの経緯を踏まえ、現行有効な規定ではないため「公用語」のタグを付けずに記載した。参照: https://constituteproject.org/constitution/Chile_2022D?lang=en。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、否決された新憲法草案の経緯等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "チリ政府公式サイト",
+        url: "https://www.gob.cl/en/our-country/",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "2件目(ラパ・ヌイのモアイ)が、代表的な世界遺産欄(ラパ・ヌイ国立公園)の説明と内容が重複していたため、南北約4,270kmに及ぶ「世界で最も南北に長い国」という地理的特徴に関する項目に差し替えた。参照: https://bigthink.com/strange-maps/how-long-is-chile/(数値は資料により4,270〜4,620kmの幅があり、最も広く引用される4,270kmを採用)。【重複再点検(2026-12-15)】1件目(北部乾燥〜南部寒冷の気候差)は、紹介文の「地域によって景観が大きく異なる」という記述と主題が近いと再確認し、経済統計に基づく「世界有数の銅生産国」という項目に差し替えた。米国地質調査所(USGS)2024年値ではチリの世界シェアは約24%、チリ銅公社(Cochilco)の2024年値では約23.6%であり、いずれも1983年以降世界最大の生産国との評価が一致している。参照: https://www.usgs.gov/centers/national-minerals-information-center/chile, https://www.mining.com/chile-the-largest-copper-producer-and-the-country-with-the-biggest-reserves-usgs/",
+      },
+      foodCulture: {
+        sourceName: "チリ政府観光局",
+        url: "https://chile.travel/en/blog/chilean-cuisine-day-what-does-chile-taste-like/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cl/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値7件を継承(今回の再取得なし)。代表例として掲載した3件(ラパ・ヌイ国立公園/バルパライソ歴史地区/チロエの教会群)の個別ページURLをVer.3で再確認済み。",
+      },
+    },
+  },
+  tv: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ツバル基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/tuvalu/data.html",
+        status: "confirmed_partial",
+        note: "面積はVer.2から継承の26km²(外務省基礎データ)。人口は世界銀行2025年値9,492人を万人単位(0.9万人)に丸めて表示。Ver.3原本にあった「areaComparisonDisplay: 日本の約1万4500分の1」等の事前計算済み表示文字列は本番へ転記していない(PR #171の共通処理がkm2の原数値から自動生成するため)。【言語について】裁判所ではツバル語・英語の両方が使われ、国会の議事録はツバル語、高等裁判所は英語を原則とするなど役割が分かれているとする複数の資料を確認したが、どちらか一方を「公用語」と明確に優先づける一次資料は確認できなかったため、タグなしで両言語を記載した。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照(旧CIA World FactbookとFlags of the World)",
+        status: "confirmed_partial",
+        note: "9つの星と1997年の意匠復活の経緯を複数の資料で照合。参照した資料: https://www.crwflags.com/fotw/flags/tv.html, https://www.thefactbook.org/tuvalu/flag",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目(面積の日本比較)が基本情報欄の面積表示(PR #171の共通処理で自動生成)と内容が重複していたため、常備軍を持たない国であるという項目に差し替えた。参照: https://cove.army.gov.au/article/kyr-tuvalu-military。2件目(.tvドメイン)はIANA公式資料で確認済み(Ver.3から継承)。",
+      },
+      foodCulture: {
+        sourceName: "下記を参照(補助資料)",
+        status: "confirmed_partial",
+        note: "一次資料が少ないため、個別の食文化紹介サイトおよびGAFSP(世界食料安全保障プログラム)の市場調査資料を補助的に参照した。政府の公式な食文化紹介ではない。参照した資料: https://www.turecetatradicional.com/en/oceania/tuvalu/, https://www.gafspfund.org/sites/default/files/inline-files/Note%202.%20Multi-country_GAFSP%20SIFWaP%20Tuvalu%20Market%20Study.pdf",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tv/",
+        status: "confirmed_partial",
+        note: "UNESCO世界遺産の登録は確認できなかった(2026-12-16確認基準、Ver.2の確認を継承)。暫定リストへの掲載は登録件数に含めていない。",
+      },
+    },
+  },
+  dk: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "デンマーク統計局(2026年11月)",
+        url: "https://www.dst.dk/en/Statistik/emner/borgere/befolkning/befolkningstal",
+        status: "confirmed_partial",
+        note: "人口6,047,010人はデンマーク統計局2026年11月時点の値(自治領グリーンランド・フェロー諸島を除く)。面積43,000km²は外務省基礎データの値を継承。【言語について】1953年憲法に言語を定める条項はなく、デンマーク語を「公用語」と明記する一般的な制定法も存在しない(裁判所法に限定的な言及があるのみ)とする複数の学術資料を確認。本実装では「公用語」のタグを付けずに記載した。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、裁判所法への限定的言及等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "デンマーク外務省(denmark.dk)、北欧理事会",
+        status: "confirmed_partial",
+        note: "ダンネブロの名称・十字の由来・1219年の伝説(史実として未確定)の扱いは、デンマーク政府の公式観光情報サイトおよび北欧理事会の解説に基づく。参照した資料: https://denmark.dk/people-and-culture/dannebrog-800-years, https://www.norden.org/en/information/danish-flag",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "2件目(通貨)は基本情報欄の通貨表示(デンマーク・クローネ)と一部重複する表現だったため、「EU加盟国でありながらユーロを導入していない」という文脈(オプトアウトの特例)を強調する表現に整理した。参照した資料: https://denmark.dk/people-and-culture/dannebrog-800-years, https://european-union.europa.eu/principles-countries-history/eu-countries/denmark_en",
+      },
+      foodCulture: {
+        sourceName: "デンマーク政府観光局",
+        url: "https://www.visitdenmark.com/denmark/things-to-do/eat-drink/traditional-danish-food",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/dk/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数(Ver.2の確認値13件を継承)には、グリーンランドなどデンマーク王国の自治領に所在する資産が含まれる。代表例として掲載した3件(イェリング墳墓群/クロンボー城/ヴァイキング時代の環状要塞群)はいずれもデンマーク本土に所在する物件に限定した。",
+      },
+    },
+  },
+  de: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "ドイツ連邦統計庁(12月31日時点)",
+        url: "https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/population-by-laender-basis-2022.html",
+        status: "confirmed_partial",
+        note: "人口83,467,117人・面積357,000km²ともにVer.2の原典照合値を継承(今回の再取得なし)。【言語について】基本法(憲法)自体はドイツ語を公用語と明記していないが、行政手続法(VwVfG)第23条が「官庁用語はドイツ語とする」、裁判所構成法(GVG)第184条が同様に裁判の言語をドイツ語と定めていることを確認。本実装ではこれらの法律を根拠に「公用語」と記載しつつ、基本法自体には明文規定がないことを注記した。参照: https://www.gesetze-im-internet.de/vwvfg/__23.html。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "ドイツ連邦議会(Bundestag)",
+        url: "https://www.bundestag.de/services/glossar/bundesflagge-247354",
+        status: "confirmed_partial",
+        note: "黒・赤・金の歴史的経緯(1848年のドイツ連邦・国民議会での採用、1949年基本法での正式な国旗色としての制定)はBundestag公式解説に基づく。個々の色に対する公式な意味の割り当ては確認できなかったため、3色一体の歴史的経緯としてのみ記載し、色ごとの意味は創作していない(手引き書の明示的な指示に従った)。",
+      },
+      trivia: {
+        sourceName: "ドイツ連邦議会(Bundestag)",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.bundestag.de/dokumente/textarchiv/deutsche-einheit-202098, https://www.bundestag.de/en/parliament/symbols/anthem",
+      },
+      foodCulture: {
+        sourceName: "ドイツ政府観光局",
+        status: "confirmed_partial",
+        note: "参照した資料: https://www.germany.travel/en/experience-enjoy/german-cuisine.html, https://www.germany.travel/en/experience-enjoy/german-bread-and-baked-goods.html",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/de/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値55件を継承(今回の再取得なし)。代表例として掲載した3件(ケルン大聖堂/アーヘン大聖堂/バウハウス関連遺産群)の個別ページURLをVer.3で再確認済み。",
+      },
+    },
+  },
+  tg: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第11弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(トーゴ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/togo/data.html",
+        status: "confirmed_partial",
+        note: "面積はVer.3の56,790km²を継承。人口は世界銀行2025年値8,591,626人を万人単位(859万人)に丸めて表示。【言語について】2024年公布の現行憲法は公用語の指定自体を法律事項とし憲法本文には明記していないが、国連提出の公式資料でフランス語が公用語とされていることを確認した。エウェ語・カビエ語が国家語として指定された年は資料により1975年・1980年の両説があり、2024年憲法がこれらを明文で規定しているかどうかも確認できなかった(未確認事項)。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を2文に簡潔化し、指定年の両説併記等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "トーゴ大統領府",
+        url: "https://presidence.gouv.tg/les-symboles-de-la-republique-togolaise/",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "1件目(国旗デザイナーのポール・アヒー)はトーゴ大統領府の公式解説から継承(デザイナー情報は豆知識に集約し、国旗解説本文からは分離)。2件目は、代表的な世界遺産欄(クタマク)の説明(「バタマリバの土造りの塔状住居」)と内容が重複していたため、国名の由来(トーゴ湖畔の町トーゴヴィル)に関する項目に差し替えた。参照: https://en.wikipedia.org/wiki/Togoville、https://en.wikipedia.org/wiki/Lake_Togo(国名の語義は複数の説があり、政府一次資料による確定的な説明は確認できていない)。",
+      },
+      foodCulture: {
+        sourceName: "トーゴ政府観光局",
+        url: "https://togotourisme.tg/detailsite?slug=specialites-culinaires&type=activite",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tg/",
+        status: "confirmed_partial",
+        note: "UNESCO国別一覧の登録総数はVer.2の確認値1件を継承(今回の再取得なし)。クタマクはベナンと共有する越境資産である。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
