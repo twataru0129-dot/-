@@ -346,6 +346,13 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
+/* スイス(ch)は公式国旗が正方形のため、図鑑詳細画面に限り正方形表示に補正する。
+   共有SVG(assets/flags/ch.svg)自体や他画面の表示は変更しない。
+   object-fit:coverによる均等縮小+左右均等クロップのみで、白十字の変形は発生しない。 */
+.ency-detail-flag.ency-detail-flag-square {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
 .ency-detail-top-text {
   min-width: 0;
   width: 100%;

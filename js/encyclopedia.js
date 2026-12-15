@@ -656,6 +656,9 @@ const EncyclopediaModule = (() => {
     const flagImg = $("ency-detail-flag");
     flagImg.src = entry.flag;
     flagImg.alt = entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`;
+    // スイス(ch)は公式国旗が正方形のため、図鑑詳細画面の表示に限り正方形補正する。
+    // 共有SVG・他画面(国旗クイズ/一覧/プロフィール等)の表示には一切影響しない。
+    flagImg.classList.toggle("ency-detail-flag-square", id === "ch");
     $("ency-detail-name").textContent = entry.name;
     $("ency-detail-english").textContent = entry.englishName || "";
     renderCatchphrase(profile);

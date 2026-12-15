@@ -2409,8 +2409,8 @@ const ENCYCLOPEDIA_PROFILES = {
       items: [
         { color: "緑", text: "農業や山々、豊かな自然資源を表す。" },
         { color: "白", text: "人々の団結と正義を表す。" },
-        { color: "水色", text: "大西洋と首都フリータウンの天然の港を表す。" },
-        { text: "緑・白・水色を同じ幅で並べた旗で、1961年の独立時に採用された。" },
+        { color: "青", text: "大西洋と首都フリータウンの天然の港を表す。" },
+        { text: "緑・白・青を同じ幅で並べた旗で、1961年の独立時に採用された。" },
       ],
     },
     trivia: [
@@ -2668,8 +2668,9 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約904万人", statYear: 2024 },
       area: { km2: 41000, display: "約4.1万km²" },
-      officialLanguages: ["ドイツ語・フランス語・イタリア語・ロマンシュ語(国語)", "ドイツ語・フランス語・イタリア語(連邦公用語)"],
-      officialLanguagesNote: "ロマンシュ語話者との連邦とのやり取りでは、ロマンシュ語も公用語として扱われる。",
+      officialLanguages: ["ドイツ語・フランス語・イタリア語・ロマンシュ語(国語)"],
+      officialLanguagesNote:
+        "連邦の公用語はドイツ語・フランス語・イタリア語の3言語。ロマンシュ語は、ロマンシュ語話者との連邦とのやり取りに限り公用語として扱われる。",
       currencies: [{ name: "スイス・フラン", code: "CHF" }],
     },
     flagMeaning: {
