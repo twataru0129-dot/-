@@ -2490,6 +2490,388 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  ci: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed_partial", note: "首都アビジャンの経済的役割は、js/countries.jsの既存capitalNote(「経済活動や行政機能の多くは最大都市アビジャンに集中しています。」)で自動表示されるため、introduction本文では重複させず、カカオ生産国としての紹介に絞った。" },
+      basicInfo: {
+        sourceName: "外務省(コートジボワール基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/cote_d/data.html",
+        status: "confirmed",
+        note: "外務省基礎データ本文で人口・年・面積・首都・主要言語を照合。通貨コードはISO 4217準拠一覧(IBAN.com、2026-11-18更新)で確認。SIX List One XML原本は直接取得不可。",
+      },
+      flagMeaning: {
+        sourceName: "コートジボワール公務員省公式サイト",
+        url: "https://www.fonctionpublique.gouv.ci/index.php/front-page/navigator/statics/menu/ministere/mfp-symbolesrepublique",
+        status: "confirmed",
+        note: "制定時の政府説明(オレンジ=大地と闘い、白=平和、緑=希望)を本文で確認。実際の国旗画像(ci.svg)は縦三分割のオレンジ・白・緑で、説明文の色構成と整合することを目視確認した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国名が「象牙海岸」を意味し象牙交易に由来すること", sourceName: "添付資料(第7弾研究staging v3)。国名語義の個別一次資料は未確認。", status: "confirmed_partial" },
+          { text: "アイルランド国旗(緑・白・オレンジ)との配色比較", sourceName: "両国の実際の国旗画像(ie.svg/ci.svg)を本セッションで目視比較し、配色が逆順であることを確認。", status: "confirmed" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "UNESCO無形文化遺産サイト(アチェケ)",
+        url: "https://ich.unesco.org/en/RL/skills-related-to-attieke-production-in-cote-d-ivoire-02086",
+        status: "confirmed_partial",
+        note: "アチェケの製造技術の無形文化遺産登録(2024年)は確認済み。アロコの個別一次資料は未確認。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ci/",
+        status: "confirmed_partial",
+        note: "登録総数5件のうち、代表3件(グラン・バッサムの歴史都市・タイ国立公園・コモエ国立公園)を掲載。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  cr: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(コスタリカ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/costarica/data.html",
+        status: "confirmed",
+        note: "通貨コードはISO 4217準拠一覧(IBAN.com)で確認。SIX List One XML原本は直接取得不可。",
+      },
+      flagMeaning: {
+        sourceName: "コスタリカ大統領府公式サイト、在英コスタリカ大使館公式サイト",
+        url: "https://www.presidencia.go.cr/simbolos-nacionales/",
+        status: "confirmed_partial",
+        note: "2022年法令(国家印刷局公式サイト)の該当条文検索抜粋と、政府・大使館の説明で各色の意味と1848年制定を照合。実際の国旗画像(cr.svg)には国章が描かれておらず、法令上は国章入りの国家旗と、本アプリが使用する(国章なしの)市民旗とで用途が異なることを確認したうえで、その旨を明記した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "1948年の軍廃止と1949年憲法12条による恒久的な軍隊の禁止", sourceName: "コスタリカ憲法12条の検索抜粋", status: "confirmed_partial" },
+          { text: "「プラ・ビダ」の意味と日常的な挨拶としての用法", sourceName: "コスタリカ観光局(ICT)公式サイトの検索抜粋", url: "https://www.visitcostarica.com/press/fact-sheet", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "コスタリカ観光局(ICT)公式サイト",
+        url: "https://www.visitcostarica.com/planning-your-trip/restaurants/all",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cr/",
+        status: "confirmed_partial",
+        note: "登録総数4件のうち、代表3件(ディキスの石球のある先コロンブス期首長制集落群・ココ島国立公園・グアナカステ保全地域)を掲載。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  xk: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)、外務省(コソボ基礎データ)", status: "confirmed_partial", note: "日本によるコソボの国家承認(2008年)と、承認をめぐる各国の立場の相違は外務省基礎データで確認。独立承認問題を断定的に記述せず、立場が国によって異なる旨を明記した。コソボの「xk」は本アプリ内部で使用する便宜上の識別コードであり、ISO 3166-1の公式な国コードとして割り当てられたものではない(ISO 3166-1には現時点で正式なコソボ用コードは存在しない)。この点は実装側の注記であり、利用者向けの本文には記載していない。" },
+      basicInfo: {
+        sourceName: "外務省(コソボ基礎データ)、コソボ憲法5条(欧州評議会CODICES検索抜粋)",
+        url: "https://www.mofa.go.jp/mofaj/area/kosovo/data.html",
+        status: "confirmed",
+        note: "アルバニア語・セルビア語が公用語であることは憲法5条の検索抜粋で確認。自治体による他言語の公的使用は憲法本文の一般的規定に基づく要約であり、officialLanguagesNoteとして基本情報カードに補足表示する(既存のsub表示機構を再利用。エチオピア等と同じ仕組み)。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。",
+      },
+      flagMeaning: {
+        sourceName: "旧CIA The World Factbookアーカイブ(govglance.org)",
+        url: "https://archive.govglance.org/factbook/kosovo",
+        status: "confirmed_partial",
+        note: "青・金色の地図・6つの星という図柄構成は実際の国旗画像(xk.svg)で目視確認した(青地+金色のコソボ地図+6つの星形図柄)。各色・星の法的な意味を定めた一次資料(採択時の法令本文)は未確認のため、「一般的な解釈」「と説明される」という表現にとどめ、断定を避けた。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "内陸国でアルバニア・北マケドニア・モンテネグロ・セルビアと国境を接すること", sourceName: "外務省基礎データ、地図での位置関係確認", status: "confirmed" },
+          { text: "EU非加盟のままユーロを国内通貨として使用していること", sourceName: "欧州委員会(経済金融総局)公式サイトの検索抜粋", url: "https://economy-finance.ec.europa.eu/euro/use-euro/euro-outside-euro-area_en", status: "confirmed_partial", note: "ユーロの事実上の使用とEU加盟・ユーロ圏加盟は別の事柄であることを明確に区別して記述し、両者を混同させる表現を避けた。" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "World Travel Guide(旅行情報サイト)",
+        url: "https://www.worldtravelguide.net/guides/europe/kosovo/food-and-drink/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧(セルビア)",
+        url: "https://whc.unesco.org/en/statesparties/rs/",
+        status: "confirmed_partial",
+        note: "「コソボの中世建造物群」(ID 724、2004年登録・2006年拡張)はUNESCO上の締約国登録がセルビアであり、コソボ独自の締約国別登録件数としては数えていない。所在地が現在のコソボ領域内にあることに基づく「所在地ベース」の掲載である旨を、heritageSitesの説明文中に明記した。heritageTotal(締約国別の登録件数)はnullとし、所在地ベースの1件のみを掲載する扱いとした。",
+      },
+    },
+  },
+  km: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed_partial", note: "掲載面積(1,862km²)はマヨットを除く数値(外務省基礎データ)。コモロが領有権を主張するマヨットを含めた場合の数値(外務省資料で2,236km²)との違いを、introduction本文で簡潔に注記した。マヨットは現在フランスの海外県として施政下にあり、帰属をめぐる立場が分かれていることを断定的な領有権主張としてではなく中立的に記述した。" },
+      basicInfo: {
+        sourceName: "外務省(コモロ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/comoros/data.html",
+        status: "confirmed",
+        note: "面積はマヨットを除く1,862km²を採用(外務省資料の注記と一致)。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。【2026-12-15追記】マージ前レビューを受け、area.displayを「約0.2万km²」から実測値そのままの「約1,862km²」表記に変更した(小国の面積を分かりやすくする方針)。km2の生値(1862)は変更しておらず、日本との面積比(formatAreaRatio)の計算には一切影響しない。",
+      },
+      flagMeaning: {
+        sourceName: "コモロ2018年憲法(constituteproject.org)、旧CIA The World Factbookアーカイブ(MIT mirror)",
+        url: "https://www.constituteproject.org/constitution/Comoros_2018?lang=en",
+        status: "confirmed_partial",
+        note: "4色・緑の三角形と白い三日月・白い4つの星という図柄構成は実際の国旗画像(km.svg)で目視確認した。4島全体を表すという大枠の説明は憲法・OIC系資料・旧CIA資料アーカイブで確認できたが、「黄=モヘリ島、白=マヨット島、赤=アンジュアン島、青=グランドコモロ島」という色と島の個別対応は、一般的な解説記事レベルの出典にとどまり、憲法等の一次資料に明記されているわけではないため、「一般的な説明では」という留保を付けた。【2026-12-15追記】マージ前レビューを受け、4色を既存の色見本付き表示形式を使って個別項目に分割した(黄=モヘリ島、白=マヨット島、赤=アンジュアン島、青=グランドコモロ島をそれぞれ独立した項目に)。色と島の対応が公式に定められたものではなく一般的な解釈にすぎないこと、マヨットの帰属をめぐる中立的な説明は、それぞれ独立した注記項目として維持した。出典の確認状況(confirmed_partial)に変更はない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "イランイランの精油が香水の原料として使われること", sourceName: "アラブ世界ガイドサイト(mondearabe.org)の検索抜粋", url: "https://mondearabe.org/guide/KM", status: "confirmed_partial" },
+          { text: "グランドコモロ島の活火山カルタラ山", sourceName: "スミソニアン協会Global Volcanism Programの国別火山一覧", url: "https://volcano.si.edu/volcanolist_countries.cfm?country=Union_of_the_Comoros", status: "confirmed" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "観光系レシピサイト(visiterafriqueunie.com)",
+        url: "https://visiterafriqueunie.com/en/recipes/lobster-vanilla-sauce-recipe-comoros/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO新規登録記事(2026年)、UNESCO世界遺産リスト(ID 1768)、UNESCO決定文書9166",
+        url: "https://whc.unesco.org/en/list/1768/",
+        status: "confirmed_partial",
+        note: "2026年にUNESCO世界遺産へ新規登録された1件。個別ページ(ID 1768)の直接取得はこのセッションでも失敗したため、UNESCOの新規登録発表記事(25件新規登録、hub=80094)の検索抜粋で件名・登録年を確認した。「コモロの歴史的スルタン国のメディナ(旧市街)群」という名称は仮訳であり、UNESCO公式の確定した日本語名ではない旨をheritageSitesの名称に明記した。【2026-12-15追記】マージ前レビューを受け再調査。whc.unesco.org・constituteproject.org等はこのセッションのネットワーク制限により、web-fetchサブエージェント経由でも直接取得できなかった(DNS解決不可)。ただし、UNESCO決定第9166号(第48回世界遺産委員会、釜山)への言及を含む複数の報道(Africanews、The Peninsula Qatar/AFP等)の検索抜粋により、(1)登録基準が(iii)(iv)であること、(2)グランドコモロ島4件・アンジュアン島2件の計6つの旧市街から成る連続資産(シリアルノミネーション)であること、(3)コア・ゾーン約30.47ha、バッファー・ゾーン約131.68haであること、(4)コモロにとって初の世界遺産登録であることを確認した。これらの詳細をheritageSitesの説明文に反映した。確認状況は直接の一次資料取得に至っていないためconfirmed_partialのまま維持し、根拠なく引き上げていない。",
+      },
+    },
+  },
+  co: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(コロンビア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/colombia/data.html",
+        status: "confirmed",
+        note: "通貨コードはISO 4217準拠一覧(IBAN.com)で確認。",
+      },
+      flagMeaning: {
+        sourceName: "コロンビア外務省公式サイト",
+        url: "https://www.cancilleria.gov.co/politica-exterior/simbolos-patrios-y-otros-datos-de-interes",
+        status: "confirmed_partial",
+        note: "各色の意味と1861年制定、黄色が上半分を占める構成は外務省公式説明の検索抜粋で確認。実際の国旗画像(co.svg)でも黄が上半分・青赤が各4分の1であることを目視確認した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国名がクリストファー・コロンブスに由来すること", sourceName: "添付資料(第7弾研究staging v3)。個別の一次資料は未確認。", status: "confirmed_partial" },
+          { text: "良質なエメラルドの産地であること", sourceName: "添付資料(第7弾研究staging v3)。個別の一次資料は未確認。", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "コロンビア観光局(Colombia.travel)公式サイト",
+        url: "https://colombia.travel/en/node/5477",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/co/",
+        status: "confirmed_partial",
+        note: "登録総数9件のうち、代表3件(カルタヘナの港・要塞・建造物群、コロンビアのコーヒー産地の文化的景観、チリビケテ国立公園)を掲載。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  cg: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(コンゴ共和国基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/congokyo/data.html",
+        status: "confirmed",
+        note: "首都ブラザビル・通貨XAF(中央アフリカCFAフラン)はコンゴ民主共和国(首都キンシャサ・通貨CDF)と混同しないよう、両国を実装時に相互参照して照合した。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。【2026-12-15追記】マージ前レビューを受け、公用語と国語の区別を調査。コンゴ共和国2015年憲法第4条(Constitute Projectの英訳・フランス語原文検索抜粋による)は、フランス語を唯一の公用語(langue officielle)、リンガラ語とキトゥバ語を「国語(langues nationales)」として規定している。officialLanguagesを[\"フランス語(公用語)\", \"リンガラ語・キトゥバ語(国語)\"]に変更した。sgg.cg・constituteproject.orgはこのセッションのネットワーク制限によりweb-fetchサブエージェント経由でも直接取得できず(DNS解決不可)、検索結果の抜粋による確認(confirmed_partialレベル)にとどまる。",
+      },
+      flagMeaning: {
+        sourceName: "在米コンゴ共和国大使館公式サイト",
+        url: "https://www.ambacongo-us.org/index.php/en/about-congo/national-symbols",
+        status: "confirmed",
+        note: "全色の意味・1959年制定・社会主義体制期の変更と1991年6月10日の復活を大使館本文で確認。実際の国旗画像(cg.svg)でも緑・黄・赤を斜めに配する構成を目視確認した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "大西洋岸の港湾都市ポワントノワールの役割", sourceName: "在米コンゴ共和国大使館公式サイトの検索抜粋", url: "https://ambacongo-us.org/en/about-congo/people-culture/people", status: "confirmed_partial" },
+          { text: "ブラザビルとキンシャサがコンゴ川を挟んで向かい合う位置関係", sourceName: "地図での位置関係確認", status: "confirmed" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "在米コンゴ共和国大使館公式サイトの検索抜粋",
+        url: "https://ambacongo-us.org/en/about-congo/people-culture/people",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/cg/",
+        status: "confirmed_partial",
+        note: "登録総数2件を両方掲載(サンガ川流域の三か国保護区・オザラ・コクア森林地帯)。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  cd: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(コンゴ民主共和国基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/congomin/data.html",
+        status: "confirmed",
+        note: "首都キンシャサ・通貨CDF(コンゴ・フラン)はコンゴ共和国(首都ブラザビル・通貨XAF)と混同しないよう、両国を実装時に相互参照して照合した。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。【2026-12-15追記】マージ前レビューを受け、公用語と国語の区別を調査。コンゴ民主共和国憲法第1条(2005年制定・2011年改正、Constitute Projectの英訳・フランス語原文「Sa langue officielle est le français. Ses langues nationales sont le kikongo, le lingala, le swahili et le tshiluba.」の検索抜粋による)は、フランス語を公用語(langue officielle)、キコンゴ語・リンガラ語・スワヒリ語・チルバ語の4つを「国語(langues nationales)」として規定している。officialLanguagesを[\"フランス語(公用語)\", \"リンガラ語・スワヒリ語・チルバ語・キコンゴ語(国語)\"]に変更した。presidentrdc.cd・constituteproject.orgはこのセッションのネットワーク制限によりweb-fetchサブエージェント経由でも直接取得できず(DNS解決不可)、検索結果の抜粋による確認(confirmed_partialレベル)にとどまる。",
+      },
+      flagMeaning: {
+        sourceName: "コンゴ民主共和国2011年憲法1条(constituteproject.org)、旧CIA The World Factbookアーカイブ",
+        url: "https://www.constituteproject.org/constitution/Democratic_Republic_of_the_Congo_2011?lang=en",
+        status: "confirmed_partial",
+        note: "図柄構成(水色地・黄色い星・黄色で縁取られた赤い斜め帯)は憲法1条本文で確認。各色の意味は憲法に規定がなく、一般的な説明の原典は未確認のため「一般に説明される」という留保を付けた。実際の国旗画像(cd.svg)では、より大きな黄色の斜め帯の上に小さい赤の斜め帯が重ねて描かれる構造で縁取り効果が生じていることを、パスの重なり順を確認して検証した。【2026-12-15追記】マージ前レビューを受け、「一般に説明される」という表現が各項目で繰り返されていた点を整理した。冒頭に憲法第1条による図柄の法的規定を独立した項目として明記し、各色の意味(平和・血・豊かさ・明るい未来)は端的な説明にまとめたうえで、「これらの色・図形の意味は憲法に規定がなく、一般的な解釈にとどまる」という留保を末尾の1項目にまとめて1回だけ記載する構成に変更した。出典の確認状況に変更はない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "1971年から1997年までの国名「ザイール」", sourceName: "外務省基礎データの沿革本文", status: "confirmed" },
+          { text: "充電式電池等に使われるコバルトの主要産地であること", sourceName: "米国地質調査所(USGS)のデータベース", url: "https://www.usgs.gov/data/a-database-artisanal-small-scale-and-large-scale-mining-copperbelt-region-democratic-republic", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "Map of Dishes(料理紹介サイト)",
+        url: "https://mapofdishes.com/dr-congo/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧、UNESCO新規登録記事(2026年)",
+        url: "https://whc.unesco.org/en/statesparties/cd/",
+        status: "confirmed_partial",
+        note: "登録総数5件のうち、代表3件(ヴィルンガ国立公園・サロンガ国立公園・オカピ野生生物保護区)を掲載。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  sa: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(サウジアラビア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/saudi/data.html",
+        status: "confirmed",
+        note: "通貨コードはISO 4217準拠一覧(IBAN.com)で確認。",
+      },
+      flagMeaning: {
+        sourceName: "サウジアラビア国旗公式サイト(saudiflag.sa)、サウジ通信(SPA)",
+        url: "https://saudiflag.sa/en",
+        status: "confirmed_partial",
+        note: "シャハーダ(信仰告白)の文言とその日本語訳、白い剣の象徴(力・尊厳・知恵)は国旗公式サイト・国営通信(SPA)の検索抜粋で確認した。文字・剣とも装飾目的での文言の追加や改変は行わず、確認できた公式説明の範囲にとどめた。実際の国旗画像(sa.svg)で緑地にアラビア文字と剣の図柄があることを目視確認したが、文字の綴り自体が正確なシャハーダの字形であるかの一文字単位での照合までは、このセッションでは実施していない(未検証事項として報告)。【2026-12-15追記】マージ前レビューを受け再調査。Wikipedia・FOTW(Flags of the World、1973年の国旗制定法令の英訳引用)・CIA World Factbookの検索抜粋を比較した結果、(1)シャハーダは表裏どちらから見ても右から左に正しく読めるよう作られていること、(2)剣は柄を右・切っ先を左に向けて(文字の読み方向と同じ向きで)両面に描かれることは、出典間でおおむね一致していることを確認した。一方、表裏が完全な鏡像構造であるか、それとも同一の版を単純に重ねているだけかという製造上の技術的な論点については出典間で見解が分かれており(CIA Factbookは表裏が異なると説明する一方、FOTWが引用する1973年法令原文は「両面で同一に見えるべき」とする)、本アプリの説明文ではその技術的な論点には立ち入らず、見た目の向き(柄が右・切っ先が左)という一致している事実のみを記述した。既存SVG(sa.svg)を実際にレンダリングして確認した結果、剣の柄が右・切っ先が左を向いて描かれており、この記述と一致することを目視確認した。アラビア文字の字形を一文字単位で公式書体と照合する作業は、今回もこのセッションの能力の範囲外であり、未検証のまま維持する。既存SVGの変更は一切行っていない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "3月11日の国旗の日と1937年の国旗承認", sourceName: "サウジ通信(SPA)の検索抜粋", url: "https://www.spa.gov.sa/w2063157", status: "confirmed_partial" },
+          { text: "ルブアルハリ砂漠が周辺国にもまたがる巨大な砂漠であること", sourceName: "添付資料(第7弾研究staging v3)。個別の一次資料は未確認。", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "Saudipedia(サウジアラビア政府系百科事典サイト)",
+        url: "https://saudipedia.com/en/what-is-the-most-famous-saudi-dish",
+        status: "confirmed_partial",
+        note: "ジャリーシュが2023年にサウジアラビアの国民料理に選ばれたことはSaudipediaの検索抜粋で確認。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sa/",
+        status: "confirmed_partial",
+        note: "登録総数8件のうち、代表3件(ヘグラの考古遺跡・ディルイーヤのトゥライフ地区・歴史都市ジッダ)を掲載。v3では個別UNESCOページの直接取得が全20件失敗したため、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  ws: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(サモア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/samoa/data.html",
+        status: "confirmed",
+        note: "通貨コードはISO 4217準拠一覧(IBAN.com)で確認。【2026-12-15追記】マージ前レビューを受け、area.displayを「約0.3万km²」から実測値そのままの「約2,830km²」表記に変更した(小国の面積を分かりやすくする方針)。km2の生値(2830)は変更しておらず、日本との面積比(formatAreaRatio)の計算には一切影響しない。",
+      },
+      flagMeaning: {
+        sourceName: "サモア政府公式サイト",
+        url: "https://www.samoagovt.ws/about-samoa/",
+        status: "confirmed",
+        note: "赤(勇気・伝統色)・青(自由)・白い5つの星(南十字座)・独立日(1962年1月1日)の正式採用は政府公式サイト本文で確認した。白単独に「純粋さ」を割り当てる説明は同ページに見当たらなかったため、根拠のない項目として追加しなかった。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "2011年末の日付変更線移動と12月30日の消失", sourceName: "ABCニュース(オーストラリア)の検索抜粋", url: "https://www.abc.net.au/news/2011-12-30/samoa-skips-friday-in-time-zone-change/3753350", status: "confirmed_partial" },
+          { text: "ラグビー代表チーム「マヌ・サモア」の人気", sourceName: "添付資料(第7弾研究staging v3)。個別の一次資料は未確認。", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "サモア観光局公式サイト",
+        url: "https://www.samoa.travel/discover/our-food-and-cuisine/samoan-food/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ws/",
+        status: "confirmed",
+        note: "UNESCO正式登録は0件(本文で確認、暫定リストは含まない)。既存のnone_confirmed表示(「登録されている世界遺産はありません」)を使用。",
+      },
+    },
+  },
+  st: {
+    confirmedDate: "2026-12-14",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第7弾研究staging v3)", status: "confirmed" },
+      basicInfo: {
+        sourceName: "外務省(サントメ・プリンシペ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/stp/data.html",
+        status: "confirmed",
+        note: "通貨は現行コードSTN(ドブラ、2018年のデノミ後)を採用し、旧コードSTD(デノミ前)とは区別した。ISO 4217準拠一覧(IBAN.com)で確認。【2026-12-15追記】マージ前レビューを受け、area.displayを「約0.1万km²」から実測値そのままの「約1,001km²」表記に変更した(小国の面積を分かりやすくする方針)。km2の生値(1001)は変更しておらず、日本との面積比(formatAreaRatio)の計算には一切影響しない。",
+      },
+      flagMeaning: {
+        sourceName: "サントメ・プリンシペ大統領府公式サイト、Wikipedia/CIA World Factbook/WorldAtlas(緑・黄の個別解釈)",
+        url: "https://presidencia.st/index.php/en/presidency-of-the-republic/national-symbols/national-flag?print=1&tmpl=component",
+        status: "confirmed_partial",
+        note: "汎アフリカ色・三角形(平等)・2つの黒い星(サントメ島とプリンシペ島)・1975年の独立に伴う採用を大統領府本文で確認。実際の国旗画像(st.svg)でも黒い星が2つであることを目視確認した。【2026-12-15追記】マージ前レビューを受け、緑・黄の個別の意味を追加調査。Wikipedia・CIA World Factbook・WorldAtlas等の検索抜粋を比較した結果、緑については「豊かな植生を表す」という説明がほぼ一致して見られたため、個別項目として追加した。黄については出典間で解釈が分かれており(CIA Factbookは主要な農産物であるカカオを、一部の資料(Flagpedia等の汎アフリカ的解釈)は太陽を挙げる)、どちらか一方を断定せず「資料によって解釈が分かれ、カカオ、または太陽を表すなどと説明される」という両論併記の表現にとどめた。根拠不明の意味を推測で追加することはしていない。既存の赤い三角形・黒い2つの星・汎アフリカ色の説明文は変更していない。大統領府本文で確認できた項目(三角形・黒い星・汎アフリカ色)はconfirmed相当だが、今回追加した緑・黄の個別解釈は二次資料の検索抜粋のみに基づくため、flagMeaning全体のstatusをconfirmedからconfirmed_partialに変更し、正直に反映した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ロラス島を赤道が通ること", sourceName: "サントメ・プリンシペ観光局公式サイトの検索抜粋", url: "https://turismo.gov.st/en/southern-sao-tome", status: "confirmed_partial" },
+          { text: "世界のほかの地域に自然分布しない固有の鳥が生息すること", sourceName: "BirdLife Internationalの検索抜粋", url: "https://www.birdlife.org/news/2026/04/07/guardians-of-sao-tomes-rarest-birds/", status: "confirmed_partial", note: "固有種の個別種名までは出典本文で確認できなかったため、種名を挙げず「固有の鳥が生息する」という範囲の記述にとどめた。" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "サントメ・プリンシペ観光局公式サイト",
+        url: "https://turismo.gov.st/en/pourquoi-sao-tome-et-principe/culture-et-patrimoine/traditional-dishes",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO新規登録記事(2026年)、UNESCO世界遺産リスト(ID 1750)、UNESCO決定文書9167",
+        url: "https://whc.unesco.org/en/list/1750/",
+        status: "confirmed_partial",
+        note: "2026年にUNESCO世界遺産へ新規登録された1件。個別ページ(ID 1750)の直接取得はこのセッションでも失敗したため、UNESCOの新規登録発表記事(25件新規登録、hub=80094)の検索抜粋で件名・登録年を確認した。「サントメ・プリンシペのロサス(農園群):植民地農業制度と強制移住」という名称は仮訳であり、UNESCO公式の確定した日本語名ではない旨をheritageSitesの名称に明記した。【2026-12-15追記】マージ前レビューを受け再調査。whc.unesco.orgはこのセッションのネットワーク制限により、web-fetchサブエージェント経由でも直接取得できなかった(DNS解決不可)。ただし、UNESCO決定第9167号(第48回世界遺産委員会、釜山、登録基準(iv))への言及を含む複数の報道(Africanews、Club of Mozambique等)の検索抜粋により、(1)モンテ・カフェ、アグア・イゼ、ディオゴ・ヴァズ、サン・ジョアン、サンディ、ベロ・モンテの6つの旧農園から成る連続資産であること、(2)コア・ゾーン約72.9ha、バッファー・ゾーン約452.4haであること、(3)同国にとって初の世界遺産登録であることを確認した。これらの詳細をheritageSitesの説明文に反映した。確認状況は直接の一次資料取得に至っていないためconfirmed_partialのまま維持し、根拠なく引き上げていない。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)

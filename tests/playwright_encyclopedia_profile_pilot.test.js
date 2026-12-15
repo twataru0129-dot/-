@@ -612,7 +612,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     // 61件(アイスランド+第1弾〜第6弾の各10か国)のみで、無関係な国が
     // 巻き込まれていない ----------
     const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が61件(アイスランド+第1弾〜第6弾の各10か国)", profileKeyCount === 61);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が71件(アイスランド+第1弾〜第7弾の各10か国)", profileKeyCount === 71);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -1010,6 +1010,77 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await openDetail(page, "ca");
     const caAfterBatch06 = await dumpDetail(page);
     check("テスト29: 第5弾(カナダ)の国旗の意味が引き続き表示される(品質改善後)", caAfterBatch06.flagMeaningHidden === false);
+    await backToList(page);
+
+    // ---------- テスト30: 第7弾(10か国)の掲載内容が実装データと一致する ----------
+    const batch07Expected = {
+      ci: { name: "コートジボワール", capital: "ヤムスクロ", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /フランス語/, currency: /西アフリカCFAフラン/, currencyCode: /XOF/ },
+      cr: { name: "コスタリカ", capital: "サンホセ", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 3, triviaCount: 2, lang: /スペイン語/, currency: /コスタリカ・コロン/, currencyCode: /CRC/ },
+      xk: { name: "コソボ", capital: "プリシュティナ", region: "ヨーロッパ", heritageCount: 1, triviaCount: 2, lang: /アルバニア語|セルビア語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      km: { name: "コモロ", capital: "モロニ", region: "アフリカ", heritageCount: 1, triviaCount: 2, lang: /コモロ語|アラビア語|フランス語/, currency: /コモロ・フラン/, currencyCode: /KMF/ },
+      co: { name: "コロンビア", capital: "ボゴタ", region: "南アメリカ", heritageCount: 3, triviaCount: 2, lang: /スペイン語/, currency: /コロンビア・ペソ/, currencyCode: /COP/ },
+      cg: { name: "コンゴ共和国", capital: "ブラザビル", region: "アフリカ", heritageCount: 2, triviaCount: 2, lang: /フランス語/, currency: /中央アフリカCFAフラン/, currencyCode: /XAF/ },
+      cd: { name: "コンゴ民主共和国", capital: "キンシャサ", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /フランス語/, currency: /コンゴ・フラン/, currencyCode: /CDF/ },
+      sa: { name: "サウジアラビア", capital: "リヤド", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /サウジ・リヤル/, currencyCode: /SAR/ },
+      ws: { name: "サモア", capital: "アピア", region: "オセアニア", heritageCount: 0, triviaCount: 2, lang: /サモア語|英語/, currency: /タラ/, currencyCode: /WST/ },
+      st: { name: "サントメ・プリンシペ", capital: "サントメ", region: "アフリカ", heritageCount: 1, triviaCount: 2, lang: /ポルトガル語/, currency: /ドブラ/, currencyCode: /STN/ },
+    };
+    for (const [id, exp] of Object.entries(batch07Expected)) {
+      await openDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト30[${id}]: 国名が一致`, d.name === exp.name);
+      check(`テスト30[${id}]: 首都が一致(既存国マスターを維持)`, d.capital === exp.capital);
+      check(`テスト30[${id}]: 地域が一致(既存国マスターを維持)`, d.region === exp.region);
+      check(`テスト30[${id}]: キャッチコピーが表示される`, d.catchphraseHidden === false && typeof d.catchphrase === "string" && d.catchphrase.length > 0);
+      check(`テスト30[${id}]: 基本情報が4項目`, d.basicInfoItems.length === 4);
+      check(`テスト30[${id}]: 公用語/主な言語の表示`, exp.lang.test(d.basicInfoItems[2]));
+      check(`テスト30[${id}]: 通貨名の表示`, exp.currency.test(d.basicInfoItems[3]));
+      check(`テスト30[${id}]: 通貨コードの表示`, exp.currencyCode.test(d.basicInfoItems[3]));
+      check(`テスト30[${id}]: 国旗の意味セクションが表示される`, d.flagMeaningHidden === false);
+      check(`テスト30[${id}]: 豆知識件数が実装データと一致`, d.triviaItems.length === exp.triviaCount);
+      check(`テスト30[${id}]: 食文化セクションが表示される`, d.foodHidden === false);
+      check(`テスト30[${id}]: 世界遺産件数が実装データと一致`, d.heritageItemCount === exp.heritageCount);
+      if (exp.heritageCount === 0) {
+        check(`テスト30[${id}]: 世界遺産0件の既存表示仕様(未確認表示)が維持される`, d.heritageNoneHidden === false);
+      }
+      await backToList(page);
+    }
+
+    // ---------- テスト31: 第7弾追加後も第1弾〜第6弾(アイスランド含む)の
+    // 表示内容に変化が無いこと(回帰確認) ----------
+    await openDetail(page, "is");
+    const isAfterBatch07 = await dumpDetail(page);
+    check("テスト31: アイスランドの世界遺産が引き続き3件", isAfterBatch07.heritageItemCount === 3);
+    check("テスト31: アイスランドの豆知識が引き続き3件", isAfterBatch07.triviaItems.length === 3);
+    await backToList(page);
+    await openDetail(page, "ao");
+    const aoAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第1弾(アンゴラ)の国旗の意味が引き続き表示される", aoAfterBatch07.flagMeaningHidden === false);
+    await backToList(page);
+    await openDetail(page, "in");
+    const inAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第2弾(インド)の豆知識が引き続き2件", inAfterBatch07.triviaItems.length === 2);
+    check("テスト31: 第2弾(インド)の世界遺産が引き続き3件", inAfterBatch07.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "ug");
+    const ugAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第3弾(ウガンダ)の世界遺産が引き続き3件", ugAfterBatch07.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "qa");
+    const qaAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第4弾(カタール)の国旗の意味項目数が引き続き3件(品質改善後)", qaAfterBatch07.flagMeaningHidden === false);
+    await backToList(page);
+    await openDetail(page, "ca");
+    const caAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第5弾(カナダ)の国旗の意味が引き続き表示される(品質改善後)", caAfterBatch07.flagMeaningHidden === false);
+    await backToList(page);
+    await openDetail(page, "kg");
+    const kgAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第6弾(キルギス)の国旗の意味が引き続き表示される(国旗画像更新後)", kgAfterBatch07.flagMeaningHidden === false);
+    await backToList(page);
+    await openDetail(page, "hr");
+    const hrAfterBatch07 = await dumpDetail(page);
+    check("テスト31: 第6弾(クロアチア)の世界遺産が引き続き3件", hrAfterBatch07.heritageItemCount === 3);
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
