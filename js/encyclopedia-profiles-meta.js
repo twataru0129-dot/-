@@ -2872,6 +2872,395 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  zm: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ザンビア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/zambia/data.html",
+        status: "confirmed",
+        note: "通貨コードはSIX準拠の二次一覧(2026-05-27確認と記載)で照合。SIXの現行XML原本は直接取得不可(confirmed_partial相当)。",
+      },
+      flagMeaning: {
+        sourceName: "ザンビア政府(国家シンボル公式ページ)",
+        url: "https://www.sh.gov.zm/national-symbols/",
+        status: "confirmed_partial",
+        note: "4色・ワシの図柄構成は実際の国旗画像(zm.svg)で目視確認(ワシと三色の縦帯が旗ざお側と反対の右側にあることも確認)。色・ワシの意味は公式ページの検索抜粋による確認にとどまる。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ビクトリアの滝(モシ・オ・トゥニャ)の現地語の意味", sourceName: "ザンビア観光局、IUGS地質遺産サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "カッパーベルトの銅鉱山", sourceName: "ザンビア政府鉱業関連ページの検索抜粋", status: "confirmed_partial" },
+          { text: "ワシと三色帯の配置", sourceName: "国家シンボル公式ページの検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "ザンビア都市農業連盟公式サイトの検索抜粋",
+        url: "https://www.lua.gov.zm/about-us-2/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/zm/",
+        status: "confirmed_partial",
+        note: "登録総数1件(ビクトリアの滝、ジンバブエと共有)を掲載。原稿の方針どおり、共有遺産はザンビア側にカードを掲載し、ジンバブエ側は豆知識でのみ言及する(共有遺産を一律に両国へ重複掲載したり、一律に非掲載にしたりする仕様変更は行っていない)。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  sm: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(サンマリノ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/sanmarino_r/data.html",
+        status: "confirmed",
+        note: "人口34,154人(2025年10月時点)、面積61.2km²は原稿の数値をそのまま採用。area.displayは第7弾で確立した小国向けの実測km²表記(万km²への丸めで0や誤差の大きい表記になるのを避ける方針)を踏襲し「約61.2km²」とした。km2の生値・日本面積比の計算方法は変更していない。通貨コードはSIX準拠の二次一覧で照合(confirmed_partial相当)。",
+      },
+      flagMeaning: {
+        sourceName: "サンマリノ観光局公式サイト",
+        url: "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/About-San-Marino/STEMMA-E-BANDIERA.html",
+        status: "confirmed_partial",
+        note: "白・水色の二色、三つの塔、月桂樹とオークの枝、王冠、LIBERTASの文字という図柄構成は実際の国旗画像(sm.svg)で目視確認した。白・水色それぞれの色の公式な象徴的意味(例:平和・自由など)を定めた一次資料は確認できなかったため、配色の説明にとどめ、断定的な意味づけを行っていない。王冠が主権を表し君主制を意味しないことは観光局資料で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "301年の建国伝承(石工マリーノ)", sourceName: "サンマリノ観光局公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "執政2名・半年任期の統治制度", sourceName: "サンマリノ観光局公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "面積約61km²、東京都世田谷区との比較", sourceName: "外務省基礎データ(面積)、世田谷区の公表面積との比較", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "サンマリノ観光局公式サイト",
+        url: "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/About-San-Marino/Gastronomia.html",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sm/",
+        status: "confirmed_partial",
+        note: "登録総数1件(サンマリノ歴史地区とティターノ山、2008年登録)を掲載。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  sl: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(シエラレオネ基礎データ、2025年人口の新しい公表資料)",
+        url: "https://www.mofa.go.jp/mofaj/area/s_leone/data.html",
+        status: "confirmed",
+        note: "通貨コードSLEは2022年の通貨切替後の現行コードで、旧SLLとは別物であることを確認。SIX準拠の二次一覧でも照合(confirmed_partial相当)。人口は2025年の世界銀行値(外務省の新しい公表資料)を採用。旧時点の値を誤りとして扱っているわけではない。",
+      },
+      flagMeaning: {
+        sourceName: "在ブリュッセル・シエラレオネ大使館公式サイト",
+        url: "https://www.sierraleoneembassy.brussels/about-sierra-leone/the-government/?_page=2",
+        status: "confirmed_partial",
+        note: "緑・白・水色の三色構成・均等幅・1961年独立時採用は実際の国旗画像(sl.svg)で目視確認(緑/白/水色の均等な横三帯)。各色の意味は大使館公式サイトの検索抜粋による確認にとどまる。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国名が「獅子の山」に由来すること", sourceName: "在クウェート・シエラレオネ大使館公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "クリオ語が共通語として広く使われること", sourceName: "シエラレオネ観光局公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "2025年のゴラ・ティワイ複合地域の世界遺産登録", sourceName: "UNESCO世界遺産リスト、UNESCO決定第8936号の検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "シエラレオネ観光局公式サイト",
+        url: "https://tourism.gov.sl/gastronomy/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧、UNESCO決定第8936号",
+        url: "https://whc.unesco.org/en/statesparties/sl/",
+        status: "confirmed_partial",
+        note: "登録総数1件(ゴラ・ティワイ複合地域、2025年登録、同国初の世界遺産)を掲載。個別UNESCOページの直接取得は失敗し、国別一覧・決定文書の検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  dj: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ジブチ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/djibouti/data.html",
+        status: "confirmed",
+        note: "アラビア語・フランス語の両方が公用語であることを明確にするため、officialLanguagesを[\"アラビア語・フランス語(公用語)\", \"ソマリ語・アファル語など\"]とし、フランス語のみが公用語であるかのような曖昧さを解消した。通貨コードはSIX準拠の二次一覧で照合(confirmed_partial相当)。",
+      },
+      flagMeaning: {
+        sourceName: "在クウェート・ジブチ大使館公式サイト",
+        url: "https://www.djiboutiembassykuwait.net/en/p/index/36",
+        status: "confirmed_partial",
+        note: "水色・緑・白い三角形・赤い星という図柄構成は実際の国旗画像(dj.svg)で目視確認。各色・星の意味は大使館公式サイト等の検索抜粋による確認にとどまり、「〜とされる」という一般的な解釈の表現を維持した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "アッサル湖の標高と塩分濃度", sourceName: "NASA MODISの検索抜粋", status: "confirmed_partial" },
+          { text: "紅海近くの港がエチオピアの物流に重要であること", sourceName: "世界銀行プレスリリースの検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "ジブチ観光局公式サイト",
+        url: "https://www.visit-djibouti.com/en/culture/djiboutian-cuisine/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/dj/",
+        status: "confirmed",
+        note: "UNESCO正式登録は0件(国別一覧本文で確認)。既存のnone_confirmed表示(「登録されている世界遺産はありません」)を使用し、アッサル湖等を暫定リスト段階のまま世界遺産として掲載することはしていない。",
+      },
+    },
+  },
+  jm: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ジャマイカ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/jamaica/data.html",
+        status: "confirmed",
+        note: "通貨コードはSIX準拠の二次一覧で照合(confirmed_partial相当)。",
+      },
+      flagMeaning: {
+        sourceName: "ジャマイカ首相府公式サイト",
+        url: "https://opm.gov.jm/symbols/national-flag/",
+        status: "confirmed_partial",
+        note: "黒・金色・緑の斜め十字構成(上下緑・左右黒)は実際の国旗画像(jm.svg)で目視確認。黒の意味について、現在の政府公式説明(強さと創造力)と、かつて一般に流布していた「苦難」という説明を区別し、後者を現行の公式説明として扱わないよう明記した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "赤・白・青を使わない国旗であること", sourceName: "ジャマイカ情報サービス(JIS)公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "レゲエの2018年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産委員会決定(13.COM/10.B.18)の検索抜粋", status: "confirmed_partial", note: "無形文化遺産であり、世界遺産(heritageSites)の件数には含めていない。" },
+          { text: "ブルーマウンテンのコーヒー", sourceName: "ジャマイカ観光局公式サイトの検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "ジャマイカ観光局、ジャマイカ情報サービス(JIS)公式サイト",
+        url: "https://www.visitjamaica.com/discover-jamaica/cuisine/jamaican-food/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/jm/",
+        status: "confirmed_partial",
+        note: "登録総数2件を両方掲載(ブルー・アンド・ジョン・クロウ・マウンテンズ、17世紀のポート・ロイヤルの考古遺跡群[2025年登録])。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  ge: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ジョージア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/georgia/data.html",
+        status: "confirmed",
+        note: "アブハジア自治共和国における憲法上のアブハズ語の公用語規定は、ジョージア議会公式サイトの検索抜粋で確認した(confirmed_partial相当)。地域分類は既存国マスターのasia(アジア)を維持し、変更していない。通貨コードはSIX準拠の二次一覧で照合。",
+      },
+      flagMeaning: {
+        sourceName: "ジョージア議会(国旗法、matsne.gov.ge)",
+        url: "https://www.matsne.gov.ge/ka/document/view/4368486?fullscreen=1&impose=parallelEn",
+        status: "confirmed_partial",
+        note: "白地に赤い大きな十字1つと小さな十字4つという図柄構成(五十字旗、2004年採用)は国旗法本文および実際の国旗画像(ge.svg)で確認。色・十字単独の宗教的な個別対応(特定の聖人等)は法令に規定がなく断定していない。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ジョージア文字の2016年UNESCO無形文化遺産登録", sourceName: "ジョージア観光局公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "クヴェヴリワイン製法の2013年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産サイト", url: "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870", status: "confirmed_partial" },
+          { text: "2015年の日本語呼称変更(グルジア→ジョージア)", sourceName: "外務省報道発表の検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "ジョージア観光局公式サイト",
+        url: "https://georgia.travel/get-a-taste-of-khachapuri",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ge/",
+        status: "confirmed_partial",
+        note: "登録総数4件のうち、代表3件(ムツヘタの歴史的建造物群・上スヴァネティ・コルキスの雨林と湿地)を掲載。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  sy: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(シリア基礎データ、2025年人口の新しい公表資料)",
+        url: "https://www.mofa.go.jp/mofaj/area/syria/data.html",
+        status: "confirmed",
+        note: "クルド語は2026年1月16日の大統領令第13号により「国の言語」として承認されたものであり、公用語への追加とは区別して扱った(SANA通信の検索抜粋と外務省資料の双方を踏まえ、原文に近い「国の言語として承認」という表現を採用)。通貨はSYPを維持(2026年1月のデノミ後もコード変更なし)。通貨コードはSIX準拠の二次一覧で照合(confirmed_partial相当)。人口は2025年の世界銀行値(外務省の新しい公表資料)を採用。",
+      },
+      flagMeaning: {
+        sourceName: "シリア人民議会(暫定憲法宣言、2025-03-13)",
+        url: "https://syrianassembly.com/en/documents/constitutional-declaration-2025",
+        status: "confirmed_partial",
+        note: "【最重要・最優先で確認した事項】既存のassets/flags/sy.svgを実際にファイルとして読み込み、かつブラウザでレンダリングして目視確認した結果、現行旗(緑・白・黒の三色、白帯に赤い五角の星3つ)と完全に一致していることを確認した。旧旗(赤・黒・白に緑の星2つ)が残っている形跡はなく、図鑑説明と国旗画像の不一致は発生していない。国旗・他モードの画像変更は一切不要だった。図柄の法的規定(緑・白・黒の三色、赤い星3つ)は暫定憲法宣言第6条本文で確認したが、各色・星単独の象徴的な意味は同条に規定がなく、「複数の説明があり、現在の暫定憲法宣言では個々の意味を定めていない」という留保を付けた。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "ウマイヤ・モスクの歴史", sourceName: "UNESCO世界遺産リスト(古代都市ダマスカス)の検索抜粋", status: "confirmed_partial" },
+          { text: "2026年1月の通貨切替(旧100ポンド→新1ポンド)", sourceName: "SANA通信(大統領令第293号)、ドイツ連邦銀行統計資料の検索抜粋", status: "confirmed_partial" },
+          { text: "世界遺産6件の危機遺産としての継続確認", sourceName: "UNESCO国別一覧の検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "国際ガストロノミーアカデミー系サイトの検索抜粋",
+        url: "https://intergastronom.org/national-academies/syria/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sy/",
+        status: "confirmed_partial",
+        note: "登録総数6件(すべて危機遺産)のうち、代表3件(古代都市ダマスカス・古代都市アレッポ・パルミラの遺跡)を掲載。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  sg: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "シンガポール統計局(SingStat)、憲法153A条",
+        url: "https://www.singstat.gov.sg/find-data/get-latest-data",
+        status: "confirmed",
+        note: "人口は2026年6月時点の総人口(永住者・非居住者等を含む)、面積は2026年6月時点の陸地面積。マレー語が「国語」かつ「公用語」の両方の地位を持つこと、英語・標準中国語・マレー語・タミール語が4公用語であることは、憲法153A条の公式検索結果で確認した(本文の直接取得は不可、confirmed_partial相当)。officialLanguagesを[\"マレー語(国語・公用語)\", \"英語・中国語(標準中国語)・タミール語(公用語)\"]とし、マレー語の二重の地位を明示した。",
+      },
+      flagMeaning: {
+        sourceName: "シンガポール国家象徴法(NSA2022)",
+        url: "https://sso.agc.gov.sg/Act/NSA2022?ProvIds=Sc1-",
+        status: "confirmed_partial",
+        note: "赤地・白地の上下二色、白い三日月、白い五つの星という図柄構成は実際の国旗画像(sg.svg)で目視確認(三日月・星とも塗り色は白)。各色・図柄の意味は国家象徴法の検索結果による確認にとどまる。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国語マレー語と4公用語の関係", sourceName: "憲法153A条の検索結果", status: "confirmed_partial" },
+          { text: "ホーカー文化の2020年UNESCO無形文化遺産登録", sourceName: "UNESCO無形文化遺産サイト", url: "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568", status: "confirmed_partial" },
+          { text: "2026年6月時点の面積745.1km²", sourceName: "シンガポール統計局(SingStat)最新データ", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "シンガポール政府観光局公式サイト",
+        url: "https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sg/",
+        status: "confirmed_partial",
+        note: "登録総数1件(シンガポール植物園)を掲載。個別UNESCOページの直接取得は失敗したが、検索結果にページ本文相当の記述が表示されたため、それによる確認を行った(国別一覧照合のみの他国よりやや強いが、直接取得には至っていないためconfirmed_partialのまま維持)。",
+      },
+    },
+  },
+  zw: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ジンバブエ基礎データ、2025年人口の新しい公表資料)、ジンバブエ中央銀行(RBZ)",
+        url: "https://www.mofa.go.jp/mofaj/area/zimbabwe/data.html",
+        status: "confirmed",
+        note: "【重点確認事項】現行通貨は「ジンバブエ・ゴールド」、ISOコードはZWG(2024年7月導入)であることをジンバブエ中央銀行(RBZ)の公式発表、および2026年12月14日付の相場表(PDF、p.1)で確認した。旧コードZWLとは明確に区別し、currencies.codeに誤ってZWLを使用していないことを確認した。米ドル等も使われる複数通貨制度があるため、ZiG/ZWGを唯一の法定通貨であるかのようには記述していない。通貨コードのSIX改訂資料(アメンドメント177号)の検索抜粋も確認したが、原本全行照合とは区別する。",
+      },
+      flagMeaning: {
+        sourceName: "ジンバブエ政府(国家シンボル公式ページ)",
+        url: "https://deptcomms.org.zw/national-symbols/",
+        status: "confirmed",
+        note: "緑・金色・赤・黒・白の7本の横帯、白い三角形、赤い星、ジンバブエ・バードという図柄構成は実際の国旗画像(zw.svg)で目視確認した。国旗の公式説明における赤い星の意味(国際社会への連帯)と、グレート・ジンバブエ遺跡の石彫の鳥に由来する国章レベルの「ジンバブエ・バード」の意味を、別々の独立した項目として区別し、混同しないようにした。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "国名がショナ語の「石の家」に由来すること", sourceName: "在ワシントン・ジンバブエ大使館公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "ビクトリアの滝をザンビアと共有すること", sourceName: "UNESCO世界遺産リスト(ID 509)", status: "confirmed_partial", note: "共有遺産のため、掲載カードはザンビア側に置き、ジンバブエ側は豆知識でのみ言及する原稿の方針を維持した。" },
+          { text: "2024年のZiG/ZWG導入と複数通貨制度", sourceName: "ジンバブエ中央銀行(RBZ)公式発表、SIX改訂資料の検索抜粋", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "ジンバブエ観光情報サイトの検索抜粋",
+        url: "https://govisitzimbabwe.com/food-and-drink/zimbabwean-food",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/zw/",
+        status: "confirmed_partial",
+        note: "登録総数5件のうち、代表3件(グレート・ジンバブエ国立遺跡・マトボの丘群・マナ・プールズ国立公園、サピとチュウォレのサファリ地域)を掲載。ビクトリアの滝はザンビア側に掲載するため、ここには含めていない(5件とは別に、原稿方針どおり豆知識でのみ言及)。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
+  ch: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スイス基礎データ)、連邦官房(Romansh/Languages公式ページ)",
+        url: "https://www.mofa.go.jp/mofaj/area/switzerland/data.html",
+        status: "confirmed",
+        note: "首都はベルン(連邦都市)とし、既存国マスターの首都欄をそのまま維持した(正式な首都の法的位置付けを独自に断定していない)。【実装追補の指定文を適用】officialLanguagesを[\"ドイツ語・フランス語・イタリア語・ロマンシュ語(国語)\", \"ドイツ語・フランス語・イタリア語(連邦公用語)\"]、officialLanguagesNoteを「ロマンシュ語話者との連邦とのやり取りでは、ロマンシュ語も公用語として扱われる。」とし、連邦官房公式ページ(bk.admin.ch/en/romansh、/en/languages)の本文で4国語と連邦公用語の法的区別を確認した。通貨コードはSIX準拠の二次一覧で照合。",
+      },
+      flagMeaning: {
+        sourceName: "スイス連邦外務省(About Switzerland、国旗公式解説)",
+        url: "https://www.aboutswitzerland.eda.admin.ch/en/the-swiss-flag-a-plus-for-the-country",
+        status: "confirmed",
+        note: "赤地に白い十字、十字の腕の長さが幅の7/6であること、正方形が公式の国旗の形であること(船舶用旗は長方形)は、連邦外務省の公式解説本文で確認した。既存の国旗画像(ch.svg)は、本アプリが198か国共通で採用する4:3のviewBoxで描画されており、公式の正方形比率・7/6の腕の長さの比率を画像自体が厳密に再現しているわけではない(既知の共通事項として全体点検への引き継ぎ事項に記録、新規の問題ではない)。本文の記述自体は、画像の比率とは独立した、公式に規定された国旗の形状に関する正確な事実である。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        items: [
+          { text: "正方形の国旗を持つ国(バチカン市国と並ぶ)", sourceName: "連邦外務省(About Switzerland)公式解説", status: "confirmed_partial" },
+          { text: "赤十字の標章がスイス国旗の配色を反転させたものであること", sourceName: "赤十字国際委員会(ICRC)公式サイトの検索抜粋", status: "confirmed_partial" },
+          { text: "4国語とロマンシュ語の連邦公用語としての扱いの範囲", sourceName: "連邦官房(Languages)公式ページ", url: "https://www.aboutswitzerland.eda.admin.ch/en/multilingualism", status: "confirmed_partial" },
+        ],
+      },
+      foodCulture: {
+        sourceName: "スイス政府観光局公式サイト",
+        url: "https://www.myswitzerland.com/ja/experiences/food-and-wine/fondue-experience-switzerland/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ch/",
+        status: "confirmed_partial",
+        note: "登録総数13件のうち、代表3件(ベルン旧市街・スイス・アルプス ユングフラウ=アレッチ・レーティシュ鉄道アルブラ線/ベルニナ線と周辺の景観)を掲載。ユングフラウ=アレッチの現行UNESCO dossier番号は1037bisとの情報があるが、既存のURL用ID(1037)は引き続き有効なため、そのまま維持した。個別UNESCOページの直接取得は失敗し、国別一覧・検索抜粋による確認にとどまる。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
