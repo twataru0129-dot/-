@@ -3665,7 +3665,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "参照した資料: https://www.mofa.go.jp/mofaj/area/scn/data.html, https://www.gov.kn/in-skn-key-business-sectors/, https://nia.gov.kn/",
+        note: "参照した資料: https://www.gov.kn/in-skn-key-business-sectors/, https://nia.gov.kn/【2026-12-15マージ前品質改善】1件目の豆知識(「セントクリストファー島はセントキッツ島とも呼ばれる」)が、国の紹介欄に既にある「セントクリストファー島(セントキッツ島)」という表記と重複していたため、面積・人口ともに南北アメリカ大陸最小の主権国家であるという項目に差し替えた。出典: https://easterncaribbean.un.org/en/about/st-kitts-and-nevis(国連)。",
       },
       foodCulture: {
         sourceName: "下記を参照",
@@ -3730,7 +3730,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "セントルシア政府公式サイト",
         url: "https://www.govt.lc/stluciaflag",
         status: "confirmed_partial",
-        note: "政府説明には「3つの三角形」と「双峰ピトン」の両方の表現があり、三角形の数と実際の山の数(2峰)を一対一に対応させる説明はしていない。",
+        note: "政府説明には「3つの三角形」と「双峰ピトン」の両方の表現があり、三角形の数と実際の山の数(2峰)を一対一に対応させる説明はしていない。【2026-12-15色見本の修正】通関規則等で引用される公式仕様書では、この色は「Cerulean Blue(セルリアンブルー、明るい空色)」と名指しされている(Flags of the World掲載の引用、国旗の塗色がデザイン上の規定(明るい空色)より暗く描かれることが多いという指摘も複数の資料で見られる)。本アプリのSVG素材(assets/flags/lc.svg)の実際の塗り色(#65cfff)は、この「暗く描かれがちな慣行」とは異なり、公式仕様の明るい空色に近い値になっている。従来「青」(#1d4ed8、濃い青)の色見本を割り当てていたが、実際の塗り色・公式仕様のいずれとも乖離が大きいため、より近い既存の色見本「水色」(#38bdf8)に変更した(共通のFLAG_COLOR_SWATCHES辞書・共通JS/CSSは変更していない。既存の「水色」エントリを選び直しただけ)。参照: https://crwflags.com/fotw/Flags/lc.html(公式仕様書の引用)、https://en.wikipedia.org/wiki/Flag_of_Saint_Lucia。govt.lcの説明文自体には色名の明記は確認できなかった。",
       },
       trivia: {
         sourceName: "下記を参照",
@@ -3769,7 +3769,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "参照した資料: https://www.igadregion.org/where-is-somalia/, https://www.fao.org/somalia/news/details/A-Way-of-Life-The-Story-of-An-Enduring-Bond-Between-a-Somali-Camel-Herder-and-His-Camels/en, https://www.fao.org/4/Y1515B/y1515b15.htm",
+        note: "参照した資料: https://www.fao.org/somalia/news/details/A-Way-of-Life-The-Story-of-An-Enduring-Bond-Between-a-Somali-Camel-Herder-and-His-Camels/en, https://www.fao.org/4/Y1515B/y1515b15.htm【2026-12-15マージ前品質改善】1件目の豆知識が国の紹介欄の「アフリカの角」という説明と重複していたため、ソマリアの豊かな口承詩の伝統(「詩人の国」)に関する項目に差し替えた。出典: https://www.undp.org/somalia/stories/nation-poets(UNDP)。ラアス・ゲール遺跡(岩絵)も代替候補として調査したが、年代推定が資料間で3,000年前〜9,000年前と大きくばらつき、所在地の帰属表記も複雑なため採用を見送った。",
       },
       foodCulture: {
         sourceName: "下記を参照",
@@ -3862,13 +3862,13 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "台湾内政部戸籍統計(2025年12月末)",
         url: "https://www.ris.gov.tw/info-liferay/app/channel/newsEnglishDetail/26245250",
         status: "confirmed_partial",
-        note: "人口23,299,132人は台湾内政部の2025年12月末戸籍統計の確定値(世界銀行の推計値ではない)。面積は外務省基礎データの36,000km²と一致(2026-12-15照合)。【言語について】2019年施行の国家言語発展法(国家語言発展法)は台湾語(ホーロー語)・客家語・先住民族諸語・台湾手話を「国家語言(国家語)」と定めるが、同法は国家語言を「公用語」とは位置づけていない。中国語(華語/マンダリン)は同法が列挙する「国家語言」には明示的に含まれておらず、事実上の共通言語として扱われる。学術資料では台湾に法律上の「公用語」は存在しないとされる。参照: 国家語言発展法(2019年1月9日公布)、https://ejournal.newera.edu.my/mjcs/article/view/49。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "人口23,299,132人は台湾内政部の2025年12月末戸籍統計の確定値(世界銀行の推計値ではない)。面積は外務省基礎データの36,000km²と一致(2026-12-15照合)。【言語について・2026-12-15訂正】第10弾マージ前品質改善として、台湾文化部(Ministry of Culture)公式ページ(https://www.moc.gov.tw/en/cp.aspx?n=412)を踏まえ再調査した。2019年施行の国家語言発展法第3条は国家語言を「台湾の各固有族群が使用する自然言語および台湾手話」とのみ定義し、特定の言語を名指しで列挙していない(各集団が使い慣れた呼称を尊重するため、との説明)。文化部の公開資料・FAQに基づくと、この定義には中国語(華語/国語)も含まれ、法律上はすべての国家語言が対等に扱われる(特定の言語を法的に「公用語」と定める規定は無い)。以前の記載では「中国語は同法が列挙する国家語言に明示的に含まれない」としていたが、これは誤りであり訂正した(法律は中国語を含むいかなる言語も名指しで列挙していない、というのが正確な実態)。中国語(華語)は政府・教育・ビジネス等で事実上の共通語としての役割を担うが、これは法的地位ではなく社会的実態である。台湾手話は第3条の条文に明示的に名指しされている点で、他の自然言語(台湾語・客家語・先住民族諸語・中国語)とは条文上の扱いがやや異なる。参照: https://www.moc.gov.tw/en/cp.aspx?n=412、国家語言発展法(2019年1月9日公布、法条自体はlaw.moj.gov.tw等で確認)。文化部ページ自体はこのセッションのネットワークアクセス制限により直接取得できず、Web検索で得られた複数の二次資料(学術論文・報道・法令データベースの抜粋引用)を根拠としている(未確認事項として報告)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
       },
       flagMeaning: {
         sourceName: "中華民国総統府(英語版)",
         url: "https://english.president.gov.tw/page/96",
         status: "confirmed_partial",
-        note: "赤・青・白・青天白日・12本の光線の意味は総統府公式サイトの解説に基づく。",
+        note: "赤・青・白・青天白日・12本の光線の意味は総統府公式サイトの解説に基づく。【2026-12-15追記】三民主義との対応関係をマージ前品質改善の一環で再調査した。総統府の解説自体は「青・白・紅の3色が三民主義を表す」という総括的な説明にとどまり、色ごとの一対一対応を明記していない。一方、CIA World FactbookやWorldAtlas等の二次資料では「青=自由・正義・民主(democracy)」「赤=兄弟愛・犠牲・民族主義(nationalism)」「白=平等・率直・民生(livelihood)」という対応が広く引用されているが、今回参照した添付資料(v4)にあった「赤=民生、青=民族、白=民権」という対応は、これらの広く引用される説明と一致せず、根拠が確認できなかったため不採用とした。資料間で色ごとの対応が一致しないため、本アプリでは特定の一対一対応を断定せず、三民主義との結びつきがあることのみを総括的に記載した。参照: https://english.president.gov.tw/page/96, https://www.cia.gov/the-world-factbook/countries/taiwan/flag, https://www.worldatlas.com/articles/what-do-the-colors-and-symbols-of-the-flag-of-taiwan-mean.html",
       },
       trivia: {
         sourceName: "下記を参照",
@@ -3904,7 +3904,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "参照した資料: https://www.iranicaonline.org/articles/dushanbe/, https://whc.unesco.org/en/list/1252/, https://www.mofa.go.jp/mofaj/area/tajikistan/data.html",
+        note: "参照した資料: https://www.iranicaonline.org/articles/dushanbe/, https://www.mofa.go.jp/mofaj/area/tajikistan/data.html【2026-12-15マージ前品質改善】2件目の豆知識(「パミールは世界有数の高山地帯で、氷河や高地の湖がある」)が、代表的な世界遺産欄のタジク国立公園(パミール山脈)の説明文(「高山、氷河、湖などが広がる広大な自然遺産」)と内容が重複していたため、国内最高峰イスモイル・ソモニ峰(旧称・共産主義峰)に関する項目に差し替えた。出典: https://en.wikipedia.org/wiki/Ismoil_Somoni_Peak(標高・旧名称について、政府一次資料は確認できず二次資料に基づく)。",
       },
       foodCulture: {
         sourceName: "下記を参照",
@@ -3938,7 +3938,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "参照した資料: https://www.thefactbook.org/tanzania/country-name, https://www.un.org/en/observances/kiswahili-day, https://www.mofa.go.jp/mofaj/area/tanzania/data.html",
+        note: "参照した資料: https://www.thefactbook.org/tanzania/country-name, https://www.un.org/en/observances/kiswahili-day【2026-12-15マージ前品質改善】3件目の豆知識が国一覧マスターの既存capitalNote(「商業の中心地はダルエスサラームです」)と重複していたため、ザンジバルのクローブ(丁子)生産の歴史に関する項目に差し替えた(capitalNote自体は変更していない)。出典: https://aramcoworld.com/articles/2021/spice-migrations-cloves、https://wider.unu.edu/publication/determinants-clove-exports-zanzibar(UNU-WIDER)。なお近年の生産量は出典間で数値が一致しないため、本文には具体的な生産量を記載していない。",
       },
       foodCulture: {
         sourceName: "下記を参照",
