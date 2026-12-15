@@ -3261,6 +3261,356 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  se: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スウェーデン基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/sweden/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 面積は外務省の概数。色単独の象徴を断定しない。 白夜・ノーベル賞の個別記事は今回再取得していない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.norden.org/en/information/swedish-flag",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.norden.org/en/information/swedish-flag)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.nobelprize.org/, https://whc.unesco.org/en/statesparties/se, https://visitsweden.com/what-to-do/food-drink/swedish-kitchen/all-about-swedish-fika/, https://visitsweden.com/what-to-do/food-drink/swedish-kitchen/cinnamon-rolls-and-where-get-best-ones/?what_to_do=4257)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://visitsweden.com/what-to-do/food-drink/recipes/)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/se",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  sd: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スーダン基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/sudan/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 駐独スーダン大使館はアラビア語・英語を公用語と記載。紛争下の人口推計に注意。 アラビアゴムの用途・産地と料理の個別記事は今回再取得していない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://sudanembassy-turkiye.net/en/about-sudan/background/",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://sudanembassy-turkiye.net/en/about-sudan/background/, https://sudanembassy.de/about)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://sudanembassy.de/about)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://sudanembassy.jp/country-profile/sudanese-food/, https://visitsudan.org/en/cuisine)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sd",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  es: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スペイン基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/spain/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 赤＝血、黄＝太陽などの俗説は採用しない。 アルハンブラは1984年登録・1994年拡張、ガウディ作品群は1984年登録・2005年拡張。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.lamoncloa.gob.es/lang/en/espana/statesymbols/paginas/index.aspx",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.lamoncloa.gob.es/lang/en/espana/statesymbols/paginas/index.aspx, https://administracion.gob.es/en/espanaadmon/comoseorganizaestado/simbolosestado?idioma=es)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://whc.unesco.org/en/statesparties/es, https://www.mofa.go.jp/mofaj/area/spain/data.html, https://sagradafamilia.org/en/history-of-the-temple?lang=0)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.spain.info/en/recipe/paella/, https://www.spain.info/en/discover-spain/dishes-traditional-cuisine-spain/, https://www.spain.info/es/top/recetas-mas-famosas-gastronomia-espanola/)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/es",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  sr: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スリナム基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/suriname/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 料理は現地ツアー事業者・オランダ公共放送の資料も使用。一次政府資料のみではない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://gov.sr/suriname/",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://gov.sr/suriname/, https://www.amsterdam.nl/nieuws/achtergrond/vlaggen-ketikoti/, https://thefactbook.org/suriname)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://data.worldbank.org/indicator/AG.LND.FRST.K2, https://whc.unesco.org/en/statesparties/sr, https://www.mofa.go.jp/mofaj/area/suriname/data.html, https://swititours.com/en/surinamese-cuisine/)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://kro-ncrv.nl/programmas/binnenstebuiten/roti-saoto-soep-lekkerste-surinaamse-recepten, https://swititours.com/en/food/, https://swititours.com/en/surinamese-cuisine/)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sr",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  lk: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スリランカ基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/srilanka/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 紅茶・左側通行の個別資料は今回再取得していない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.gov.lk/sri-lanka/country-overview",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.gov.lk/sri-lanka/country-overview, https://www.archives.gov.lk/online-exhibits/path-to-freedom/dominion-)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.gov.lk/sri-lanka/country-overview)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.srilanka.travel/culinary-tourism/, https://www.destinationsrilanka.travel/food-in-sri-lanka/)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/lk",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  sk: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スロバキア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/slovak/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 丘の特定山脈名は採用しない。 ブラチスラバの市境・料理の個別資料は今回再取得していない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.prezident.sk/en/symbols-and-currency/",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.prezident.sk/en/symbols-and-currency/)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://slovakia.travel/en/getting-here-by-car, https://www.mofa.go.jp/mofaj/area/slovak/data.html)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://slovakia.travel/en/things-to-see-and-do/gastronomia/tradition-on-a-plate)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sk",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  si: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(スロベニア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/slovenia/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 公用語の地域例外は追加出典確認対象。 地域公用語・カルスト語源の個別資料は今回再取得していない。【人口の精度】集計表の千人単位（小数2桁）から換算した概数",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.gov.si/en/topics/national-symbols/",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.gov.si/en/topics/national-symbols/, https://www.slovenianconsulate.co.za/index.php/about-slovenia/national-insignia, https://culture.gov.si/en/About_Slovenia)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://culture.gov.si/en/About_Slovenia, https://whc.unesco.org/en/statesparties/si, https://www.gov.si/en/registries/projects/world-bee-day/about, https://www.gov.si/en/registries/projects/world-bee-day/slovenija-in-cebelarstvo/)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.slovenia.info/en/stories/fragrant-slovenian-holiday-dishes, https://www.slovenia.info/en/stories/a-family-holiday-at-slovenias-tourist-farms, https://www.slovenia.info/en/press-centre/news-of-the-tourism-press-agency/6435-potica-a-truly-sweet-ambassador-of-slovenia)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/si",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  sc: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セーシェル基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/seychelles/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 地質・料理の個別記事は今回再取得していない。【人口の精度】国別ページの公表値",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.statehouse.gov.sc/news/6502/seychelles-celebrates-32nd-constitution-day-with-ceremonial-flag-hoisting-across-three-islands",
+        status: "confirmed_partial",
+        note: "資料の裏付けと表現を見直し。個別色の根拠が弱い場合は伝承・一般的解釈として記述(参照した資料: https://www.statehouse.gov.sc/news/6502/seychelles-celebrates-32nd-constitution-day-with-ceremonial-flag-hoisting-across-three-islands, https://egov.sc/PressRoom/GovernmentAgencies/natcesym/natcesym.ASPX)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://whc.unesco.org/en/statesparties/sc, https://www.mofa.go.jp/mofaj/area/seychelles/data.html)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://seychelles.com/blog-details/15596/highlights/guide-seychelles-most-common-authentic-creole-recipes)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sc",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  gq: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(赤道ギニア基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/eq_guinea/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 世界遺産0件。暫定リストは登録済み資産に含めない。 外務省は2026年1月の首都移転宣言と、実質的首都機能が引き続きマラボにあることを区別して記載。マスター首都は変更しない。 ペペスープと落花生スープは政府の食文化紹介に基づく。 赤道を挟む島の地理は今回個別資料を再取得していない。【人口の精度】国別ページの公表値",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.guineaecuatorialpress.com/index.php/gobierno",
+        status: "confirmed_partial",
+        note: "赤道ギニア政府公式サイトおよび在ベネズエラ大使館の国旗・国章解説を確認済み。(参照した資料: https://www.guineaecuatorialpress.com/index.php/gobierno, https://embajada-guineaecuatorial.com.ve/simbolos-patrios/)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.mofa.go.jp/mofaj/area/eq_guinea/data.html)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.guineaecuatorialpress.com/index.php/noticias/gastronomia)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/gq",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
+  sn: {
+    confirmedDate: "2026-12-15",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(セネガル基礎データ)、世界銀行(人口統計)",
+        url: "https://www.mofa.go.jp/mofaj/area/senegal/data.html",
+        status: "confirmed_partial",
+        note: "人口は前回照合の世界銀行2025年値を保持。面積は外務省国別基礎データの掲載値と一致（2026-12-15照合）。原典が概数の場合もその精度を維持。【面積表示について】km2には外務省掲載の原数値のみを登録しており、万km²表記・日本との比較倍率・分数はPR #171の共通処理(formatAreaDisplay/formatAreaRatio)で自動生成される(手入力のdisplay文字列は登録していない)。 セネガル大統領府の国旗解説に基づく。無形文化遺産チェブジェンは世界遺産総数に含めない。 ヤッサ・マフェとサバールの個別資料は今回再取得していない。【人口の精度】国別ページの公表値",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.presidence.sn/fr/presidence/le-drapeau-et-la-devise-du-senegal/",
+        status: "confirmed_partial",
+        note: "大統領府の公式全文（検索取得）で色・五角星の意味を確認済み。(参照した資料: https://www.presidence.sn/fr/presidence/le-drapeau-et-la-devise-du-senegal/)",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.mofa.go.jp/mofaj/area/senegal/data.html)",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://ich.unesco.org/en/Decisions/16.COM/8.b.36)",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/sn",
+        status: "confirmed_partial",
+        note: "UNESCO国別ページの登録総数・区分・代表登録年を再照合（2026-12-15）",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
