@@ -2,7 +2,7 @@
 
 **対象PR**: #170（`feat: add world encyclopedia batch 8 (10 countries)`）
 **対象ブランチ**: `claude/world-encyclopedia-batch08`（新規ブランチ・新規PRは作成していません）
-**最新コミットSHA**: `676064e3c93f06ff642a1ec65c9e1291d942ff17`（短縮: `676064e`）
+**最新コミットSHA**: `5973e50a0c63e034a20258f43ffb497e6dcbd193`（短縮: `5973e50`。コードの変更は前コミット`676064e`で完了しており、`5973e50`は本報告書ファイル自体の更新のみ）
 **本報告書の作成時点**: 上記コミットを対象に、以下の項目をすべて実際に再確認した最新の結果です（前回提出時からの再実行分と、変更が無いため再実行不要と判断した分を明示して区別しています）。
 
 ---
@@ -148,10 +148,10 @@ $ git diff --stat 6963227..676064e
 ## 8. 最新コミットSHA
 
 ```
-676064e3c93f06ff642a1ec65c9e1291d942ff17
+5973e50a0c63e034a20258f43ffb497e6dcbd193
 ```
 
-ブランチ`claude/world-encyclopedia-batch08`の先頭であり、`origin`にプッシュ済みです（`git log origin/claude/world-encyclopedia-batch08`で同一コミットを確認済み）。
+ブランチ`claude/world-encyclopedia-batch08`の先頭であり、`origin`にプッシュ済みです（`git log origin/claude/world-encyclopedia-batch08`で同一コミットを確認済み）。コードの変更は1つ前のコミット`676064e`で完了しており、`5973e50`は本報告書ファイル自体の記載内容を更新したコミットです。
 
 ---
 
