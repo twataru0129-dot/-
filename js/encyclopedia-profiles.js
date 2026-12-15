@@ -1948,6 +1948,359 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  ci: {
+    catchphrase: "カカオの実が育つ西アフリカの大地",
+    introduction:
+      "ギニア湾に面する西アフリカの国。南部には熱帯林が、北部にはサバンナが広がる。世界有数のカカオ生産国として知られる。",
+    basicInfo: {
+      population: { display: "約3,271万人", statYear: 2025 },
+      area: { km2: 322462, display: "約32.2万km²" },
+      officialLanguages: ["フランス語(公用語)", "各民族語"],
+      currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "オレンジ", text: "豊かな大地と、解放を求めた人々の闘いを表す。" },
+        { color: "白", text: "法と正義に基づく平和を表す。" },
+        { color: "緑", text: "希望と、よりよい未来への確信を表す。" },
+      ],
+    },
+    trivia: [
+      "フランス語の国名は「象牙海岸」を意味し、かつての象牙交易に由来する。",
+      "アイルランドの国旗は左から緑・白・オレンジ色で、コートジボワールとは逆の配色になっており、旗を見分ける手がかりになる。",
+    ],
+    foodCulture:
+      "アチェケ(発酵させたキャッサバを粒状にし、蒸して食べる主食。製造技術は2024年にUNESCO無形文化遺産に登録された)、アロコ(熟したプランテンを揚げた料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "グラン・バッサムの歴史都市", description: "植民地期の街並みと建築が残る港町。", illustrationId: null },
+      { name: "タイ国立公園", description: "西アフリカの熱帯雨林が残り、多様な霊長類が暮らす。", illustrationId: null },
+      { name: "コモエ国立公園", description: "サバンナと森林が広がる大規模な自然保護区。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cr: {
+    catchphrase: "二つの海に抱かれた緑と平和の国",
+    introduction:
+      "太平洋とカリブ海に面する中米の国。火山や熱帯林があり、野生動物の保護や自然を生かした観光が盛ん。",
+    basicInfo: {
+      population: { display: "約521万人", statYear: 2023 },
+      area: { km2: 51100, display: "約5.1万km²" },
+      officialLanguages: ["スペイン語"],
+      currencies: [{ name: "コスタリカ・コロン", code: "CRC" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "国を覆う空を表す。" },
+        { color: "白", text: "平和を表す。" },
+        { color: "赤", text: "自由のために命を落とした人々の血を表す。" },
+        {
+          text:
+            "1848年に制定された、中央の赤い帯が他の帯の2倍の幅を持つ横五帯の旗で、国章入りの旗とは法令上の用途が異なる。",
+        },
+      ],
+    },
+    trivia: [
+      "1948年に軍を廃止し、1949年の憲法で恒久的な軍隊の保持を禁じた。",
+      "「プラ・ビダ」は直訳すると「純粋な人生」を意味し、挨拶や喜びを表す日常の言葉として使われている。",
+    ],
+    foodCulture:
+      "ガジョ・ピント(米と豆を炒め合わせる定番の朝食)、カサード(米・豆・肉や魚・野菜などを一皿に盛る定食)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ディキスの石球のある先コロンブス期首長制集落群", description: "大きな石球が残る先住民社会の遺跡。", illustrationId: null },
+      { name: "ココ島国立公園", description: "沖合の島と周囲の海に多様な海洋生物が生息する。", illustrationId: null },
+      { name: "グアナカステ保全地域", description: "乾燥林から熱帯林まで多様な生態系を保護する。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  xk: {
+    catchphrase: "山々に囲まれたバルカンの文化の交差点",
+    introduction:
+      "バルカン半島の内陸に位置し、山岳地帯と盆地が広がる。2008年に独立を宣言し、日本は国家承認しているが、承認をめぐる立場は国によって異なる。",
+    basicInfo: {
+      population: { display: "約160万人", statYear: 2024 },
+      area: { km2: 10908, display: "約1.1万km²" },
+      officialLanguages: ["アルバニア語(公用語)", "セルビア語(公用語)"],
+      officialLanguagesNote: "自治体によっては、他の言語も公的に使用される。",
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "欧州とのつながりを表すという一般的な解釈がある。" },
+        { text: "金色のコソボの地図は、国の地理的な輪郭を描く。" },
+        {
+          color: "白",
+          text:
+            "6つの星は、アルバニア系・セルビア系・ボシュニャク系・トルコ系・ロマ系(関連する共同体を含む)・ゴラニ系などの主要な民族共同体を象徴すると説明される。",
+        },
+      ],
+    },
+    trivia: [
+      "海に面しておらず、アルバニア、北マケドニア、モンテネグロ、セルビアと国境を接する内陸国である。",
+      "EU加盟国ではないが、EUとの通貨協定を結ばないままユーロを国内通貨として使用している。",
+    ],
+    foodCulture:
+      "フリヤ(薄い生地を何層にも重ねて焼く料理)、ピテ(チーズやほうれん草などを薄い生地で包んで焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      {
+        name: "コソボの中世建造物群",
+        description:
+          "4つの修道院・教会に中世の宗教建築や壁画が残る。所在地に基づく掲載で、UNESCO上の登録国はセルビア。",
+        illustrationId: null,
+      },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  km: {
+    catchphrase: "インド洋に浮かぶ香りと火山の島々",
+    introduction:
+      "アフリカ大陸とマダガスカルの間にある島国。火山がつくった地形と、アフリカ・アラブなどの文化が交わる歴史を持つ。掲載する面積はマヨット島を除いたもので、コモロが帰属を主張するマヨット島は現在フランスの施政下にある。",
+    basicInfo: {
+      population: { display: "約86万人", statYear: 2024 },
+      area: { km2: 1862, display: "約0.2万km²" },
+      officialLanguages: ["コモロ語", "アラビア語", "フランス語(公用語)"],
+      currencies: [{ name: "コモロ・フラン", code: "KMF" }],
+    },
+    flagMeaning: {
+      items: [
+        {
+          text:
+            "黄・白・赤・青の4色は4つの島を表すとされ、一般的な説明では黄がモヘリ島、白がマヨット島、赤がアンジュアン島、青がグランドコモロ島とされる。",
+        },
+        { color: "緑", text: "白い三日月とともに、イスラム教の伝統的な象徴を表す。" },
+        { color: "白", text: "4つの星は諸島の4島を象徴する。" },
+      ],
+    },
+    trivia: [
+      "イランイランの花から採れる精油は香水の原料として用いられている。",
+      "グランドコモロ島には活動的なカルタラ火山がある。",
+    ],
+    foodCulture:
+      "ランゴースト・ア・ラ・ヴァニーユ(ロブスターにバニラ風味のソースを合わせる料理)、マタバ(キャッサバの葉をココナッツミルクなどで煮る料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      {
+        name: "コモロの歴史的スルタン国のメディナ(旧市街)群(仮訳)",
+        description: "インド洋の交易を背景に、アフリカやアラブ世界などの文化が交わった歴史的な旧市街群。2026年登録。",
+        illustrationId: null,
+      },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  co: {
+    catchphrase: "アンデスと二つの海が織りなす大地",
+    introduction:
+      "南アメリカ北西部にあり、太平洋とカリブ海に面する。アンデス山脈、アマゾンの森林、海岸など、多様な自然と文化が見られる。",
+    basicInfo: {
+      population: { display: "約5,342万人", statYear: 2025 },
+      area: { km2: 1139000, display: "約113.9万km²" },
+      officialLanguages: ["スペイン語(公用語)", "先住民の言語など"],
+      currencies: [{ name: "コロンビア・ペソ", code: "COP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黄", text: "豊かな大地や資源、主権・調和・正義を表す。" },
+        { color: "青", text: "太平洋とカリブ海、海を通じた他国との交流を表す。" },
+        { color: "赤", text: "生命を支える血を表し、愛・力・進歩を象徴する。" },
+        {
+          text:
+            "1861年に採用された、黄色が上半分を占める三色旗で、エクアドルやベネズエラの国旗と歴史的なつながりを持つ。",
+        },
+      ],
+    },
+    trivia: [
+      "国名は、探検家クリストファー・コロンブスの名に由来する。",
+      "良質なエメラルドの産地として知られている。",
+    ],
+    foodCulture:
+      "アレパ(トウモロコシ粉などで作った丸いパン状の食べ物)、バンデハ・パイサ(アンティオキア地方を代表する料理。米、豆、肉、卵、アボカドなどを大皿に盛り合わせる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "カルタヘナの港、要塞、建造物群", description: "カリブ海交易の拠点として発展した城壁都市。", illustrationId: null },
+      { name: "コロンビアのコーヒー産地の文化的景観", description: "山地のコーヒー栽培と集落の景観が残る。", illustrationId: null },
+      { name: "チリビケテ国立公園―ジャガーのマロカ", description: "熱帯林や卓状の山、岩壁画を含む自然・文化の遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cg: {
+    catchphrase: "大河と熱帯林がつなぐ赤道の国",
+    introduction:
+      "中央アフリカに位置し、大西洋に面する。コンゴ盆地の熱帯林と、コンゴ川をはじめとする河川が国土の自然を形づくる。",
+    basicInfo: {
+      population: { display: "約633万人", statYear: 2024 },
+      area: { km2: 342000, display: "約34.2万km²" },
+      officialLanguages: ["フランス語(公用語)", "リンガラ語", "キトゥバ語"],
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "豊かな森林と農業を表す。" },
+        { color: "黄", text: "友情と人々の気高さを表す。" },
+        { color: "赤", text: "独立のための闘いで流された血を象徴する。" },
+        {
+          text:
+            "1959年に採用され、社会主義体制期には別の旗に変更されたが、1991年に復活した。汎アフリカ色を斜めに配する。",
+        },
+      ],
+    },
+    trivia: [
+      "大西洋岸の港湾都市ポワントノワールは、国の重要な貿易拠点となっている。",
+      "首都ブラザビルは、コンゴ川を挟んで隣国コンゴ民主共和国の首都キンシャサと向かい合う。",
+    ],
+    foodCulture:
+      "サカサカ(キャッサバの葉を煮込んで食べる料理)、プーレ・モアンベ(鶏肉をアブラヤシの実を使ったソースで煮込む料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "サンガ川流域の三か国保護区", description: "カメルーン、中央アフリカ共和国と共同で保護する森林地帯。", illustrationId: null },
+      { name: "オザラ・コクア森林地帯", description: "熱帯林と湿地にゴリラなど多様な生物が生息する。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cd: {
+    catchphrase: "アフリカの奥深くに広がる巨大な森",
+    introduction:
+      "中央アフリカの広大な国。コンゴ川流域の熱帯林と、東部の山地・湖など多様な自然があり、銅やコバルトなどの鉱物資源にも恵まれる。",
+    basicInfo: {
+      population: { display: "約1億928万人", statYear: 2024 },
+      area: { km2: 2345000, display: "約234.5万km²" },
+      officialLanguages: ["フランス語(公用語)", "リンガラ語", "スワヒリ語", "チルバ語", "キコンゴ語など"],
+      currencies: [{ name: "コンゴ・フラン", code: "CDF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "平和を表すと一般に説明される。" },
+        { color: "赤", text: "独立などのために流された血を表すと一般に説明される。" },
+        { color: "黄", text: "国の豊かさを表すと一般に説明される。" },
+        {
+          text:
+            "黄色い星は国の明るい未来を表すと一般に説明される。2006年の憲法で定められた現在の旗は、水色の地に黄色い星と、黄色で縁取られた赤い斜め帯を描く。",
+        },
+      ],
+    },
+    trivia: [
+      "1971年から1997年までは「ザイール」という国名だった。",
+      "充電式電池などにも使われるコバルトの世界的な主要産地である。",
+    ],
+    foodCulture:
+      "フフ(キャッサバ粉やトウモロコシ粉などを練り、煮込み料理と食べる主食)、リボケ(魚などを葉で包んで蒸し焼きにする料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ヴィルンガ国立公園", description: "火山や山岳林などがあり、マウンテンゴリラも生息する。", illustrationId: null },
+      { name: "サロンガ国立公園", description: "コンゴ盆地の広大な熱帯雨林を保護する。", illustrationId: null },
+      { name: "オカピ野生生物保護区", description: "森林に暮らすオカピなどを守る保護区。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  sa: {
+    catchphrase: "砂漠とオアシスに刻まれたアラビアの歴史",
+    introduction:
+      "アラビア半島の大部分を占める国。広大な砂漠とオアシス、紅海沿岸の都市があり、イスラム教の聖地メッカとメディナを擁する。",
+    basicInfo: {
+      population: { display: "約3,530万人", statYear: 2024 },
+      area: { km2: 2150000, display: "約215万km²" },
+      officialLanguages: ["アラビア語(公用語)"],
+      currencies: [{ name: "サウジ・リヤル", code: "SAR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "イスラムの伝統と結び付く色。" },
+        {
+          text:
+            "白いアラビア文字は「シャハーダ」という信仰告白で、「神はアッラーのほかになく、ムハンマドはアッラーの使徒である」という意味を持つ。",
+        },
+        {
+          text:
+            "白い剣は、力・尊厳・知恵などを象徴すると国営通信は説明している。文字が両面から正しく読めるように作られている。",
+        },
+      ],
+    },
+    trivia: [
+      "3月11日は国旗の日で、1937年の国旗承認を記念している。",
+      "アラビア半島南部には、周辺国にもまたがる巨大な砂の砂漠「ルブアルハリ砂漠」が広がる。",
+    ],
+    foodCulture:
+      "カブサ(米に肉や香辛料を合わせて炊き上げる料理)、ジャリーシュ(粗く砕いた小麦を柔らかく煮込む料理。2023年にサウジアラビアの国民料理に選ばれた)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ヘグラの考古遺跡(マダイン・サーレハ)", description: "岩山を削って造られたナバテア人の墓が残る。", illustrationId: null },
+      { name: "ディルイーヤのトゥライフ地区", description: "サウード王朝の歴史を伝える日干しれんがの街並み。", illustrationId: null },
+      { name: "歴史都市ジッダ：メッカへの玄関口", description: "紅海の交易と巡礼の歴史を伝える港町。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ws: {
+    catchphrase: "南十字星の下に広がるポリネシアの島々",
+    introduction:
+      "南太平洋のポリネシアにある島国。ウポル島とサバイイ島を中心に、火山地形やサンゴ礁、伝統的な共同体の文化が見られる。",
+    basicInfo: {
+      population: { display: "約21.8万人", statYear: 2024 },
+      area: { km2: 2830, display: "約0.3万km²" },
+      officialLanguages: ["サモア語", "英語(公用語)"],
+      currencies: [{ name: "タラ", code: "WST" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "勇気を表す。サモアの伝統色でもある。" },
+        { color: "青", text: "自由を表すとされる。" },
+        { color: "白", text: "5つの星は南十字座を表し、南半球の国々の旗にも見られる図柄である。" },
+        { text: "独立日である1962年1月1日に正式採用されたとサモア政府は説明している。" },
+      ],
+    },
+    trivia: [
+      "2011年末に日付変更線の西側へ移り、12月30日が暦から飛ばされた。",
+      "ラグビーの人気が高く、代表チームは「マヌ・サモア」と呼ばれている。",
+    ],
+    foodCulture:
+      "パルサミ(タロイモの葉でココナッツクリームなどを包んで加熱する料理)、オカ(生魚をココナッツクリームや柑橘果汁などで和える料理)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  st: {
+    catchphrase: "赤道近くに浮かぶ二つの緑の島",
+    introduction:
+      "アフリカ西岸沖のギニア湾に位置する島国。サントメ島とプリンシペ島を中心に熱帯林と火山地形が広がり、ポルトガル語圏の文化を持つ。",
+    basicInfo: {
+      population: { display: "約23.6万人", statYear: 2024 },
+      area: { km2: 1001, display: "約0.1万km²" },
+      officialLanguages: ["ポルトガル語"],
+      currencies: [{ name: "ドブラ", code: "STN" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "緑・黄・赤はアフリカの解放運動に結び付く汎アフリカ色である。" },
+        { color: "赤", text: "三角形は平等を、赤は独立のための闘いを表す。" },
+        { color: "黒", text: "2つの星はサントメ島とプリンシペ島を象徴する。" },
+      ],
+    },
+    trivia: [
+      "サントメ島の南に浮かぶロラス島を赤道が通っている。",
+      "島々には、世界のほかの地域には自然分布しない固有の鳥が生息している。",
+    ],
+    foodCulture:
+      "カルル(魚や肉を葉物野菜などと煮込む伝統料理。燻製魚を使うこともある)、パンノキの実と塩漬け魚(島の伝統料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      {
+        name: "サントメ・プリンシペのロサス(農園群):植民地農業制度と強制移住(仮訳)",
+        description: "二つの島に点在する6つの農園が、植民地農業と強制的な移住・労働の歴史を伝える。2026年登録。",
+        illustrationId: null,
+      },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
