@@ -35,7 +35,7 @@ PR #170(第8弾)のマージ済みであることを確認した上で作業を�
 
 ## 4. 実装後の最新コミットSHA
 
-`137649a2205017e627280b14672b581d5cee4fb7`(短縮: `137649a`)
+`1cae5e1`(マージ前レビュー対応の最終修正を含む最新コミット。初回実装コミットは`137649a`)
 
 ## 5. 採用した表示規則
 
@@ -152,7 +152,7 @@ PR #170(第8弾)のマージ済みであることを確認した上で作業を�
 - タイトル: `fix: unify world encyclopedia area formatting and Japan area comparison`
 - ブランチ: `claude/world-encyclopedia-area-format`
 - PR番号・URL: #171 https://github.com/twataru0129-dot/-/pull/171
-- 最新コミットSHA: `137649a2205017e627280b14672b581d5cee4fb7`
+- 最新コミットSHA: `1cae5e1`(マージ前レビュー対応の最終修正を含む)
 
 ## 14. 未確認事項・残課題
 
@@ -222,4 +222,4 @@ PR #170(第8弾)のマージ済みであることを確認した上で作業を�
 
 ### 17-6. 最新コミットSHA
 
-本セクションを含む修正一式(`js/encyclopedia.js`、`tests/encyclopedia_area_format_logic.test.js`、`world_encyclopedia_area_format_spec.md`、本報告書)は1つのコミットとしてPR #171のブランチにプッシュ済みです。実際のコミットSHAは「13. PR情報」に記載しているPRページの最新コミットをご確認ください(本文作成時点ではコミット前のため、ここでは固定値を記載していません)。
+本セクションを含む修正一式(`js/encyclopedia.js`、`tests/encyclopedia_area_format_logic.test.js`、`world_encyclopedia_area_format_spec.md`、本報告書)は、コミット`1cae5e1`としてPR #171のブランチにプッシュ済みです。
