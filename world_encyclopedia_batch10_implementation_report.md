@@ -205,7 +205,7 @@ $ git diff --stat origin/main
 
 - ブランチ: `claude/world-encyclopedia-batch10`
 - 基準コミット: `d862fc04ae20f56500936804345f679ef3eaf28f`(origin/main、PR #172マージ済み)
-- 最新コミット: (本コミット作成後に追記)
-- PR: (本レポートと同時に新規作成、番号・URLはPR作成後に追記)
+- 最新コミット: `ca7aa9eae3e72b83e81a5623de4dfd21b0ab5e12`
+- PR: [#173](https://github.com/twataru0129-dot/-/pull/173) `feat: add world encyclopedia batch 10 (countries 92-101)`
 
 マージは行っていない。ユーザーの明確な許可があるまでマージ・本番公開は行わない。
