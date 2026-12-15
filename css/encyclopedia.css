@@ -599,6 +599,15 @@
   color: var(--color-text-sub);
   overflow-wrap: break-word;
 }
+/* 面積表示統一仕様(world_encyclopedia_area_format_spec.md)用。
+   「倍」やkm²の単位、桁区切りの数字、分数のスラッシュが行末で
+   孤立しないよう、該当トークン単体にのみnowrapを適用する。
+   基本情報カード自体やvalue/sub全体には適用しない(その場合は
+   320px幅などでカードから横方向にはみ出す恐れがあるため) */
+.ency-detail-basicinfo-item-value .ency-nowrap,
+.ency-detail-basicinfo-item-sub .ency-nowrap {
+  white-space: nowrap;
+}
 
 /* ---------- 国旗の意味・豆知識(箇条書き) ---------- */
 .ency-detail-flagmeaning-list,

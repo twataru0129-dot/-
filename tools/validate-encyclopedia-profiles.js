@@ -174,8 +174,13 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
       if (typeof bi.area.km2 !== "number" || !(bi.area.km2 > 0) || bi.area.km2 > 20000000) {
         err(`${ctx}.basicInfo.area.km2: 0より大きい妥当な数値である必要があります(値: ${bi.area.km2})`);
       }
-      if (!isNonEmptyString(bi.area.display)) {
-        err(`${ctx}.basicInfo.area.display: 空でない文字列である必要があります`);
+      // area.displayは面積表示統一仕様(world_encyclopedia_area_format_spec.md)
+      // により、km2の生値からjs/encyclopedia.js側で自動生成されるため、
+      // 必須項目ではなくなった(2026-12-15)。データ登録時はarea.km2のみで
+      // 足り、display文字列を手入力する必要はない。既存の値が設定されて
+      // いる場合(過去バッチ分の後方互換)は、空文字列でないことだけ確認する
+      if (bi.area.display !== undefined && !isNonEmptyString(bi.area.display)) {
+        err(`${ctx}.basicInfo.area.display: 設定する場合は空でない文字列である必要があります`);
       }
     }
     if (bi.officialLanguages !== undefined) {
