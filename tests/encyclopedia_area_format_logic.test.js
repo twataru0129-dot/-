@@ -101,18 +101,62 @@ check("日本の約26倍相当(実測した米国の比率)は「約26倍」", f
 }
 
 // ---------- 分母を整数にすると誤差が大きくなる場合(相対誤差2%以内を維持) ----------
+// 許容誤差2%の正式な定義は「分母同士の相対誤差」ではなく、「原数値から
+// 計算した正確な面積比」と「丸めた分母から逆算した、実際に表示される
+// 面積比」との相対誤差であることに注意(以下のerr計算もこれに合わせる)
 {
   // 1/13.333... のような、きりの良い整数に丸めると誤差が大きくなるケース
   const km2 = JAPAN_AREA_KM2 / 13.333;
+  const ratio = km2 / JAPAN_AREA_KM2;
   const r = formatAreaRatio(km2);
   const m = r.match(/^約1\/([0-9,.]+)$/);
   check("分母の丸めで相対誤差2%を超える場合、小数を含む分母を採用する", !!m);
   if (m) {
     const denom = parseFloat(m[1].replace(/,/g, ""));
-    const exact = JAPAN_AREA_KM2 / km2;
-    const err = Math.abs(denom - exact) / exact;
-    check(`採用した分母の相対誤差が2%以内(実測${(err * 100).toFixed(2)}%)`, err <= 0.02);
+    const impliedRatio = 1 / denom;
+    const err = Math.abs(impliedRatio - ratio) / ratio;
+    check(`採用した分母から逆算した面積比の相対誤差が2%以内(実測${(err * 100).toFixed(2)}%)`, err <= 0.02);
   }
+}
+
+// ---------- 「分母同士の相対誤差」と「面積比の相対誤差」の定義の違いにより
+// 結果が変わる具体例(実際に差異が生じるkm2で、面積比基準の正しい判定に
+// なっていることを確認する) ----------
+{
+  // km2≈3368のとき、分母同士の誤差基準では「1/110」(面積比の誤差2.02%、
+  // 2%超過)を採用してしまうが、面積比基準では「1/112」(誤差0.20%)が
+  // 正しく採用される
+  const km2 = 3368;
+  const ratio = km2 / JAPAN_AREA_KM2;
+  const r = formatAreaRatio(km2);
+  const m = r.match(/^約1\/([0-9,.]+)$/);
+  check("分母同士の誤差基準と面積比基準で結果が分かれる具体例でも分数表記になる", !!m);
+  if (m) {
+    const denom = parseFloat(m[1].replace(/,/g, ""));
+    const impliedRatio = 1 / denom;
+    const err = Math.abs(impliedRatio - ratio) / ratio;
+    check(`面積比基準の相対誤差が正しく2%以内に収まる(採用分母=${denom}、実測${(err * 100).toFixed(3)}%)`, err <= 0.02);
+    check("面積比基準で正しい分母(112)が採用され、誤差の大きい110は採用されない", denom === 112);
+  }
+}
+
+// ---------- 0.5倍付近(分数⇔小数表記の切替境界)を細かく走査し、
+// 採用される表記がいずれも面積比基準で相対誤差2%を超えないことを確認 ----------
+{
+  let maxErr = 0, maxAtRatio = null;
+  for (let r1000 = 450; r1000 <= 500; r1000 += 1) {
+    const ratio = r1000 / 1000;
+    const km2 = ratio * JAPAN_AREA_KM2;
+    const disp = formatAreaRatio(km2);
+    const mFrac = disp.match(/^約1\/([0-9,.]+)$/);
+    const mDec = disp.match(/^約([0-9,.]+)倍$/);
+    let implied;
+    if (mFrac) implied = 1 / parseFloat(mFrac[1].replace(/,/g, ""));
+    else if (mDec) implied = parseFloat(mDec[1].replace(/,/g, ""));
+    const err = Math.abs(implied - ratio) / ratio;
+    if (err > maxErr) { maxErr = err; maxAtRatio = ratio; }
+  }
+  check(`0.5倍付近(0.45〜0.50)を細かく走査しても面積比の相対誤差が2%を超えない(最大${(maxErr * 100).toFixed(3)}%、ratio=${maxAtRatio})`, maxErr <= 0.02);
 }
 
 // ---------- 分母の桁区切り(大きな分母) ----------

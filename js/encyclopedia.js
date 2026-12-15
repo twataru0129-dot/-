@@ -136,11 +136,16 @@ const EncyclopediaModule = (() => {
   //   ・日本よりかなり小さい国(比率が0.5倍以下の場合):
   //     「約1/N」という分数表記。分母Nは日本の面積の基準値を対象国の
   //     面積の生値で直接割った正確な値から、有効1桁→2桁→3桁の順に
-  //     丸めを試し、表示上の比率との相対誤差が2%以内に収まる最も単純な
-  //     (丸めの粗い)桁数を採用する(2%以内に収まらない場合は有効3桁を
-  //     上限として採用する)。日本に近い大きさの国(例: 日本の約0.8倍)
-  //     を「約1/1.2」のような読みにくい分数にしないための閾値として
-  //     0.5倍を採用している
+  //     丸めを試す。採否の基準は「原数値から計算した正確な面積比」と
+  //     「丸めた分母から逆算した、実際に表示される面積比」との相対誤差
+  //     (分母同士の相対誤差とは異なる)が2%以内かどうかで判定し、
+  //     最も単純な(丸めの粗い)桁数を採用する(2%以内に収まらない場合は
+  //     有効3桁を上限として採用する)。
+  //     0.5倍という閾値は、ratio=0.5ちょうどのとき分母が正確に2になる
+  //     (1/0.5=2)ことに基づく。0.5倍を上回る(denominatorが2を下回る)
+  //     範囲まで分数表記を続けると、分母が1〜2の間の読みにくい分数
+  //     (例: 日本の約0.8倍を「約1/1.25」等)になってしまうため、
+  //     その手前の0.5倍を境に小数表記へ切り替えている
   // 0以下・NaN・Infinityなどの不正な入力は空文字列を返す
   function formatAreaRatio(km2) {
     if (typeof km2 !== "number" || !isFinite(km2) || !(km2 > 0)) return "";
@@ -153,7 +158,11 @@ const EncyclopediaModule = (() => {
     let denom = roundToSigFigs(exact, 3);
     for (let sig = 1; sig <= 2; sig += 1) {
       const candidate = roundToSigFigs(exact, sig);
-      const err = Math.abs(candidate - exact) / exact;
+      // 採否判定は分母同士の誤差ではなく、丸めた分母から逆算される
+      // 「実際に表示する面積比」と「原数値から計算した正確な面積比」
+      // との相対誤差で行う(正式な許容誤差2%の定義と一致させる)
+      const impliedRatio = 1 / candidate;
+      const err = Math.abs(impliedRatio - ratio) / ratio;
       if (err <= 0.02) { denom = candidate; break; }
     }
     return `約1/${formatRoundedNumber(denom, 6)}`;
