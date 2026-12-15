@@ -69,18 +69,94 @@ const EncyclopediaModule = (() => {
   // プロジェクト指定の統一基準(377,973.68km²)
   const JAPAN_AREA_KM2 = 377973.68;
 
-  // 日本との面積比較を「約X倍」の形で表示する。比率の大きさに応じて
-  // 小数点以下の桁数を自動調整し、極めて小さい国・地域(比率0.001未満)
-  // では「約0倍」にならないよう分数表記(約1/N)に切り替える
+  // ---------- 面積表示の共通ヘルパー(世界図鑑 面積表示統一仕様) ----------
+  // 詳細な仕様・丸め規則・境界値はworld_encyclopedia_area_format_spec.md
+  // を参照。国別データ(js/encyclopedia-profiles.js)はkm2の生値だけを
+  // 持ち、表示用文字列はここで81か国(将来は198か国)共通のロジックから
+  // 自動生成する。手作業での個別書き換えは行わない
+  function trimTrailingZero(str) {
+    if (str.indexOf(".") === -1) return str;
+    return str.replace(/0+$/, "").replace(/\.$/, "");
+  }
+  function addThousandsComma(str) {
+    const parts = str.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  // xをn有効桁に丸める(例: roundToSigFigs(6172.6, 2) === 6200)
+  function roundToSigFigs(x, n) {
+    if (x === 0) return 0;
+    const d = Math.ceil(Math.log10(Math.abs(x)));
+    const power = n - d;
+    const magnitude = Math.pow(10, power);
+    return Math.round(x * magnitude) / magnitude;
+  }
+  // 丸め済みの数値を、末尾の0を残さない最小限の小数桁で文字列化する
+  function formatRoundedNumber(value, maxDecimals) {
+    let decimals = 0;
+    let test = value;
+    const cap = typeof maxDecimals === "number" ? maxDecimals : 6;
+    while (decimals < cap && Math.abs(test - Math.round(test)) > 1e-9) {
+      test *= 10;
+      decimals += 1;
+    }
+    return addThousandsComma(trimTrailingZero(value.toFixed(decimals)));
+  }
+
+  // 面積の生値(km2)から、統一仕様の表示文字列を組み立てる。
+  // 0以下・NaN・Infinity・非数値などの不正な入力は空文字列を返し、
+  // 呼び出し側(renderBasicInfo)で面積カード自体を安全に非表示にする
+  //   ・10,000km²以上: 万km²表記(万の値が10未満なら小数2桁、10以上なら
+  //     小数1桁を上限に、末尾0を落として表示。万の整数部が1,000以上に
+  //     なる場合は桁区切りを付ける)
+  //   ・1km²以上10,000km²未満: km²表記(小数1桁を上限に末尾0を落とし、
+  //     整数部に桁区切りを付ける)
+  //   ・1km²未満: 0km²にならないよう有効2桁を確保して表示
+  function formatAreaDisplay(km2) {
+    if (typeof km2 !== "number" || !isFinite(km2) || !(km2 > 0)) return "";
+    if (km2 >= 10000) {
+      const man = km2 / 10000;
+      const decimals = man < 10 ? 2 : 1;
+      const rounded = Math.round(man * Math.pow(10, decimals)) / Math.pow(10, decimals);
+      return `約${formatRoundedNumber(rounded, decimals)}万km²`;
+    }
+    if (km2 >= 1) {
+      const rounded = Math.round(km2 * 10) / 10;
+      return `約${formatRoundedNumber(rounded, 1)}km²`;
+    }
+    // 1km²未満の極小国・地域(今後の登録を想定): 有効2桁を確保する
+    const rounded = roundToSigFigs(km2, 2);
+    return `約${formatRoundedNumber(rounded, 8)}km²`;
+  }
+
+  // 日本との面積比較を表示する。
+  //   ・日本より大きい、または日本とほぼ同じ国(比率が0.5倍を超える場合):
+  //     「約X倍」の小数表記。有効3桁に丸め、末尾0は落とす(例: 約1.99倍、
+  //     約26倍)。日本自身はratio=1となり「約1倍」と表示される
+  //   ・日本よりかなり小さい国(比率が0.5倍以下の場合):
+  //     「約1/N」という分数表記。分母Nは日本の面積の基準値を対象国の
+  //     面積の生値で直接割った正確な値から、有効1桁→2桁→3桁の順に
+  //     丸めを試し、表示上の比率との相対誤差が2%以内に収まる最も単純な
+  //     (丸めの粗い)桁数を採用する(2%以内に収まらない場合は有効3桁を
+  //     上限として採用する)。日本に近い大きさの国(例: 日本の約0.8倍)
+  //     を「約1/1.2」のような読みにくい分数にしないための閾値として
+  //     0.5倍を採用している
+  // 0以下・NaN・Infinityなどの不正な入力は空文字列を返す
   function formatAreaRatio(km2) {
-    if (typeof km2 !== "number" || !(km2 > 0)) return "";
+    if (typeof km2 !== "number" || !isFinite(km2) || !(km2 > 0)) return "";
     const ratio = km2 / JAPAN_AREA_KM2;
-    if (ratio >= 0.1) return `約${ratio.toFixed(2)}倍`;
-    if (ratio >= 0.01) return `約${ratio.toFixed(3)}倍`;
-    if (ratio >= 0.001) return `約${ratio.toFixed(4)}倍`;
-    const denom = Math.round(1 / ratio);
-    const rounded = denom < 100 ? denom : Math.round(denom / 100) * 100;
-    return `約1/${rounded}`;
+    if (ratio > 0.5) {
+      const rounded = roundToSigFigs(ratio, 3);
+      return `約${formatRoundedNumber(rounded, 6)}倍`;
+    }
+    const exact = JAPAN_AREA_KM2 / km2;
+    let denom = roundToSigFigs(exact, 3);
+    for (let sig = 1; sig <= 2; sig += 1) {
+      const candidate = roundToSigFigs(exact, sig);
+      const err = Math.abs(candidate - exact) / exact;
+      if (err <= 0.02) { denom = candidate; break; }
+    }
+    return `約1/${formatRoundedNumber(denom, 6)}`;
   }
 
   // 世界図鑑モード強化: 共通アイコンSVGスプライト(index.htmlの#icon-ency-*)
@@ -134,14 +210,25 @@ const EncyclopediaModule = (() => {
           sub: bi.population.statYear ? `（${bi.population.statYear}年）` : "",
         });
       }
-      if (bi.area && typeof bi.area.km2 === "number" && typeof bi.area.display === "string" && bi.area.display.trim()) {
-        const ratioText = formatAreaRatio(bi.area.km2);
-        items.push({
-          icon: "icon-ency-mountain",
-          label: "面積",
-          value: bi.area.display,
-          sub: ratioText ? `（日本の${ratioText}）` : "",
-        });
+      // 面積の表示文字列・日本との面積比較は、国別データが持つ
+      // area.display(手入力の文章)ではなく、km2の生値から面積表示統一
+      // 仕様(formatAreaDisplay/formatAreaRatio)で都度自動生成する。
+      // 「倍」やkm²の単位、桁区切り・分数のスラッシュが行末で孤立
+      // しないよう、該当トークンだけを折り返し禁止にする(カード全体を
+      // 折り返し禁止にはしない。詳細はworld_encyclopedia_area_format_spec.md)
+      if (bi.area && typeof bi.area.km2 === "number") {
+        const areaText = formatAreaDisplay(bi.area.km2);
+        if (areaText) {
+          const ratioText = formatAreaRatio(bi.area.km2);
+          items.push({
+            icon: "icon-ency-mountain",
+            label: "面積",
+            value: areaText,
+            valueHtml: `<span class="ency-nowrap">${areaText}</span>`,
+            sub: ratioText ? `（日本の${ratioText}）` : "",
+            subHtml: ratioText ? `（日本の<span class="ency-nowrap">${ratioText}</span>）` : "",
+          });
+        }
       }
       if (Array.isArray(bi.officialLanguages) && bi.officialLanguages.length) {
         const langs = bi.officialLanguages.filter((l) => typeof l === "string" && l.trim());
@@ -175,13 +262,18 @@ const EncyclopediaModule = (() => {
       labelRow.appendChild(labelText);
       const valueDiv = document.createElement("div");
       valueDiv.className = "ency-detail-basicinfo-item-value";
-      valueDiv.textContent = item.value;
+      // valueHtml/subHtmlは本モジュール自身が生成した安全なマークアップ
+      // (nowrap指定のための<span>のみ)に限って使う。外部由来・自由
+      // 入力の文字列を直接innerHTMLに渡すことはない
+      if (item.valueHtml) valueDiv.innerHTML = item.valueHtml;
+      else valueDiv.textContent = item.value;
       card.appendChild(labelRow);
       card.appendChild(valueDiv);
       if (item.sub) {
         const subDiv = document.createElement("div");
         subDiv.className = "ency-detail-basicinfo-item-sub";
-        subDiv.textContent = item.sub;
+        if (item.subHtml) subDiv.innerHTML = item.subHtml;
+        else subDiv.textContent = item.sub;
         card.appendChild(subDiv);
       }
       grid.appendChild(card);
@@ -914,7 +1006,14 @@ const EncyclopediaModule = (() => {
     $("ency-detail-next").addEventListener("click", () => goAdjacent(1));
   }
 
-  return { open, initEvents, openDetailById, openDetailWithList, filterAndSortByIds };
+  return {
+    open, initEvents, openDetailById, openDetailWithList, filterAndSortByIds,
+    // 以下2つはテスト専用(*ForTest)。面積表示統一仕様の境界値・異常値を
+    // 本番データに存在しない値(1km²未満、日本と同じ面積等)も含めて
+    // 直接検証するためのアクセサで、本番の描画コードからは呼ばない
+    formatAreaDisplayForTest: formatAreaDisplay,
+    formatAreaRatioForTest: formatAreaRatio,
+  };
 })();
 
 document.addEventListener("DOMContentLoaded", () => EncyclopediaModule.initEvents());

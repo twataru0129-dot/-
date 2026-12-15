@@ -254,7 +254,10 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト1: 基本情報が4項目", is1.basicInfoItems.length === 4);
     check("テスト1: 人口の表示(約40万人・2026年)", /約40万人/.test(is1.basicInfoItems[0]) && /2026年/.test(is1.basicInfoItems[0]));
     check("テスト1: 面積の表示(約10.3万km²)", /約10\.3万km²/.test(is1.basicInfoItems[1]));
-    check("テスト1: 日本との面積比較が実測算出で約0.27倍", /日本の約0\.27倍/.test(is1.basicInfoItems[1]));
+    // 面積表示統一仕様(world_encyclopedia_area_format_spec.md)により、
+    // 日本より小さい国の面積比較は「約0.27倍」ではなく「約1/3.7」という
+    // 分数表記になった(2026-12-15、area-format round)
+    check("テスト1: 日本との面積比較が実測算出で約1/3.7(面積表示統一仕様)", /日本の約1\/3\.7/.test(is1.basicInfoItems[1]));
     check("テスト1: 公用語の表示", /アイスランド語/.test(is1.basicInfoItems[2]));
     check("テスト1: 通貨の表示(通貨コード込み)", /アイスランド・クローナ/.test(is1.basicInfoItems[3]) && /ISK/.test(is1.basicInfoItems[3]));
 
