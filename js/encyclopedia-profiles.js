@@ -2848,7 +2848,7 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約2,176万人", statYear: 2025 },
       area: { km2: 65610 },
-      officialLanguages: ["シンハラ語", "タミル語", "英語(連結語)"],
+      officialLanguages: ["シンハラ語(公用語)", "タミル語(公用語)", "英語(連結語)"],
       currencies: [{ name: "スリランカ・ルピー", code: "LKR" }],
     },
     flagMeaning: {
@@ -2949,7 +2949,7 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約12.3万人", statYear: 2025 },
       area: { km2: 460 },
-      officialLanguages: ["セーシェル・クレオール語", "英語", "フランス語"],
+      officialLanguages: ["セーシェル・クレオール語(国語)", "英語(国語)", "フランス語(国語)"],
       currencies: [{ name: "セーシェル・ルピー", code: "SCR" }],
     },
     flagMeaning: {
@@ -2984,7 +2984,7 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約194万人", statYear: 2025 },
       area: { km2: 28051 },
-      officialLanguages: ["スペイン語", "フランス語", "ポルトガル語"],
+      officialLanguages: ["スペイン語(公用語)", "フランス語(公用語)", "ポルトガル語(公用語)"],
       currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
     },
     flagMeaning: {
@@ -2997,7 +2997,7 @@ const ENCYCLOPEDIA_PROFILES = {
       ],
     },
     trivia: [
-      "2026年1月、ビオコ島のマラボから大陸部のシウダ・デ・ラ・パスへの首都移転が宣言された。実際の首都機能の移行とは区別が必要である。",
+      "大陸部にあるモンテ・アレン国立公園は国内最大級の熱帯雨林保護区で、ニシローランドゴリラやチンパンジーといった希少な野生動物が生息している。",
       "赤道ギニアは、アフリカの独立国の中でスペイン語を公用語とする珍しい国。かつてスペインの植民地だった。",
       "大陸部とビオコ島は赤道より北、アンノボン島は赤道より南にある。国名と地理の関係が面白い。",
     ],
