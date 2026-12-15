@@ -19,11 +19,12 @@ PR #170(第8弾)のマージ済みであることを確認した上で作業を�
 ## 3. ブランチ名・PR番号・PR URL
 
 - ブランチ: `claude/world-encyclopedia-area-format`
-- PR番号・URL: 本報告書の提出後に作成し、追記します(下記「13. PR情報」参照)。
+- PR番号: #171
+- PR URL: https://github.com/twataru0129-dot/-/pull/171
 
 ## 4. 実装後の最新コミットSHA
 
-本報告書と同じコミットでコード・テスト・ドキュメントをまとめてコミットしています。コミットSHAは「13. PR情報」に記載します。
+`137649a2205017e627280b14672b581d5cee4fb7`(短縮: `137649a`)
 
 ## 5. 採用した表示規則
 
@@ -137,7 +138,8 @@ PR #170(第8弾)のマージ済みであることを確認した上で作業を�
 
 - タイトル: `fix: unify world encyclopedia area formatting and Japan area comparison`
 - ブランチ: `claude/world-encyclopedia-area-format`
-- コミットSHA・PR URL: 下記の提出時に確定し、本報告書のGitHubアップロード版に反映します。
+- PR番号・URL: #171 https://github.com/twataru0129-dot/-/pull/171
+- 最新コミットSHA: `137649a2205017e627280b14672b581d5cee4fb7`
 
 ## 14. 未確認事項・残課題
 
