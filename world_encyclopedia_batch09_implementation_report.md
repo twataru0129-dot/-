@@ -174,7 +174,7 @@
 - タイトル: `世界図鑑 第9弾(No.82〜91)追加`
 - ブランチ: `claude/world-encyclopedia-batch09`
 - 基準コミット(origin/main): `7522b17`
-- 最新コミットSHA: `194f2f1`
-- PR番号・URL: (このあとのPR作成後に追記します)
+- 最新コミットSHA: `03d6b5a`
+- PR番号・URL: #172 https://github.com/twataru0129-dot/-/pull/172
 
 マージはユーザーの明確な許可があるまで行いません。
