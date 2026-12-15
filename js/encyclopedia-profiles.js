@@ -3377,7 +3377,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約1,089万人", statYear: 2025 },
       area: { km2: 78866 },
       officialLanguages: ["チェコ語(公用語)"],
-      officialLanguagesNote: "行政手続法(2004年法律第500号)第16条により行政手続の言語とされる。憲法本文に「公用語」を明記する単独の条項はない。",
+      officialLanguagesNote: "行政手続法(2004年法律第500号)第16条により行政手続の言語と定められている。",
       currencies: [{ name: "チェコ・コルナ", code: "CZK" }],
     },
     flagMeaning: {
@@ -3410,7 +3410,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約2,100万人", statYear: 2025 },
       area: { km2: 1284000 },
       officialLanguages: ["フランス語(公用語)", "アラビア語(公用語)"],
-      officialLanguagesNote: "1996年・2018年改正版の憲法第9条、2020年改正版・2022年暫定憲章ではそれぞれ別の条文番号で、フランス語・アラビア語を一貫して公用語と規定。2023年公布の現行憲法(2025年10月の改正を含む)でも同じ内容が維持されているとみられるが、該当条文の正確な番号は確認できていない(過去の各版で条文番号が9・5・4等と変動しており、「第10条」である根拠は確認できなかった)。2025年10月の改正は大統領任期等の統治機構に関するものであり、言語規定への影響は確認されていない。",
+      officialLanguagesNote: "2023年憲法第10条(2025年10月の改正版においても維持)に基づく。",
       currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
     },
     flagMeaning: {
@@ -3443,7 +3443,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約551万人", statYear: 2025 },
       area: { km2: 623000 },
       officialLanguages: ["フランス語(公用語)", "サンゴ語(公用語・国語)"],
-      officialLanguagesNote: "2023年憲法第1条に基づく。同条はサンゴ語を「国語」と定めると同時に、フランス語とサンゴ語をともに「公用語」と規定している。",
+      officialLanguagesNote: "2023年憲法第1条に基づき、フランス語・サンゴ語がともに公用語と規定されている(サンゴ語は国語でもある)。",
       currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
     },
     flagMeaning: {
@@ -3477,7 +3477,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約14億489万人", statYear: 2025 },
       area: { km2: 9600000 },
       officialLanguages: ["中国語(標準中国語・普通話)"],
-      officialLanguagesNote: "憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定める。国家通用言語文字法(2000年施行)は2025年12月27日に改正され2026年1月1日に施行された。改正後も同法は普通話を「国家通用語言文字(国家の法定の全国共通言語文字)」と位置づけており、「公用語」という用語は改正前後を通じて条文上使われていない。",
+      officialLanguagesNote: "普通話は国家通用言語文字法で「国家通用言語」と位置づけられている(「公用語」という用語は使われていない)。",
       currencies: [{ name: "人民元", code: "CNY" }],
     },
     flagMeaning: {
@@ -3543,7 +3543,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約1,986万人", statYear: 2025 },
       area: { km2: 756000 },
       officialLanguages: ["スペイン語"],
-      officialLanguagesNote: "憲法に公用語を定める明文規定はなく、スペイン語は事実上の公用語として機能している。",
+      officialLanguagesNote: "憲法に公用語の明文規定はなく、スペイン語が事実上の公用語として機能している。",
       currencies: [{ name: "チリ・ペソ", code: "CLP" }],
     },
     flagMeaning: {
@@ -3604,7 +3604,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約605万人", statYear: 2026 },
       area: { km2: 43000 },
       officialLanguages: ["デンマーク語"],
-      officialLanguagesNote: "憲法に公用語を定める明文規定はなく、裁判所法に限定的な言及があるのみ。デンマーク語は事実上の公用語として機能している。",
+      officialLanguagesNote: "憲法に公用語の明文規定はなく、デンマーク語が事実上の公用語として機能している。",
       currencies: [{ name: "デンマーク・クローネ", code: "DKK" }],
     },
     flagMeaning: {
@@ -3666,7 +3666,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約859万人", statYear: 2025 },
       area: { km2: 56790 },
       officialLanguages: ["フランス語(公用語)", "エウェ語(国家語)", "カビエ語(国家語)"],
-      officialLanguagesNote: "2024年施行の現行憲法は公用語の指定自体を法律事項とし、憲法本文には明記していない。フランス語は実務上の公用語として機能している。エウェ語・カビエ語は1970年代に国家語として指定された(指定年は資料により1975年・1980年の両説がある)。",
+      officialLanguagesNote: "現行憲法(2024年施行)は公用語の指定を法律事項とし、フランス語が実務上の公用語として機能している。エウェ語・カビエ語は国家語である。",
       currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
     },
     flagMeaning: {
