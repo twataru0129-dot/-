@@ -78,7 +78,7 @@ PR #172(ブランチ`claude/world-encyclopedia-batch09`)に対する、マージ
 |---|---|
 | PR番号・URL | #172 https://github.com/twataru0129-dot/-/pull/172 |
 | 状態 | open(未マージ) |
-| 最新コミットSHA | `ae0fcea2b663828db412b05f6ffcb26435252eeb`(短縮: `ae0fcea`) |
+| 最新コミットSHA | `455c8e5`(本報告書自体を含むコミット。直前のデータ修正コミットは`f3054e1`、確認作業時点では`ae0fcea`) |
 | ベースブランチ | `main` |
 | コミット数 | 5 |
 | 変更ファイル数 | 5 |
