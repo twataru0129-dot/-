@@ -3369,6 +3369,325 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  cz: {
+    catchphrase: "石畳の街と古城が語る、ヨーロッパの歴史",
+    introduction:
+      "ヨーロッパ中央部の内陸国。ボヘミアやモラビアの歴史を受け継ぎ、古い街並み、城、ガラス工芸が知られている。",
+    basicInfo: {
+      population: { display: "約1,089万人", statYear: 2025 },
+      area: { km2: 78866 },
+      officialLanguages: ["チェコ語(公用語)"],
+      officialLanguagesNote: "行政手続法(2004年法律第500号)第16条により行政手続の言語とされる。憲法本文に「公用語」を明記する単独の条項はない。",
+      currencies: [{ name: "チェコ・コルナ", code: "CZK" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "ボヘミアの伝統的な紋章色に由来するとされる。" },
+        { color: "赤", text: "同じくボヘミアの伝統的な紋章色に由来するとされる。" },
+        { text: "青い三角形は1920年にチェコスロバキアの旗に加えられ、当時のスロバキアとの結びつきを示した。1993年の分離後もチェコはこの旗を継承し、現在の青はスロバキアを指すものではないとチェコ外務省は説明している。" },
+      ],
+    },
+    trivia: [
+      "1993年にチェコスロバキアがチェコとスロバキアに分かれた。",
+      "「ロボット」という言葉は、チェコの作家カレル・チャペックが1920年に発表した戯曲「R.U.R.」で初めて使われたとされる。",
+    ],
+    foodCulture:
+      "スヴィーチュコヴァー(牛肉にクリーム入りの野菜ソースを添える料理)、クネドリーキ(小麦粉やジャガイモなどを使った蒸し・ゆで料理で、肉料理の付け合わせにする)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "プラハ歴史地区", description: "プラハ城やカレル橋など、さまざまな時代の建築が残る歴史地区。", illustrationId: null },
+      { name: "チェスキー・クルムロフ歴史地区", description: "ヴルタヴァ川に囲まれるように広がる中世の街と城。", illustrationId: null },
+      { name: "テルチ歴史地区", description: "広場を囲むルネサンス・バロック様式の街並み。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  td: {
+    catchphrase: "砂漠と湖が織りなす、サハラの大地",
+    introduction:
+      "アフリカ中央部の内陸国。北部はサハラ砂漠、南部は比較的降水量が多い地域で、国の西側にはチャド湖がある。",
+    basicInfo: {
+      population: { display: "約2,100万人", statYear: 2025 },
+      area: { km2: 1284000 },
+      officialLanguages: ["フランス語(公用語)", "アラビア語(公用語)"],
+      officialLanguagesNote: "過去の憲法(1996年・2018年改正版)第9条でフランス語・アラビア語を公用語と規定。2023年公布の現行憲法における該当条文の番号は確認できていない。",
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空や希望、比較的水に恵まれた南部を表すという解釈がある。" },
+        { color: "黄", text: "太陽と北部の砂漠を表すという解釈がある。" },
+        { color: "赤", text: "発展、団結、独立のための犠牲を表すという解釈がある。" },
+        { text: "フランスの三色旗の形式と汎アフリカの色彩を組み合わせている。" },
+      ],
+    },
+    trivia: [
+      "チャドとルーマニアの国旗は、青・黄・赤の縦三色でよく似ている。色の微妙な違いだけで見分けるのは難しいことがある。",
+      "サハラ砂漠のウニアンガ湖群では、地下水が蒸発で失われる水を補っている。",
+    ],
+    foodCulture:
+      "ブール(キビやモロコシなどの粉を加熱して練った主食。ソースを添えて食べる)、ダラバ(オクラや野菜などを煮込む料理。ブールと一緒に食べることがある)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ウニアンガ湖群", description: "地下水に支えられた、サハラ砂漠の湖群。", illustrationId: null },
+      { name: "エネディ山地(自然的・文化的景観)", description: "砂岩が風化してできた奇岩と、多数の岩絵が残る景観。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cf: {
+    catchphrase: "森と草原が交わる、アフリカの中心",
+    introduction:
+      "アフリカ大陸の中央に位置する内陸国。北部のサバンナから南部の熱帯林まで、多様な自然環境が広がる。",
+    basicInfo: {
+      population: { display: "約551万人", statYear: 2025 },
+      area: { km2: 623000 },
+      officialLanguages: ["フランス語(公用語)", "サンゴ語(国語)"],
+      currencies: [{ name: "中央アフリカCFAフラン", code: "XAF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空と自由を表すという解釈がある。" },
+        { color: "白", text: "平和と尊厳を表すという解釈がある。" },
+        { color: "緑", text: "希望と信念を表すという解釈がある。" },
+        { color: "黄", text: "寛容を表すという解釈がある。" },
+        { text: "4本の横帯を貫く赤い縦帯は独立のための犠牲を表すとされ、黄色い星は明るい未来への願いを表すという解釈がある。フランスの三色と汎アフリカの色彩を組み合わせた旗である。" },
+      ],
+    },
+    trivia: [
+      "サンゴ語は、異なる母語を持つ人々の間でも使われる共通語である。",
+      "首都バンギはウバンギ川に面する河港都市で、対岸はコンゴ民主共和国の町ゾンゴにあたる。",
+    ],
+    foodCulture:
+      "ゴゾ(キャッサバの粉を練った主食で、ソースと合わせる)、落花生のソース(葉野菜などと合わせ、ゴゾに添えて食べることがある)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "マノヴォ＝グンダ・サン・フローリス国立公園", description: "草原・湿地などが広がる自然遺産。保全上の課題から危機遺産にも登録されている。", illustrationId: null },
+      { name: "サンガ三国保護地域", description: "中央アフリカ・カメルーン・コンゴ共和国の3か国で共有する熱帯林。マルミミゾウやゴリラなどが生息する。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cn: {
+    catchphrase: "悠久の歴史と多彩な文化が広がる大国",
+    introduction:
+      "東アジアに位置し、高山、砂漠、大河、沿岸部の都市など多様な地形を持つ。長い歴史の中で文字、思想、工芸、食文化が発展した。",
+    basicInfo: {
+      population: { display: "約14億489万人", statYear: 2025 },
+      area: { km2: 9600000 },
+      officialLanguages: ["中国語(標準中国語・普通話)"],
+      officialLanguagesNote: "憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定める。2000年施行の国家通用言語文字法は普通話を「国家通用言語」と位置づけるが、「公用語」という用語は条文上使われていない。",
+      currencies: [{ name: "人民元", code: "CNY" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "革命を表す。" },
+        { text: "大きな黄色い星は中国共産党を、4つの小さな星は人民を表し、大きな星と合わせて党の指導下での団結を示すと中国政府は説明している。小さな星はそれぞれ一つの頂点が大きな星の中心を向くように配置され、1949年に採用されたこの旗は五星紅旗と呼ばれる。" },
+      ],
+    },
+    trivia: [
+      "2012年の政府調査で、万里の長城の全長は21,196.18kmと発表された。歴代の城壁・防御施設をすべて合わせた数値である。",
+      "兵馬俑は1974年、井戸を掘っていた農民によって偶然発見されたとされる。",
+      "北京ダックは、焼いたアヒルの皮や肉を薄い皮などで包んで食べる料理として知られる。",
+    ],
+    foodCulture:
+      "北京ダック(焼いたアヒルの皮や肉を薄い皮などで包んで食べる料理)、タンフールー(糖葫芦)(サンザシなどの果物を串に刺し、砂糖の飴で包んだ菓子)、麻婆豆腐(豆腐やひき肉を辛いソースで煮る四川料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "万里の長城", description: "歴代王朝が築いた城壁や防御施設の大規模な遺構。", illustrationId: null },
+      { name: "秦の始皇帝陵", description: "中国を統一した秦の始皇帝の陵墓。兵馬俑で知られる。", illustrationId: null },
+      { name: "北京と瀋陽の明・清王朝皇宮", description: "北京の紫禁城と瀋陽の皇宮が伝える明・清の宮廷文化。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tn: {
+    catchphrase: "地中海とサハラが出会う、文明の交差点",
+    introduction:
+      "アフリカ北部の地中海に面する国。古代カルタゴやローマ時代の遺跡、旧市街、南部の砂漠などが見られる。",
+    basicInfo: {
+      population: { display: "約1,235万人", statYear: 2025 },
+      area: { km2: 163610 },
+      officialLanguages: ["アラビア語(公用語)"],
+      officialLanguagesNote: "2022年憲法第6条に基づく。",
+      currencies: [{ name: "チュニジア・ディナール", code: "TND" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "抑圧に抵抗した人々の犠牲を表すという解釈がある。" },
+        { color: "白", text: "白い円は平和を表すとされる。" },
+        { text: "赤い三日月と星はイスラム文化で用いられてきた伝統的な図柄。19世紀のオスマン帝国の旗を参考にしながら、中央の白い円によって独自の旗になった。" },
+      ],
+    },
+    trivia: [
+      "南部のタタウィンやトズール、ジェルバ島などは、映画「スター・ウォーズ」シリーズの惑星タトゥイーンのロケ地として知られる。",
+      "唐辛子を使う調味料ハリッサの製法や食習慣は、2022年にUNESCO無形文化遺産に登録された。世界遺産とは別の制度である。",
+    ],
+    foodCulture:
+      "クスクス(小麦の細かな粒を蒸し、野菜や肉などと合わせる)、ブリック(薄い生地で卵などを包んで揚げる料理)、ハリッサ(唐辛子を使った調味料)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "カルタゴ遺跡", description: "地中海交易で栄えた古代都市と、後のローマ時代の遺跡。", illustrationId: null },
+      { name: "エル・ジェムの円形闘技場", description: "ローマ時代の大規模な観客用建築である円形闘技場。", illustrationId: null },
+      { name: "チュニス旧市街", description: "モスクや市場、歴史的な住宅などが残る旧市街。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  cl: {
+    catchphrase: "砂漠から氷河まで、南北に伸びる大地",
+    introduction:
+      "南アメリカの太平洋沿岸に細長く広がる国。北部のアタカマ砂漠、アンデス山脈、南部の氷河など、地域によって景観が大きく異なる。",
+    basicInfo: {
+      population: { display: "約1,986万人", statYear: 2025 },
+      area: { km2: 756000 },
+      officialLanguages: ["スペイン語"],
+      officialLanguagesNote: "憲法に公用語を定める明文規定はなく、スペイン語は事実上の公用語として機能している。",
+      currencies: [{ name: "チリ・ペソ", code: "CLP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空と太平洋を表すという解釈がある。" },
+        { color: "白", text: "アンデス山脈の雪を表すとされる。" },
+        { color: "赤", text: "独立のために流された血を表すとされる。" },
+        { text: "白い一つ星は立法・行政・司法の三権や、単一国家としてのまとまりを象徴するという解釈をチリ政府が紹介している。1817年10月18日に採用され、「孤独な星(La Estrella Solitaria)」と呼ばれる。" },
+      ],
+    },
+    trivia: [
+      "北部の乾燥地帯から南部の寒冷地帯まで、南北で気候が大きく変わる。",
+      "南北の長さは約4,270kmに及び、世界で最も南北に長い国とされる。",
+    ],
+    foodCulture:
+      "エンパナーダ(肉などの具を生地で包んで焼く、または揚げる料理)、パステル・デ・チョクロ(トウモロコシの生地を肉などに重ねて焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ラパ・ヌイ国立公園", description: "ラパ・ヌイ(イースター島)の人々が築いた祭祀施設やモアイ像が残る文化遺産。", illustrationId: null },
+      { name: "バルパライソの海港都市の歴史地区", description: "丘の斜面に広がる、海上交易で栄えた港町の歴史地区。", illustrationId: null },
+      { name: "チロエの教会群", description: "島の木造建築とキリスト教文化の融合を伝える16の教会。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tv: {
+    catchphrase: "青い海に浮かぶ、9つの島々の国",
+    introduction:
+      "南太平洋にある小さな島国。サンゴ礁に由来する低い島々からなり、海と深く結びついた生活文化を持つ一方、海面上昇などの課題に直面している。",
+    basicInfo: {
+      population: { display: "約0.9万人", statYear: 2025 },
+      area: { km2: 26 },
+      officialLanguages: ["ツバル語", "英語"],
+      currencies: [{ name: "オーストラリア・ドル", code: "AUD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "島々を囲む海を表すとされる。" },
+        { text: "左上のユニオンジャックは英国との歴史的な関係を示す。9つの黄色い星は国を構成する9つの島・環礁を表し、その配置は島々の位置関係を模している。1978年の独立時の旗を基に、一時期の変更を経て1997年にユニオンジャックを含む意匠が復活した。" },
+      ],
+    },
+    trivia: [
+      "常備軍を持たず、治安維持は警察が担っている。",
+      "インターネットの国別ドメイン「.tv」はツバルに割り当てられている。",
+    ],
+    foodCulture:
+      "プラカ(タロイモの仲間で、島の伝統的な主食の一つ)、魚とココナツ(魚をココナツクリームと合わせる料理など)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  dk: {
+    catchphrase: "海と暮らしを結ぶ、北欧の王国",
+    introduction:
+      "ユトランド半島と多くの島々に広がる北欧の国。海運、デザイン、自転車文化などで知られ、グリーンランドとフェロー諸島はデンマーク王国の自治領である。",
+    basicInfo: {
+      population: { display: "約605万人", statYear: 2026 },
+      area: { km2: 43000 },
+      officialLanguages: ["デンマーク語"],
+      officialLanguagesNote: "憲法に公用語を定める明文規定はなく、裁判所法に限定的な言及があるのみ。デンマーク語は事実上の公用語として機能している。",
+      currencies: [{ name: "デンマーク・クローネ", code: "DKK" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "赤地に白い十字はダンネブロと呼ばれる旗で、白い十字はキリスト教の伝統と結びついている。十字の交点が左に寄る形は、他の北欧諸国の旗にも見られる。1219年に現在のエストニアで旗が天から降ったという伝説があるが、史実として確定した話ではない。" },
+      ],
+    },
+    trivia: [
+      "誕生日には、国旗ダンネブロをかたどった小さな旗でケーキを飾る習慣がある。",
+      "EU加盟国の中で、ユーロを導入していない国の一つ。独自の通貨を維持するオプトアウト(適用除外)を持つ。",
+    ],
+    foodCulture:
+      "スモーブロー(ライ麦パンに魚や肉などをのせるオープンサンド)、フリカデラ(ひき肉を丸めて焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "イェリング墳墓群、ルーン文字石碑群と教会", description: "古墳とルーン文字の石碑が、王国の形成やキリスト教化を伝える。", illustrationId: null },
+      { name: "クロンボー城", description: "デンマークとスウェーデンの間の海峡に面した城。", illustrationId: null },
+      { name: "ヴァイキング時代の環状要塞群", description: "10世紀後半に造られた5つの円形要塞群。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  de: {
+    catchphrase: "歴史と技術が息づく、ヨーロッパの中心",
+    introduction:
+      "ヨーロッパ中央部に位置し、9か国と国境を接する。歴史的な街並みや音楽、工業技術、豊かな森林など、多彩な特色がある。",
+    basicInfo: {
+      population: { display: "約8,347万人", statYear: 2025 },
+      area: { km2: 357000 },
+      officialLanguages: ["ドイツ語(公用語)"],
+      officialLanguagesNote: "基本法(憲法)自体はドイツ語を公用語と明記していないが、行政手続法第23条・裁判所構成法第184条がドイツ語を行政・裁判の言語と定めている。",
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { text: "黒・赤・金は、19世紀の統一と自由を求める運動の象徴となった三色である。1848年にはドイツ連邦と国民議会がこの三色を採用し、1949年に連邦共和国の基本法でこの三色が国旗の色に定められた。個々の色に割り当てられた公式な意味はない。" },
+      ],
+    },
+    trivia: [
+      "1990年10月3日に東西ドイツが統一され、現在は「ドイツ統一の日」という祝日である。",
+      "ドイツ国歌の旋律は、作曲家ハイドンが1797年に作った曲に由来する。",
+    ],
+    foodCulture:
+      "ブラートヴルスト(焼いて食べるソーセージ)、プレッツェル(結び目のような形をしたパン)、ザワークラウト(キャベツを乳酸発酵させた食品)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ケルン大聖堂", description: "ゴシック建築を代表する大聖堂。長い年月をかけて建設された。", illustrationId: null },
+      { name: "アーヘン大聖堂", description: "カール大帝の宮廷礼拝堂を中心とする歴史的な聖堂。", illustrationId: null },
+      { name: "ヴァイマル、デッサウ、ベルナウのバウハウスとその関連遺産群", description: "近代建築やデザインに大きな影響を与えた学校の関連建築群。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tg: {
+    catchphrase: "海岸から丘陵へ、多彩な文化が続く国",
+    introduction:
+      "西アフリカのギニア湾に面する南北に細長い国。海岸部から丘陵、北部のサバンナへと景観が変化し、地域ごとに多様な文化がある。",
+    basicInfo: {
+      population: { display: "約859万人", statYear: 2025 },
+      area: { km2: 56790 },
+      officialLanguages: ["フランス語(公用語)", "エウェ語(国家語)", "カビエ語(国家語)"],
+      officialLanguagesNote: "2024年施行の現行憲法は公用語の指定自体を法律事項とし、憲法本文には明記していない。フランス語は実務上の公用語として機能している。エウェ語・カビエ語は1970年代に国家語として指定された(指定年は資料により1975年・1980年の両説がある)。",
+      currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "森林や農業、希望を表す。" },
+        { color: "黄", text: "信念や地下資源、共通の未来へ向かう成熟を表す。" },
+        { text: "赤い四角は独立や民主主義、法の支配のために命を落とした人々の犠牲を表し、白い星は平和、光、知性を表す。1960年4月27日の独立時に採用され、緑3本と黄2本の横帯が交互に並ぶ。" },
+      ],
+    },
+    trivia: [
+      "トーゴの国旗は美術家ポール・アヒーによってデザインされた。",
+      "国名はトーゴ湖畔の町トーゴヴィルに由来するとされ、現地のエウェ語で「湖」や「川の向こう側」を意味するなど、複数の説明がある。",
+    ],
+    foodCulture:
+      "パート(トウモロコシなどを使った練り状の主食。葉野菜などのソースを添える)、フフ(ゆでたヤムイモなどをついて練り、落花生のソースなどと合わせる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "クタマク、バタマリバ人の土地", description: "ベナンと共有する文化遺産。バタマリバの土造りの塔状住居が特徴。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
