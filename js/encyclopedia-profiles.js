@@ -4006,6 +4006,344 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  ne: {
+    catchphrase: "砂漠と大河が出会うサヘルの国",
+    introduction:
+      "西アフリカの内陸国。北にはサハラ砂漠が広がり、南西部をニジェール川が流れる。乾燥した土地で育まれた交易や牧畜の文化が息づく。",
+    basicInfo: {
+      population: { display: "約2,792万人", statYear: 2025 },
+      area: { km2: 1267000 },
+      officialLanguages: ["ハウサ語(国語)", "フランス語・英語(業務言語)"],
+      officialLanguagesNote: "2025年の再建憲章(第12条)に基づく。",
+      currencies: [{ name: "西アフリカCFAフラン", code: "XOF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "オレンジ", text: "北部に広がるサハラ砂漠の乾いた大地を表すとされる。" },
+        { color: "白", text: "純粋さを表すとされる。" },
+        { color: "緑", text: "南部の肥沃な土地や希望を表すとされる。" },
+        { text: "中央のオレンジ色の円は太陽を表すとされる。" },
+      ],
+    },
+    trivia: [
+      "国名はニジェール川に由来する。隣国ナイジェリアも同じ川に由来する名前を持つ。",
+      "アガデスには土を使った建築が残り、サハラを横断する交易の歴史を伝えている。",
+    ],
+    foodCulture:
+      "トー(雑穀の粉を練って作る主食。野菜や肉のソースなどを添える)、キリシ(薄く切った肉を乾燥させ、香辛料などで味付けする食品)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "アガデス歴史地区", description: "土造りの建築が残るサハラ交易の拠点。", illustrationId: null },
+      { name: "アイル・テネレ自然保護区群", description: "砂漠と山地の景観を守る広大な保護区。", illustrationId: null },
+      { name: "W・アルリ・ペンジャリ自然公園群", description: "ベナン、ブルキナファソと共有する野生動物の生息地。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  jp: {
+    catchphrase: "四季と伝統、先端技術が交わる島国",
+    introduction:
+      "東アジアの太平洋に位置する島国。本州・北海道・九州・四国を中心に多くの島から成り、山地や火山が多い。地域ごとに異なる食や祭りの文化がある。",
+    basicInfo: {
+      population: { display: "約1億2,260万人", statYear: 2026 },
+      area: { km2: 377973.68 },
+      officialLanguages: ["日本語(事実上の公用語)"],
+      officialLanguagesNote: "日本語を公用語と定める法律はないが、裁判所法第74条が裁判での使用を定める。",
+      currencies: [{ name: "円", code: "JPY" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "白", text: "白地に赤い円を配したデザイン。国旗・国歌法は色自体の象徴的な意味を定めていない。" },
+        { text: "赤い円は太陽を表す。日の丸と呼ばれ、1999年の国旗・国歌法で日章旗が国旗と明記された。" },
+      ],
+    },
+    trivia: [
+      "国土地理院が2023年に公表した集計では、日本の島は14,125島。地図の精度向上で従来の集計が見直された。",
+      "1964年に東海道新幹線が開業し、高速鉄道の発展に大きな影響を与えた。",
+      "和食は2013年にユネスコ無形文化遺産に登録された。建物や自然を対象とする世界遺産とは別の制度。",
+    ],
+    foodCulture:
+      "寿司(酢飯と魚介類などを組み合わせる料理。握り、巻き寿司など多彩な形がある)、そば(そば粉を使った麺料理。冷たいざるそばや温かいかけそばなどがある)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "富士山―信仰の対象と芸術の源泉", description: "山への信仰や絵画などの文化を伝える。文化遺産。", illustrationId: null },
+      { name: "姫路城", description: "白い城壁と優美な姿で知られる近世の城郭。", illustrationId: null },
+      { name: "屋久島", description: "多雨の山地に樹齢の長いスギなどの森林が広がる。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  nz: {
+    catchphrase: "南十字星の下、山と海が織りなす島国",
+    introduction:
+      "南太平洋にある国で、北島と南島が中心。氷河を抱く山々、火山、海岸など多様な自然があり、先住民マオリの文化も大切な位置を占めている。",
+    basicInfo: {
+      population: { display: "約532万人", statYear: 2025 },
+      area: { km2: 270534 },
+      officialLanguages: ["英語(公用語)", "マオリ語(公用語)", "ニュージーランド手話(公用語)"],
+      officialLanguagesNote: "2026年8月施行の英語言語法により英語も公用語に追加され、3言語体制となった。",
+      currencies: [{ name: "ニュージーランド・ドル", code: "NZD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "紺", text: "周囲に広がる海と空を表す。" },
+        { text: "左上のユニオンジャックはイギリスとの歴史的な関係を示す。" },
+        { text: "白い縁取りの赤い4つの星は南十字星を表し、南半球にあることを示す。" },
+      ],
+    },
+    trivia: [
+      "2015〜2016年に国旗変更をめぐる国民投票が行われ、現在の国旗が維持された。",
+      "キーウィは夜行性の飛べない鳥。国民を親しみを込めてキーウィと呼ぶこともある。",
+    ],
+    foodCulture:
+      "ハンギ(熱した石を使って土の中で肉や野菜などを蒸し焼きにするマオリの伝統的な調理法)、パブロバ(メレンゲを焼き、果物やクリームをのせる菓子。発祥地には諸説ある)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "トンガリロ国立公園", description: "火山の景観とマオリの信仰に結びつく複合遺産。", illustrationId: null },
+      { name: "テ・ワヒポウナム―南西ニュージーランド", description: "氷河、山岳、フィヨルドが見られる自然遺産。", illustrationId: null },
+      { name: "ニュージーランドの亜南極諸島", description: "海鳥などが暮らす南方の島々。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  np: {
+    catchphrase: "ヒマラヤの峰々と祈りの文化が息づく国",
+    introduction:
+      "インドと中国に挟まれた内陸国。北にヒマラヤ山脈、南には平野が広がる。多くの民族と言語が共存し、ヒンドゥー教や仏教の文化が見られる。",
+    basicInfo: {
+      population: { display: "約2,962万人", statYear: 2025 },
+      area: { km2: 147000 },
+      officialLanguages: ["ネパール語(連邦の公用語)"],
+      officialLanguagesNote: "各州は州法で、ネパール語に加え独自の公用語を定めることができる。",
+      currencies: [{ name: "ネパール・ルピー", code: "NPR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "憲法で定められた国の色である深紅色(クリムゾン)。国花はシャクナゲで、深紅は勇気を表すとも説明される。" },
+        { color: "紺", text: "縁取りの色。平和を表すとされる。" },
+        { text: "伝統的な二連の旗の形。ヒマラヤの山々を連想させるという解釈もある。" },
+        { text: "上部の白い月には8本、下部の白い太陽には12本の光線があり、国の永続を願う象徴とも解釈される。" },
+      ],
+    },
+    trivia: [
+      "独立国の国旗で唯一、四角形ではない。憲法の附則第1には線や円を使った作図手順まで定められている。",
+      "エベレスト(ネパール名サガルマータ)は中国との国境に位置し、標高は8,848.86メートル。",
+    ],
+    foodCulture:
+      "ダルバート(豆のスープとご飯を中心に、野菜のおかずなどを組み合わせる食事)、モモ(肉や野菜などを包んで蒸す餃子に似た料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "カトマンズの谷", description: "王宮広場や寺院などの歴史的建造物。", illustrationId: null },
+      { name: "サガルマータ国立公園", description: "エベレストを含むヒマラヤの山岳地帯。", illustrationId: null },
+      { name: "ルンビニ―仏陀の生誕地", description: "仏教の開祖が生まれた地として知られる。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  no: {
+    catchphrase: "フィヨルドと北極圏の光が彩る国",
+    introduction:
+      "スカンディナビア半島の西側に位置し、海が深く入り込んだフィヨルドが有名。北極圏にまたがり、夏の白夜や冬のオーロラが見られる地域がある。",
+    basicInfo: {
+      population: { display: "約561万人", statYear: 2025 },
+      area: { km2: 386000 },
+      officialLanguages: ["ノルウェー語(書き言葉はブークモールとニーノシュクの2つ)", "サーミ語(行政地域で公的地位)"],
+      currencies: [{ name: "ノルウェー・クローネ", code: "NOK" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "地色の赤は、白・紺とともにデンマークの旗と共通する配色で、両国の歴史的な結びつきが見られる。" },
+        { color: "白", text: "十字の縁取りの白も、赤・紺とともにデンマークの旗と共通する配色の一つ。" },
+        { color: "紺", text: "十字の色。北欧協力機構の説明では、かつてのスウェーデンとの連合を象徴する。" },
+        { text: "十字の交点が旗竿側に寄った北欧に共通する意匠(北欧十字)。現在につながるデザインは1821年に選ばれた。" },
+      ],
+    },
+    trivia: [
+      "フィヨルドは主に氷河が谷を削り、その後に海水が入り込んでできた地形。",
+      "他のノーベル賞とは異なり、平和賞の授賞式はノルウェーのオスロで行われる。",
+    ],
+    foodCulture:
+      "フォーリコール(羊肉とキャベツを煮込んだ家庭料理)、ブルーノスト(乳清などを煮詰めて作る茶色い乳製品。甘みのある風味が特徴)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "西ノルウェーフィヨルド群", description: "ガイランゲルフィヨルドとネーロイフィヨルドの雄大な景観。", illustrationId: null },
+      { name: "ブリッゲン", description: "港町ベルゲンに残る木造の歴史的商館街。", illustrationId: null },
+      { name: "ウルネスの木造教会", description: "北欧の木造教会建築を伝える。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  bh: {
+    catchphrase: "真珠の海と古代交易の記憶を持つ島国",
+    introduction:
+      "ペルシャ湾に位置する島国。古くから交易と真珠採取で栄え、現在は金融や石油関連産業なども発展している。",
+    basicInfo: {
+      population: { display: "約160万人", statYear: 2025 },
+      area: { km2: 786.8 },
+      officialLanguages: ["アラビア語(公用語)"],
+      officialLanguagesNote: "憲法第2条に基づく。",
+      currencies: [{ name: "バーレーン・ディナール", code: "BHD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "ペルシャ湾沿岸で歴史的に用いられた赤い旗の伝統を受け継ぐ。" },
+        { color: "白", text: "周辺諸国の旗との区別や歴史的な条約との関係が指摘される。" },
+        { text: "5つの白い突起はイスラム教の五行を表すと説明される。カタールの国旗との見分け方は、バーレーンが赤で突起5つ、カタールがえんじ色で突起9つ。" },
+      ],
+    },
+    trivia: [
+      "養殖真珠が普及する以前、天然真珠の採取と交易は島の経済を支えた。",
+      "キング・ファハド・コーズウェイでサウジアラビアとつながっている。",
+    ],
+    foodCulture:
+      "マチブース(香辛料で味付けした米と肉や魚を組み合わせる料理)、ハルワ(砂糖やでんぷん、香辛料などで作る甘い菓子)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バーレーン要塞―古代ディルムンの港と首都", description: "古代交易都市の歴史が重なる遺跡。", illustrationId: null },
+      { name: "真珠採取―島の経済を物語る遺産", description: "真珠産業に関わる建物や海の環境を伝える。", illustrationId: null },
+      { name: "ディルムンの墳墓群", description: "古代の多数の墓が残る考古遺跡。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ht: {
+    catchphrase: "独立の歴史と豊かな芸術が息づくカリブの国",
+    introduction:
+      "カリブ海のイスパニョーラ島西部を占め、東はドミニカ共和国と接する。独立の歴史や、絵画、音楽、食に独自の文化が見られる。",
+    basicInfo: {
+      population: { display: "約1,191万人", statYear: 2025 },
+      area: { km2: 27750 },
+      officialLanguages: ["ハイチ・クレオール語(公用語)", "フランス語(公用語)"],
+      officialLanguagesNote: "1987年憲法第5条に基づく。",
+      currencies: [{ name: "グールド", code: "HTG" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "紺", text: "上部の青は、フランス三色旗を背景に、独立運動を担った人々の団結を表したとされる(下部の赤と対になる配色)。" },
+        { color: "赤", text: "下部の赤も、上部の青とともに独立運動を担った人々の団結を表したとされる。" },
+        { text: "中央の国章にはヤシの木や旗、大砲などが描かれ、自由と独立を守る意志を示す。" },
+        { text: "国章の標語「L'Union fait la force」は、団結は力なりという意味。" },
+      ],
+    },
+    trivia: [
+      "奴隷制に抗う革命を経て1804年に独立し、黒人による世界初の独立共和国となった。",
+      "かぼちゃを使うスープ・ジュムは独立と自由を祝う料理で、2021年にユネスコ無形文化遺産に登録された。",
+    ],
+    foodCulture:
+      "スープ・ジュム(かぼちゃや野菜、肉などを煮込むスープ)、グリオ(味付けした豚肉を加熱し、揚げるなどして仕上げる料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "国立歴史公園―シタデル、サン・スーシ、ラミエ", description: "独立後の要塞や宮殿などを含む歴史遺産。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  pk: {
+    catchphrase: "インダス文明と高峰がつなぐ国",
+    introduction:
+      "南アジアに位置し、北部にはカラコルムなどの山々がそびえる。インダス川流域には古代文明の遺跡があり、多様な言語や食文化を持つ。",
+    basicInfo: {
+      population: { display: "約2億5,522万人", statYear: 2025 },
+      area: { km2: 796000 },
+      officialLanguages: ["ウルドゥー語(国語)", "英語(行政等で使用)"],
+      officialLanguagesNote: "憲法第251条に基づく。英語は代替措置が整うまで公的に使用される。",
+      currencies: [{ name: "パキスタン・ルピー", code: "PKR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "イスラム教徒を象徴する。" },
+        { color: "白", text: "旗竿側の白い帯はイスラム教以外の宗教を信仰する人々を表す。" },
+        { text: "三日月は発展や進歩を象徴する。" },
+        { text: "五角の星は光や知識を象徴する。" },
+      ],
+    },
+    trivia: [
+      "K2はカラコルム山脈にある標高8,611メートルの高峰で、エベレストに次ぐ高さを持つ。",
+      "モヘンジョダロには整然とした街路や排水設備の跡が残る。",
+    ],
+    foodCulture:
+      "ビリヤニ(香辛料と米、肉などを組み合わせる料理)、チャプリ・カバブ(香辛料などを混ぜたひき肉を平たくして焼く料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "モヘンジョダロの考古遺跡", description: "インダス文明の都市遺跡。", illustrationId: null },
+      { name: "タキシラ", description: "仏教や古代交易の歴史を伝える遺跡群。", illustrationId: null },
+      { name: "ラホール城とシャーラマール庭園", description: "ムガル帝国時代の宮殿建築と庭園。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  va: {
+    catchphrase: "ローマの中にある世界最小の独立国",
+    introduction:
+      "イタリアの首都ローマに囲まれた小さな独立国。カトリック教会の中心で、サン・ピエトロ大聖堂や美術館などの芸術・建築で知られる。",
+    basicInfo: {
+      population: { display: "882人(居住者)", statYear: 2024 },
+      area: { km2: 0.44 },
+      officialLanguages: ["イタリア語(市国の日常・行政)", "ラテン語(聖座の公用語)"],
+      currencies: [{ name: "ユーロ", code: "EUR" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黄", text: "教皇庁の旗の伝統を受け継ぐ配色の一つ(白とともに用いられる)。" },
+        { color: "白", text: "同じく教皇庁の旗の伝統を受け継ぐ配色で、紋章側の地色となっている。" },
+        { color: "金", text: "交差する2本の鍵のうち金色の鍵。伝統的には天における権能を表すと解釈される。" },
+        { color: "銀", text: "もう一方の銀色の鍵。伝統的には地上における権能を表すと解釈される。2本の鍵は、聖ペテロに託された天国の鍵を表すとされる。" },
+        { text: "交差する鍵の上の三重冠は教皇の権威を示す伝統的な象徴。" },
+        { text: "独立国の国旗では珍しい正方形のデザイン。" },
+      ],
+    },
+    trivia: [
+      "面積は約0.44平方キロメートル。独立国の中で最も小さい。",
+      "市国の国籍は職務などとの関係が深く、国内に住む人の全員が国籍を持つわけではない。",
+      "バチカン市国全体が1984年に世界遺産に登録された。",
+    ],
+    foodCulture:
+      "パスタ(周囲のローマでも親しまれる麺料理。トマトやチーズなどを使った多彩な料理がある)、ローマ風ピッツァ(周囲のローマで親しまれる、薄く焼き上げるピッツァ)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バチカン市国", description: "国全体が対象。大聖堂や美術館などの文化財を含む。", illustrationId: null },
+      { name: "ローマ歴史地区と聖座の治外法権を有する施設等", description: "イタリアとの共有遺産。市国外の聖座の施設も含む。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  pa: {
+    catchphrase: "二つの大洋と二つの大陸をつなぐ国",
+    introduction:
+      "中央アメリカの細長い地峡に位置し、カリブ海と太平洋に面する。パナマ運河が世界の海上輸送を支え、熱帯林には豊かな生物が暮らす。",
+    basicInfo: {
+      population: { display: "約457万人", statYear: 2025 },
+      area: { km2: 75517 },
+      officialLanguages: ["スペイン語(公用語)"],
+      officialLanguagesNote: "憲法第7条に基づく。",
+      currencies: [
+        { name: "バルボア", code: "PAB" },
+        { name: "米ドル", code: "USD" },
+      ],
+    },
+    flagMeaning: {
+      items: [
+        { text: "青と赤は独立当時の主要な二つの政治勢力を表す。" },
+        { color: "白", text: "両勢力の平和を表す。" },
+        { text: "青い星は市民生活の純粋さと誠実さを表す。" },
+        { text: "赤い星は秩序を支える権威と法を表す。" },
+      ],
+    },
+    trivia: [
+      "パナマ運河は1914年に開通。水門によって船を上下させ、太平洋と大西洋側の海を結ぶ。",
+      "パナマ地峡は南北アメリカを陸地でつなぐ。動植物が大陸間を移動する道となり、生物の分布に大きな影響を与えた。",
+    ],
+    foodCulture:
+      "サンコーチョ(鶏肉や根菜、香草などを煮込むスープ)、パタコネス(未熟な調理用バナナをつぶし、揚げた料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "パナマの植民地時代の地峡横断ルート", description: "2025年登録の歴史的な交易・交通路。パナマ・ビエホと歴史地区を含む。", illustrationId: null },
+      { name: "コイバ国立公園と海洋保護特別地帯", description: "太平洋の島々と海の豊かな生態系。", illustrationId: null },
+      { name: "ダリエン国立公園", description: "熱帯林が広がる多様な生物の生息地。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
