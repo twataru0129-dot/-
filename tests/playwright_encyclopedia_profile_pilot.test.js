@@ -614,10 +614,10 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     }
 
     // ---------- テスト16: 第15弾追加後もENCYCLOPEDIA_PROFILESの登録件数は
-    // 161件(アイスランド+第1弾〜第16弾の各10か国)のみで、無関係な国が
+    // 171件(アイスランド+第1弾〜第17弾の各10か国)のみで、無関係な国が
     // 巻き込まれていない ----------
     const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が161件(アイスランド+第1弾〜第16弾の各10か国)", profileKeyCount === 161);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が171件(アイスランド+第1弾〜第17弾の各10か国)", profileKeyCount === 171);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -1723,6 +1723,69 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await openDetail(page, "bt");
     const btAfterBatch16 = await dumpDetail(page);
     check("テスト50: 第15弾最終レビュー後のブータン(憲法第1条第8項への訂正)が引き続き表示される", /第1条第8項/.test(btAfterBatch16.basicInfoItems[2]));
+    await backToList(page);
+
+    // ---------- テスト51: 第17弾(10か国)の掲載内容が実装データと一致する ----------
+    const batch17Expected = {
+      bw: { name: "ボツワナ", capital: "ハボローネ", region: "アフリカ", heritageCount: 2, triviaCount: 3, lang: /英語/, currency: /プラ/, currencyCode: /BWP/ },
+      bo: { name: "ボリビア", capital: "スクレ", region: "南アメリカ", heritageCount: 3, triviaCount: 3, lang: /スペイン語/, currency: /ボリビアーノ/, currencyCode: /BOB/ },
+      pt: { name: "ポルトガル", capital: "リスボン", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /ポルトガル語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      hn: { name: "ホンジュラス", capital: "テグシガルパ", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 2, triviaCount: 3, lang: /スペイン語/, currency: /レンピラ/, currencyCode: /HNL/ },
+      mh: { name: "マーシャル諸島", capital: "マジュロ", region: "オセアニア", heritageCount: 1, triviaCount: 3, lang: /マーシャル語/, currency: /米ドル/, currencyCode: /USD/ },
+      mg: { name: "マダガスカル", capital: "アンタナナリボ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /マダガスカル語/, currency: /アリアリ/, currencyCode: /MGA/ },
+      mw: { name: "マラウイ", capital: "リロングウェ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /英語/, currency: /マラウイ・クワチャ/, currencyCode: /MWK/ },
+      ml: { name: "マリ", capital: "バマコ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /国民言語/, currency: /CFAフラン/, currencyCode: /XOF/ },
+      mt: { name: "マルタ", capital: "バレッタ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /マルタ語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      my: { name: "マレーシア", capital: "クアラルンプール", region: "アジア", heritageCount: 3, triviaCount: 3, lang: /マレー語/, currency: /リンギット/, currencyCode: /MYR/ },
+    };
+    for (const [id, exp] of Object.entries(batch17Expected)) {
+      await openDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト51[${id}]: 国名が一致`, d.name === exp.name);
+      check(`テスト51[${id}]: 首都が一致(既存国マスターを維持)`, d.capital === exp.capital);
+      check(`テスト51[${id}]: 地域が一致(既存国マスターを維持)`, d.region === exp.region);
+      check(`テスト51[${id}]: キャッチコピーが表示される`, d.catchphraseHidden === false && typeof d.catchphrase === "string" && d.catchphrase.length > 0);
+      check(`テスト51[${id}]: 基本情報が4項目`, d.basicInfoItems.length === 4);
+      check(`テスト51[${id}]: 公用語/主な言語の表示`, exp.lang.test(d.basicInfoItems[2]));
+      check(`テスト51[${id}]: 通貨名の表示`, exp.currency.test(d.basicInfoItems[3]));
+      check(`テスト51[${id}]: 通貨コードの表示`, exp.currencyCode.test(d.basicInfoItems[3]));
+      check(`テスト51[${id}]: 国旗の意味セクションが表示される`, d.flagMeaningHidden === false);
+      check(`テスト51[${id}]: 豆知識件数が実装データと一致`, d.triviaItems.length === exp.triviaCount);
+      check(`テスト51[${id}]: 食文化セクションが表示される`, d.foodHidden === false);
+      check(`テスト51[${id}]: 世界遺産件数が実装データと一致`, d.heritageItemCount === exp.heritageCount);
+      await backToList(page);
+    }
+
+    // ---------- テスト52: 第17弾追加後も第1弾〜第16弾(アイスランド含む)の
+    // 表示内容・面積表示統一仕様(PR #171)・第15弾/第16弾品質改善ラウンドの
+    // 変更に変化が無いこと(回帰確認) ----------
+    await openDetail(page, "is");
+    const isAfterBatch17 = await dumpDetail(page);
+    check("テスト52: アイスランドの世界遺産が引き続き3件", isAfterBatch17.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "ao");
+    const aoAfterBatch17 = await dumpDetail(page);
+    check("テスト52: 第1弾(アンゴラ)の国旗の意味が引き続き表示される", aoAfterBatch17.flagMeaningHidden === false);
+    await backToList(page);
+    await openDetail(page, "cv");
+    const cvAfterBatch17 = await dumpDetail(page);
+    check("テスト52: カーボベルデの面積表示が引き続きkm²精緻表示(面積表示統一仕様)", /約4,033km²|約4033km²/.test(cvAfterBatch17.basicInfoItems[1]));
+    await backToList(page);
+    await openDetail(page, "ch");
+    const chAfterBatch17 = await dumpDetail(page);
+    check("テスト52: 第8弾(スイス)の正方形国旗表示が引き続き維持される", chAfterBatch17.flagSquareClass === true);
+    await backToList(page);
+    await openDetail(page, "bt");
+    const btAfterBatch17 = await dumpDetail(page);
+    check("テスト52: 第15弾最終レビュー後のブータン(憲法第1条第8項への訂正)が引き続き表示される", /第1条第8項/.test(btAfterBatch17.basicInfoItems[2]));
+    await backToList(page);
+    await openDetail(page, "bz");
+    const bzAfterBatch17 = await dumpDetail(page);
+    check("テスト52: 第16弾最終レビュー後のベリーズ(scorn-of-the-earthの説明)が引き続き表示される", bzAfterBatch17.flagMeaningItems.some((t) => /scorn-of-the-earth/.test(t)));
+    await backToList(page);
+    await openDetail(page, "ba");
+    const baAfterBatch17 = await dumpDetail(page);
+    check("テスト52: 第16弾最終レビュー後のボスニア・ヘルツェゴビナ(希望を象徴する太陽の説明)が引き続き表示される", baAfterBatch17.flagMeaningItems.some((t) => /希望を象徴する太陽/.test(t)));
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------

@@ -5927,6 +5927,677 @@ const ENCYCLOPEDIA_PROFILES = {
       "food": null
     }
   },
+  bw: {
+    "catchphrase": "水と野生動物が輝く、ダイヤモンドの国",
+    "introduction": "アフリカ南部の内陸国。乾燥したカラハリ地域と、豊かな水をたたえるオカバンゴ・デルタが広がる。ダイヤモンド産業も重要。",
+    "basicInfo": {
+      "population": {
+        "display": "約256万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 567000
+      },
+      "officialLanguages": [
+        "英語（公用語）",
+        "ツワナ語（国語）"
+      ],
+      "currencies": [
+        {
+          "name": "プラ",
+          "code": "BWP"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "水色",
+          "text": "空と、乾燥した国土で貴重な水や雨を象徴するとされます。"
+        },
+        {
+          "color": "黒",
+          "text": "白とともに、多様な人々の共存と調和を表すとされます(政府代表部の説明に基づく)。"
+        },
+        {
+          "color": "白",
+          "text": "黒とともに、多様な人々の共存と調和を表すとされます。中央の黒帯を白い細帯が囲むデザインです。"
+        }
+      ]
+    },
+    "trivia": [
+      "通貨のプラはツワナ語で「雨」を意味する。乾燥した土地では雨が大切な恵みとなる。",
+      "オカバンゴ川は海に達せず、カラハリ地域の内陸に大きな湿地をつくる。",
+      "ダイヤモンド産業は経済を支える重要な産業の一つ。"
+    ],
+    "foodCulture": "セスワは牛肉を柔らかく煮てからたたきほぐす料理。穀物粉を煮た主食などと合わせ、祝い事でも食べられる。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ツォディロ",
+        "description": "岩絵が残る丘陵地。",
+        "illustrationId": null
+      },
+      {
+        "name": "オカバンゴ・デルタ",
+        "description": "内陸に広がる湿地と多様な野生動物。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  bo: {
+    "catchphrase": "天空の塩原とアンデスの多民族国家",
+    "introduction": "アンデス山脈の高地からアマゾン流域の低地まで広がる内陸国。憲法上の首都はスクレで、政府・議会の主な所在地はラパス。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,258万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 1100000
+      },
+      "officialLanguages": [
+        "スペイン語（公用語）",
+        "憲法で定める36の先住民言語（ケチュア語、アイマラ語などを含む、公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ボリビアーノ",
+          "code": "BOB"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "建国と国家を守るために流された英雄たちの血を表すとされます。"
+        },
+        {
+          "color": "黄",
+          "text": "鉱物資源などの富を表すとされます。"
+        },
+        {
+          "color": "緑",
+          "text": "自然の豊かさと希望を表すとされます。"
+        },
+        {
+          "text": "2009年の政令第241号第6条に基づく説明です。国章を付した旗もあり、先住民族の象徴であるウィパラは、これとは別の国家の象徴です。"
+        }
+      ]
+    },
+    "trivia": [
+      "ウユニ塩原は雨季に薄く水が張ると、鏡のように空を映すことがある。",
+      "スクレは憲法上の首都、ラパスは政府所在地。首都と行政の中心が異なる国の一つ。",
+      "ポトシは銀の採掘によって栄え、世界遺産に登録されている。"
+    ],
+    "foodCulture": "サルテーニャは肉などの具を包んで焼くパイ。高地ではジャガイモやキヌアも食材として親しまれている。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ポトシ市街",
+        "description": "銀山の歴史を伝える都市。",
+        "illustrationId": null
+      },
+      {
+        "name": "古都スクレ",
+        "description": "歴史的建造物が残る憲法上の首都。",
+        "illustrationId": null
+      },
+      {
+        "name": "ティワナク：ティワナク文化の宗教的・政治的中心地",
+        "description": "アンデスの古代文明の遺跡。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  pt: {
+    "catchphrase": "大西洋へと船出した航海の国",
+    "introduction": "イベリア半島西部の国。大西洋のアゾレス諸島とマデイラ諸島も領土に含む。海洋探検の歴史やポルトガル語文化で知られる。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,080万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 92225
+      },
+      "officialLanguages": [
+        "ポルトガル語（公用語）"
+      ],
+      "officialLanguagesNote": "ミランダ・ド・ドウロ地域では、ミランダ語も公的に認められています。",
+      "currencies": [
+        {
+          "name": "ユーロ",
+          "code": "EUR"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "1910年の共和国成立時の委員会は、血を想起させ、勇気や勝利への意志を奮い立たせる色と説明しました。"
+        },
+        {
+          "color": "緑",
+          "text": "希望や未来への発展を表すとされます。"
+        },
+        {
+          "color": "白",
+          "text": "調和と平和を表すとされます。盾の白い点は、伝承ではキリストの5つの傷に関連するとされます。"
+        },
+        {
+          "text": "中央の天球儀は航海・海洋探検の歴史を表します。5つの青い盾と7つの金色の城は建国と独立の歴史に結び付くとされ、伝承では盾はオーリケの戦いの5人の王を、城はアルガルヴェ地方の編入に関連するとされます。"
+        }
+      ]
+    },
+    "trivia": [
+      "ポルトガル語はブラジルなどでも使われており、世界各地に話者がいる。",
+      "長崎名物のカステラは、ポルトガルから伝わった南蛮菓子をもとに、日本で独自に発展したとされる。",
+      "ファドはギターなどを伴奏に歌う音楽文化で、2011年にUNESCO無形文化遺産に登録された。"
+    ],
+    "foodCulture": "バカリャウは塩漬けにして乾燥させたタラで、さまざまな料理に使う。パステル・デ・ナタはカスタードを詰めた小さなタルト。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "シントラの文化的景観",
+        "description": "宮殿や庭園が丘陵地に広がる。",
+        "illustrationId": null
+      },
+      {
+        "name": "ポルト歴史地区、ルイス1世橋およびセラ・ド・ピラール修道院",
+        "description": "ドウロ川沿いの歴史的都市景観。",
+        "illustrationId": null
+      },
+      {
+        "name": "トマールのキリスト教修道院",
+        "description": "騎士団の歴史を伝える建築群。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  hn: {
+    "catchphrase": "二つの海とマヤ文明をつなぐ国",
+    "introduction": "中央アメリカの山がちな国。カリブ海と太平洋側のフォンセカ湾に面し、マヤ文明の遺跡や熱帯林が残る。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,101万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 112490
+      },
+      "officialLanguages": [
+        "スペイン語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "レンピラ",
+          "code": "HNL"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "水色",
+          "text": "ターコイズブルー(水色)で、大西洋と太平洋を表すとされます。"
+        },
+        {
+          "color": "白",
+          "text": "平和を表すとされます。"
+        },
+        {
+          "text": "5つの星は、かつて中央アメリカ連邦を構成したグアテマラ、エルサルバドル、ホンジュラス、ニカラグア、コスタリカのつながりを表すとされます(国連の説明に基づく)。"
+        }
+      ]
+    },
+    "trivia": [
+      "コパンのマヤ遺跡には、文字や人物が刻まれた石碑や神殿が残る。",
+      "通貨レンピラの名前は、スペインの征服に抵抗した先住民レンカの指導者レンピラに由来する。",
+      "コーヒーの生産が盛んで、重要な輸出品の一つ。"
+    ],
+    "foodCulture": "バレアーダは小麦粉のトルティーヤに豆のペーストやチーズなどをのせ、折りたたんで食べる料理。卵などを加えることもある。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "コパンのマヤ遺跡",
+        "description": "マヤ文明の石碑や階段が残る遺跡。",
+        "illustrationId": null
+      },
+      {
+        "name": "リオ・プラタノ生物圏保存地域",
+        "description": "熱帯林と河川の生態系を守る地域。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  mh: {
+    "catchphrase": "太平洋に連なるサンゴの輪",
+    "introduction": "太平洋のミクロネシアに位置し、低いサンゴ礁の島々や環礁からなる。海面上昇への対応が重要な課題。",
+    "basicInfo": {
+      "population": {
+        "display": "約4万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 180
+      },
+      "officialLanguages": [
+        "マーシャル語・英語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "米ドル",
+          "code": "USD"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "紺",
+          "text": "太平洋を表すとされます(濃青)。"
+        },
+        {
+          "color": "白",
+          "text": "ラタク(日の出)列島と平和を表すとされます。"
+        },
+        {
+          "color": "オレンジ",
+          "text": "ラリック(日の入り)列島と勇気を表すとされます。"
+        },
+        {
+          "text": "星はキリスト教の十字架を象徴するとされます。24本の光は地区を、4本の長い光はマジュロ・エバイ・ジャルート・ウォッジェの主要拠点を表します(大使館の国旗説明に基づく)。"
+        }
+      ]
+    },
+    "trivia": [
+      "環礁はサンゴ礁が輪のように発達し、内側に浅い海（礁湖）を囲む地形。",
+      "ビキニ環礁では核実験のために住民が移住を余儀なくされ、長期にわたる影響を受けた。",
+      "1954年には、日本の漁船・第五福竜丸の乗組員も核実験の放射性降下物によって被ばくした。"
+    ],
+    "foodCulture": "伝統的な食生活では魚やパンノキの実が重要で、ココナッツ、パンダナスの実なども活用する。パンノキの実を保存食にする知恵もある。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ビキニ環礁核実験場",
+        "description": "核実験の歴史と人々への影響を伝える遺産。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  mg: {
+    "catchphrase": "ここだけの命が息づく巨大な島",
+    "introduction": "アフリカ南東沖のインド洋にある島国。長く大陸から隔たってきたため、キツネザルなど独特の生物が多い。",
+    "basicInfo": {
+      "population": {
+        "display": "約3,274万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 587295
+      },
+      "officialLanguages": [
+        "マダガスカル語・フランス語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "アリアリ",
+          "code": "MGA"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "白",
+          "text": "旗竿側の縦帯の色です。一般的な解釈では純潔を象徴するとされます。"
+        },
+        {
+          "color": "赤",
+          "text": "右上の色です。一般的な解釈では主権を象徴するとされます。"
+        },
+        {
+          "color": "緑",
+          "text": "右下の色です。一般的な解釈では希望を象徴するとされます。"
+        }
+      ]
+    },
+    "trivia": [
+      "キツネザルの仲間が多く生息し、マダガスカル固有の生態系を代表する動物として知られる。",
+      "西部の乾燥林には、大きな幹が特徴のバオバブなど、独特の植物が生育する。",
+      "バニラは主要な換金作物の一つ。日本の食品にもマダガスカル産のバニラが使われている。"
+    ],
+    "foodCulture": "米を主食とし、ラヴィトゥトゥという細かくしたキャッサバの葉を豚肉などと煮込む料理が知られる。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "アンブヒマンガの丘の王領地",
+        "description": "王国の歴史と信仰を伝える丘。",
+        "illustrationId": null
+      },
+      {
+        "name": "アンドレファナの乾燥林",
+        "description": "石灰岩の尖った岩山や乾燥林が広がる。1990年登録のツィンギ・デ・ベマラ厳正自然保護区を2023年に拡張・改称。",
+        "illustrationId": null
+      },
+      {
+        "name": "アツィナナナの雨林群",
+        "description": "固有の動植物が暮らす熱帯雨林。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  mw: {
+    "catchphrase": "大きな湖と昇る太陽の国",
+    "introduction": "アフリカ南東部の内陸国。細長い国土の東側にマラウイ湖が広がり、漁業や農業が暮らしを支える。",
+    "basicInfo": {
+      "population": {
+        "display": "約2,222万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 118000
+      },
+      "officialLanguages": [
+        "英語（公用語）"
+      ],
+      "officialLanguagesNote": "チェワ語は広く使われる共通語です。",
+      "currencies": [
+        {
+          "name": "マラウイ・クワチャ",
+          "code": "MWK"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "黒",
+          "text": "アフリカ大陸の人々を表すとされます(法令の説明に基づく)。"
+        },
+        {
+          "color": "赤",
+          "text": "アフリカの自由のために犠牲となった人々の血を表すとされます。"
+        },
+        {
+          "color": "緑",
+          "text": "マラウイの常緑の自然を表すとされます。"
+        },
+        {
+          "text": "赤い昇る太陽は、アフリカ全体に訪れる希望と自由の夜明けを表すとされます。"
+        }
+      ]
+    },
+    "trivia": [
+      "マラウイ湖にはシクリッド（カワスズメ科）など多様な淡水魚が暮らす。",
+      "南部のムランジェ山は地域の人々の信仰と結び付き、2025年に文化遺産として登録された。",
+      "1964年にイギリスから独立した。"
+    ],
+    "foodCulture": "ンシマはトウモロコシ粉を水で煮て練り上げた主食。魚や野菜などを添える。この食文化は2017年にUNESCO無形文化遺産に登録された。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "マラウイ湖国立公園",
+        "description": "淡水魚の多様性で知られる湖の保護地域。",
+        "illustrationId": null
+      },
+      {
+        "name": "チョンゴニ・ロック-アート地域",
+        "description": "岩絵が伝統や暮らしを伝える。",
+        "illustrationId": null
+      },
+      {
+        "name": "ムランジェ山の文化的景観",
+        "description": "南部のムランジェ山を聖地として大切にする地域の人々の信仰や伝統を伝える文化的景観。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  ml: {
+    "catchphrase": "砂漠と大河が育んだ王国の記憶",
+    "introduction": "西アフリカの内陸国。北部にサハラ砂漠、南部にニジェール川流域が広がる。交易や学問の中心地として栄えた都市が残る。",
+    "basicInfo": {
+      "population": {
+        "display": "約2,520万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 1240000
+      },
+      "officialLanguages": [
+        "国民言語（バンバラ語など、公用語）",
+        "フランス語（作業言語）"
+      ],
+      "officialLanguagesNote": "2023年憲法第31条に基づく区分です。",
+      "currencies": [
+        {
+          "name": "CFAフラン（西アフリカ）",
+          "code": "XOF"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "緑",
+          "text": "旗竿側の色です。汎アフリカ色として、一般的には自然や希望を表すと解釈されることがあります。"
+        },
+        {
+          "color": "黄",
+          "text": "中央の色です。候補データでは金(黄)とも呼ばれます。一般的には富を表すと解釈されることがあります。"
+        },
+        {
+          "color": "赤",
+          "text": "旗竿から最も遠い色です。一般的には独立のための犠牲を表すと解釈されることがあります。"
+        },
+        {
+          "text": "配色は憲法で定められています。"
+        }
+      ]
+    },
+    "trivia": [
+      "2023年の憲法では国民言語を公用語とし、フランス語は作業言語と定めている。",
+      "トンブクトゥはサハラを越える交易とイスラムの学問で栄えた。",
+      "ジェンネの大モスクは土を使った建築で知られる。"
+    ],
+    "foodCulture": "トーはミレットやモロコシなどの穀物粉を練った主食で、野菜などのソースを添える。米やピーナッツのソースを使う料理もある。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "トンブクトゥ",
+        "description": "交易と学問の歴史を伝える都市。",
+        "illustrationId": null
+      },
+      {
+        "name": "ジェンネ旧市街",
+        "description": "土の建築で知られる歴史的な町。",
+        "illustrationId": null
+      },
+      {
+        "name": "バンディアガラの断崖（ドゴン人の地）",
+        "description": "断崖の自然と人々の文化が結びついた景観。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  mt: {
+    "catchphrase": "地中海に浮かぶ石造りの歴史博物館",
+    "introduction": "地中海中央部に位置する小さな島国。古代の巨石神殿や騎士団の城塞が残り、海上交通の要地として発展した。",
+    "basicInfo": {
+      "population": {
+        "display": "約59万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 316
+      },
+      "officialLanguages": [
+        "マルタ語（国語・公用語）",
+        "英語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ユーロ",
+          "code": "EUR"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "白",
+          "text": "歴史的な伝統色です。白・赤の起源には諸説あります。"
+        },
+        {
+          "color": "赤",
+          "text": "歴史的な伝統色です。白・赤の起源には諸説あります。"
+        },
+        {
+          "text": "左上のジョージ・クロスは、1942年4月15日に英国王ジョージ6世がマルタの人々の勇気をたたえて授与した勲章です。勲章の銘文「FOR GALLANTRY」は「勇敢な行為に対して」という意味で、マルタ十字とは異なるものです。"
+        }
+      ]
+    },
+    "trivia": [
+      "マルタ語はアラビア語などと同じセム語派に属し、ラテン文字を使って表記される。",
+      "巨石神殿の一部はエジプトのピラミッドより古い時代に築かれた。",
+      "首都バレッタは1566年に建設が始まった城塞都市。"
+    ],
+    "foodCulture": "パスティッツィはリコッタチーズや豆を詰めたパイ。ウサギ肉の煮込みも知られる。平たいパンのフティラの食文化は2020年に無形文化遺産に登録された。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ヴァレッタ市街",
+        "description": "城壁や歴史的建築が残る首都。",
+        "illustrationId": null
+      },
+      {
+        "name": "ハル・サフリエニ地下墳墓",
+        "description": "岩盤を掘って造られた先史時代の地下施設。",
+        "illustrationId": null
+      },
+      {
+        "name": "マルタの巨石神殿群",
+        "description": "先史時代の巨石建築群。1992年拡張。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  my: {
+    "catchphrase": "熱帯の森と多文化が交差する国",
+    "introduction": "マレー半島南部とボルネオ島北部にまたがる連邦国家。多様な民族・言語・食文化が共存し、熱帯雨林と近代都市が広がる。",
+    "basicInfo": {
+      "population": {
+        "display": "約3,440万人",
+        "statYear": 2026
+      },
+      "area": {
+        "km2": 330000
+      },
+      "officialLanguages": [
+        "マレー語（国語・連邦の公用語）"
+      ],
+      "officialLanguagesNote": "中国語、タミール語、英語なども広く使われています。",
+      "currencies": [
+        {
+          "name": "リンギット",
+          "code": "MYR"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "勇気を表すとされます。"
+        },
+        {
+          "color": "白",
+          "text": "純潔を表すとされます。"
+        },
+        {
+          "text": "14本の赤白の縞と14光条の星は、13州と連邦政府の結び付きを表すとされます。"
+        },
+        {
+          "color": "紺",
+          "text": "国民の団結を表すとされます(濃青)。"
+        },
+        {
+          "color": "黄",
+          "text": "王室を表すとされます。"
+        },
+        {
+          "text": "三日月はイスラム教を表すとされます。この国旗はジャルル・ゲミラン(栄光の縞)と呼ばれます。"
+        }
+      ]
+    },
+    "trivia": [
+      "首都はクアラルンプール、連邦政府の行政機能の中心はプトラジャヤ。",
+      "マレー半島側とボルネオ島側は南シナ海を隔てている。",
+      "クアラルンプールのペトロナス・ツインタワーは、どちらの塔も地上88階建て。"
+    ],
+    "foodCulture": "ナシレマはココナッツミルクで炊いた米に辛いソースや小魚などを添える料理。サテーは串焼き、ラクサは地域によって味付けが異なる麺料理。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "マラッカとジョージタウン、マラッカ海峡の古都群",
+        "description": "交易による多文化の交流を伝える。",
+        "illustrationId": null
+      },
+      {
+        "name": "キナバル自然公園",
+        "description": "高山と熱帯の多様な生物が見られる。",
+        "illustrationId": null
+      },
+      {
+        "name": "グヌン・ムル国立公園",
+        "description": "石灰岩の山々と大規模な洞窟群。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
