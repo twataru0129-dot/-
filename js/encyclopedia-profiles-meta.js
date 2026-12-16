@@ -5682,7 +5682,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "sourceName": "制作時の法令・政府資料候補",
             "url": "https://www.wipo.int/wipolex/en/text/490652",
             "legalBasisCandidate": "憲法の国語条項。公用語呼称は追加確認",
-            "note": "2008年憲法第8条の条文原文(constituteproject.org)で、条文本文がゾンカ語を「国語」と規定していることを直接確認した。同条の見出しは「公用語または国語」であり、英国政府Toponymic Factfile等の二次資料は「唯一の公式言語」とも呼ぶが、画面表示は条文本文の規定に基づき国語とした。【マージ前最終確認ラウンド追記】画面表示用のofficialLanguagesNoteは、基本情報カードの高さ抑制のため「憲法第8条では、ゾンカ語を国語と定めています。」に簡潔化した。見出しと条文本文の違い・確認経緯はこのメタデータに完全に保持しており、表示文言の簡潔化によって出典・根拠情報は失われていない。",
+            "note": "【最終レビュー訂正】条文番号を第8条から第1条第8項(Article 1, Section 8)に訂正した。2008年憲法の一次資料(wipolex: https://www.wipo.int/wipolex/en/text/490652)を確認した結果、ゾンカ語を国語と規定するのは第1条(The Kingdom of Bhutan)第8項「Dzongkha is the National Language of Bhutan.」であり、第8条はFundamental Duties(基本的義務)という別内容の条文であることが判明した(前回ラウンドでconstituteproject.orgの見出し「Official or national languages」に基づき誤って第8条と記載していた)。見出し云々の説明は本来の条文構成と無関係だったため削除する。ゾンカ語の国語としての分類(confirmed)自体に変更はない。【マージ前最終確認ラウンド追記】画面表示用のofficialLanguagesNoteは、基本情報カードの高さ抑制のため「憲法第1条第8項では、ゾンカ語を国語と定めています。」に簡潔化した。",
             "status": "confirmed"
           },
           "currencies": {

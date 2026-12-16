@@ -4876,7 +4876,7 @@ const ENCYCLOPEDIA_PROFILES = {
       "officialLanguages": [
         "ゾンカ語(国語)"
       ],
-      "officialLanguagesNote": "憲法第8条では、ゾンカ語を国語と定めています。",
+      "officialLanguagesNote": "憲法第1条第8項では、ゾンカ語を国語と定めています。",
       "currencies": [
         {
           "name": "ニュルタム",
