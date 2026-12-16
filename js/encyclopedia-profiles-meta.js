@@ -4295,6 +4295,351 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  do: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ドミニカ共和国基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/dominican_r/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(48,442km²、11,520,000人)を継承。人口は万人単位(1,152万人)に丸めて表示。首都表記「サントドミンゴ」、英名、地域、国旗パスを現行マスター(js/countries.js)と直接照合し完全一致を確認。【言語について】憲法第5条がスペイン語を公用語と定める(一般に広く知られた事実、ドミニカ共和国憲法の標準的な記載)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "旧CIA World Factbookのアーカイブ",
+        url: "https://archive.govglance.org/factbook/the-dominican",
+        status: "confirmed_partial",
+        note: "青・赤・白・紋章の一般的な解釈。法的に定められた色の象徴とは区別する。【色見本の再確認(2026-12-16)】実際のSVG(assets/flags/do.svg)の青部分(#002d62)は既存スウォッチ「青」(#1d4ed8、色差約126)より「紺」(#1e3a8a、色差約52)に数値上近いことを確認し、第11弾チャドと同様の基準で既存スキーマ内の「紺」ラベルへ変更した(色の意味を表す本文は変更していない。共通JS・CSS・色見本辞書自体は変更していない)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "メレンゲ: https://ich.unesco.org/en/state/dominican-republic-DO (UNESCO無形文化遺産)。バチャータ: https://ich.unesco.org/en/decisions/14.COM/10.B.10 (UNESCO登録決定)。",
+      },
+      foodCulture: {
+        sourceName: "ドミニカ共和国政府観光局 FAQ",
+        url: "https://www.godominicanrepublic.com/travel/faqs",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/do",
+        status: "confirmed_partial",
+        note: "国別登録総数1件(添付資料の確認値を継承)。掲載1件(サントドミンゴの植民都市)の個別ページ(https://whc.unesco.org/en/list/526/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
+  dm: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ドミニカ国基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/c_dominica/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(750km²、66,000人)を継承。人口は万人単位(6.6万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について】英語を公用語として記載(ドミニカ国憲法令(Dominica Constitution Order 1978)の枠組み・政府の公的使用に基づく、既存データセットの他の旧英領カリブ諸国(セントルシア・セントビンセント等)と同様の扱い)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "ドミニカ国政府 国旗解説",
+        url: "https://dominica.gov.dm/about-dominica/national-symbols/national-flag",
+        status: "confirmed",
+        note: "緑・黄・黒・白・赤・三色の十字・国鳥と星の意味はすべて政府公式解説に基づく。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "カリナゴの文化: https://discoverdominica.com/kalinago/ (ドミニカ国観光局)。奄美大島ほどの島: 外務省基礎データの面積値に基づく編集部の比較(https://www.mofa.go.jp/mofaj/area/c_dominica/data.html)。【重複再点検(2026-12-16)】この項目は基本情報の面積数値の単純な言い換えではなく、奄美大島という具体的な比較対象を挙げる独自の情報と判断し、変更していない。",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "カラルー: https://discoverdominica.com/taste-the-island/ (ドミニカ国観光局、確認済み)、https://www.cbiu.gov.dm/wp-content/uploads/2022/03/Dominica-Country-Guide.pdf (ドミニカ国政府ガイド、検索抜粋のため国民食との断定は避ける)。ベイクスと塩漬け魚: https://discoverdominica.com/taste-the-island/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/dm",
+        status: "confirmed_partial",
+        note: "国別登録総数1件(添付資料の確認値を継承)。掲載1件(モルヌ・トロワ・ピトン国立公園)の個別ページ(https://whc.unesco.org/en/list/814/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
+  tt: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(トリニダード・トバゴ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/trinidad/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(5,130km²、1,367,000人)を継承。人口は万人単位(137万人)に丸めて表示。国名・英名・地域・国旗パスを現行マスターと照合し完全一致を確認。首都表記は、マスター「ポートオブスペイン」に対し添付資料は「ポート・オブ・スペイン」(中黒あり)で、単なる表記差のためマスターの表記を優先し、ここに報告する(マスターは変更していない)。【言語について】英語を公用語として記載(他の旧英領カリブ諸国と同様の扱い)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "トリニダード・トバゴ大統領府 国の象徴",
+        url: "https://otp.tt/trinidad-and-tobago/national-emblems/",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "スティールパン発祥の地: https://otp.tt/trinidad-and-tobago/national-emblems/ (2024年の国の楽器指定を含む)。天然アスファルトの湖: https://visittrinidad.tt/things-to-do/sites-attractions/la-brea-pitch-lake/",
+      },
+      foodCulture: {
+        sourceName: "トリニダード観光局 食文化",
+        url: "https://visittrinidad.tt/things-to-do/cuisine/",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tt",
+        status: "confirmed_partial",
+        note: "国別登録総数0件(添付資料の確認値を継承)。暫定リスト・無形文化遺産とは別制度。",
+      },
+    },
+  },
+  tm: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(トルクメニスタン基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/turkmenistan/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(488,000km²、7,600,000人)を継承。人口は万人単位(760万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchで独立した複数の資料(constituteproject.org掲載の2016年改正憲法英訳、Wikipedia「Constitution of Turkmenistan」の要約)を確認した結果、憲法はトルクメン語を「国家語(state language)」と定めており、「公用語」に相当する語の明示的な宣言ではない。この区別に基づき「国家語」とタグ付けした(第11弾の中国の扱いと同様の判断)。条文番号は版により異なる(1992年版第13条、2003年改正版同条文を維持、2008年版第14条、2016年版は英訳での条文番号表記に資料間の差異があり特定の番号は記載していない)。トルクメン語・ロシア語の正文のみが権威を持ち、英訳は非公式である点に留意。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "トルクメニスタン政府 国旗の日の大統領メッセージ",
+        url: "https://turkmenistan.gov.tm/en/post/5521/president-of-turkmenistan-gurbanguly-berdimuhamedov-congratulated-compatriots-on-the-national-flag-day",
+        status: "confirmed",
+        note: "緑・月と星・じゅうたん文様・オリーブの枝の象徴を確認。補足: https://cis-legislation.com/document.fwx?rgn=17893 (国旗法英訳の公開部分)、https://turkmenistan.gov.tm/index.php/en/post/514/enshrining-the-flag-of-the-motherland-augments-honour-and-fame-of-the-state (オリーブの枝の由来)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "アハルテケ馬: https://ich.unesco.org/en/RL/art-of-akhal-teke-horse-breeding-and-traditions-of-horses-decoration-01978 (UNESCO無形文化遺産、2023年登録)。手織りじゅうたん: https://ich.unesco.org/en/state/turkmenistan-TM?info=elements-on-the-lists (UNESCO無形文化遺産、2019年登録)。",
+      },
+      foodCulture: {
+        sourceName: "トルクメニスタン政府 中央アジアの食文化",
+        url: "https://turkmenistan.gov.tm/index.php/en/post/57235/central-asia-national-cuisine-peculiarities",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tm",
+        status: "confirmed_partial",
+        note: "国別登録総数5件(添付資料の確認値を継承)。掲載3件(古代メルヴ、クニヤ・ウルゲンチ、ニサのパルティア王国要塞群)の個別ページ(https://whc.unesco.org/en/list/886/, https://whc.unesco.org/en/list/1199/, https://whc.unesco.org/en/list/1242/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
+  tr: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(トルコ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/turkey/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(780,576km²、86,092,168人)を継承。人口は万人単位(8,609万人)に丸めて表示。国名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【英名について】マスターの英名「Turkey」は変更していない。国際機関や日本の外務省ではTürkiye表記も使われるが、アプリの英名表示は既存マスターを優先する(表示の追加変更は行っていない)。【言語について】憲法第3条がトルコ語を公用語と定める(広く知られた事実)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "赤・三日月と星の一般的解釈はトルコ移民管理局 生活ガイド(検索抜粋、https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf)に基づき、個別の色の象徴は断定していない。国旗法の沿革(1936年・1983年)はFlags of the World(https://www.crwflags.com/fotw/Flags/tr.html)で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "二つの大陸にまたがる街: https://goturkiye.com/seas/marmara-sea (トルコ政府観光情報)。トルココーヒー: https://ich.unesco.org/en/rl/turkish-coffee-culture-and-tradition-00645 (UNESCO無形文化遺産、2013年登録)。",
+      },
+      foodCulture: {
+        sourceName: "トルコ政府観光情報 南東アナトリア",
+        url: "https://goturkiye.com/gastronomy/southeastern-anatolia",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/tr",
+        status: "confirmed_partial",
+        note: "国別登録総数22件(添付資料の確認値を継承)。掲載3件(イスタンブール歴史地域、ギョレメ国立公園とカッパドキアの岩窟群、ヒエラポリスとパムッカレ)の個別ページを添付資料作成時に確認済み。",
+      },
+    },
+  },
+  to: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(トンガ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/tonga/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(720km²、104,175人)を継承。人口は万人単位(10.4万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchで複数の資料を確認した結果、トンガ憲法が法律をトンガ語・英語の両方で公布することを定めているという学術論文(University of the South Pacific掲載)の記載は確認できたが、英語を「公用語」と明記する条文は確認できなかった。Ethnologue・Wikiwand等の二次資料は両言語を「公用語」と紹介しているが、見解が完全には一致しない。この不確実性を踏まえ、「(公用語)」のタグを付けずに両言語を記載した。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "赤・白・十字の一般的解釈は旧CIA World Factbook 2024年版アーカイブ(https://www.thefactbook.org/tonga/2024)に基づく。国旗の変更禁止はトンガ憲法第47条の英訳(https://www.constituteproject.org/constitution/Tonga_1988)で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "かぼちゃの輸出: https://www.mofa.go.jp/mofaj/area/tonga/data.html (外務省基礎データ)。ラカラカ: https://ich.unesco.org/en/RL/lakalaka-dances-and-sung-speeches-of-tonga-00072 (UNESCO無形文化遺産)。",
+      },
+      foodCulture: {
+        sourceName: "トンガ観光局 食文化",
+        url: "https://www.tongatourism.travel/discover/people-and-culture/food-and-feasting",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/to",
+        status: "confirmed_partial",
+        note: "国別登録総数0件(添付資料の確認値を継承)。暫定リスト・無形文化遺産とは別制度。",
+      },
+    },
+  },
+  ng: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ナイジェリア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/nigeria/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(923,773km²、237,520,000人)を継承。人口は億・万人単位(2億3,752万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について】憲法(1999年)第55条が国民議会の議事言語を英語(十分な通知があればハウサ語・イボ語・ヨルバ語も可)と定めており、英語が事実上・法律上の公用語として広く扱われている。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "緑・白・デザインの由来はナイジェリア高等弁務官事務所(ケニア、https://nigeriahighcommissionkenya.org/nigeria/symbols および シンガポール、https://nigeriahighcommissionsingapore.org/national-symbols/)の両方で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "ノリウッド: https://www.unesco.org/en/articles/nollywoods-streaming-romance (UNESCO)。首都の移転: https://www.mofa.go.jp/mofaj/area/nigeria/data.html (外務省基礎データ、1991年12月)。",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "ジョロフライス: https://www.nigeriaembromania.gov.ng/nigerias-culinary/ (駐ルーマニア・ナイジェリア大使館)。エグシスープ: https://pmc.ncbi.nlm.nih.gov/articles/PMC9914143/ (Nutrients誌、ナイジェリアの食生活に関するレビュー)。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ng",
+        status: "confirmed_partial",
+        note: "国別登録総数2件(添付資料の確認値を継承)。掲載2件(スクルの文化的景観、オスン・オソボ聖林)の個別ページ(https://whc.unesco.org/en/list/938/, https://whc.unesco.org/en/list/1118/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
+  nr: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ナウル基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/nauru/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(21.1km²、11,947人)を継承。人口は万人単位(1.2万人)に丸めて表示。極小面積(21.1km²)が万km²丸めで0表示にならないことをformatAreaDisplayの既存処理で確認(km表記のため問題なし)。国名・英名・地域・国旗パスを現行マスターと照合し完全一致を確認。【首都について】マスター(js/countries.js)に既に「ナウルには法律上の首都はなく、ヤレンは事実上の中心地区です。」というcapitalNoteが設定されており、本バッチではこのマスター側の表示をそのまま活用した(追加のcapitalNoteをプロフィール側に設けていない。マスターは変更していない)。【言語について(2026-12-16確認)】WebSearchで複数の資料を確認した結果、ナウル語・英語がともに「公用語」と紹介される二次資料がある一方、法律上の明示規定(憲法第10条とする仏語系学術サイトの記載)は原文で確認できなかった。この不確実性を踏まえ、「(公用語)」のタグを付けずに両言語を記載した。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "ナウル政府 国旗解説",
+        url: "https://www.nauru.gov.nr/about-naoero/dei-naoero%27s-stories/the-naoero-flag.aspx",
+        status: "confirmed",
+        note: "青・黄・星(赤道・12部族)の意味を確認。【色見本の再確認(2026-12-16)】実際のSVG(assets/flags/nr.svg)の青部分(#002170)は既存スウォッチ「青」(#1d4ed8、色差約117)より「紺」(#1e3a8a、色差約47)に数値上近いことを確認し、第11弾チャド・本バッチのドミニカ共和国と同様の基準で既存スキーマ内の「紺」ラベルへ変更した(共通JS・CSS・色見本辞書自体は変更していない)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "現地の国名: https://www.mofa.go.jp/mofaj/area/nauru/data.html (外務省)、https://www.nauru.gov.nr/about-naoero/the-people.aspx (ナウル政府)。品川区ほどの国: 外務省基礎データの面積値に基づく編集部の比較。",
+      },
+      foodCulture: {
+        sourceName: "Nauru Island 観光情報",
+        url: "https://www.nauruisland.org/travel/pacific-island-where-food-tells-story",
+        status: "confirmed_partial",
+        note: "料理内容は一致。観光情報に基づくため国民食とは断定しない。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/nr",
+        status: "confirmed_partial",
+        note: "国別登録総数0件(添付資料の確認値を継承)。暫定リスト・無形文化遺産とは別制度。",
+      },
+    },
+  },
+  na: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ナミビア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/namibia/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(824,000km²、3,090,000人)を継承。人口は万人単位(309万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について】ナミビア憲法第3条(1)が英語を公用語と明記する(広く知られた事実)。【通貨について(2026-12-16確認)】ナミビア中央銀行(Bank of Namibia)および南アフリカの1933年通貨・為替法(Currency and Exchanges Act)により、ナミビア・ドルは南アフリカ・ランドと1対1で固定され、ランドもナミビア国内で法定通貨として通用することを確認した。既存スキーマに専用の通貨補足(currencyNote)表示欄がなく、共通JS/CSSの変更も今回の範囲外のため、この事実は豆知識(trivia)の3件目として記載した(通貨カード自体のsub表示は変更していない)。参照: https://en.wikipedia.org/wiki/Namibian_dollar, https://en.wikipedia.org/wiki/Common_Monetary_Area。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "駐ドイツ・ナミビア大使館 国の象徴",
+        url: "https://www.namibia-botschaft.de/about-namibia/",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "1990年の独立: https://www.mofa.go.jp/mofaj/area/namibia/data.html (外務省)。海岸の霧: https://whc.unesco.org/en/list/1430 (UNESCO ナミブ砂海)。通貨のペッグ制: https://en.wikipedia.org/wiki/Namibian_dollar, https://en.wikipedia.org/wiki/Common_Monetary_Area(上記basicInfoノート参照)。",
+      },
+      foodCulture: {
+        sourceName: "UN Tourism ナミビア食文化",
+        url: "https://www.untourism.int/africa/african-gastronomy/namibia",
+        status: "confirmed",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/na",
+        status: "confirmed_partial",
+        note: "国別登録総数2件(添付資料の確認値を継承)。掲載2件(トゥウェイフルフォンテーン、ナミブ砂海)の個別ページ(https://whc.unesco.org/en/list/1255/, https://whc.unesco.org/en/list/1430/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
+  ni: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第12弾実装用ステージングデータ Ver.3)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ニカラグア基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/nicaragua/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口ともに添付資料の値(130,370km²、6,910,000人)を継承。人口は万人単位(691万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。\n\n【言語の根拠条文に関する調査経緯(最終更新2026-12-16)】\n\n(1) 添付の第12弾実装用ステージングデータ(Ver.3)は当初「2025年改正憲法第18条」と記載していた。\n\n(2) 実装時(2026-12-16第1回)、本セッション自身のWebSearchによる独立調査(nicaragua.justia.comの条文一覧、PDBA Georgetown大学憲法データベース、2025年改正に関する複数の報道・学術記事の検索結果)で「第11条」が該当条項とする複数の二次情報が見つかったため、「第11条」に訂正した。\n\n(3) その後(2026-12-16第2回)、ユーザーより、ニカラグア国会公式サイト掲載の官報正文(一次資料)を根拠として、以下の指摘を受けた。\n  - 一次資料URL: https://www.asamblea.gob.ni/assets/constitucion.pdf#page=8\n  - 掲載: La Gaceta, Diario Oficial 第32号、2025年2月18日付、1386ページ(PDF上8ページ目)\n  - 要旨: 「第11条」は2025年改正法(Ley de Reforma Parcial)自身の条文番号(改正法が憲法の特定条項を改める際の、改正法内での通し番号)であり、改正後に再編・一本化された憲法全文(consolidado)における該当条項の番号は「第18条」が正しい。ラマ語を含む沿岸地域6言語もこの第18条に明記されている。\n  - この指摘を受け、表示を「第18条」に訂正した(画面表示用の条文番号自体は第7節の方針により削除し、管理用メタデータにのみ条文番号を記録する)。\n\n(4) 本セッション自身によるこの指摘の検証: 官報PDF本体(asamblea.gob.ni)へのWebFetchは、本セッションのネットワーク制限により今回も直接アクセスできなかった(getaddrinfo ENOTFOUND、過去のnicaragua.justia.com等と同様の制限)。WebSearchによる追加調査では、(a) La Gaceta第32号(2025年2月18日付)がLey No. 1234(2025年1月30日承認の部分改正法)の全文および改正後の憲法全文を掲載したことは複数の報道で確認できた、(b) 「改正法自身の条文番号」と「再編後の憲法全文の条文番号」が異なるという、ユーザー指摘の構造そのものを直接裏付ける一次資料の引用は発見できなかった、(c) 一方で、ある報道(Confidencial)の抜粋には「(2025年改正前の)旧第18条は、国会が特別な功績のある外国人をニカラグア人と認定できる旨を定めた、国籍に関する条項であり、2025年改正でこの条項は削除された」という記述があり、これは本セッションの第1回調査で判明した「(改正前の)第18条は国籍規定であり言語とは無関係」という結論と整合する。ただし、これは「改正前の」第18条についての記述であり、ユーザーが指摘する「改正・再編後の全文における新しい第18条」(条項が大幅に組み替えられた結果、言語規定がこの番号に移動した可能性)を否定するものではなく、両者は矛盾しない。\n\n(5) 結論: ユーザー提供の一次資料引用(官報の号数・日付・ページ)に基づき、条文番号を「第18条」として実装した。ただし本セッション自身はこの一次資料を直接確認できておらず、この訂正はユーザー提供情報に基づくものである(第11弾チャドの事例と同様の取り扱い)。2025年改正以降の追加改正(2025年5月17日付: 国籍に関する第23・25条改正/2025年8月28日付La Gaceta第161号: 第125条改正の第一次承認/2026年9月1日付: ベニス委員会抜粋に記載の追加改正)について、WebSearchで確認できた範囲ではいずれも国籍・選挙制度に関するものであり、言語規定(第18条)に影響する内容は見当たらなかったが、これも一次資料による確認ではなく検索結果の限られた範囲に基づく。\n\n(6) 地域言語の具体的な列挙(英語系クレオール語・ミスキト語・マヤンナ語・ウルワ語・ガリフナ語・ラマ語)は、1987年憲法以来の自治法(Ley 28、第5条:ミスキト・クレオール・スム(マヤンナ・ウルワ)・ガリフナ・ラマ)との整合性が高く、ユーザー指摘により2025年改正後の第18条にもラマ語が明記されているとのことなので、従来「情報源により表記に軽微な差があり完全な一致は確認できていない」としていた留保は解消した。\n\n参照: ユーザー提供の一次資料(asamblea.gob.ni、La Gaceta No.32/2025-02-18/p.1386)、本セッションの補助的検索結果(nicaragua.justia.com、pdba.georgetown.edu、Confidencial、Bloomberg Línea、rm.coe.int等)。\n\n【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "青・白・紋章(5つの火山)・虹と帽子の意味は、ニカラグア国会(https://noticias.asamblea.gob.ni/dia-de-las-banderas/)、教育省(https://www.mined.gob.ni/fiestas-patrias/2024/07/29/el-significado-del-escudo-nacional/)、地理歴史アカデミー(https://www.aghn.edu.ni/simbolos-patrios/)の3資料で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "オメテペ島: https://www.unesco.org/en/mab/ometepe-island (UNESCO生物圏保存地域、世界遺産とは別制度)。エル・グエグエンセ: https://ich.unesco.org/en/RL/el-gegense-00111 (UNESCO無形文化遺産)。",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "ガジョ・ピント: https://www.visitanicaragua.com/platillos/gallo-pinto/ (ニカラグア観光局)。ナカタマル: https://embajadadenicaragua.org/pages/gastronomia.php (ニカラグア大使館)、https://www.mapanicaragua.com/en/gastronomia/",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ni",
+        status: "confirmed_partial",
+        note: "国別登録総数2件(添付資料の確認値を継承)。掲載2件(レオン・ビエホ遺跡群、レオン大聖堂)の個別ページ(https://whc.unesco.org/en/list/613/, https://whc.unesco.org/en/list/1236/)を添付資料作成時に確認済み。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
