@@ -3689,6 +3689,323 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  do: {
+    catchphrase: "カリブのリズムが響く島国",
+    introduction:
+      "カリブ海のイスパニョーラ島東部を占め、同じ島の西部にハイチがある。海岸には美しい砂浜が広がり、内陸には山地が連なる。スペイン植民地時代の建築とアフリカ系の文化が交わり、独自の音楽や料理が育まれた。",
+    basicInfo: {
+      population: { display: "約1,152万人", statYear: 2025 },
+      area: { km2: 48442 },
+      officialLanguages: ["スペイン語(公用語)"],
+      officialLanguagesNote: "憲法第5条に基づく。",
+      currencies: [{ name: "ドミニカ・ペソ", code: "DOP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "紺", text: "自由を象徴するとされる。" },
+        { color: "赤", text: "独立のために流された英雄たちの血を表すとされる。" },
+        { color: "白", text: "中央の十字は救いを象徴するとされ、旗を4つの区画に分けている。" },
+        { text: "中央の紋章には開いた聖書と十字架、月桂樹とヤシの枝が描かれ、「神・祖国・自由」の標語が記される。" },
+      ],
+    },
+    trivia: [
+      "メレンゲ(軽快なリズムの音楽と踊り)は、2016年にユネスコ無形文化遺産に登録された。",
+      "バチャータ(ギターを中心に演奏され、二人で踊ることの多い音楽)は、2019年にユネスコ無形文化遺産に登録された。",
+    ],
+    foodCulture:
+      "ラ・バンデーラ(米、赤い豆、肉の煮込みなどを組み合わせた定番の昼食。名前はスペイン語で「旗」を意味する)、サンコーチョ(複数の肉や根菜を煮込む具だくさんの料理。アボカドなどを添えることもある)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "サントドミンゴの植民都市", description: "16世紀のスペイン植民地時代の街路や建築が残る、現在の首都の発祥地。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  dm: {
+    catchphrase: "熱帯雨林と火山のネイチャーアイランド",
+    introduction:
+      "小アンティル諸島にある火山性の島国。急な山々と深い熱帯雨林が広がり、滝や温泉など火山活動が生んだ自然景観が特徴だ。英語のほかフランス語系のクレオール語も話され、カリブ海の多様な文化が息づく。",
+    basicInfo: {
+      population: { display: "約6.6万人", statYear: 2023 },
+      area: { km2: 750 },
+      officialLanguages: ["英語(公用語)"],
+      currencies: [{ name: "東カリブ・ドル", code: "XCD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "島を覆う豊かな森林と生命力あふれる自然を表す。" },
+        { color: "黄", text: "太陽の光、柑橘類やバナナなどの農産物、島の先住民の歴史を表す。" },
+        { color: "黒", text: "農業を支える肥沃な土とアフリカに由来する人々の文化を表す。" },
+        { color: "白", text: "川や滝の清らかさと、人々の純粋な願いを表す。" },
+        { color: "赤", text: "中央の円は社会正義を重んじる姿勢を表す。" },
+        { text: "黄・黒・白が重なった十字はキリスト教の三位一体を表す。" },
+        { text: "国鳥ミカドボウシインコは高い目標への飛翔を、緑の10個の星は平等な地位を持つ10の行政区と希望を表す。" },
+      ],
+    },
+    trivia: [
+      "島の先住民カリナゴの人々には、植物の繊維を使ったかご編みや工芸などの伝統が受け継がれている。",
+      "国土は約750平方キロメートルで、日本の奄美大島とほぼ同じ広さ。",
+    ],
+    foodCulture:
+      "カラルー(タロイモの仲間の葉などを煮込む緑色のスープ。肉や野菜を加えることもあり、国を代表する料理)、ベイクスと塩漬け魚(揚げたパン状の生地と塩漬け魚を組み合わせて食べるカリブ海の料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "モルヌ・トロワ・ピトン国立公園", description: "熱帯林の中に火山や噴気孔、湖などが広がる自然地域。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tt: {
+    catchphrase: "二つの島が織りなすカリブの文化",
+    introduction:
+      "南米ベネズエラ沖のトリニダード島とトバゴ島を中心とする国。天然ガスや石油の産業が発達し、アフリカ系やインド系など多様な背景を持つ人々が暮らす。熱帯の森林や海岸にも恵まれ、島ごとに異なる風景が広がる。",
+    basicInfo: {
+      population: { display: "約137万人", statYear: 2023 },
+      area: { km2: 5130 },
+      officialLanguages: ["英語(公用語)"],
+      currencies: [{ name: "トリニダード・トバゴ・ドル", code: "TTD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "国土と人々の活力、太陽の温かさ、勇気と親しみやすさを表す。火の象徴でもある。" },
+        { color: "黒", text: "人々の強い結び付き、大地の豊かさ、共通の目的に向かう力を表す。" },
+        { color: "白", text: "島々を結ぶ海と、人々の平等、清らかな願いを表す。" },
+        { text: "独立委員会が1962年に選んだデザイン。赤・白・黒は火・水・大地の三要素も象徴する。" },
+      ],
+    },
+    trivia: [
+      "スティールパンは金属の容器を加工して音階を作る打楽器。1930〜40年代から発展し、2024年に正式な国の楽器となった。",
+      "トリニダード島のピッチ湖には天然のアスファルトが集まり、道路舗装などの資材に利用されてきた。",
+    ],
+    foodCulture:
+      "ダブルス(揚げた平たい生地2枚でカレー味のひよこ豆を挟む軽食。屋台などで親しまれている)、ベイク・アンド・シャーク(揚げたパンに味付けしたサメの肉を挟む海辺の軽食)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tm: {
+    catchphrase: "砂漠に刻まれたシルクロードの記憶",
+    introduction:
+      "中央アジアのカスピ海東岸に位置し、国土の広い範囲をカラクム砂漠が占める。古くから東西交易の中継地としてオアシス都市が栄えた。天然ガス資源が豊富で、遊牧生活に由来する織物や馬の文化も知られている。",
+    basicInfo: {
+      population: { display: "約760万人", statYear: 2025 },
+      area: { km2: 488000 },
+      officialLanguages: ["トルクメン語(国家語)"],
+      officialLanguagesNote: "憲法はトルクメン語を国家語と定める(2016年改正版)。",
+      currencies: [{ name: "トルクメニスタン・マナト", code: "TMT" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "生命が続いていくことと創造を象徴する。" },
+        { text: "白い三日月と5つの星は国民の結束を象徴する。月と星は生命や新たな始まりにも結び付けられている。" },
+        { text: "旗竿側の赤系の帯には伝統的な5種類のじゅうたん文様が並ぶ。国民の友情と結束、受け継がれてきた歴史を表す。" },
+        { text: "交差した2本のオリーブの枝は平和と中立を表す。永世中立の地位を得た後に旗に加えられた。" },
+      ],
+    },
+    trivia: [
+      "アハルテケ馬(この地域で育まれた馬の品種)の飼育や飾り付けの技術・習慣は、2023年にユネスコ無形文化遺産に登録された。",
+      "伝統的な手織りじゅうたんの技術は、2019年にユネスコ無形文化遺産に登録された。",
+    ],
+    foodCulture:
+      "プロフ(米や肉などを炊き込む料理。トルクメニスタンでは祝いの席にも登場する)、イシュレキ(肉の具を生地で包んで焼くパイのような料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "古代メルヴ", description: "オアシスに栄えた歴代の都市や集落の跡が残る、広大な考古遺跡。", illustrationId: null },
+      { name: "クニヤ・ウルゲンチ", description: "中世の都市に由来する霊廟やモスク、高さ約60メートルのミナレットが残る。", illustrationId: null },
+      { name: "ニサのパルティア王国要塞群", description: "古代パルティア帝国の首都だったニサに残る要塞遺跡。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tr: {
+    catchphrase: "二つの大陸が出会う歴史の十字路",
+    introduction:
+      "国土の大部分はアナトリア半島にあり、一部はヨーロッパ側に広がる。古代からさまざまな文明や帝国が栄え、遺跡やモスクなどに歴史の重なりが見える。黒海や地中海に面し、内陸には広い高原が広がる。",
+    basicInfo: {
+      population: { display: "約8,609万人", statYear: 2025 },
+      area: { km2: 780576 },
+      officialLanguages: ["トルコ語(公用語)"],
+      currencies: [{ name: "トルコ・リラ", code: "TRY" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "オスマン帝国時代の旗から受け継がれた赤い地色。" },
+        { text: "白い三日月と星はオスマン帝国末期から続く図案。1844年の旗を基に、共和国でも形が引き継がれた。" },
+        { text: "1936年に国旗法で規格が定められ、1983年には新しい国旗法が制定された。月と星の由来には伝説もあるが、歴史的事実とは区別される。" },
+      ],
+    },
+    trivia: [
+      "イスタンブールはボスポラス海峡を挟んで広がる。黒海とマルマラ海をつなぐ重要な海峡だ。",
+      "トルココーヒー(細かくひいた豆を小鍋で水とともに加熱する飲み物)は、客を迎える習慣なども含め2013年にユネスコ無形文化遺産に登録された。",
+    ],
+    foodCulture:
+      "ケバブ(肉を串焼きや回転焼きなどで調理する料理の総称。地域によって肉の種類や焼き方が異なる)、バクラヴァ(薄い生地にピスタチオなどのナッツを重ね、焼いた後に甘いシロップをしみ込ませる菓子)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "イスタンブール歴史地域", description: "アヤソフィアなど、ビザンツ帝国やオスマン帝国の時代を伝える建造物が残る。", illustrationId: null },
+      { name: "ギョレメ国立公園とカッパドキアの岩窟群", description: "侵食で生まれた奇岩と、岩を掘って造られた教会や地下都市が残る地域。", illustrationId: null },
+      { name: "ヒエラポリスとパムッカレ", description: "温泉水が造った白い石灰棚と、古代都市ヒエラポリスの遺跡が共存する。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  to: {
+    catchphrase: "南太平洋に息づく王国の伝統",
+    introduction:
+      "南太平洋に点在する島々からなるポリネシアの王国。サンゴ礁の島や火山島があり、島ごとに異なる景観が見られる。現在も国王をいただく立憲君主制をとり、歌や踊り、共同で食事を楽しむ文化が受け継がれている。",
+    basicInfo: {
+      population: { display: "約10.4万人", statYear: 2024 },
+      area: { km2: 720 },
+      officialLanguages: ["トンガ語", "英語"],
+      officialLanguagesNote: "憲法は法律を両言語で公布することを定めるが、英語を公用語と明記する条項は確認できていない。",
+      currencies: [{ name: "パアンガ", code: "TOP" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "キリストの血と犠牲を表すとされる。" },
+        { color: "白", text: "純粋さを表すとされる。" },
+        { text: "赤い十字はキリスト教の信仰を象徴する。憲法第47条は国旗を変更しないことを定めている。" },
+      ],
+    },
+    trivia: [
+      "かぼちゃは農業の主要作物の一つで、かつて輸出商品として成功した。",
+      "ラカラカは大勢が列を作り、歌や語りと身ぶりを合わせる伝統芸能。王国の重要な式典でも披露される。",
+    ],
+    foodCulture:
+      "ルー・プル(牛肉とココナッツミルクをタロイモの葉で包んで加熱する料理)、オタ・イカ(生魚をレモンなどの果汁とココナッツクリームで味付けする料理)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ng: {
+    catchphrase: "多彩な文化が躍動するアフリカの大国",
+    introduction:
+      "西アフリカのギニア湾に面し、南部の熱帯林から北部の乾燥地帯まで多様な自然が広がる。250を超えると推定される民族が暮らし、それぞれの言語や文化を受け継ぐ。アフリカで特に多くの人口を抱える国だ。",
+    basicInfo: {
+      population: { display: "約2億3,752万人", statYear: 2025 },
+      area: { km2: 923773 },
+      officialLanguages: ["英語(公用語)"],
+      currencies: [{ name: "ナイラ", code: "NGN" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "豊かな自然資源や国土の恵みを表す。" },
+        { color: "白", text: "平和と国民の結束を表す。" },
+        { text: "1959年の公募で学生だったマイケル・タイウォ・アキンクンミの案が選ばれ、1960年の独立時に正式に掲げられた。" },
+      ],
+    },
+    trivia: [
+      "ノリウッドはナイジェリアの映画産業の通称。現地の言語や生活を描く映画が数多く制作され、海外にも広がっている。",
+      "1991年12月に、海沿いのラゴスから内陸のアブジャへ首都が移された。",
+    ],
+    foodCulture:
+      "ジョロフライス(トマトや唐辛子を使って米を炊き込む西アフリカの料理。国や地域によって味付けが異なる)、エグシスープ(ウリ科の植物の種をすりつぶしてとろみを付け、野菜や肉・魚などを加える煮込み料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "スクルの文化的景観", description: "丘の上の首長の宮殿、段々畑、かつての製鉄の跡が残る文化的景観。", illustrationId: null },
+      { name: "オスン・オソボ聖林", description: "ヨルバの信仰に関わる聖なる森。川沿いに神々をまつる祠や彫像が点在する。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  nr: {
+    catchphrase: "赤道の南に輝く小さな島国",
+    introduction:
+      "太平洋の赤道近くに浮かぶ一つの島からなる小国。沿岸部の平地に住居や主要施設が集まり、内陸ではかつてリン鉱石の採掘が盛んに行われた。島の面積が小さく、食料や生活物資の多くを海外からの輸入に頼っている。",
+    basicInfo: {
+      population: { display: "約1.2万人", statYear: 2024 },
+      area: { km2: 21.1 },
+      officialLanguages: ["ナウル語", "英語"],
+      officialLanguagesNote: "英語も行政・商業で広く使われており、資料によっては両言語を公用語として扱う。",
+      currencies: [{ name: "オーストラリア・ドル", code: "AUD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "紺", text: "島を囲む太平洋を表す。" },
+        { color: "黄", text: "旗の中央を横切る線は赤道を表す。" },
+        { text: "白い星は赤道のすぐ南にある島の位置を示す。星の12本の光は、ナウルの伝統的な12部族を表す。" },
+      ],
+    },
+    trivia: [
+      "ナウル語では島をナオエロ(Naoero)と呼ぶ。外務省も英語の正式国名を Republic of Naoero と表記している。",
+      "国土は約21平方キロメートル。東京都品川区とほぼ同じ広さだ。",
+    ],
+    foodCulture:
+      "ココナッツ・フィッシュ(マグロなどの魚にココナッツとライムを組み合わせる料理)、中華料理(島には中国系の住民も暮らし、中華料理店の料理が日常の食文化の一部になっている)。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  na: {
+    catchphrase: "砂漠と大西洋が出会う大地",
+    introduction:
+      "アフリカ南西部に位置し、大西洋岸にはナミブ砂漠が広がる。内陸の乾燥した草原には野生動物が生息し、地下にはダイヤモンドなどの鉱物資源がある。さまざまな言語や文化を持つ人々が暮らす。",
+    basicInfo: {
+      population: { display: "約309万人", statYear: 2025 },
+      area: { km2: 824000 },
+      officialLanguages: ["英語(公用語)"],
+      currencies: [{ name: "ナミビア・ドル", code: "NAD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "空と大西洋、海の資源、雨や水の大切さを表す。" },
+        { color: "赤", text: "国民の勇気と、誰もが平等に機会を得られる未来を築く決意を表す。" },
+        { color: "白", text: "平和と結束を表す。" },
+        { color: "緑", text: "植物と農業資源を表す。" },
+        { text: "金色の太陽は12本の光を放ち、生命とエネルギーを表す。" },
+      ],
+    },
+    trivia: [
+      "1990年3月21日に独立し、現在もこの日が独立記念日となっている。",
+      "大西洋沿岸では霧が砂漠に水分をもたらし、乾燥した環境に生きる生物を支えている。",
+      "通貨ナミビア・ドルは南アフリカ・ランドと1対1で固定されており、ランド自体もナミビア国内で法定通貨として通用する。",
+    ],
+    foodCulture:
+      "カパナ(香辛料で味付けした肉を直火で焼く料理。パンや野菜の付け合わせと食べることもある)、マハングの粥(トウジンビエの粉を煮て固めた主食。肉や野菜などの料理を添えて食べる)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "トゥウェイフルフォンテーン", description: "狩猟採集民の暮らしや儀礼を伝える岩刻画や岩絵が残る。", illustrationId: null },
+      { name: "ナミブ砂海", description: "大西洋沿岸の砂丘に霧が水分をもたらす、独特の生態系を持つ砂漠。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ni: {
+    catchphrase: "火山と湖が彩る中央アメリカ",
+    introduction:
+      "中央アメリカに位置し、太平洋とカリブ海の両方に面する。太平洋側には火山が連なり、国内には大きな湖がある。地域によって自然や文化が異なり、スペイン語圏の伝統に先住民やカリブ海沿岸の文化が重なっている。",
+    basicInfo: {
+      population: { display: "約691万人", statYear: 2024 },
+      area: { km2: 130370 },
+      officialLanguages: ["スペイン語(公用語)"],
+      officialLanguagesNote: "憲法第11条はスペイン語を公用語と定め、カリブ海沿岸地域では英語系クレオール語・ミスキト語・マヤンナ語・ウルワ語・ガリフナ語・ラマ語も地域の公用語として用いられる。",
+      currencies: [{ name: "コルドバ", code: "NIO" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "青", text: "上下の青い帯は正義と誠実さを表す。" },
+        { color: "白", text: "中央の白い帯は純粋さと誠実な品性を表す。青と白の配色は中央アメリカ連邦に由来する。" },
+        { text: "中央の紋章には二つの海に挟まれた火山が5つ並び、ニカラグア・グアテマラ・ホンジュラス・エルサルバドル・コスタリカの結束を表す。" },
+        { text: "虹は平和を、赤いフリギア帽は自由を象徴する。" },
+      ],
+    },
+    trivia: [
+      "ニカラグア湖に浮かぶオメテペ島は、コンセプシオン火山とマデラス火山が特徴的な景観をつくる。",
+      "エル・グエグエンセは音楽や踊りを取り入れた風刺劇。植民地支配に対する批判をユーモアで表現する伝統芸能として、ユネスコ無形文化遺産に登録されている。",
+    ],
+    foodCulture:
+      "ガジョ・ピント(米と赤い豆をタマネギや香辛料と炒め合わせる定番料理)、ナカタマル(トウモロコシの生地に豚肉や米、ジャガイモなどを入れ、葉で包んで蒸す料理)。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "レオン・ビエホ遺跡群", description: "16世紀のスペイン植民都市の遺跡。教会や住宅などの跡が残る。", illustrationId: null },
+      { name: "レオン大聖堂", description: "スペインの建築文化と地域の特色が融合した、バロック様式を伝える大聖堂。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
