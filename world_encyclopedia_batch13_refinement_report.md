@@ -249,10 +249,13 @@ heritageStatus 81件・catchphrase 50件という規模で、**第1弾から一�
 `playwright_nameframes_batch6.test.js`、`playwright_profile_basic.test.js`、
 `playwright_profile_migration_isolation.test.js`、
 `playwright_trophy_notify_pause_resume_final_check.test.js`)について、
-基準main・第13弾ブランチの双方で単独再実行し、同一の結果(既知の不具合3件、
-並列負荷時のみのフレーク4件)であることを確認済みです(詳細は初回実装報告書
-`world_encyclopedia_batch13_implementation_report.md` 参照)。**第13弾による
-新規リグレッションは0件**と結論しています。
+基準main・第13弾ブランチの双方で単独再実行し、同一の結果(既知の不具合4件:
+afghanistan_wakhan_gap_fix・nameframes_batch6・profile_basic・
+profile_migration_isolation、並列負荷時のみのフレーク3件:
+map_uk_constituents・map_uk_labels_visibility・trophy_notify_pause_resume_
+final_check)であることを確認済みです(詳細は初回実装報告書
+`world_encyclopedia_batch13_implementation_report.md` の8-3節の表を参照)。
+**第13弾による新規リグレッションは0件**と結論しています。
 
 以上により、本ラウンドでは全体回帰テスト(Playwright E2Eスイート)の
 再実行は行わず、上記の結果を再利用しています。本PRで既知の不具合の修正は
@@ -309,8 +312,9 @@ heritageStatus 81件・catchphrase 50件という規模で、**第1弾から一�
 - 第13弾全10か国について、公用語欄の見出しが「公用語」のまま、法的地位区分
   (国語/業務言語/地域公用語等)との表記上の区別は、既存の共通UI方針
   (第11・12弾までの合意事項)を踏襲し、今回も共通UIは変更していません。
-- 既存の全体回帰テストにおける既知の不具合7件(第13弾固有ではない)は、
-  引き続き今後の総点検対応項目です。
+- 既存の全体回帰テストにおける既知の不具合4件・並列負荷時のみのフレーク3件
+  (計7ファイル、いずれも第13弾固有ではない)は、引き続き今後の総点検対応
+  項目です。
 
 ---
 
