@@ -6234,6 +6234,945 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+  bi: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/brundi/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行：ブルンジ人口2025年",
+            "url": "https://data.worldbank.org/country/burundi",
+            "statYear": 2025,
+            "note": "2025年の原典掲載値14,390,003を確認。旧v4概数14,390,000から原数値へ。 旧外務省報道発表URLは人口の根拠から除外。",
+            "status": "confirmed_partial",
+            "rawValue": 14390003
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/brundi/data.html",
+            "rawValueKm2": 27800,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 2026年12月16日外務省基礎データ本文再確認（2.78万km²）。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "ブルンジ官報：2014年11月3日法第1/31号 第4・5条 / 2018年憲法第4条（英訳） / 東アフリカ共同体",
+            "url": "https://amategeko.gov.bi/wp-content/uploads/2019/11/BOB_No11-2014.pdf#page=9",
+            "legalBasisCandidate": "2018年憲法第4条・2014年言語法第4・5条（v4記録）。法令原文画像を確認したとの制作記録。スワヒリ語の使用実態は別扱い。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mae.gov.bi/en/national-symbols/",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/bi",
+        "status": "confirmed",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 登録0件という結果は締約国一覧ページで直接確認できる完全な確認と判断し、confirmedとした。",
+        "items": []
+      }
+    }
+  },
+  vn: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/vietnam/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "ベトナム国家統計局：2025年統計年鑑（検索抜粋）",
+            "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025.pdf#page=100",
+            "statYear": 2025,
+            "note": "公式年鑑検索抜粋に原数値102,345,320。PDF本文直接取得できず、原画像照合未完。公式HTML発表は約1億230万人。 旧外務省報道発表URLは人口の根拠から除外。",
+            "status": "confirmed_partial",
+            "rawValue": 102345320
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/vietnam/data.html",
+            "rawValueKm2": 329241,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 2026年12月16日外務省基礎データ本文再確認（329,241km²）。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "2025年統合憲法第5条（法令英訳・二次掲載）",
+            "url": "https://thuvienphapluat.vn/van-ban/EN/Bo-may-hanh-chinh/Integrated-document-52-VBHN-VPQH-2025-The-Constitution-of-the-Socialist-Republic-of-Vietnam/667918/tieng-anh.aspx",
+            "legalBasisCandidate": "2025年統合憲法第5条（英訳）。国語と公用語を同一視しない。英訳の二次掲載。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.thefactbook.org/vietnam/flag?edition=2021&marks=1",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/vn",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数9件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ハロン湾－カットバ諸島",
+            "nameEn": "Ha Long Bay - Cat Ba Archipelago",
+            "category": "自然",
+            "year": 1994,
+            "url": "https://whc.unesco.org/en/list/672/",
+            "note": "石灰岩の島々が海から突き出す景観。2000年・2023年に拡張。"
+          },
+          {
+            "name": "古都ホイアン",
+            "nameEn": "Hoi An Ancient Town",
+            "category": "文化",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/list/948/",
+            "note": "海外との交易で栄えた港町。かつて日本人町があり、日本橋など文化交流の跡が残ります。"
+          },
+          {
+            "name": "フエの建造物群",
+            "nameEn": "Complex of Hué Monuments",
+            "category": "文化",
+            "year": 1993,
+            "url": "https://whc.unesco.org/en/list/678/",
+            "note": "歴代王朝の宮殿や陵墓などが残ります。"
+          }
+        ]
+      }
+    }
+  },
+  bj: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/benin/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行：ベナン人口2025年",
+            "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=bj",
+            "statYear": 2025,
+            "note": "2025年の原典掲載値14,814,460を確認。旧v4概数14,810,000から原数値へ。 旧外務省報道発表URLは人口の根拠から除外。",
+            "status": "confirmed_partial",
+            "rawValue": 14814460
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/benin/data.html",
+            "rawValueKm2": 112622,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 2026年12月16日外務省基礎データ本文再確認（112,622km²）。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "2025年改正反映憲法（大学掲載）",
+            "url": "https://mjp.univ-perp.fr/constit/bj2025.htm",
+            "legalBasisCandidate": "憲法第1条（2025年12月17日改正を反映した二次掲載）。改正後の統合掲載でフランス語を確認。憲法裁判所の署名版入口も収録、本文の直接照合は未完。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.gouv.bj/pages/le-drapeau/",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/bj",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数3件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "アボメイの王宮群",
+            "nameEn": "Royal Palaces of Abomey",
+            "category": "文化",
+            "year": 1985,
+            "url": "https://whc.unesco.org/en/list/323/",
+            "note": "ダホメ王国の王たちが築いた宮殿。"
+          },
+          {
+            "name": "クタマク、バタマリバ人の土地",
+            "nameEn": "Koutammakou, the Land of the Batammariba",
+            "category": "文化",
+            "year": 2004,
+            "url": "https://whc.unesco.org/en/list/1140/",
+            "note": "特徴的な土造りの住居が残るトーゴとの共有遺産。ベナン側は2023年拡張。"
+          },
+          {
+            "name": "W-アーリー-ペンジャリ保護地域群",
+            "nameEn": "W-Arly-Pendjari Complex",
+            "category": "自然",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/749/",
+            "note": "ベナン・ブルキナファソ・ニジェールにまたがる保護地域。2017年にベナンなどへ拡張。"
+          }
+        ]
+      }
+    }
+  },
+  ve: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/venezuela/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/venezuela/data.html",
+            "statYear": 2024,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。 2024年IMF採用値で最新推計ではない。",
+            "status": "confirmed_partial",
+            "rawValue": 26460000
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/venezuela/data.html",
+            "rawValueKm2": 912050,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 外務省採用値912,050 km²。エセキボ等の係争領域を含むかは今回未確定。領有の主張を意味しない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "2009年改正反映憲法第9条（英訳・二次）",
+            "url": "https://www.constituteproject.org/constitution/Venezuela_2009?lang=en",
+            "legalBasisCandidate": "1999年憲法第9条（2009年改正反映英訳）。先住民言語の公用語としての対象範囲を保持。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関 / SIX ISO 4217改訂第170号（2021年10月1日、VES/VED） / ISOリストの二次資料：VES・VED併記",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。 VESを表示、VED併記の根拠は改訂170号。無効と断定しない。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.thefactbook.org/venezuela/flag?edition=2024",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/ve",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数3件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "カナイマ国立公園",
+            "nameEn": "Canaima National Park",
+            "category": "自然",
+            "year": 1994,
+            "url": "https://whc.unesco.org/en/list/701/",
+            "note": "卓状の山々が広がる国立公園。エンジェルフォールはここにある世界有数の落差の滝です。"
+          },
+          {
+            "name": "コロとその港",
+            "nameEn": "Coro and its Port",
+            "category": "文化",
+            "year": 1993,
+            "url": "https://whc.unesco.org/en/list/658/",
+            "note": "土を用いた建築が残る歴史地区。保存上の課題から2005年に危機遺産となり、2026年も指定が続いています。"
+          },
+          {
+            "name": "カラカスの大学都市",
+            "nameEn": "Ciudad Universitaria de Caracas",
+            "category": "文化",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/986/",
+            "note": "建築と芸術を組み合わせた大学キャンパス。"
+          }
+        ]
+      }
+    }
+  },
+  by: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/belarus/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/belarus/data.html",
+            "statYear": 2026,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 9060000
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/belarus/data.html",
+            "rawValueKm2": 207600,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "WIPO Lex：2022年改正憲法第17条",
+            "url": "https://www.wipo.int/wipolex/ru/legislation/details/22364",
+            "legalBasisCandidate": "2022年改正後憲法第17条（WIPO Lex掲載）。旧1994年版の単一言語規定を採用しない。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.thefactbook.org/belarus/flag?edition=2024",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/by",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数4件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ミール地方の城と関連建物群",
+            "nameEn": "Mir Castle Complex",
+            "category": "文化",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/625/",
+            "note": "塔と城壁を備えた歴史ある城。 ゴシック様式など複数の時代の建築様式が見られます。"
+          },
+          {
+            "name": "ネースヴィジのラジヴィール家の建築、住居、文化的複合体",
+            "nameEn": "Architectural, Residential and Cultural Complex of the Radziwill Family at Nesvizh",
+            "category": "文化",
+            "year": 2005,
+            "url": "https://whc.unesco.org/en/list/1196/",
+            "note": "貴族の宮殿とその周辺に残る建築群。"
+          },
+          {
+            "name": "ビャウォヴィエジャの森",
+            "nameEn": "Białowieża Forest",
+            "category": "自然",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/33/",
+            "note": "ポーランドとの共有遺産。1992年・2014年に拡張。 ポーランドとの国境をまたいでいます。"
+          }
+        ]
+      }
+    }
+  },
+  bz: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/belize/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行：人口（2025年）",
+            "url": "https://data.worldbank.org/country/BZ",
+            "statYear": 2025,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 422924
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/belize/data.html",
+            "rawValueKm2": 22970,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/belize/data.html",
+            "legalBasisCandidate": "外務省基礎データ。英語の公用語表記を採用。憲法に明文規定があるとは断定しない。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://nichbelize.org/belize-flag-2026/",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/bz",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数1件はUNESCO一覧で確認したが、掲載1件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ベリーズのバリア・リーフ保護区",
+            "nameEn": "Belize Barrier Reef Reserve System",
+            "category": "自然",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/764/",
+            "note": "サンゴ礁や環礁、マングローブを含む7つの保護区。保全対策が進み、2018年に危機遺産リストから外れました。"
+          }
+        ]
+      }
+    }
+  },
+  pe: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/peru/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/peru/data.html",
+            "statYear": 2025,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 34570000
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/peru/data.html",
+            "rawValueKm2": 1290000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "2026年更新憲法第48条（法律情報サイト）",
+            "url": "https://www.legalidad.pe/codigos/constitucion-politica-del-peru-actualizada-2026",
+            "legalBasisCandidate": "憲法第48条（2026年更新とする二次掲載）。スペイン語と地域ごとの先住民言語。最新版官報原文の完全照合は未完。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://busquedas.elperuano.pe/dispositivo/NL/2363369-4",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/pe",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数13件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "マチュ・ピチュの歴史保護区",
+            "nameEn": "Historic Sanctuary of Machu Picchu",
+            "category": "複合",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/274/",
+            "note": "山の尾根に築かれたインカ時代の遺構と、周囲の山岳自然を保護する遺産。"
+          },
+          {
+            "name": "ナスカとパルパの地上絵",
+            "nameEn": "Lines and Geoglyphs of Nasca and Palpa",
+            "category": "文化",
+            "year": 1994,
+            "url": "https://whc.unesco.org/en/list/700/",
+            "note": "乾燥した大地に描かれた、動物や幾何学模様などの巨大な図形。"
+          },
+          {
+            "name": "クスコ市街",
+            "nameEn": "City of Cuzco",
+            "category": "文化",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/273/",
+            "note": "インカ時代の石組みとスペイン統治期の建築が残る都市。"
+          }
+        ]
+      }
+    }
+  },
+  be: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/belgium/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "Statbel：2026年1月1日人口",
+            "url": "https://statbel.fgov.be/en/news/1-january-2026-belgium-had-11867634-inhabitants",
+            "statYear": 2026,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 11867634
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/belgium/data.html",
+            "rawValueKm2": 30528,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "ベルギー政府：3公用語",
+            "url": "https://business.belgium.be/belgium-at-the-heart-of-your-investment-plans",
+            "legalBasisCandidate": "ベルギー政府対外情報。3言語。地域による行政上の使用言語の区別あり。憲法の条番号を推測しない。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.monarchie.be/nl/node/14175",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/be",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数16件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ブリュッセルのグラン・プラス",
+            "nameEn": "La Grand-Place, Brussels",
+            "category": "文化",
+            "year": 1998,
+            "url": "https://whc.unesco.org/en/list/857/",
+            "note": "華やかなギルドハウスなどに囲まれた広場。"
+          },
+          {
+            "name": "ブルージュ歴史地区",
+            "nameEn": "Historic Centre of Brugge",
+            "category": "文化",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/996/",
+            "note": "運河と中世の街並みが残る都市。"
+          },
+          {
+            "name": "ベルギーとフランスの鐘楼群",
+            "nameEn": "Belfries of Belgium and France",
+            "category": "文化",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/list/943/",
+            "note": "都市の自治や発展を伝える鐘楼群。2005年拡張。"
+          }
+        ]
+      }
+    }
+  },
+  pl: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/poland/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "ポーランド中央統計局：2026年7月公表",
+            "url": "https://ssgk.stat.gov.pl/07.2026/index_en.html",
+            "statYear": 2026,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 37200000
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/poland/data.html",
+            "rawValueKm2": 313900,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "ポーランド上院：憲法第27条",
+            "url": "https://www.senat.gov.pl/en/about-the-senate/konstytucja/chapter-i/",
+            "legalBasisCandidate": "憲法第27条（上院公式英訳）。少数民族の権利に関する但書と公用語を混同しない。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.gov.pl/web/diplomacy/polands-day-of-the-flag",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/pl",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数18件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ワルシャワ歴史地区",
+            "nameEn": "Historic Centre of Warsaw",
+            "category": "文化",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/30/",
+            "note": "戦争による破壊から歴史的街並みを復元した地区。"
+          },
+          {
+            "name": "クラクフ歴史地区",
+            "nameEn": "Historic Centre of Kraków",
+            "category": "文化",
+            "year": 1978,
+            "url": "https://whc.unesco.org/en/list/29/",
+            "note": "広場や教会、王宮などが残る古都。"
+          },
+          {
+            "name": "アウシュヴィッツ・ビルケナウ ナチス・ドイツの強制・絶滅収容所（1940–1945年）",
+            "nameEn": "Auschwitz Birkenau German Nazi Concentration and Extermination Camp (1940-1945)",
+            "category": "文化",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/31/",
+            "note": "迫害と大量虐殺の歴史を伝え、平和と人権について考える遺産。"
+          }
+        ]
+      }
+    }
+  },
+  ba: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/bosnia_h/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行：2025年人口",
+            "url": "https://data.worldbank.org/country/bosnia-and-herzegovina",
+            "statYear": 2025,
+            "note": "v4採用値を維持。概数フラグは元データどおり。人口原数値の推測補完禁止。",
+            "status": "confirmed_partial",
+            "rawValue": 3140095
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bosnia_h/data.html",
+            "rawValueKm2": 51000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "外務省採用面積。対象領域の厳密な内訳（陸地/水域/係争地等）は原典で確認できた範囲のみ採用。未確定は記録しUI変更禁止。 領域の範囲: 採用元の国別掲載範囲。詳細内訳未確定",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "OHR：連邦構成体憲法改正決定",
+            "url": "https://www.ohr.int/decision-on-constitutional-amendments-in-the-federation/",
+            "legalBasisCandidate": "OHR 2002年連邦構成体憲法改正決定。連邦構成体の規定を国家憲法の条文と混同しない。国家全体の法的根拠の完全照合は未完。",
+            "note": "候補データ(statusSuggestion: partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、他の確認済み項目があっても全体はconfirmed_partialに留める。見出しと条文本体の区別、現行改正後正文の優先は候補データの調査方針どおり。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "IBAN.com ISO 4217一覧（2026年9月17日版に基づく二次資料） / SIX ISO 4217管理機関・現行一覧入口",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "SIX現行XMLは取得未完。2026年9月17日版とする二次一覧に照合。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.ohr.int/ohr_archive/ohr-bulletin-65-06-february-1998/",
+        "note": "候補データの色・形状の象徴説明(各項目statusSuggestion: partial)を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO 世界遺産国別一覧",
+        "url": "https://whc.unesco.org/en/statesparties/ba",
+        "status": "confirmed_partial",
+        "note": "国別総数と掲載件数は別。共有遺産含む。無形文化遺産は含めない。 国別登録総数5件はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "モスタル旧市街の古橋地区",
+            "nameEn": "Old Bridge Area of the Old City of Mostar",
+            "category": "文化",
+            "year": 2005,
+            "url": "https://whc.unesco.org/en/list/946/",
+            "note": "ネレトヴァ川の石橋と歴史地区。古橋は紛争で失われた後、再建されました。"
+          },
+          {
+            "name": "ヴィシェグラードのメフメド・パシャ・ソコロヴィッチ橋",
+            "nameEn": "Mehmed Paša Sokolović Bridge in Višegrad",
+            "category": "文化",
+            "year": 2007,
+            "url": "https://whc.unesco.org/en/list/1260/",
+            "note": "オスマン帝国時代に築かれた石造アーチ橋。"
+          },
+          {
+            "name": "中世墓碑ステチュツィの墓所群",
+            "nameEn": "Stećci Medieval Tombstone Graveyards",
+            "category": "文化",
+            "year": 2016,
+            "url": "https://whc.unesco.org/en/list/1504/",
+            "note": "彫刻のある中世の石墓碑が残る複数国の共有遺産。"
+          }
+        ]
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
