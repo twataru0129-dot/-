@@ -135,7 +135,7 @@ Ver.4候補データ（`world_encyclopedia_batch17_final_candidate_v4.json`）�
 | 項目 | 値 |
 |---|---|
 | コード・データの検証・撮影対象コミット | `a67c07966eb6b1d7fb900f02bee5f06cd1b4f2db`（不変） |
-| 本報告書を含む最新コミット | 本報告書のコミット時に確定する最新コミットSHA（下記「補足」参照） |
+| 本報告書を含む最新コミット | `09a5cf1`（ドキュメントのみ。検証対象コミット `a67c079` から見てコードへの影響なし） |
 | PR番号 | #180 |
 | URL | https://github.com/twataru0129-dot/-/pull/180 |
 | ブランチ | `claude/world-encyclopedia-batch17` |
