@@ -7173,6 +7173,964 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+  bw: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/botswana/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/botswana",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 2562122
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/botswana/data.html",
+            "rawValueKm2": 567000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(概数)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/botswana/data.html",
+            "legalBasisCandidate": "英語（公用語）、ツワナ語（国語）",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://botswanamission.ch/national-symbols/",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府・法令等の確認済み部分あり（細部は要追加確認）"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bw",
+        "status": "confirmed_partial",
+        "note": "国別登録総数2件(単純合算)はUNESCO一覧で確認したが、掲載2件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ツォディロ",
+            "nameEn": "Tsodilo",
+            "category": "文化",
+            "year": 2001,
+            "url": "https://whc.unesco.org/en/list/1021",
+            "note": "岩絵が残る丘陵地。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "オカバンゴ・デルタ",
+            "nameEn": "Okavango Delta",
+            "category": "自然",
+            "year": 2014,
+            "url": "https://whc.unesco.org/en/list/1432",
+            "note": "内陸に広がる湿地と多様な野生動物。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  bo: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/bolivia/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/BO",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 12581843
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bolivia/data.html",
+            "rawValueKm2": 1100000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(概数)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/bolivia/data.html",
+            "legalBasisCandidate": "スペイン語および憲法で定める36の先住民言語（ケチュア語、アイマラ語など）",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/56983",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府・法令等の確認済み部分あり（細部は要追加確認）"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。 法令の転載でポトシのサルテーニャを確認。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bo",
+        "status": "confirmed_partial",
+        "note": "国別登録総数7件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ポトシ市街",
+            "nameEn": "City of Potosí",
+            "category": "文化",
+            "year": 1987,
+            "url": "https://whc.unesco.org/en/list/420",
+            "note": "銀山の歴史を伝える都市。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "古都スクレ",
+            "nameEn": "Historic City of Sucre",
+            "category": "文化",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/list/566",
+            "note": "歴史的建造物が残る憲法上の首都。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "ティワナク：ティワナク文化の宗教的・政治的中心地",
+            "nameEn": "Tiwanaku: Spiritual and Political Centre of the Tiwanaku Culture",
+            "category": "文化",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/567",
+            "note": "アンデスの古代文明の遺跡。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  pt: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/portugal/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/portugal",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 10804871
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/portugal/data.html",
+            "rawValueKm2": 92225,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(確定値)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/portugal/data.html",
+            "legalBasisCandidate": "ポルトガル語。ミランダ・ド・ドウロ地域ではミランダ語も公的に認められている。",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.presidencia.pt/en-en/president-of-the-republic/the-presidency/national-symbols/national-flag/",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 大統領府博物館の1910年委員会報告解説を確認。紋章の伝承と区別。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/pt",
+        "status": "confirmed_partial",
+        "note": "国別登録総数17件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "シントラの文化的景観",
+            "nameEn": "Cultural Landscape of Sintra",
+            "category": "文化",
+            "year": 1995,
+            "url": "https://whc.unesco.org/en/list/723",
+            "note": "宮殿や庭園が丘陵地に広がる。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "ポルト歴史地区、ルイス1世橋およびセラ・ド・ピラール修道院",
+            "nameEn": "Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar",
+            "category": "文化",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/755",
+            "note": "ドウロ川沿いの歴史的都市景観。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "トマールのキリスト教修道院",
+            "nameEn": "Convent of Christ in Tomar",
+            "category": "文化",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/265",
+            "note": "騎士団の歴史を伝える建築群。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  hn: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/honduras/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/honduras",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 11005850
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/honduras/data.html",
+            "rawValueKm2": 112490,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(確定値)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/honduras/data.html",
+            "legalBasisCandidate": "スペイン語",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.unmissions.org/en/peacekeeping/news/minursos-peacekeepers-national-day-of-honduras",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府・法令等の確認済み部分あり（細部は要追加確認）"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/hn",
+        "status": "confirmed_partial",
+        "note": "国別登録総数2件(単純合算)はUNESCO一覧で確認したが、掲載2件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "コパンのマヤ遺跡",
+            "nameEn": "Maya Site of Copan",
+            "category": "文化",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/129",
+            "note": "マヤ文明の石碑や階段が残る遺跡。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "リオ・プラタノ生物圏保存地域",
+            "nameEn": "Río Plátano Biosphere Reserve",
+            "category": "自然",
+            "year": 1982,
+            "url": "https://whc.unesco.org/en/list/196",
+            "note": "熱帯林と河川の生態系を守る地域。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  mh: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/marshall/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/marshall-islands",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 36282
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/marshall/data.html",
+            "rawValueKm2": 180,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(確定値)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/marshall/data.html",
+            "legalBasisCandidate": "マーシャル語、英語",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.rmiembassyus.org/about-2",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 在米マーシャル諸島大使館の国旗説明本文を再確認。国章の説明とは区別。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/mh",
+        "status": "confirmed_partial",
+        "note": "国別登録総数1件(単純合算)はUNESCO一覧で確認したが、掲載1件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ビキニ環礁核実験場",
+            "nameEn": "Bikini Atoll Nuclear Test Site",
+            "category": "文化",
+            "year": 2010,
+            "url": "https://whc.unesco.org/en/list/1339",
+            "note": "核実験の歴史と人々への影響を伝える遺産。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  mg: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/madagascar/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/madagascar",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 32740678
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/madagascar/data.html",
+            "rawValueKm2": 587295,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(確定値)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/madagascar/data.html",
+            "legalBasisCandidate": "マダガスカル語、フランス語",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.thefactbook.org/madagascar",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 配色と一般的解釈はv3参照資料を維持。現地政府による色の意味の公式説明は未確認。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/mg",
+        "status": "confirmed_partial",
+        "note": "国別登録総数3件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "アンブヒマンガの丘の王領地",
+            "nameEn": "Royal Hill of Ambohimanga",
+            "category": "文化",
+            "year": 2001,
+            "url": "https://whc.unesco.org/en/list/950",
+            "note": "王国の歴史と信仰を伝える丘。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "アンドレファナの乾燥林",
+            "nameEn": "Andrefana Dry Forests",
+            "category": "自然",
+            "year": 1990,
+            "url": "https://whc.unesco.org/en/list/494",
+            "note": "石灰岩の尖った岩山や乾燥林が広がる。1990年登録のツィンギ・デ・ベマラ厳正自然保護区を2023年に拡張・改称。 [UNESCO個別本文・国別一覧を再確認。日本語名は英語名に基づく暫定訳。]"
+          },
+          {
+            "name": "アツィナナナの雨林群",
+            "nameEn": "Rainforests of the Atsinanana",
+            "category": "自然",
+            "year": 2007,
+            "url": "https://whc.unesco.org/en/list/1257",
+            "note": "固有の動植物が暮らす熱帯雨林。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  mw: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/malawi/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/malawi",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 22216120
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/malawi/data.html",
+            "rawValueKm2": 118000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(概数)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/malawi/data.html",
+            "legalBasisCandidate": "英語（公用語）。チェワ語は広く使われる共通語。",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://malawilii.org/akn/mw/act/1967/10/eng%402014-12-31",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府・法令等の確認済み部分あり（細部は要追加確認）"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/mw",
+        "status": "confirmed_partial",
+        "note": "国別登録総数3件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "マラウイ湖国立公園",
+            "nameEn": "Lake Malawi National Park",
+            "category": "自然",
+            "year": 1984,
+            "url": "https://whc.unesco.org/en/list/289",
+            "note": "淡水魚の多様性で知られる湖の保護地域。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "チョンゴニ・ロック-アート地域",
+            "nameEn": "Chongoni Rock-Art Area",
+            "category": "文化",
+            "year": 2006,
+            "url": "https://whc.unesco.org/en/list/476",
+            "note": "岩絵が伝統や暮らしを伝える。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "ムランジェ山の文化的景観",
+            "nameEn": "Mount Mulanje Cultural Landscape",
+            "category": "文化",
+            "year": 2025,
+            "url": "https://whc.unesco.org/en/list/1201",
+            "note": "南部のムランジェ山を聖地として大切にする地域の人々の信仰や伝統を伝える文化的景観。 [UNESCO個別本文・国別一覧を再確認。日本語名は英語名に基づく暫定訳。]"
+          }
+        ]
+      }
+    }
+  },
+  ml: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/mali/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行 World Development Indicators（2025年人口、推計を含む）",
+            "url": "https://data.worldbank.org/country/mali",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 25198821
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/mali/data.html",
+            "rawValueKm2": 1240000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(概数)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/mali/data.html",
+            "legalBasisCandidate": "国民言語（バンバラ語など）が公用語。フランス語は作業言語（2023年憲法第31条）。",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/22754",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 2023年憲法第30条で配色を確認済み（v3）。色の意味は一般的解釈であり公式規定とは区別。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "料理資料（非公的）でトーとソースを照合。公的な食文化資料の追加確認が必要。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/ml",
+        "status": "confirmed_partial",
+        "note": "国別登録総数4件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "トンブクトゥ",
+            "nameEn": "Timbuktu",
+            "category": "文化",
+            "year": 1988,
+            "url": "https://whc.unesco.org/en/list/119",
+            "note": "交易と学問の歴史を伝える都市。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "ジェンネ旧市街",
+            "nameEn": "Old Towns of Djenné",
+            "category": "文化",
+            "year": 1988,
+            "url": "https://whc.unesco.org/en/list/116",
+            "note": "土の建築で知られる歴史的な町。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "バンディアガラの断崖（ドゴン人の地）",
+            "nameEn": "Cliff of Bandiagara (Land of the Dogons)",
+            "category": "複合",
+            "year": 1989,
+            "url": "https://whc.unesco.org/en/list/516",
+            "note": "断崖の自然と人々の文化が結びついた景観。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  mt: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/malta/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "マルタ国家統計局（2025年末推計、2026年7月公表）",
+            "url": "https://nso.gov.mt/world-population-day-11-july-2026/",
+            "statYear": 2025,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 588254
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/malta/data.html",
+            "rawValueKm2": 316,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(確定値)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/malta/data.html",
+            "legalBasisCandidate": "マルタ語（国語・公用語）、英語（公用語）",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://afm.gov.mt/to-honour-her-brave-people-i-award-the-george-cross-to-the-island-fortress-of-malta/",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府サイトで白・赤の配色とジョージ・クロスの由来を再確認。銘文は勲章に刻まれた文字として説明し、SVG上の可読性を保証しない。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/mt",
+        "status": "confirmed_partial",
+        "note": "国別登録総数3件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "ヴァレッタ市街",
+            "nameEn": "City of Valletta",
+            "category": "文化",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/131",
+            "note": "城壁や歴史的建築が残る首都。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "ハル・サフリエニ地下墳墓",
+            "nameEn": "Ħal Saflieni Hypogeum",
+            "category": "文化",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/130",
+            "note": "岩盤を掘って造られた先史時代の地下施設。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "マルタの巨石神殿群",
+            "nameEn": "Megalithic Temples of Malta",
+            "category": "文化",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/132",
+            "note": "先史時代の巨石建築群。1992年拡張。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
+  my: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "外務省 基礎データ",
+        "url": "https://www.mofa.go.jp/mofaj/area/malaysia/data.html",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)がSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "マレーシア統計局（2026年人口推計、約3,440万人）",
+            "url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2026",
+            "statYear": 2026,
+            "note": "候補データ(Ver.4、confirmed_partial)の人口原数値・統計年・概数フラグをそのまま採用。",
+            "status": "confirmed_partial",
+            "rawValue": 34400000
+          },
+          "area": {
+            "sourceName": "外務省 基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/malaysia/data.html",
+            "rawValueKm2": 330000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "候補データ(Ver.4)の面積生値・概数フラグ(概数)をそのまま採用。PR #171の表示仕様で都度算出し、候補のjapanAreaComparisonDraft/japanAreaRatioは本番表示の入力にしていない。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
+            "url": "https://www.mofa.go.jp/mofaj/area/malaysia/data.html",
+            "legalBasisCandidate": "マレー語（国語・連邦の公用語）。中国語、タミール語、英語なども広く使われる。",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "SIX公式情報 / EU TED公式コード一覧",
+            "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "additionalUrl": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html",
+            "note": "EU TED公式コード一覧（20260105-0）で照合済み（v3・v4）。SIX List One XMLは取得不可、原本との照合未実施。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.kln.gov.my/web/deu_frankfurt/post/about-malaysia",
+        "note": "候補データ(Ver.4)の色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書に基づき色見本付き表示へ変換した。形状・個数・固有名・歴史的由来は失わずtext-only項目として保持。公式形状と象徴解釈の区別は維持し、共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。候補データのflagMeaningSourceStatus: 政府公式国旗案内・外務省代表部資料で照合。"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "note": "公開資料で主要な料理を照合。全食材・地域差の一次資料確認は未完了。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/my",
+        "status": "confirmed_partial",
+        "note": "国別登録総数6件(単純合算)はUNESCO一覧で確認したが、掲載3件の個別物件は国別一覧・検索抜粋での英名・初回年・分類の照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "マラッカとジョージタウン、マラッカ海峡の古都群",
+            "nameEn": "Melaka and George Town, Historic Cities of the Straits of Malacca",
+            "category": "文化",
+            "year": 2008,
+            "url": "https://whc.unesco.org/en/list/1223",
+            "note": "交易による多文化の交流を伝える。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "キナバル自然公園",
+            "nameEn": "Kinabalu Park",
+            "category": "自然",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/1012",
+            "note": "高山と熱帯の多様な生物が見られる。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          },
+          {
+            "name": "グヌン・ムル国立公園",
+            "nameEn": "Gunung Mulu National Park",
+            "category": "自然",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/1013",
+            "note": "石灰岩の山々と大規模な洞窟群。 [2026-12-15 UNESCO国別一覧で英名・登録年・分類を再確認。個別URLはv3を維持。個別本文の全件再確認は未実施。]"
+          }
+        ]
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
