@@ -3981,7 +3981,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約691万人", statYear: 2024 },
       area: { km2: 130370 },
       officialLanguages: ["スペイン語(公用語)"],
-      officialLanguagesNote: "憲法第11条はスペイン語を公用語と定め、カリブ海沿岸地域では英語系クレオール語・ミスキト語・マヤンナ語・ウルワ語・ガリフナ語・ラマ語も地域の公用語として用いられる。",
+      officialLanguagesNote: "カリブ海沿岸地域では、英語系クレオール語・ミスキト語・マヤンナ語・ウルワ語・ガリフナ語・ラマ語も公的に用いられる。",
       currencies: [{ name: "コルドバ", code: "NIO" }],
     },
     flagMeaning: {
