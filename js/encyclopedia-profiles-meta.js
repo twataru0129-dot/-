@@ -4640,6 +4640,316 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
+  ne: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ニジェール基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/niger/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(1,267,000km²、27,917,830人)を継承。人口は万人単位(2,792万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】添付資料は2025年再建憲章(官報掲載、第12条照合済みと記載)に基づき「ハウサ語(国語)」「フランス語・英語(業務言語)」としていた。WebSearchによる独立調査でも、2025年3月31日公布の移行憲章(Charte de la Refondation)がハウサ語を国語(national language)、フランス語・英語を業務言語(working languages)と定めた旨を複数の報道(The Cable、TRT Afrika、Global Voices等)で確認し、添付資料の記載と整合することを確認した。一次資料(ニジェール官報)への直接アクセスはネットワーク制限により今回も不可。【面積表示について】km2には原数値のみ登録。万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される(添付資料自身のjapanAreaRatio相当フィールドは使用していない)。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "オレンジ・白・緑・中央の太陽の意味は旧CIA World Factbookアーカイブ(https://www.thefactbook.org/fields/flag/2024)に基づく一般的解釈。【色見本について(2026-12-16)】添付資料のラベル「オレンジ色」は既存色見本辞書のキー「オレンジ」(色自体は同一)に文字列を合わせ、既存スウォッチを表示させた(共通JS・色見本辞書自体は変更していない)。実際のSVG(assets/flags/ne.svg)のオレンジ(#e05206)・緑(#0db02b)は、既存スウォッチ(オレンジ#f97316、緑#16a34a)と色差約34〜44の範囲で近似。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "国名由来: 一般に知られた地理的事実(ニジェール川)。アガデス: https://whc.unesco.org/en/list/1268/ (UNESCO世界遺産個別ページ)",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ne/",
+        status: "confirmed_partial",
+        note: "国別登録総数3件(添付資料の確認値、確認日2026-12-15を継承)。本セッション自身はwhc.unesco.orgへの直接アクセスがネットワーク制限により不可のため、添付資料の確認結果とWebSearchでの間接的な言及により妥当性を確認した。",
+      },
+    },
+  },
+  jp: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "総務省統計局(人口推計)",
+        url: "https://www.stat.go.jp/data/jinsui/",
+        status: "confirmed",
+        note: "人口122,598,000人(2026年6月1日時点確定値)を万人単位(1億2,260万人)に丸めて表示。面積は既存の面積比較基準377973.68km²(国土地理院公表値)をそのまま使用。【言語について(2026-12-16確認)】WebSearchで複数資料を確認した結果、日本語を公用語と定める法律は存在しないが、裁判所法第74条が裁判での日本語使用を定めており、実務上「事実上の公用語」として扱われるという添付資料の記載と一致した。",
+      },
+      flagMeaning: {
+        sourceName: "内閣府(国旗・国歌)",
+        url: "https://www.japan.go.jp/japan/flagandanthem/index.html",
+        status: "confirmed",
+        note: "1999年の国旗・国歌法による日章旗の法制化を確認。色自体の象徴的意味は同法が定めていない点も明記。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "島の数14,125島: https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html (国土地理院、2023年公表)。新幹線: 一般に知られた歴史的事実。和食: https://ich.unesco.org/en/RL/washoku-traditional-dietary-cultures-of-the-japanese-notably-for-the-celebration-of-new-year-00869 (UNESCO無形文化遺産)。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "外務省・UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/jp/",
+        status: "confirmed",
+        note: "国別登録総数27件(2026年7月26日に「飛鳥・藤原の宮都とその関連資産群」が登録され26→27件に増加)。WebSearchで複数の報道(在日ユネスコ日本政府代表部、外務省、首相官邸)により27件という総数・登録日(2026-07-26)を直接確認した。掲載3件は既存の代表遺産選定方針どおり、知名度の高いものを選定。",
+      },
+    },
+  },
+  nz: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ニュージーランド基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/nz/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(270,534km²、5,324,700人)を継承。人口は万人単位(532万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は英語・マオリ語・NZ手話の3言語をいずれも無タグで列挙していた。WebSearchによる独立調査の結果、マオリ語は1987年のMaori Language Act(現Te Ture mō Te Reo Māori 2016)以来、NZ手話は2006年のNew Zealand Sign Language Act以来、いずれも制定法上の公用語である。さらに英語についても、2026年2月19日に国会提出されたEnglish Language Billが同年7月30日に第3読会を通過し、NZ議会の法案追跡ページによれば2026年8月5日に国王の裁可(Royal Assent)を受けてEnglish Language Act 2026として成立、翌8月6日に施行された(複数の報道で8月の施行が確認できる一方、一部報道は7月30日施行と伝えており、NZ議会の公式記録である裁可日8月5日を優先した)。この結果、現時点(2026-12-16)では英語・マオリ語・NZ手話の3言語がいずれも制定法上の公用語となっているため、添付資料から更新し3言語すべてに「(公用語)」のタグを付けた。なお同法は政府機関・裁判所への新たな運用義務を課すものではなく、既存のマオリ語・NZ手話の法的保護を変更しないことも確認した。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "海と空・ユニオンジャック・南十字星の意味はニュージーランド文化遺産省(https://www.mch.govt.nz/our-work/flags-anthems-and-emblems/new-zealand-flag)および1981年国旗法(https://www.legislation.govt.nz/act/public/1981/47/en/latest/sections/DLM52200/)で確認。【色見本について(2026-12-16)】添付資料のラベル「青」を「紺」に変更した。実際のSVG(assets/flags/nz.svg)のユニオンジャック地の紺(#012169/#00247d)は、既存スウォッチ「青」(#1d4ed8、色差約123)より「紺」(#1e3a8a、色差約50)に数値上近いため、第11〜12弾で確立した色差基準の既存スキーマ内相対ラベル付けを適用した(共通JS・色見本辞書自体は変更していない)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "国旗国民投票: https://www.mch.govt.nz/our-work/flags-anthems-and-emblems/new-zealand-flag (2015-2016年)。キーウィ: 一般に知られた事実。",
+      },
+      foodCulture: {
+        sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)",
+        status: "confirmed_partial",
+        note: "パブロバの発祥国(NZ/オーストラリア間で係争あり)は断定を避ける表現を維持。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/nz/",
+        status: "confirmed_partial",
+        note: "国別登録総数3件。WebSearch(World Population Review 2026年版集計)でも3件という総数を確認した。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  np: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ネパール基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/nepal/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(147,000km²、29,618,120人)を継承。人口は万人単位(2,962万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchで2015年憲法第7条を複数資料(nepallaws.com、Wikipedia「Languages with official status in Nepal」)で確認した。第7条(1)がデーヴァナーガリー文字のネパール語を連邦の公用語と定め、第7条(2)が各州に州法で追加の公用語を定める権限を認めている。添付資料の「連邦の公用語」という表記と一致する。官報原文への直接アクセスは今回もネットワーク制限により不可。",
+      },
+      flagMeaning: {
+        sourceName: "ネパール憲法(附則第1)",
+        url: "https://nic.gov.np/files/new_files/constitution-of-nepal.pdf",
+        status: "confirmed_partial",
+        note: "国旗の形状は憲法第7・8・9条と附則第1(作図手順)で確認済み(添付資料のreviewNotesを継承)。色・月・太陽の象徴的な意味については法令に規定がなく、一般的な解釈として紹介。【色見本について(2026-12-16)】添付資料のラベル「深紅色」は既存色見本辞書(FLAG_COLOR_SWATCHES)に未登録のため、辞書への新規追加は行わず(共通JS変更は今回の範囲外のため)、既存の安全フォールバック機構(未対応の色名は色見本なしでラベルのみ表示)をそのまま利用した。今後、紺・サフラン色・えんじ色と同様の『198か国規模での色名辞書拡張』を検討する際の候補として記録する。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "唯一の形の国旗・附則第1の作図手順: https://nic.gov.np/files/new_files/constitution-of-nepal.pdf。エベレストの標高8,848.86m: 2020年にネパール・中国が共同発表した最新の公式測量値(一般に広く報じられた事実)。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/np/",
+        status: "confirmed_partial",
+        note: "国別登録総数4件。WebSearch(Wikipedia国別集計表、2025年7月時点)でも4件という総数を確認した。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  no: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ノルウェー基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/norway/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(386,000km²、5,610,870人)を継承。人口は万人単位(561万人)に丸めて表示。面積は外務省値(島嶼等を含む範囲)であり本土のみの値と混同しないこと(添付資料のreviewNotesを継承)。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchでノルウェー語(ブークモール・ニーノシュクの2書き言葉がいずれも公式)とサーミ語(1987年サーミ法によりノルウェー語と対等な地位を持つが、適用範囲はサーミ語行政地域に限定、憲法第108条で保護)を確認した。添付資料の記載とおおむね整合するため、構造を維持した。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "ノルウェー国会(https://www.stortinget.no/en/In-English/About-the-Storting/the-norwegian-flag/)および北欧協力機構(https://www.norden.org/en/information/norwegian-flag)で確認。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "フィヨルドの成り立ち: 一般に知られた地学的事実。ノーベル平和賞のオスロ授賞式: 一般に広く知られた事実(アルフレッド・ノーベルの遺言に基づく)。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/no/",
+        status: "confirmed_partial",
+        note: "国別登録総数8件。WebSearch(Wikipedia国別集計表、2025年7月時点)でも8件という総数を確認した。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  bh: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(バーレーン基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/bahrain/data.html",
+        status: "confirmed_partial",
+        note: "面積(2025年4月時点、埋め立て等で変動しうる)・人口は添付資料の値(786.8km²、1,600,366人)を継承。人口は万人単位(160万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は「アラビア語」を無タグで記載していた。WebSearchで2002年憲法第2条(複数の政府一次資料、Constitute Project等で確認)がアラビア語を公用語(official language)と明記していることを確認したため、「アラビア語(公用語)」とタグを追加した。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "赤・白・5つの突起の一般的解釈は旧CIA World Factbookアーカイブ(https://www.thefactbook.org/bahrain/2024)およびバーレーン政府アイデンティティガイド(https://bahrainlibrary.com/wp-content/uploads/bl/guides/government-of-bahrain-identity-guideline.pdf)に基づく。国旗法原文は未照合(添付資料のreviewNotesを継承)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "真珠産業の歴史: 一般に知られた事実。キング・ファハド・コーズウェイ: 一般に知られた事実。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/bh/",
+        status: "confirmed",
+        note: "国別登録総数3件(カルアト・アル・バーレーン2005年、真珠採取2012年、ディルムンの墳墓群2019年)をWebSearchで直接確認した(Wikipedia「List of World Heritage Sites in Bahrain」等)。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  ht: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(ハイチ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/haiti/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(27,750km²、11,906,095人)を継承。人口は万人単位(1,191万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は「ハイチ・クレオール語」「フランス語」を無タグで記載していた。WebSearchで1987年憲法第5条(複数資料: Wikisource英訳、WIPO Lex、Georgetown PDBA)が「クレオール語とフランス語は共和国の公用語である」と明記していることを確認したため、両言語に「(公用語)」のタグを追加した。【通貨について(2026-12-16、添付資料のreviewNotesを解消)】添付資料は「参照通貨一覧にはUSDも掲載。主通貨HTGは維持し、USDの扱いは公開前に確認」と未確認事項を残していた。WebSearchで調査した結果、ハイチ中央銀行(BRH)自身の分析は「グールドが唯一の法定通貨」と位置づけており、米ドルは法定通貨ではなく、1989年の銀行口座開設を認める政令により日常的に広く流通・受容されているに過ぎないことを確認した(BRHはむしろこの政令の停止を提言している)。この結果、USDを通貨として追加せず、グールド(HTG)のみを掲載する現状の構造を正式に維持することとした(他国パナマのような法的な複数通貨制度とは異なる)。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "青と赤・中央の国章・標語の意味は旧CIA World Factbookアーカイブ(https://www.thefactbook.org/fields/flag/2024?order=az)に基づく一般的解釈。人種呼称は歴史的背景を踏まえて現代的に表現(添付資料のreviewNotesを継承)。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "1804年の独立: 一般に広く知られた歴史的事実。スープ・ジュム: https://ich.unesco.org/en/RL/soup-joumou-01853 (UNESCO無形文化遺産、2021年登録、添付資料で再確認済み)。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/ht/",
+        status: "confirmed",
+        note: "国別登録総数1件(国立歴史公園―シタデル、サン・スーシ、ラミエ、1982年登録、1982年以来ハイチ唯一の世界遺産)をWebSearchで直接確認した(Wikipedia「List of World Heritage Sites in Haiti」等)。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  pk: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(パキスタン基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/pakistan/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(796,000km²、255,219,550人)を継承。人口は億・万人単位(2億5,522万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchで1973年憲法第251条を複数資料で確認した。第251条(1)はウルドゥー語を国語(national language)と定め、憲法施行後15年以内(1988年8月)に公的使用のための措置を講じることを求めたが、その期限は実行されないまま経過した。第251条(2)は代替措置が整うまで英語の公的使用を認めている。2015年には最高裁がこの条項の履行を求める判決を出した。添付資料の「ウルドゥー語(国語)」「英語(行政等で使用)」という表記はこの構造と整合するため維持した。",
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        status: "confirmed_partial",
+        note: "緑・白・三日月・星の一般的解釈はパキスタン外務省(https://mofa.gov.pk/ankara-national-symbols-of-pakistan)に基づく。憲法第251条および2025年官報の国旗形状規定(https://circular.pmd.gov.pk/...)は象徴解釈とは別の、形状規定として照合済み(添付資料のreviewNotesを継承)。【色見本について(2026-12-16)】添付資料のラベル「濃い緑」は既存色見本辞書に未登録のため、既存キー「緑」に簡略化してスウォッチを表示させた(共通JS・色見本辞書自体は変更していない)。実際のSVG(assets/flags/pk.svg)の緑(#0c590b)は既存スウォッチ「緑」(#16a34a)より暗いが、辞書内で最も近い近似として採用した。",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "K2の標高8,611m: 一般に広く知られた事実。モヘンジョダロの都市計画: 一般に広く知られた考古学的事実。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/pk/",
+        status: "confirmed",
+        note: "国別登録総数6件(モヘンジョダロ、タキシラ、タフティバーイー、ラホール城とシャーラマール庭園、タッタの史跡、ロータス要塞)をWebSearchで直接確認した(Wikipedia「List of World Heritage Sites in Pakistan」等)。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  va: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "バチカン市国政府公式統計",
+        url: "https://www.vaticanstate.va/en/state-and-government/general-informations/population.html",
+        status: "confirmed",
+        note: "居住者882人(2024年末時点)を添付資料のreviewNotesどおり再確認。市国内居住者数であり国籍人口とは区別する。面積0.44km²(独立国中最小)。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】WebSearchで複数資料(Wikipedia「Languages of Vatican City」、在カナダ聖座代表部)を確認した結果、イタリア語はバチカン市国基本法上の明示的な公用語規定はないが法令がイタリア語で公布され日常の業務言語として機能していること、ラテン語は聖座(Holy See)自体の公用語であることを確認し、添付資料の記載と整合することを確認した。",
+      },
+      flagMeaning: {
+        sourceName: "バチカン市国政府公式",
+        url: "https://www.vaticanstate.va/en/state-and-government/general-informations/flag.html",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "世界最小の国: 一般に広く知られた事実。国籍と居住の区別: バチカン市国政府公式サイトに基づく(上記basicInfo参照)。世界遺産1984年登録: https://whc.unesco.org/en/list/286/ (UNESCO個別ページ、添付資料で確認済み)。",
+      },
+      foodCulture: {
+        sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)",
+        status: "confirmed_partial",
+        note: "食文化は周辺地域(ローマ)の例として紹介(添付資料のreviewNotesを継承)。",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/va/",
+        status: "confirmed",
+        note: "国別登録総数2件(バチカン市国1984年登録、ローマ歴史地区と聖座の治外法権施設1980年登録・1990年拡張、いずれも聖座の国別集計であり市国内のみの件数ではない)をWebSearchで直接確認した。whc.unesco.orgへの直接アクセスは今回もネットワーク制限により不可。",
+      },
+    },
+  },
+  pa: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "外務省(パナマ基礎データ)",
+        url: "https://www.mofa.go.jp/mofaj/area/panama/data.html",
+        status: "confirmed_partial",
+        note: "面積・人口は添付資料の値(75,517km²、4,571,190人)を継承。人口は万人単位(457万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は「スペイン語」を無タグで記載していた。WebSearchで1972年憲法(2004年改正版)第7条(第1編パナマ国家)がスペイン語を公用語(official language)と定めていることを複数資料(Constitute Project等)で確認したため、「スペイン語(公用語)」とタグを追加した。",
+      },
+      flagMeaning: {
+        sourceName: "パナマ大使館(愛国の象徴)",
+        url: "https://www.embassyofpanama.org/patriotic-symbols",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        status: "confirmed",
+        note: "パナマ運河1914年開通: 一般に広く知られた歴史的事実。パナマ地峡の生物地理学的役割: 一般に広く知られた地理・生物学的事実。",
+      },
+      foodCulture: { sourceName: "添付資料(第13弾実装用ステージングデータ Ver.5)", status: "confirmed_partial" },
+      heritageStatus: {
+        sourceName: "UNESCO決議・国別一覧",
+        url: "https://whc.unesco.org/en/statesparties/pa/",
+        status: "confirmed",
+        note: "国別登録総数5件、うち2025年に「パナマの植民地時代の地峡横断ルート」として旧登録(パナマ・ビエホと歴史地区)が統合・改称されたことを添付資料のsources.heritageDecision(https://whc.unesco.org/en/decisions/8967/)で確認済み(第47回世界遺産委員会決定47 COM 8B.33)。",
+      },
+    },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
