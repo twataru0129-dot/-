@@ -4344,6 +4344,326 @@ const ENCYCLOPEDIA_PROFILES = {
     illustrationId: null,
     illustrations: { food: null },
   },
+  vu: {
+    catchphrase: "火山と伝統が息づく南太平洋の島々",
+    introduction: "南太平洋のメラネシアに位置する島国です。火山島やサンゴ礁が広がり、島ごとに多様な言語と伝統文化が受け継がれています。",
+    basicInfo: {
+      population: { display: "約32.8万人", statYear: 2024 },
+      area: { km2: 12190 },
+      officialLanguages: ["ビスラマ語(国語・公用語)", "英語(公用語)", "フランス語(公用語)"],
+      officialLanguagesNote: "憲法第3条第1項に基づく。",
+      currencies: [{ name: "バツ", code: "VUV" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "人とイノシシの血、そして人々の団結を表すとされます。" },
+        { color: "緑", text: "島々の豊かな大地を表すとされます。" },
+        { color: "黒", text: "バヌアツの人々を表すとされます。" },
+        { color: "黄", text: "キリスト教の光を表すとされます。" },
+        { text: "Y字は島々の並びを思わせる形です。イノシシの牙は繁栄、交差するナメレの葉は平和の象徴とされます。" },
+      ],
+    },
+    trivia: [
+      "1980年に英仏の共同統治から独立しました。",
+      "常設の軍隊は持たず、警察組織の機動部隊が防衛などの役割を担っています。",
+      "タンナ島にはヤスール火山があり、活発な火山活動で知られます。",
+    ],
+    foodCulture:
+      "ラプラプは、タロイモやヤムイモ、キャッサバなどをすりおろし、ココナッツクリームと合わせてバナナの葉で包み、熱した石で蒸し焼きにする料理です。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "首長ロイ・マタの地", description: "首長ロイ・マタの住居跡や埋葬地などから成り、今も伝統的な社会の習慣と結びついている文化的景観です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  bs: {
+    catchphrase: "透き通る海に浮かぶ島々",
+    introduction: "大西洋のフロリダ半島南東に広がる島国です。浅い海と白い砂浜が特徴で、観光業や金融業が経済を支えています。",
+    basicInfo: {
+      population: { display: "約39.9万人", statYear: 2023 },
+      area: { km2: 13880 },
+      officialLanguages: ["英語"],
+      currencies: [{ name: "バハマ・ドル", code: "BSD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "周囲の海を表します。アクアマリンは青緑系の色です。" },
+        { color: "金色", text: "太陽を表します。" },
+        { color: "黒", text: "団結した国民の力を表します。" },
+        { text: "黒い三角形は、太陽と海の資源を生かそうとする人々の決意を象徴します。" },
+      ],
+    },
+    trivia: [
+      "700を超える島々から成ります。",
+      "1973年にイギリスから独立しました。",
+      "グレート・イナグア島はフラミンゴの生息地として知られます。",
+    ],
+    foodCulture: "コンク貝を使う料理が親しまれています。野菜と合わせたコンクサラダや、衣を付けて揚げるコンクフリッターが代表的です。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  pg: {
+    catchphrase: "800を超える言語が息づく大地",
+    introduction:
+      "ニューギニア島の東半分と周辺の島々から成る国です。高い山々や熱帯雨林が広がり、地域ごとに異なる言語や文化が受け継がれています。",
+    basicInfo: {
+      population: { display: "約1,076万人", statYear: 2025 },
+      area: { km2: 462840 },
+      officialLanguages: ["英語", "トク・ピシン", "ヒリ・モトゥ語", "パプアニューギニア手話"],
+      officialLanguagesNote: "2015年に手話も第4の公用語として認められました。",
+      currencies: [{ name: "キナ", code: "PGK" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "黒とともに伝統的な装飾に使われる色とされます。" },
+        { color: "黒", text: "赤とともに国の伝統文化と結びつく色とされます。" },
+        { color: "黄", text: "国を象徴する極楽鳥（クムル）が描かれています。" },
+        { color: "白", text: "5つの星は南十字星を表しています。" },
+        { text: "赤と黒の地を対角線で分ける構図が特徴です。" },
+      ],
+    },
+    trivia: [
+      "最高峰はビスマルク山脈にあるウィルヘルム山(標高約4,509m)で、国内3州の境界が山頂で接しています。",
+      "1975年にオーストラリアの施政下から独立しました。",
+      "クックの遺跡には約7,000年前の農耕の痕跡が残っています。",
+    ],
+    foodCulture: "サツマイモやタロイモ、バナナなどが食卓を支えます。ムームーは熱した石を使い、肉や野菜を蒸し焼きにする伝統的な調理法です。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "クックの初期農耕遺跡", description: "高地の湿地で、タロイモなどの栽培や排水路の発達を示す痕跡が発見された遺跡です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  pw: {
+    catchphrase: "満月と青い海が彩る島国",
+    introduction: "西太平洋のミクロネシアに位置する島国です。石灰岩の島々とサンゴ礁に恵まれ、海の生き物を守る取り組みでも知られています。",
+    basicInfo: {
+      population: { display: "約1.77万人", statYear: 2024 },
+      area: { km2: 488 },
+      officialLanguages: ["パラオ語", "英語"],
+      officialLanguagesNote: "憲法第13条第1節に基づく(伝統的な言語全般は国語、パラオ語と英語が公用語)。",
+      currencies: [{ name: "米ドル", code: "USD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "水色", text: "パラオ政府の説明では、島々を囲む太平洋を表します。外国の統治から自らの道を歩むことを表すという解釈もあります。" },
+        { color: "黄色", text: "黄金色の円は太陽ではなく、満月を表します。" },
+        { text: "満月は漁や農作業に適した時期と考えられ、パラオの暮らしと深く結びついています。" },
+      ],
+    },
+    trivia: [
+      "国旗の円は中央より少し旗ざお側に寄っています。",
+      "1994年に独立しました。",
+      "首都の官庁地区ンゲルルムッドはマルキョク州にあります。",
+    ],
+    foodCulture: "タロイモは伝統的な食材で、栽培は暮らしや文化とも深く関わっています。周囲の海でとれる魚介類も食卓に並びます。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "南ラグーンのロックアイランド群", description: "石灰岩の島々や海洋生態系、過去の人々の暮らしの痕跡が残る複合遺産です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  py: {
+    catchphrase: "二つの言語と大河がつなぐ内陸国",
+    introduction:
+      "南アメリカの中央部に位置する内陸国です。パラグアイ川が国土を流れ、東部の農地と西部のチャコ地方に異なる自然が広がっています。",
+    basicInfo: {
+      population: { display: "約693万人", statYear: 2024 },
+      area: { km2: 406752 },
+      officialLanguages: ["スペイン語(公用語)", "グアラニー語(公用語)"],
+      officialLanguagesNote: "憲法第140条に基づく。",
+      currencies: [{ name: "グアラニー", code: "PYG" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "正義を表すと説明されています。勇気などを挙げる解釈もあります。" },
+        { color: "白", text: "平和を表すと説明されています。純粋さや団結という解釈もあります。" },
+        { color: "青", text: "自由を表すと説明されています。真実や知識という解釈もあります。" },
+        { text: "表の紋章には星とヤシ・オリーブの枝、REPÚBLICA DEL PARAGUAY（パラグアイ共和国）の文字が描かれます。" },
+        { text: "裏面の財務省印にはライオンと自由を象徴するフリジア帽、PAZ Y JUSTICIA（平和と正義）の文字が描かれます。" },
+      ],
+    },
+    trivia: [
+      "ブラジルとの国境のパラナ川に両国共同で建設したイタイプダムは世界有数の水力発電所で、2025年の年間発電量は約7.29万GWhに達し、パラグアイの消費電力の9割近くをまかなっています。",
+      "繊細なレース編み「ニャンドゥティ」は2019年、パラグアイ文化省(国家文化事務局)の決議第497号により国家無形文化遺産に指定されました。",
+      "日本からの移住者も農業の発展に貢献してきました。",
+    ],
+    foodCulture:
+      "ソパ・パラグアージャは、スープという名前ながらトウモロコシ粉やチーズなどを使った焼き料理です。冷たいマテ茶のテレレにまつわる伝統は、2020年にUNESCO無形文化遺産に登録されました。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ラ・サンティシマ・トリニダード・デ・パラナとヘスース・デ・タバランゲのイエズス会伝道施設群", description: "17～18世紀に築かれたイエズス会の伝道施設で、先住民グアラニーの人々と宣教師の歴史を伝えています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  bb: {
+    catchphrase: "青い海と独立の矛を掲げる島国",
+    introduction: "カリブ海地域の東端に位置する島国です。サトウキビ栽培の歴史があり、現在は観光業や金融業が重要な役割を果たしています。",
+    basicInfo: {
+      population: { display: "約28.1万人", statYear: 2023 },
+      area: { km2: 430 },
+      officialLanguages: ["英語"],
+      currencies: [{ name: "バルバドス・ドル", code: "BBD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "紺", text: "海と空を表します。公式には群青色(ウルトラマリン)と呼ばれます。" },
+        { color: "金色", text: "砂浜を表します。" },
+        { text: "黒い三つ又の矛は柄が折れており、旧植民地としての歴史的な結びつきから離れたことを示します。" },
+      ],
+    },
+    trivia: [
+      "1966年に独立し、2021年に共和制に移行しました。",
+      "しばしば「ラム酒発祥の地」とされ、1703年創業のマウントゲイ蒸留所は現存する世界最古級のラム酒蒸留所の一つです(起源には諸説あります)。",
+    ],
+    foodCulture:
+      "トウモロコシ粉とオクラを使うクークーにトビウオを添えた料理は、バルバドスの代表的な国民食です。マカロニパイも親しまれています。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ブリッジタウン歴史地区とその要塞", description: "植民地時代の港町の街並みと軍事施設が残る遺産です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  ps: {
+    catchphrase: "長い歴史とオリーブの文化が息づく地",
+    introduction:
+      "地中海東岸の中東に位置し、ヨルダン川西岸とガザ地区を含みます。古い都市やオリーブ栽培の文化があり、東エルサレムを首都と位置づけています。",
+    basicInfo: {
+      population: { display: "約556万人", statYear: 2025 },
+      area: { km2: 6020 },
+      officialLanguages: ["アラビア語"],
+      currencies: [{ name: "新イスラエル・シェケル", code: "ILS" }, { name: "ヨルダン・ディナール", code: "JOD" }, { name: "米ドル", code: "USD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黒", text: "大使館が紹介する詩では、人々の戦いを表す色です。" },
+        { color: "白", text: "同じ詩では、清らかな行いを表します。" },
+        { color: "緑", text: "同じ詩では、豊かな野や畑を表します。" },
+        { color: "赤", text: "同じ詩では、剣を表します。旗ざお側に三角形として描かれています。" },
+        { text: "4色は汎アラブ色と呼ばれ、1916年のアラブ反乱の旗に由来します。色には歴史的な王朝に結びつける解釈もあります。" },
+      ],
+    },
+    trivia: [
+      "2012年に国連の非加盟オブザーバー国家の地位を得ました。",
+      "古代エリコの遺跡は長い定住の歴史を伝えています。",
+      "独自の国民通貨を発行していません。新イスラエル・シェケルなどが流通し、ヨルダン・ディナールや米ドルも使われます。",
+    ],
+    foodCulture:
+      "オリーブオイルやヒヨコマメを使う料理が親しまれています。ムサッハンはパンに鶏肉、タマネギ、香辛料のスマックを組み合わせる料理です。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "古代エリコ／テル・エス・スルタン", description: "紀元前約1万500年までさかのぼる人間活動の痕跡や湧き水が残る考古遺跡です。", illustrationId: null },
+      { name: "イエス生誕の地：ベツレヘムの聖誕教会と巡礼路", description: "イエスが生まれた場所と伝えられる聖誕教会と、歴史ある街路を通る巡礼路が残っています。", illustrationId: null },
+      { name: "パレスチナ：オリーブとワインの地－エルサレム南部バティールの文化的景観", description: "石積みの段々畑と湧き水を利用する水路が、長く続いてきた農業の営みを伝える文化的景観です。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  hu: {
+    catchphrase: "ドナウ川が彩る歴史と温泉の国",
+    introduction: "中央ヨーロッパの内陸国です。ドナウ川沿いの首都ブダペストには歴史的な建築が並び、温泉文化や音楽でも知られています。",
+    basicInfo: {
+      population: { display: "約950万人", statYear: 2025 },
+      area: { km2: 93023 },
+      officialLanguages: ["ハンガリー語(公用語)"],
+      officialLanguagesNote: "基本法第H条第1項に基づく。",
+      currencies: [{ name: "フォリント", code: "HUF" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "赤", text: "強さを象徴します。" },
+        { color: "白", text: "忠誠を象徴します。" },
+        { color: "緑", text: "希望を象徴します。" },
+        { text: "三色の意味はハンガリーの基本法に明記されています。" },
+      ],
+    },
+    trivia: [
+      "2004年にEUに加盟しましたが、通貨はフォリントです。",
+      "ブダペストはブダ、ペスト、オーブダの合併により成立しました。",
+      "ハンガリー語はウラル語族に属します。",
+    ],
+    foodCulture:
+      "パプリカを使った肉や野菜の煮込み料理が有名です。グヤーシュは牛肉や野菜を煮込んだスープ料理で、ハンガリーを代表する味です。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "ドナウ河岸、ブダ城地区及びアンドラーシ通りを含むブダペスト", description: "ドナウ川両岸の街並み、ブダ城地区、アンドラーシ通りなどが都市の歴史を伝えています。", illustrationId: null },
+      { name: "ホルトバージ国立公園－プッツァ", description: "ハンガリー大平原の広大な草原に、家畜を放牧する伝統的な暮らしの跡が残っています。", illustrationId: null },
+      { name: "ホローケーの古村落とその周辺地区", description: "柱付きのひさしを持つ伝統的な家屋など、パローツ地方の農村の建築と街並みが保存されています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  bd: {
+    catchphrase: "大河と緑の大地に人々が暮らす国",
+    introduction:
+      "南アジアのベンガル湾に面し、ガンジス川などの大河がつくる低地が広がります。稲作や衣料品産業が盛んで、ベンガル語の文化を大切にしています。",
+    basicInfo: {
+      population: { display: "約1億7,568万人", statYear: 2025 },
+      area: { km2: 148460 },
+      officialLanguages: ["ベンガル語(国家語)"],
+      officialLanguagesNote: "憲法第3条(1988年第8次改正で「ベンガル語」表記に変更)に基づく。",
+      currencies: [{ name: "タカ", code: "BDT" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "緑", text: "緑豊かな大地を表すとされます。公式には深緑色と呼ばれます。" },
+        { color: "赤", text: "独立の太陽と、独立のために命をささげた人々の犠牲を象徴するとされます。" },
+        { text: "赤い円は旗ざお側に少し寄っています。憲法では緑地に赤い円という形が定められています。" },
+      ],
+    },
+    trivia: [
+      "1971年にパキスタンから独立しました。",
+      "2月21日の国際母語デーはバングラデシュの提案から生まれました。",
+      "シュンドルボンにはマングローブ林が広がります。",
+    ],
+    foodCulture: "米と魚を組み合わせた食事が親しまれています。ヒルサという魚の料理や、香辛料を使った米料理のビリヤニが代表的です。",
+    heritageStatus: "listed",
+    heritageSites: [
+      { name: "バゲルハットの歴史的モスク都市", description: "15世紀に築かれた都市で、レンガ造りのモスクやイスラム建築が数多く残っています。", illustrationId: null },
+      { name: "パハルプールの仏教寺院遺跡群", description: "大規模な仏教僧院の跡で、かつて仏教の学問や文化の交流が行われたことを伝えています。", illustrationId: null },
+      { name: "シュンドルボン", description: "大河の河口に広がるマングローブ林で、ベンガルトラやワニなど多様な生き物が暮らしています。", illustrationId: null },
+    ],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
+  tl: {
+    catchphrase: "山と海に囲まれた若い国",
+    introduction:
+      "東南アジアのティモール島東部と飛び地などから成る国です。山がちな地形と海岸の景観が特徴で、コーヒー栽培が重要な産業の一つです。",
+    basicInfo: {
+      population: { display: "約139万人", statYear: 2023 },
+      area: { km2: 14919 },
+      officialLanguages: ["テトゥン語(公用語)", "ポルトガル語(公用語)"],
+      officialLanguagesNote: "憲法第13条・第159条に基づく。インドネシア語・英語は業務言語。",
+      currencies: [{ name: "米ドル", code: "USD" }],
+    },
+    flagMeaning: {
+      items: [
+        { color: "黄", text: "植民地支配の歴史の痕跡を表します。" },
+        { color: "黒", text: "克服すべき無知や、知識・理解を妨げるものを表します。" },
+        { color: "赤", text: "民族解放のための闘いを表します。" },
+        { color: "白", text: "平和を表します。" },
+        { text: "白い五角の星は人々を導く光を象徴します。これらの意味は憲法に定められています。" },
+      ],
+    },
+    trivia: [
+      "2002年に独立を回復しました。",
+      "2025年10月26日にASEANの11番目の加盟国となりました。",
+      "国内最高峰ラメラウ山(タタマイラウ、標高約2,963m)の山頂には聖母マリア像が立ち、巡礼地として知られています。",
+    ],
+    foodCulture: "トウモロコシや豆、魚などを使った料理が親しまれています。バタル・ダアンはトウモロコシ、豆、カボチャを煮込む料理です。",
+    heritageStatus: "none_confirmed",
+    heritageSites: [],
+    illustrationId: null,
+    illustrations: { food: null },
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは

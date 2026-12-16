@@ -4951,7 +4951,437 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
-};
+  vu: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/vanuatu/data.html", rawValue: 327777, statYear: 2024, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/vanuatu/data.html", rawValueKm2: 12190, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "WIPO Lex(バヌアツ共和国憲法 2006年統合版)第3条(1)", url: "https://www.wipo.int/wipolex/en/text/195747", note: "条文原文「The national language of the Republic of Vanuatu is Bislama. The official languages are Bislama, English and French.」を直接確認。ビスラマ語は国語かつ公用語、英語・フランス語は公用語。", status: "confirmed" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.vanuatutourism.com/practical/flag-and-emblem/",
+        note: "Vanuatu Tourism(バヌアツ政府観光局)の公式説明に基づく。法定の色の意味を定める条文までは確認していない。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        url: "https://cove.army.gov.au/article/kyr-vanuatu-military ; https://police.gov.vu/about-us/vanuatu-mobile-force",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.vanuatu.travel/en/about-vanuatu/local-eats",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/vu/",
+        note: "国別登録総数1件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Chief Roi Mata’s Domain", japaneseName: "首長ロイ・マタの地", category: "文化遺産", year: 2008, url: "https://whc.unesco.org/en/list/1280/" },
+        ],
+      },
+    },
+  },
+  bs: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/bahama/data.html", statYear: 2023, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/bahama/data.html", rawValueKm2: 13880, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "編集部要約(英語が事実上の公用語という一般的な理解に基づく)", note: "憲法等の一次資料による公用語規定の直接確認は今回実施していない。", status: "confirmed_partial" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.bahamasembdc.org/about/national-symbols/",
+        note: "【色見本について(2026-12-16)】添付資料のラベル「アクアマリン色」は既存色見本辞書に存在しないキーのため、既存キー「水色」(#38bdf8)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#08ced6と「水色」のRGB距離は61.2で、辞書内最近傍。正式な色名「アクアマリン」は本文中に既に明記されており、情報の欠落はない。 バハマ大使館の公式説明に基づく。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        url: "https://www.bahamas.com/natural-wonders/inagua-national-park",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.bahamas.com/blog/5-ways-to-eat-conch-in-the-bahamas",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/bs/",
+        note: "国別登録総数0件(UNESCO締約国一覧ページで確認)。登録0件を同ページで確認。",
+        status: "confirmed",
+      },
+    },
+  },
+  pg: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "世界銀行データバンク(人口)", url: "https://databank.worldbank.org/reports.aspx?country=PNG&source=2", rawValue: 10762817, statYear: 2025, note: "世界銀行データバンクを出典とし、外務省の概数とは別資料として扱った。", status: "confirmed_partial" },
+          area: { sourceName: "世界銀行データバンク", url: "https://databank.worldbank.org/reports.aspx?country=PNG&source=2", rawValueKm2: 462840, comparisonBasisKm2: 377973.68, note: "外務省の概数に代え、国際統計に掲載された総面積を採用。異なる定義・資料を混用しない。", status: "confirmed" },
+          officialLanguages: { sourceName: "パプアニューギニア政府 国家教育計画2020-2029 / 2015年報道", url: "https://education.gov.pg/images/nep-final-2021-2029.pdf", note: "2015年の手話公用語化は複数の報道(RNZ、豪州高等弁務官事務所)で裏付けられたが、憲法改正によるものか政府の宣言・施策によるものかは確認できなかった(WebSearchでも断定できず)。候補資料自身も「政府教育計画の本文抽出のみ、PDFページ画像は取得不可」と留保している。断定を避け、添付資料どおりの表現を維持。", status: "confirmed_partial" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.crwflags.com/fotw/flags/pg.html",
+        note: "CRW Flags(旗章学の参考サイト)の記載に基づく、一般に流布する解釈。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        url: "https://www.dfa.gov.pg/people-ethnic-groups/",
+        note: "【2026-12-16品質改善】重複していた項目「800を超える言語が話される、世界でも特に言語の多様性が豊かな国です。」を差し替え(理由: キャッチコピー「800を超える言語が息づく大地」および紹介文と同じ言語多様性の事実を繰り返していたため、異なる地理的事実に差し替え。)。新項目の出典: Papua New Guinea Tourism Promotion Authority公式サイト / Wikipedia(高さの相互確認)(https://papuanewguinea.travel/natural-landmarks/mount-wilhelm-png/)。",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://papuaniugini.org/how-the-land-decides-what-papua-new-guineans-eat/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/pg/",
+        note: "国別登録総数1件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Kuk Early Agricultural Site", japaneseName: "クックの初期農耕遺跡", category: "文化遺産", year: 2008, url: "https://whc.unesco.org/en/list/887/" },
+        ],
+      },
+    },
+  },
+  pw: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/palau/data.html", rawValue: 17695, statYear: 2024, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/palau/data.html", rawValueKm2: 488, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "パラオ共和国憲法 第13条第1節", url: "https://www.constituteproject.org/constitution/Palau_1992.pdf", note: "条文原文「The Palauan traditional languages shall be the national languages. Palauan and English shall be the official languages.」を複数の法律データベースで確認。伝統的な言語全般(地域語を含む)は国語、パラオ語と英語は公用語という二層構造。一部の州(アンガウル州の日本語、ソンソロール州・ハトホベイ州のソンソロール語・トビ語)は州レベルで独自の公的地位を持つとされるが、国全体の公用語ではなく州法によるものであり、本欄では扱わない(将来の総点検での検討事項)。", status: "confirmed" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.palaureq.com/the-palau-ship-registry/the-republic-of-palau/the-flag/index.html",
+        note: "パラオ政府公式サイト(palaugov.pw)の説明と、独立した別資料(palaureq.com)の説明が一致することを確認。アイスランドの国旗の意味(北欧協力機構+アイスランド政府の2資料一致)と同等の確認水準。",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "編集部要約",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.adb.org/results/resilient-roots-palau-women-scale-taro-value-chain-build-businesses-food-security ; https://www.mofa.go.jp/mofaj/area/palau/data.html",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/pw/",
+        note: "国別登録総数1件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Rock Islands Southern Lagoon", japaneseName: "南ラグーンのロックアイランド群", category: "複合遺産", year: 2012, url: "https://whc.unesco.org/en/list/1386/" },
+        ],
+      },
+    },
+  },
+  py: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/paraguay/data.html", statYear: 2024, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/paraguay/data.html", rawValueKm2: 406752, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "パラグアイ共和国憲法(1992年、2011年改正)第140条", url: "https://www.constituteproject.org/constitution/Paraguay_2011.html", note: "条文原文「Son idiomas oficiales de la República el castellano y el guaraní」(スペイン語とグアラニー語は共和国の公用語である)を確認。実施法(2010年制定のLey de Lenguas)の存在も複数の論考で言及されている。", status: "confirmed" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.jem.gov.py/dia-de-la-bandera/",
+        note: "パラグアイ政府(選挙裁判所 jem.gov.py)および情報庁(ip.gov.py)の記事に基づく一般的な説明。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        note: "【2026-12-16品質改善】重複していた項目「国旗は表と裏で紋章が異なります。」を差し替え(理由: 国旗の意味セクションで表裏の紋章をすでに詳述しており、単純な繰り返しだったため、異なる知識(ダム)に差し替え。)。併せて項目「スペイン語に加え先住民のグアラニー語も公用語です。」も差し替え(理由: 公用語の事実は基本情報セクションにすでに表示されており(スペイン語(公用語)・グアラニー語(公用語))、重複のため文化的知識に差し替え。)。【2026-12-16最終確認】ユーザー指定の一次資料URL(itaipu.gov.pyの発表記事、cultura.gov.pyの2件のÑandutí関連記事)は、本セッションのネットワークアクセス許可の対象外(.gov.pyドメイン全体がDNS解決不可)で直接確認できなかった。イタイプダムの項目は、2025年の年間発電量約72,879GWh(前年比+8.6%)・パラグアイの消費電力の約87〜88%をまかなったという数値について、ABC Color(https://www.abc.com.py/economia/2026/06/17/itaipu-cubrio-casi-el-88-del-consumo-paraguayo-segun-informe-anual-2025/)・La Nación(https://www.lanacion.com.py/negocios/2026/01/04/itaipu-genero-en-2025-energia-suficiente-para-abastecer-al-mundo-por-un-dia/)等の複数の独立したパラグアイ国内報道で相互確認した(いずれもイタイプ自身の年次報告書・発表を引用)。ニャンドゥティの項目は、2019年にパラグアイ国家文化事務局の決議第497/2019号により「国家無形文化遺産」に指定されたという事実を、ABC Color(https://www.abc.com.py/nacionales/2019/07/23/la-confeccion-de-nanduti-fue-declarada-patrimonio-nacional-cultural/)・Infonegocios(https://infonegocios.com.py/default/nanduti-el-patrimonio-cultural-nacional-al-que-mas-de-10-000-personas-dedican-su-vida)の2つの独立した報道で相互確認した(いずれもcultura.gov.pyの決議原文を引用)。一次資料(政府サイト)への直接アクセスはできていないため、ステータスはconfirmed_partialを維持する。",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://ich.unesco.org/en/decisions/15.COM/8.B.41 ; https://visitparaguay.travel/establishments/fruteria-paraguari ; https://dgvs.mspbs.gov.py/propuestas-de-recetas-saludables-y-economicas-para-semana-santa/",
+        note: "テレレの登録確認済み。ソパの個別典拠は最終確認対象。",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/py/",
+        note: "国別登録総数1件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue", japaneseName: "ラ・サンティシマ・トリニダード・デ・パラナとヘスース・デ・タバランゲのイエズス会伝道施設群", category: "文化遺産", year: 1993, url: "https://whc.unesco.org/en/list/648/" },
+        ],
+      },
+    },
+  },
+  bb: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/barbados/data.html", statYear: 2023, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/barbados/data.html", rawValueKm2: 430, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "編集部要約(英語が事実上の公用語という一般的な理解に基づく)", note: "憲法等の一次資料による公用語規定の直接確認は今回実施していない。", status: "confirmed_partial" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://gisbarbados.gov.bb/blog/address-by-rt-hon-sir-lloyd-erskine-sandiford/",
+        note: "【色見本について(2026-12-16)】添付資料のラベル「群青色(ウルトラマリン)」は既存色見本辞書に存在しないキーのため、既存キー「紺」(#1e3a8a)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#00267fと「紺」のRGB距離は37.7で、辞書内最近傍。正式な色名「群青色(ウルトラマリン)」は本文中に明記し、情報を欠落させていない。 バルバドス政府情報サービス(gisbarbados.gov.bb)掲載の独立記念演説の記録に基づく。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "Visit Barbados(バルバドス政府観光局公式サイト)",
+        url: "https://www.visitbarbados.org/the-story-of-rum-begins-in-barbados",
+        note: "【2026-12-16品質改善】重複していた項目「国旗の矛は海神ネプチューンの三つ又の矛に由来します。」を差し替え(理由: 矛の由来は国旗の意味セクションですでに説明されており重複のため、別の文化的知識に差し替え。起源については複数の説があることを明記し断定を避けた。)。【2026-12-16最終確認】画面表示文をより簡潔にした(「マルティニークなど近隣島々も同様の歴史を主張しており」という詳細説明を「起源には諸説あります」に短縮)。「起源には諸説ある」という留保自体は維持しており、競合する起源説の存在そのものは削除していない。",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.visitbarbados.org/top-ten-things-to-taste-in-barbados ; https://www.visitbarbados.org/a-beginners-guide-to-dining-in-barbados",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/bb/",
+        note: "国別登録総数1件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Historic Bridgetown and its Garrison", japaneseName: "ブリッジタウン歴史地区とその要塞", category: "文化遺産", year: 2011, url: "https://whc.unesco.org/en/list/1376/" },
+        ],
+      },
+    },
+  },
+  ps: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "パレスチナ中央統計局(PCBS)", url: "https://www.pcbs.gov.ps/en/post-details/?postId=23319", statYear: 2025, note: "2025年末推計、西岸・ガザの居住人口。国外居住者を含めない。情勢の変化により推計が改訂され得る。", status: "confirmed_partial" },
+          area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/plo/data.html", rawValueKm2: 6020, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
+          officialLanguages: { sourceName: "編集部要約(アラビア語が事実上の公用語という一般的な理解に基づく)", note: "パレスチナ基本法等の一次資料による公用語規定の直接確認は今回実施していない。", status: "confirmed_partial" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 パレスチナの欄はNo universal currency。ILS/JOD/USDは発行国のコードと実際の流通通貨を区別する。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.palembeg.ps/index.php/en/flag",
+        note: "在外公館(palembeg.ps)が紹介する詩の趣旨の要約。添付資料自身が「大使館掲載の詩と歴史的説明に基づく一般的解釈。法定の唯一の意味とはしない」と明記しており、法定の唯一の意味として断定していない。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "編集部要約",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.paltrails.ps/palestinian-cuisine",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/ps/",
+        note: "国別登録総数6件(UNESCO締約国一覧ページで確認)。うち掲載は代表的な3件。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Ancient Jericho/Tell es-Sultan", japaneseName: "古代エリコ／テル・エス・スルタン", category: "文化遺産", year: 2023, url: "https://whc.unesco.org/en/list/1687/" },
+          { name: "Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem", japaneseName: "イエス生誕の地：ベツレヘムの聖誕教会と巡礼路", category: "文化遺産", year: 2012, url: "https://whc.unesco.org/en/list/1433/" },
+          { name: "Palestine: Land of Olives and Vines – Cultural Landscape of Southern Jerusalem, Battir", japaneseName: "パレスチナ：オリーブとワインの地－エルサレム南部バティールの文化的景観", category: "文化遺産", year: 2014, url: "https://whc.unesco.org/en/list/1492/" },
+        ],
+      },
+    },
+  },
+  hu: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/hungary/data.html", statYear: 2025, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "国連統計(data.un.org、ISO国別統計)", url: "https://data.un.org/legacy/en/iso/hu.html", rawValueKm2: 93023, comparisonBasisKm2: 377973.68, note: "外務省の概数に代え、国際統計に掲載された総面積を採用。異なる定義・資料を混用しない。", status: "confirmed" },
+          officialLanguages: { sourceName: "ハンガリー基本法(Alaptörvény)第H条第1項", url: "https://2010-2014.kormany.hu/download/2/93/11000/THE%20FUNDAMENTAL%20LAW%20OF%20HUNGARY_1.pdf", note: "複数の英訳(司法省公式訳、Leiden大学収録版等)で「In Hungary the official language shall be Hungarian.」(訳により「The official language of Hungary shall be Hungarian.」)という条文内容を確認。", status: "confirmed" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00.4",
+        note: "ハンガリー国家法令データベース(njt.jog.gov.hu、2011年法律4301-02-00第4項)に基づき、三色の意味が同国の国章・国旗法に明記されていることを確認。現行の表示文「三色の意味はハンガリーの基本法に明記されています」はこの一次法令に基づく定義的な記述であり、Iceland方式(政府公式ページ+既存文言)と同等の確認水準。",
+        status: "confirmed",
+      },
+      trivia: {
+        sourceName: "編集部要約",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://guide.michelin.com/hu/en/article/features/michelin-guide-budapest-a-guide-to-hungarian-cuisine-and-where-to-find-the-best-of-it",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/hu/",
+        note: "国別登録総数8件(UNESCO締約国一覧ページで確認)。うち掲載は代表的な3件。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue", japaneseName: "ドナウ河岸、ブダ城地区及びアンドラーシ通りを含むブダペスト", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/400/", note: "1987年登録、2002年拡張" },
+          { name: "Hortobágy National Park - the Puszta", japaneseName: "ホルトバージ国立公園－プッツァ", category: "文化遺産", year: 1999, url: "https://whc.unesco.org/en/list/474/" },
+          { name: "Old Village of Hollókő and its Surroundings", japaneseName: "ホローケーの古村落とその周辺地区", category: "文化遺産", year: 1987, url: "https://whc.unesco.org/en/list/401/" },
+        ],
+      },
+    },
+  },
+  bd: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/bangladesh/data.html", statYear: 2025, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "国連統計(data.un.org、ISO国別統計)", url: "https://data.un.org/legacy/en/iso/bd.html", rawValueKm2: 148460, comparisonBasisKm2: 377973.68, note: "外務省の概数に代え、国際統計に掲載された総面積を採用。異なる定義・資料を混用しない。", status: "confirmed" },
+          officialLanguages: { sourceName: "バングラデシュ人民共和国憲法 第3条(bdlaws.minlaw.gov.bd、バングラデシュ政府公式法令サイト)", url: "https://bdlaws.minlaw.gov.bd/act-367/part-details-198.html?lang=en", note: "条文見出しが「The state language」であり、1988年の第8次改正により原語表記が「Bengali」から「Bangla」に変更されたことを確認(Act XXX of 1988)。既存データセットの慣行(ニジェールの「国語」タグ等)に合わせ、より正確な法律用語「国家語」をタグとして採用した。", status: "confirmed" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.bdhckl.gov.bd/111-5/",
+        note: "【色見本について(2026-12-16)】添付資料のラベル「深緑色」は既存色見本辞書に存在しないキーのため、既存キー「緑」(#16a34a)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#006a4eと「緑」のRGB距離は61.2で、辞書内最近傍かつ色相的にも緑系統(G成分がB成分より優勢)であることをHSL変換で確認済み。正式な色名「深緑色」は本文中に明記し、情報を欠落させていない。 バングラデシュ高等弁務官事務所(bdhckl.gov.bd)の説明と、国旗規程を定める法令(flagLaw、bdlaws.minlaw.gov.bd)の存在は確認したが、色の象徴的意味そのものの法令上の明文規定までは確認できていない。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        url: "https://www.unesco.org/en/days/mother-language",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://www.commonwealthportal.org/country/bangladesh/cultural-insights/cuisine/",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/bd/",
+        note: "国別登録総数3件(UNESCO締約国一覧ページで確認)。個別サイトの説明はUNESCO個別ページの検索抜粋による確認にとどまり、全文の通読は実施していない。",
+        status: "confirmed_partial",
+        items: [
+          { name: "Historic Mosque City of Bagerhat", japaneseName: "バゲルハットの歴史的モスク都市", category: "文化遺産", year: 1985, url: "https://whc.unesco.org/en/list/321/" },
+          { name: "Ruins of the Buddhist Vihara at Paharpur", japaneseName: "パハルプールの仏教寺院遺跡群", category: "文化遺産", year: 1985, url: "https://whc.unesco.org/en/list/322/" },
+          { name: "The Sundarbans", japaneseName: "シュンドルボン", category: "自然遺産", year: 1997, url: "https://whc.unesco.org/en/list/798/" },
+        ],
+      },
+    },
+  },
+  tl: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: {
+        sourceName: "下記subfieldsを参照",
+        status: "confirmed_partial",
+        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        subfields: {
+          population: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/easttimor/data.html", statYear: 2023, note: "外務省基礎データの人口・年を2026-12-15に再照合。掲載値と一致。", status: "confirmed" },
+          area: { sourceName: "国連統計(data.un.org、ISO国別統計)", url: "https://data.un.org/legacy/en/iso/tl.html", rawValueKm2: 14919, comparisonBasisKm2: 377973.68, note: "外務省の概数に代え、国際統計に掲載された総面積を採用。異なる定義・資料を混用しない。", status: "confirmed" },
+          officialLanguages: { sourceName: "東ティモール民主共和国憲法 第13条・第159条(Constitute Project等)", url: "https://www.constituteproject.org/constitution/East_Timor_2002.pdf", note: "第159条の見出しが「Working Languages」であり、インドネシア語・英語の法的地位が「working languages(業務言語)」であることを複数の情報源(Constitute Project、学術論文等)で確認したが、条文本文の完全な逐語確認までは至らなかった(検索結果は条文の趣旨説明にとどまり、全文は未取得)。テトゥン語・ポルトガル語は第13条に基づく公用語。", status: "confirmed_partial" },
+          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+        },
+      },
+      flagMeaning: {
+        sourceName: "下記を参照",
+        url: "https://www.wipo.int/wipolex/en/text/498689",
+        note: "WIPO Lex収録の東ティモール憲法原文(第15条)を確認し、添付資料が言い換えた「無知蒙昧(obscurantism)」という用語の出典を確認した。ただし色の意味全体を条文から逐語的に確認したわけではないため、confirmed_partialを維持する。",
+        status: "confirmed_partial",
+      },
+      trivia: {
+        sourceName: "下記を参照",
+        url: "https://asean.org/about-asean/ ; https://timorleste.tl/eat-drink",
+        note: "【2026-12-16品質改善】重複していた項目「高地ではコーヒーが栽培され、重要な農産物となっています。」を差し替え(理由: 紹介文にすでに「コーヒー栽培が重要な産業の一つです」と明記されており重複のため、異なる地理的知識に差し替え。)。新項目の出典: Timor-Leste公式観光サイト(timorleste.tl) / Lonely Planet(相互確認)(https://timorleste.tl/destinations/mount-ramelau)。",
+        status: "confirmed_partial",
+      },
+      foodCulture: {
+        sourceName: "下記を参照",
+        url: "https://timorleste.tl/eat-drink",
+        status: "confirmed_partial",
+      },
+      heritageStatus: {
+        sourceName: "UNESCO世界遺産センター(締約国一覧ページ)",
+        url: "https://whc.unesco.org/en/statesparties/tl/",
+        note: "国別登録総数0件(UNESCO締約国一覧ページで確認)。登録0件を同ページで確認。",
+        status: "confirmed",
+      },
+    },
+  },};
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
 // には一切読み込まれない
