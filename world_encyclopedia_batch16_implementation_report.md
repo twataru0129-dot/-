@@ -1,7 +1,10 @@
 # 世界図鑑 第16弾 実装報告書(国一覧マスターNo.152〜161、10か国)
 
 - ブランチ: `claude/world-encyclopedia-batch16`
-- PR: 本報告書の後段(§13)でPR番号・URLを記載します。
+- PR: [#179](https://github.com/twataru0129-dot/-/pull/179)
+  `https://github.com/twataru0129-dot/-/pull/179`
+  (本報告書作成直後に作成。マージ前最終確認ラウンドの追加コミットは
+  `world_encyclopedia_batch16_final_review_report.md`を参照)
 - フルSHA一覧:
   - 基準main(着手前): `7fef7efb85ae7ce1331eccd633e01ac18ac1c6f5`(PR #178=第15弾のマージコミット)
   - 実装コミット(データ追加): `ef0f591d4b3579e4eb82e92db410fb55c18ba50e`
@@ -270,7 +273,7 @@ run-regression.js`のタイムアウト設定のみで、画面表示・デー�
 
 ## 15. 完了報告まとめ
 
-- 新規10か国(bi・vn・bj・ve・by・bz・pe・be・pl・ba)を既存161件に追加。
+- 新規10か国(bi・vn・bj・ve・by・bz・pe・be・pl・ba)を既存151件に追加し、登録数161件とした。
 - 既存151件・保護対象1,932ファイルはいずれも無変更。
 - 通常静的検証合格、strict警告745→814件(+69件、根拠のある候補データの
   まま、格上げなし)。
