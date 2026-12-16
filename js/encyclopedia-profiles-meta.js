@@ -5143,8 +5143,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed_partial",
       },
       trivia: {
-        sourceName: "編集部要約",
-        note: "【2026-12-16品質改善】重複していた項目「国旗は表と裏で紋章が異なります。」を差し替え(理由: 国旗の意味セクションで表裏の紋章をすでに詳述しており、単純な繰り返しだったため、異なる知識(ダム)に差し替え。)。新項目の出典: Itaipu Binacional関連の複数資料(IEEE Spectrum、Engineers Journal等による相互確認)(https://en.wikipedia.org/wiki/Itaipu_Dam)。 併せて項目「スペイン語に加え先住民のグアラニー語も公用語です。」も差し替え(理由: 公用語の事実は基本情報セクションにすでに表示されており(スペイン語(公用語)・グアラニー語(公用語))、重複のため文化的知識に差し替え。)。新項目の出典: 編集部要約(一般に知られたパラグアイの伝統工芸)。",
+        sourceName: "下記を参照",
+        note: "【2026-12-16品質改善】重複していた項目「国旗は表と裏で紋章が異なります。」を差し替え(理由: 国旗の意味セクションで表裏の紋章をすでに詳述しており、単純な繰り返しだったため、異なる知識(ダム)に差し替え。)。併せて項目「スペイン語に加え先住民のグアラニー語も公用語です。」も差し替え(理由: 公用語の事実は基本情報セクションにすでに表示されており(スペイン語(公用語)・グアラニー語(公用語))、重複のため文化的知識に差し替え。)。【2026-12-16最終確認】ユーザー指定の一次資料URL(itaipu.gov.pyの発表記事、cultura.gov.pyの2件のÑandutí関連記事)は、本セッションのネットワークアクセス許可の対象外(.gov.pyドメイン全体がDNS解決不可)で直接確認できなかった。イタイプダムの項目は、2025年の年間発電量約72,879GWh(前年比+8.6%)・パラグアイの消費電力の約87〜88%をまかなったという数値について、ABC Color(https://www.abc.com.py/economia/2026/06/17/itaipu-cubrio-casi-el-88-del-consumo-paraguayo-segun-informe-anual-2025/)・La Nación(https://www.lanacion.com.py/negocios/2026/01/04/itaipu-genero-en-2025-energia-suficiente-para-abastecer-al-mundo-por-un-dia/)等の複数の独立したパラグアイ国内報道で相互確認した(いずれもイタイプ自身の年次報告書・発表を引用)。ニャンドゥティの項目は、2019年にパラグアイ国家文化事務局の決議第497/2019号により「国家無形文化遺産」に指定されたという事実を、ABC Color(https://www.abc.com.py/nacionales/2019/07/23/la-confeccion-de-nanduti-fue-declarada-patrimonio-nacional-cultural/)・Infonegocios(https://infonegocios.com.py/default/nanduti-el-patrimonio-cultural-nacional-al-que-mas-de-10-000-personas-dedican-su-vida)の2つの独立した報道で相互確認した(いずれもcultura.gov.pyの決議原文を引用)。一次資料(政府サイト)への直接アクセスはできていないため、ステータスはconfirmed_partialを維持する。",
         status: "confirmed_partial",
       },
       foodCulture: {
@@ -5187,8 +5187,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed_partial",
       },
       trivia: {
-        sourceName: "編集部要約",
-        note: "【2026-12-16品質改善】重複していた項目「国旗の矛は海神ネプチューンの三つ又の矛に由来します。」を差し替え(理由: 矛の由来は国旗の意味セクションですでに説明されており重複のため、別の文化的知識に差し替え。起源については複数の説があることを明記し断定を避けた。)。新項目の出典: Visit Barbados(バルバドス政府観光局公式サイト)(https://www.visitbarbados.org/the-story-of-rum-begins-in-barbados)。",
+        sourceName: "Visit Barbados(バルバドス政府観光局公式サイト)",
+        url: "https://www.visitbarbados.org/the-story-of-rum-begins-in-barbados",
+        note: "【2026-12-16品質改善】重複していた項目「国旗の矛は海神ネプチューンの三つ又の矛に由来します。」を差し替え(理由: 矛の由来は国旗の意味セクションですでに説明されており重複のため、別の文化的知識に差し替え。起源については複数の説があることを明記し断定を避けた。)。【2026-12-16最終確認】画面表示文をより簡潔にした(「マルティニークなど近隣島々も同様の歴史を主張しており」という詳細説明を「起源には諸説あります」に短縮)。「起源には諸説ある」という留保自体は維持しており、競合する起源説の存在そのものは削除していない。",
         status: "confirmed_partial",
       },
       foodCulture: {
