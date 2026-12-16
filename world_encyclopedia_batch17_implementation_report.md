@@ -44,7 +44,7 @@ PR #179 は `gh api repos/twataru0129-dot/-/pulls/179` で `merged: true`、マ�
 
 ### 2.1 国一覧マスター照合
 
-`js/countries.js` の既存データと、添付 `batch17_master_reference.csv` / Ver.4 JSON の10か国分の `name, englishName, capital, region, regionJa` を機械的に突合し、**不一致0件**。10か国とも `js/countries.js` に未登録であることを確認し、`assets/flags/{bw,bo,pt,hn,mh,mg,mw,ml,mt,my}.svg` の実在も確認した（10件すべて存在）。
+`js/countries.js` の既存データと、添付 `batch17_master_reference.csv` / Ver.4 JSON の10か国分の `name, englishName, capital, region, regionJa` を機械的に突合し、**不一致0件**。**訂正**：10か国はいずれも `js/countries.js`（国一覧マスター、198件）には実装開始前から既に登録済みだった（国旗クイズ等の対象国として元々存在）。未登録だったのは世界図鑑の `ENCYCLOPEDIA_PROFILES`/`ENCYCLOPEDIA_PROFILE_SOURCES`（図鑑プロフィール・メタデータ）のみであり、国一覧マスター自体への新規追加・変更は発生していない。`assets/flags/{bw,bo,pt,hn,mh,mg,mw,ml,mt,my}.svg` の実在も確認した（10件すべて存在）。
 
 ### 2.2 スキーマ変換時の情報保持
 
@@ -79,7 +79,7 @@ Ver.4候補データの10か国はすべて `verificationStatus: "confirmed_part
 
 ## 4. 既存161件・保護対象ファイルの維持確認
 
-- 既存161件のプロフィール・メタデータをJSONとして保存したベースラインと、実装後のファイルから同じ141件分を再抽出して deep-equal 比較 → **差分0**。
+- 既存161件のプロフィール・メタデータをJSONとして保存したベースラインと、実装後のファイルから同じ**161件**（プロフィール・メタデータ双方）を再抽出して deep-equal 比較 → **差分0**（「141件」は誤記。最終レビューで全161件を再確認済み。下記「最終レビュー」節参照）。
 - 保護対象ファイル一式（`css/`, `assets/`, `js/`直下のうち `encyclopedia-profiles*.js` を除く全ファイル, `index.html`）のSHA256を実装前後で比較 → **1,932ファイル、差分0**（PR #179マージ後の値そのまま維持）。
 
 ## 5. テスト結果
@@ -137,7 +137,7 @@ Ver.4候補データの10か国はすべて `verificationStatus: "confirmed_part
 
 **結果：全171件PASS。**
 
-- 全体最大誤差：**1.873%**（`si`／シンガポール、既存国・本弾の変更対象外）
+- 全体最大誤差：**1.873%**（`si`／**スロベニア**、既存国・本弾の変更対象外。訂正：当初「シンガポール」と誤記していた）
 - 新規10か国中の最大誤差：**1.175%**（`hn`／ホンジュラス）
 - 日本（`jp`）：`exact_ratio = 1`、相対誤差 **0.00%**（厳密に0）
 
@@ -190,4 +190,11 @@ world_encyclopedia_batch17_implementation_report.md（本報告書、本PRに同
 
 ## 13. PR情報
 
-本報告書提出後にPRを作成し、実際の番号・URLをこの節に反映する（チャットでも報告する）。
+| 項目 | 値 |
+|---|---|
+| PR番号 | #180 |
+| URL | https://github.com/twataru0129-dot/-/pull/180 |
+| ブランチ | `claude/world-encyclopedia-batch17` |
+| 最新コミット | 本報告書提出時点では `c059325`。最終レビュー後の最新コミットは `world_encyclopedia_batch17_final_review_report.md` を参照。 |
+
+マージはユーザーが行います。
