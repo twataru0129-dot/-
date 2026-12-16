@@ -5437,6 +5437,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
+        "note": "【マージ前最終確認ラウンド追記】豆知識3項目目「フィジー系とインド系の文化が共存し、料理や祭りにもその特色が表れる。」について、officialLanguages(フィジー語・フィジー・ヒンディー語の併記)や国の紹介文の「多様な文化が育まれてきた」との重複有無を点検した。officialLanguagesは言語の法的位置づけに関する情報であり、本項目が説明する食文化・祭りにおける文化的融合という切り口とは異なるため、実質的な知識の重複ではないと判断し、現状を維持した。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -5589,7 +5590,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "sourceName": "制作時の法令・政府資料候補",
             "url": "https://www.mofa.go.jp/mofaj/area/finland/data.html",
             "legalBasisCandidate": "現行憲法の該当条文を実装時に直接確認",
-            "note": "憲法第17条第1項の条文原文(複数の独立した翻訳: wipolex、bibiloni)で「フィンランドの国語はフィンランド語とスウェーデン語である」ことを確認。候補データにあったスウェーデン語のみへの(国語)表記(フィンランド語は無表記)を、条文に基づき両言語均等の表記に訂正した。",
+            "note": "憲法第17条第1項の条文原文(複数の独立した翻訳: wipolex、bibiloni)で「フィンランドの国語はフィンランド語とスウェーデン語である」ことを確認。候補データにあったスウェーデン語のみへの(国語)表記(フィンランド語は無表記)を、条文に基づき両言語均等の表記に訂正した。【マージ前最終確認ラウンド追記】画面表示用のofficialLanguagesNoteは、基本情報カードの高さ抑制のため「憲法第17条では、フィンランド語とスウェーデン語を国語と定めています。」に簡潔化した。上記の条文原文確認・訂正経緯はこのメタデータに完全に保持しており、表示文言の簡潔化によって出典・根拠情報は失われていない。",
             "status": "confirmed"
           },
           "currencies": {
@@ -5681,7 +5682,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "sourceName": "制作時の法令・政府資料候補",
             "url": "https://www.wipo.int/wipolex/en/text/490652",
             "legalBasisCandidate": "憲法の国語条項。公用語呼称は追加確認",
-            "note": "2008年憲法第8条の条文原文(constituteproject.org)で、条文本文がゾンカ語を「国語」と規定していることを直接確認した。同条の見出しは「公用語または国語」であり、英国政府Toponymic Factfile等の二次資料は「唯一の公式言語」とも呼ぶが、画面表示は条文本文の規定に基づき国語とした。",
+            "note": "2008年憲法第8条の条文原文(constituteproject.org)で、条文本文がゾンカ語を「国語」と規定していることを直接確認した。同条の見出しは「公用語または国語」であり、英国政府Toponymic Factfile等の二次資料は「唯一の公式言語」とも呼ぶが、画面表示は条文本文の規定に基づき国語とした。【マージ前最終確認ラウンド追記】画面表示用のofficialLanguagesNoteは、基本情報カードの高さ抑制のため「憲法第8条では、ゾンカ語を国語と定めています。」に簡潔化した。見出しと条文本文の違い・確認経緯はこのメタデータに完全に保持しており、表示文言の簡潔化によって出典・根拠情報は失われていない。",
             "status": "confirmed"
           },
           "currencies": {
@@ -5700,6 +5701,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
+        "note": "【マージ前最終確認ラウンド追記】重複点検の結果、旧3項目目「国民総幸福は経済だけでなく文化や環境なども重視する考え方。」が、国の紹介文にある「国民総幸福（GNH）を政策の指針として重視する」と実質的に同じ内容を繰り返していたため、カーボンネガティブ(森林による二酸化炭素吸収量が排出量を上回る)という別の事実に差し替えた。出典: 2015年の国連気候サミットでのツェリン・トブゲイ首相の発言(UNDP記事ほかで引用。年間排出量約240万トンに対し森林吸収量約630万トンと説明)、国土の森林率は憲法で6割以上の維持が義務付けられ現況は7割超との複数報道あり。一次資料(政府公式統計)への直接アクセスはできていないため、confirmed_partialを維持する。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -5744,7 +5746,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "url": "https://www.census.gov/quickfacts/fact/table/PR/POP815224",
             "rawValueKm2": 8868.95,
             "comparisonBasisKm2": 377973.68,
-            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。【マージ前最終確認ラウンド追記】この8,868.95km²は陸地面積(land area)であることを確認した。census.gov QuickFactsの陸地面積(2020年、3,424.32平方マイル≒約8,869km²)と一致する。CIA World Factbookは総面積(陸地+水域)を約9,104km²(陸地8,959km²+水域145km²)と別に報告しており、陸地面積の定義・出典機関によって総面積と陸地面積の数値が異なる点を確認した。表示・比較ともに陸地面積のまま維持し、変更は行っていない。",
             "status": "confirmed_partial"
           },
           "officialLanguages": {
@@ -5766,7 +5768,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "flagMeaning": {
         "sourceName": "下記を参照",
         "status": "confirmed_partial",
-        "url": "https://www.census.gov/quickfacts/fact/table/PR/PST120218"
+        "url": "https://www.prd.uscourts.gov/flag-puerto-rico",
+        "note": "【マージ前最終確認ラウンド追記】(1) urlが実装時の生成処理の不具合により人口統計(census.gov quickfacts)のURLを誤って転記していたため、旗の説明に関連する資料(米国プエルトリコ地区連邦地方裁判所の解説ページ)のURLに修正した。(2) 赤・白・青について、候補データが各色に個別の象徴説明(血/権利と自由/三権)を持っていたため、既存のFLAG_COLOR_SWATCHES辞書(赤#dc2626・白#ffffff・青#1d4ed8)とSVG実測値(赤#ed0000・白#fff・青#0050f0)のユークリッドRGB距離を計算した(赤56.4・白0.0・青37.7。いずれも彩度・色相は辞書の対応色と一致し、第13弾のノルウェー・ハイチの先例(距離44.9〜55.5で色見本化)の範囲内)。これに基づき、横じまの本数・三角形の頂点数・星の意味等の構造的情報を一切欠落させずに保持したまま、赤・白・青の3項目に色見本(color)キーを付与する再構成を行った(白い2本の横じまと白い星は、同じ白の色見本の下に2文で統合)。共通JS・CSS・FLAG_COLOR_SWATCHES辞書・国旗SVGは一切変更していない。"
       },
       "trivia": {
         "sourceName": "編集部要約",
@@ -5913,7 +5916,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "url": "https://www.mofa.go.jp/mofaj/area/france/data.html",
             "rawValueKm2": 549134,
             "comparisonBasisKm2": 377973.68,
-            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。【マージ前最終確認ラウンド追記】この549,134km²は本土(メトロポリタン・フランス)のみの面積であり、人口(basicInfo.population、約6,910万人)が対象とする「本土+海外5県」より狭い範囲である点を確認した(制作時の引き継ぎ資料HANDOFF.mdに明記されていた既知の設計)。人口側は表示文字列に「(本土+海外5県)」という範囲の補足を追加したが、面積の表示文字列・日本との比較はPR #171の仕様によりkm2の生値からformatAreaDisplay/formatAreaRatio(共通処理)で都度自動生成される仕組みのため、area.display等の手入力欄が存在せず、人口と同様の補足文言を画面の面積欄自体に追加することはできない。共通処理を変更せずに対応する方法がないため、本メタデータへの記録のみとし、今後の共通UI改善候補として引き継ぐ。",
             "status": "confirmed_partial"
           },
           "officialLanguages": {
@@ -6030,6 +6033,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
+        "note": "【マージ前最終確認ラウンド追記】キャッチコピー「バラの香り〜」・国の紹介「バラの栽培」・豆知識3項目目「バラの谷では香料用のバラが栽培されている」の重複を点検した。バラの世界シェア等の具体的な数値を追加できないか調査したが、「世界生産の半分以上」「共産主義時代は約8割、1990年には3割未満に低下」等、出典・年代の特定できない相反する数字しか見つからず、根拠のない数値を追加しないという方針に基づき数値の追加は見送った。キャッチコピー・紹介文は国全体の特徴としての総称的な言及、豆知識は「バラの谷」という具体的な産地と「香料用」という用途を加えており、単純な同一文の繰り返しではないと判断し、現状を維持した。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -6121,6 +6125,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
+        "note": "【マージ前最終確認ラウンド追記】重複点検の結果、旧3項目目「ティエベレでは幾何学模様で飾られた伝統的な建築が見られる。」が、本記事の世界遺産欄「ティエベレの王宮」と同一の題材を重複して紹介していたため、別の話題に差し替えた。出典: UNESCO無形文化遺産(ich.unesco.org)「Cultural practices and expressions linked to Balafon and Kolintang」。2012年にマリ・ブルキナファソ・コートジボワールの共同提案で人類の無形文化遺産代表一覧表に登録され、2024年(第19回政府間委員会)にインドネシアのコリンタンを含む形で拡張登録された。UNESCO公式ページで直接確認済み。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -6213,6 +6218,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
+        "note": "【マージ前最終確認ラウンド追記】重複点検の結果、旧3項目目「国名のダルサラームは「平安の家」を意味する。」が、本記事の国旗の意味欄(国章の帯に記された国名「ブルネイ・ダルサラーム(平安の家)」の説明)と同一内容を繰り返していたため、別の話題に差し替えた。出典: 元首の宮殿イスタナ・ヌルル・イマンについて、ギネス世界記録(guinnessworldrecords.com)が「世界最大の個人住宅」として認定していることを複数の独立した二次資料(Lonely Planet等)が一致して報じている。ブルネイ政府公式資料での直接確認はできていないため、confirmed_partialを維持する。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
