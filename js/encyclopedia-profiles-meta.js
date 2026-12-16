@@ -5381,7 +5381,854 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed",
       },
     },
-  },};
+  },
+  fj: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/fiji/data.html",
+            "statYear": 2025,
+            "note": "候補データの人口統計年注記: 「2025年・世界銀行（外務省掲載）」。rawValue(原数値)は候補データ記載の933154を暫定採用したが、原資料そのものでの再確認は未実施のため、confirmed_partialを維持する。",
+            "status": "confirmed_partial",
+            "rawValue": 933154
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/fiji/data.html",
+            "rawValueKm2": 18270,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.fiji.gov.fj/fijian-constitution/",
+            "legalBasisCandidate": "2013年憲法（改正案の施行未確認）",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/fiji/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/fj",
+        "status": "confirmed_partial",
+        "note": "登録1件・うち代表1件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数1件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Levuka Historical Port Town",
+            "japaneseName": "レブカ歴史的港町",
+            "category": "文化遺産",
+            "year": 2013,
+            "url": "https://whc.unesco.org/en/list/1399/"
+          }
+        ]
+      }
+    }
+  },
+  ph: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/philippines/data.html",
+            "statYear": 2024,
+            "note": "候補データの人口統計年注記: 「2024年・国勢調査（外務省掲載）」。rawValue(原数値)は候補データ記載の112729484を暫定採用したが、原資料そのものでの再確認は未実施のため、confirmed_partialを維持する。",
+            "status": "confirmed_partial",
+            "rawValue": 112729484
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/philippines/data.html",
+            "rawValueKm2": 298170,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://officialgazette.gov.ph/constitutions/1987-constitution/",
+            "legalBasisCandidate": "1987年憲法（国語・公用語条項）",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/philippines/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/ph",
+        "status": "confirmed_partial",
+        "note": "登録6件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数6件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Baroque Churches of the Philippines",
+            "japaneseName": "フィリピンのバロック様式教会群",
+            "category": "文化遺産",
+            "year": 1993,
+            "url": "https://whc.unesco.org/en/list/677/"
+          },
+          {
+            "name": "Rice Terraces of the Philippine Cordilleras",
+            "japaneseName": "フィリピン・コルディリェーラの棚田群",
+            "category": "文化遺産",
+            "year": 1995,
+            "url": "https://whc.unesco.org/en/list/722/"
+          },
+          {
+            "name": "Tubbataha Reefs Natural Park",
+            "japaneseName": "トゥバタハ岩礁自然公園",
+            "category": "自然遺産",
+            "year": 1993,
+            "url": "https://whc.unesco.org/en/list/653/",
+            "note": "登録年の注記: 1993（拡張2009）"
+          }
+        ]
+      }
+    }
+  },
+  fi: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://stat.fi/en/publication/cmg6f46k91y0e07w0qtdt6yl7",
+            "statYear": 2025,
+            "note": "候補データの人口統計年注記: 「2025年末・フィンランド統計局（確定値）」。rawValue(原数値)は候補データ記載の5652881を暫定採用したが、原資料そのものでの再確認は未実施のため、confirmed_partialを維持する。",
+            "status": "confirmed_partial",
+            "rawValue": 5652881
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/finland/data.html",
+            "rawValueKm2": 338000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.mofa.go.jp/mofaj/area/finland/data.html",
+            "legalBasisCandidate": "現行憲法の該当条文を実装時に直接確認",
+            "note": "憲法第17条第1項の条文原文(複数の独立した翻訳: wipolex、bibiloni)で「フィンランドの国語はフィンランド語とスウェーデン語である」ことを確認。候補データにあったスウェーデン語のみへの(国語)表記(フィンランド語は無表記)を、条文に基づき両言語均等の表記に訂正した。",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/finland/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/fi",
+        "status": "confirmed_partial",
+        "note": "登録8件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数8件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Fortress of Suomenlinna",
+            "japaneseName": "スオメンリンナの要塞群",
+            "category": "文化遺産",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/list/583/"
+          },
+          {
+            "name": "Old Rauma",
+            "japaneseName": "ラウマ旧市街",
+            "category": "文化遺産",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/list/582/"
+          },
+          {
+            "name": "High Coast / Kvarken Archipelago",
+            "japaneseName": "ハイ・コースト/クヴァルケン群島",
+            "category": "自然遺産",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/898/",
+            "note": "登録年の注記: 2000（2006年にフィンランド側を追加）"
+          }
+        ]
+      }
+    }
+  },
+  bt: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bhutan/data.html",
+            "statYear": 2023,
+            "note": "候補データの人口統計年注記: 「2023年・世界銀行（外務省掲載）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bhutan/data.html",
+            "rawValueKm2": 38394,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.wipo.int/wipolex/en/text/490652",
+            "legalBasisCandidate": "憲法の国語条項。公用語呼称は追加確認",
+            "note": "2008年憲法第8条の条文原文(constituteproject.org)で、条文本文がゾンカ語を「国語」と規定していることを直接確認した。同条の見出しは「公用語または国語」であり、英国政府Toponymic Factfile等の二次資料は「唯一の公式言語」とも呼ぶが、画面表示は条文本文の規定に基づき国語とした。",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/bhutan/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bt",
+        "status": "confirmed",
+        "note": "登録なし（2026-12-15 UNESCO確認）。分類・個別URL・登録件数を実装時に照合。 登録0件という結果は締約国一覧ページで直接確認できる完全な確認と判断し、confirmedとした。",
+        "items": []
+      }
+    }
+  },
+  pr: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.census.gov/quickfacts/fact/table/PR/PST120218",
+            "statYear": 2025,
+            "note": "候補データの人口統計年注記: 「2025年7月1日・米国国勢調査局推計」。rawValue(原数値)は候補データ記載の3184835を暫定採用したが、原資料そのものでの再確認は未実施のため、confirmed_partialを維持する。",
+            "status": "confirmed_partial",
+            "rawValue": 3184835
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.census.gov/quickfacts/fact/table/PR/POP815224",
+            "rawValueKm2": 8868.95,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://law.justia.com/codes/puerto-rico/title-one/chapter-5/59/",
+            "legalBasisCandidate": "自治領政府の言語法・現行性を確認",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.census.gov/quickfacts/fact/table/PR/PST120218"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/list/266/",
+        "status": "confirmed_partial",
+        "note": "地域内に1件（米国の登録物件）・1件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数1件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "La Fortaleza and San Juan National Historic Site in Puerto Rico",
+            "japaneseName": "プエルト・リコのラ・フォルタレサとサン・ファン国定史跡",
+            "category": "文化遺産",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/266/"
+          }
+        ]
+      }
+    }
+  },
+  br: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/brazil/data.html",
+            "statYear": 2025,
+            "note": "候補データの人口統計年注記: 「2025年・世界銀行（外務省掲載）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/brazil/data.html",
+            "rawValueKm2": 8512000,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.mofa.go.jp/mofaj/area/brazil/data.html",
+            "legalBasisCandidate": "現行憲法の該当条文を実装時に直接確認",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/brazil/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/br",
+        "status": "confirmed_partial",
+        "note": "登録26件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数26件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Brasilia",
+            "japaneseName": "ブラジリア",
+            "category": "文化遺産",
+            "year": 1987,
+            "url": "https://whc.unesco.org/en/list/445/"
+          },
+          {
+            "name": "Iguaçu National Park",
+            "japaneseName": "イグアス国立公園",
+            "category": "自然遺産",
+            "year": 1986,
+            "url": "https://whc.unesco.org/en/list/355/"
+          },
+          {
+            "name": "Central Amazon Conservation Complex",
+            "japaneseName": "中央アマゾン保全地域群",
+            "category": "自然遺産",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/998/",
+            "note": "登録年の注記: 2000（拡張2003）"
+          }
+        ]
+      }
+    }
+  },
+  fr: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.insee.fr/fr/statistiques/8711153",
+            "statYear": 2026,
+            "note": "候補データの人口統計年注記: 「2026年1月1日・INSEE推計（本土および海外5県、約数）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/france/data.html",
+            "rawValueKm2": 549134,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.mofa.go.jp/mofaj/area/france/data.html",
+            "legalBasisCandidate": "現行憲法の該当条文を実装時に直接確認",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/france/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/fr",
+        "status": "confirmed_partial",
+        "note": "登録56件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数56件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Mont-Saint-Michel and its Bay",
+            "japaneseName": "モン-サン-ミシェルとその湾",
+            "category": "文化遺産",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/80/"
+          },
+          {
+            "name": "Paris, Banks of the Seine",
+            "japaneseName": "パリのセーヌ河岸",
+            "category": "文化遺産",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/list/600/"
+          },
+          {
+            "name": "Palace and Park of Versailles",
+            "japaneseName": "ヴェルサイユの宮殿と庭園",
+            "category": "文化遺産",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/83/"
+          }
+        ]
+      }
+    }
+  },
+  bg: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bulgaria/data.html",
+            "statYear": 2025,
+            "note": "候補データの人口統計年注記: 「2025年・ブルガリア統計局（外務省掲載）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/bulgaria/data.html",
+            "rawValueKm2": 110900,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.parliament.bg/en/const",
+            "legalBasisCandidate": "現行憲法の公用語条項",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026年1月1日のユーロ導入を欧州委員会(trade.ec.europa.eu)・ECB(ecb.europa.eu)の両公式情報源で独立に確認。固定交換レートはEUR1=BGN1.95583。SIX原本XMLは引き続き取得不可。",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/bulgaria/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bg",
+        "status": "confirmed_partial",
+        "note": "登録10件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数10件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Rila Monastery",
+            "japaneseName": "リラ修道院",
+            "category": "文化遺産",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/216/"
+          },
+          {
+            "name": "Ancient City of Nessebar",
+            "japaneseName": "古代都市ネセバル",
+            "category": "文化遺産",
+            "year": 1983,
+            "url": "https://whc.unesco.org/en/list/217/"
+          },
+          {
+            "name": "Thracian Tomb of Kazanlak",
+            "japaneseName": "カザンラックのトラキア人の墳墓",
+            "category": "文化遺産",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/44/"
+          }
+        ]
+      }
+    }
+  },
+  bf: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/burkina/data.html",
+            "statYear": 2024,
+            "note": "候補データの人口統計年注記: 「2024年・世界銀行（外務省掲載）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/burkina/data.html",
+            "rawValueKm2": 274200,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://justice.gov.bf/wp-content/uploads/2025/08/loi-045-2023_ALT-portant-revision-consitutionnelle-1.pdf",
+            "legalBasisCandidate": "改正憲法35条、個別指定法未取得",
+            "note": "2024年1月22日公布・同年11月30日頃施行とされる改正憲法第35条について、ConstitutioNet・NYU GlobaLexの複数の独立した解説記事で「法律により公用語と定められた国内諸語が公用語、フランス語・英語は作業言語」という内容を確認した。ただし改正後の条文原文そのものは入手できておらず、二次資料による確認にとどまるためconfirmed_partialを維持する。個別の公用語指定法も未取得。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/burkina/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bf",
+        "status": "confirmed_partial",
+        "note": "登録4件・うち代表3件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数4件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "items": [
+          {
+            "name": "Ruins of Loropéni",
+            "japaneseName": "ロロペニの遺跡",
+            "category": "文化遺産",
+            "year": 2009,
+            "url": "https://whc.unesco.org/en/list/1225/"
+          },
+          {
+            "name": "W-Arly-Pendjari Complex",
+            "japaneseName": "W-アーリー-ペンジャリ保護地域群",
+            "category": "自然遺産",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/749/",
+            "note": "登録年の注記: 1996（拡張2017）"
+          },
+          {
+            "name": "Royal Court of Tiébélé",
+            "japaneseName": "ティエベレの王宮",
+            "category": "文化遺産",
+            "year": 2024,
+            "url": "https://whc.unesco.org/en/list/1713/"
+          }
+        ]
+      }
+    }
+  },
+  bn: {
+    "confirmedDate": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "introduction": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)が全10か国でSIX原本XML未取得のためconfirmed_partialに留まり、他のsubfieldをconfirmedに格上げしても全体ステータスは変わらない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/brunei/data.html",
+            "statYear": 2024,
+            "note": "候補データの人口統計年注記: 「2024年・ブルネイ財務経済省（外務省掲載）」。原数値(rawValue)は候補データに記載がなく未取得。推測で補完せず、今後の総合品質点検への引き継ぎ事項とする。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "外務省基礎データ",
+            "url": "https://www.mofa.go.jp/mofaj/area/brunei/data.html",
+            "rawValueKm2": 5765,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積の生値はVer.4候補データの値をそのまま採用。出典ページでの個別の統計年明記は確認できなかった。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "制作時の法令・政府資料候補",
+            "url": "https://www.information.gov.bn/Pages/AboutBrunei.aspx",
+            "legalBasisCandidate": "政府情報局。現行憲法の原文は追加照合",
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
+            "url": "https://www.iban.com/currency-codes",
+            "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "下記を参照",
+        "status": "confirmed_partial",
+        "url": "https://www.mofa.go.jp/mofaj/area/brunei/data.html"
+      },
+      "trivia": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "編集部要約",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/bn",
+        "status": "confirmed",
+        "note": "登録なし（2026-12-15 UNESCO確認）。分類・個別URL・登録件数を実装時に照合。 登録0件という結果は締約国一覧ページで直接確認できる完全な確認と判断し、confirmedとした。",
+        "items": []
+      }
+    }
+  },
+};
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
 // には一切読み込まれない
