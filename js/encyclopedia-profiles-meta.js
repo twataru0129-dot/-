@@ -4951,7 +4951,126 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
     },
   },
-};
+  vu: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/vanuatu/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】添付資料はビスラマ語を「国語でもある」と注記していたが、WebSearchでWIPO Lex収録の2006年統合版憲法原文(https://www.wipo.int/wipolex/en/text/195747)を確認した結果、第3条(1)が「The national language of the Republic of Vanuatu is Bislama. The official languages are Bislama, English and French.」と定めていることを確認。ビスラマ語は国語かつ公用語、英語・フランス語は公用語であることを原文で確認済み。これに基づき画面表示のタグを「ビスラマ語(国語・公用語)」「英語(公用語)」「フランス語(公用語)」に更新した。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.vanuatutourism.com/practical/flag-and-emblem/", status: "confirmed_partial" },
+      trivia: { sourceName: "下記を参照", url: "https://cove.army.gov.au/article/kyr-vanuatu-military ; https://police.gov.vu/about-us/vanuatu-mobile-force", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.vanuatu.travel/en/about-vanuatu/local-eats", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/vu/", status: "confirmed_partial" },
+    },
+  },
+  bs: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/bahama/data.html", status: "confirmed_partial" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.bahamasembdc.org/about/national-symbols/", status: "confirmed_partial", note: "【色見本について(2026-12-16)】添付資料のラベル「アクアマリン色」は既存色見本辞書に存在しないキーのため、既存キー「水色」(#38bdf8)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#08ced6と「水色」のRGB距離は61.2で、辞書内最近傍。正式な色名「アクアマリン」は本文中に既に明記されており、情報の欠落はない。" },
+      trivia: { sourceName: "下記を参照", url: "https://www.bahamas.com/natural-wonders/inagua-national-park", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.bahamas.com/blog/5-ways-to-eat-conch-in-the-bahamas", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/bs/", status: "confirmed_partial" },
+    },
+  },
+  pg: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/png/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】添付資料の「2015年に手話も第4の公用語として認められました」は、WebSearchでの独立調査でも裏付けられた(2015年のRNZ報道、2025年の豪州高等弁務官事務所発表等)が、これが憲法改正によるものか政府の宣言・施策によるものかは、入手できた報道からは確定できなかった。憲法の言語条項本文そのものへの一次アクセスは今回も不可。断定を避け、添付資料どおり「認められました」という表現を維持し(「公用語として規定」などの強い表現は使わない)、個別の言語項目への「(公用語)」タグ付けも見送った。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.crwflags.com/fotw/flags/pg.html", status: "confirmed_partial" },
+      trivia: { sourceName: "下記を参照", url: "https://www.dfa.gov.pg/people-ethnic-groups/", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://papuaniugini.org/how-the-land-decides-what-papua-new-guineans-eat/", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/pg/", status: "confirmed_partial" },
+    },
+  },
+  pw: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/palau/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】WebSearchでPalau Constitution Article XIII, Section 1の原文(複数の法律データベースで確認)を確認した結果、「The Palauan traditional languages shall be the national languages. Palauan and English shall be the official languages.」と定めていることを確認。伝統的な言語全般(地域語を含む)は国語、パラオ語と英語が憲法上の公用語という二層構造であることを反映し、officialLanguagesNoteを追加した。なお一部の州(アンガウル州の日本語、ソンソロール州・ハトホベイ州のソンソロール語・トビ語)は州レベルで独自の公用語的地位を持つとされるが、これは国全体の公用語ではなく州法によるものであり、本欄では扱わない(将来の総点検での検討事項として記録)。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.palaureq.com/the-palau-ship-registry/the-republic-of-palau/the-flag/index.html", status: "confirmed_partial" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.adb.org/results/resilient-roots-palau-women-scale-taro-value-chain-build-businesses-food-security", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/pw/", status: "confirmed_partial" },
+    },
+  },
+  py: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/paraguay/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】WebSearchで1992年憲法(2011年改正)第140条の内容を複数の法律データベース(Constitute Project、IFES等)で確認した結果、「Son idiomas oficiales de la República el castellano y el guaraní」(スペイン語とグアラニー語は共和国の公用語である)と定めていることを確認。これに基づき両言語に「(公用語)」タグを追加した。なお実施法(Ley de Lenguas)の制定は2010年と、憲法制定から18年を要したことも複数の論考で言及されている。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.jem.gov.py/dia-de-la-bandera/", status: "confirmed_partial" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://ich.unesco.org/en/decisions/15.COM/8.B.41", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/py/", status: "confirmed_partial" },
+    },
+  },
+  bb: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/barbados/data.html", status: "confirmed_partial" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://gisbarbados.gov.bb/blog/address-by-rt-hon-sir-lloyd-erskine-sandiford/", status: "confirmed_partial", note: "【色見本について(2026-12-16)】添付資料のラベル「群青色(ウルトラマリン)」は既存色見本辞書に存在しないキーのため、既存キー「紺」(#1e3a8a)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#00267fと「紺」のRGB距離は37.7で、辞書内最近傍。正式な色名「群青色(ウルトラマリン)」は本文中に明記し、情報を欠落させていない。" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.visitbarbados.org/top-ten-things-to-taste-in-barbados", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/bb/", status: "confirmed_partial" },
+    },
+  },
+  ps: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/plo/data.html", status: "confirmed_partial" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.palembeg.ps/index.php/en/flag", status: "confirmed_partial" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.paltrails.ps/palestinian-cuisine", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/ps/", status: "confirmed_partial" },
+    },
+  },
+  hu: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/hungary/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】WebSearchでハンガリー基本法(Alaptörvény)第H条の複数の英語訳(司法省公式訳、Leiden大学収録版等)を確認した結果、第1項が「In Hungary the official language shall be Hungarian.」(訳によっては「The official language of Hungary shall be Hungarian.」)と定めていることを確認。これに基づき「(公用語)」タグとArticle H(1)への参照を追加した。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00.4", status: "confirmed_partial" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://guide.michelin.com/hu/en/article/features/michelin-guide-budapest-a-guide-to-hungarian-cuisine-and-where-to-find-the-best-of-it", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/hu/", status: "confirmed_partial" },
+    },
+  },
+  bd: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/bangladesh/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】WebSearchでbdlaws.minlaw.gov.bd(バングラデシュ政府公式法令サイト)およびConstitute Projectの憲法原文を確認した結果、第3条の見出しが「The state language」であり、1988年の第8次改正により原語表記が「Bengali」から「Bangla」に変更されたことを確認した。本データセットの既存慣行(確認できる限り最も正確な法的用語をタグとして用いる、例: ニジェールの「(国語)」)に合わせ、「ベンガル語(公用語)」ではなく、より正確な「ベンガル語(国家語)」というタグを採用した。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.bdhckl.gov.bd/111-5/", status: "confirmed_partial", note: "【色見本について(2026-12-16)】添付資料のラベル「深緑色」は既存色見本辞書に存在しないキーのため、既存キー「緑」(#16a34a)で表示した(共通JS・辞書自体は変更していない)。実測SVG値#006a4eと「緑」のRGB距離は61.2で、辞書内最近傍かつ色相的にも緑系統(G成分がB成分より優勢)であることをHSL変換で確認済み。正式な色名「深緑色」は本文中に明記し、情報を欠落させていない。" },
+      trivia: { sourceName: "下記を参照", url: "https://www.unesco.org/en/days/mother-language", status: "confirmed_partial" },
+      foodCulture: { sourceName: "下記を参照", url: "https://www.commonwealthportal.org/country/bangladesh/cultural-insights/cuisine/", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/bd/", status: "confirmed_partial" },
+    },
+  },
+  tl: {
+    confirmedDate: "2026-12-16",
+    fields: {
+      catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
+      introduction: { sourceName: "編集部要約", status: "confirmed_partial" },
+      basicInfo: { sourceName: "下記を参照", url: "https://www.mofa.go.jp/mofaj/area/easttimor/data.html", status: "confirmed_partial", note: "【言語について(2026-12-16確認)】添付資料は「インドネシア語と英語は実用語です」としていたが、WebSearchで2002年憲法第13条(公用語)・第159条(見出し「Working Languages」)の内容を複数の情報源(Constitute Project、学術論文等)で確認した結果、インドネシア語・英語の法的地位は「working languages(業務言語)」であることを確認。より正確な法律用語に合わせ、画面表示を「実用語」から「業務言語」に修正した。テトゥン語・ポルトガル語については憲法第13条に基づく公用語として「(公用語)」タグを追加した。" },
+      flagMeaning: { sourceName: "下記を参照", url: "https://www.wipo.int/wipolex/en/text/498689", status: "confirmed_partial" },
+      trivia: { sourceName: "編集部要約", status: "confirmed_partial", note: "出典: https://asean.org/about-asean/ ; https://timorleste.tl/eat-drink" },
+      foodCulture: { sourceName: "下記を参照", url: "https://timorleste.tl/eat-drink", status: "confirmed_partial" },
+      heritageStatus: { sourceName: "下記を参照", url: "https://whc.unesco.org/en/statesparties/tl/", status: "confirmed_partial" },
+    },
+  },};
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
 // には一切読み込まれない
