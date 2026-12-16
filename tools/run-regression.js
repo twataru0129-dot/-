@@ -43,6 +43,13 @@ const TIMEOUT_OVERRIDES_SEC = {
   "playwright_findcountry_nomiss_record_logic.test.js": 200,
   "playwright_findcountry_mistake_events.test.js": 120,
   "playwright_gameshare.test.js": 280,
+  // 第16弾(161か国化・テスト49/50追加)で単体実行89.0秒まで伸び、既定の
+  // 90秒に対して余裕がほぼ無くなった(並列負荷下で実際にタイムアウト発生を
+  // 確認)。playwright_nameframes_core.test.jsと同じ考え方で150秒へ拡大。
+  // 第17弾以降も10か国ずつ増える構造上、将来的にはこのファイル自体の
+  // バッチ別分割が望ましいが、今回は必要最小限の修正としてタイムアウト
+  // 調整のみ行う(分割は別課題として引き継ぐ)
+  "playwright_encyclopedia_profile_pilot.test.js": 150,
 };
 const DEFAULT_TIMEOUT_SEC = 90;
 

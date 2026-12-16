@@ -5291,6 +5291,642 @@ const ENCYCLOPEDIA_PROFILES = {
       "food": null
     }
   },
+  bi: {
+    "catchphrase": "湖と丘陵、太鼓が響く国",
+    "introduction": "アフリカ東部の内陸国。丘陵地に農村が広がり、コーヒーや茶の栽培が行われています。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,439万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 27800
+      },
+      "officialLanguages": [
+        "キルンジ語（国語・公用語）",
+        "フランス語・英語（公用語）"
+      ],
+      "officialLanguagesNote": "スワヒリ語は地域間の共通語として使われています。",
+      "currencies": [
+        {
+          "name": "ブルンジ・フラン",
+          "code": "BIF"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "独立のために払われた犠牲を表すとされます。"
+        },
+        {
+          "color": "緑",
+          "text": "希望と未来への期待を表すとされます。"
+        },
+        {
+          "color": "白",
+          "text": "平和と純粋さを表すとされます。"
+        },
+        {
+          "text": "3つの六角星は国の標語「統一・労働・進歩」を表すとされ、フツ、ツチ、トゥワの3つの民族集団を象徴するという解釈もあります。"
+        }
+      ]
+    },
+    "trivia": [
+      "政治の中心はギテガ、経済の中心は旧首都ブジュンブラです。",
+      "タンガニーカ湖はブルンジを含む4か国にまたがり、バイカル湖に次いで世界で2番目に深い湖です。",
+      "王家の太鼓の儀式的舞踊は2014年にUNESCOの無形文化遺産に登録されました。太鼓の演奏に踊りや歌が組み合わされています。"
+    ],
+    "foodCulture": "ウブガリ（ウガリ）：穀物などの粉を湯で練った主食。豆や野菜のおかずと合わせます。イソンベ：キャッサバの葉を煮込む料理。米や調理用バナナ、豆などを添えます。",
+    "heritageStatus": "none_confirmed",
+    "heritageSites": [],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  vn: {
+    "catchphrase": "細長い国土に広がる水と緑の風景",
+    "introduction": "インドシナ半島の東側に位置する国。北部の山地から南部のメコンデルタまで、稲作などの農業が盛んです。",
+    "basicInfo": {
+      "population": {
+        "display": "約1億235万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 329241
+      },
+      "officialLanguages": [
+        "ベトナム語（国語）"
+      ],
+      "officialLanguagesNote": "少数民族の言語も使われています。",
+      "currencies": [
+        {
+          "name": "ドン",
+          "code": "VND"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "革命と独立のための犠牲を表すとされます。"
+        },
+        {
+          "color": "黄色",
+          "text": "中央の星の色。星は5つの頂点を持ち、労働者・農民・知識人・商人・兵士など、さまざまな人々の団結を表すと一般に説明されます。"
+        }
+      ]
+    },
+    "trivia": [
+      "南北に細長いため、北部と南部では気候に違いがあります。",
+      "練乳を加えたコーヒーが有名で、氷を入れた冷たい飲み方も親しまれています。"
+    ],
+    "foodCulture": "フォー：米粉の麺を使ったスープ料理。バインミー：外側が香ばしいパンに肉や野菜、香草などを挟む料理。生春巻き：米の薄い皮で野菜やエビなどを包みます。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ハロン湾－カットバ諸島",
+        "description": "石灰岩の島々が海から突き出す景観。2000年・2023年に拡張。",
+        "illustrationId": null
+      },
+      {
+        "name": "古都ホイアン",
+        "description": "海外との交易で栄えた港町。かつて日本人町があり、日本橋など文化交流の跡が残ります。",
+        "illustrationId": null
+      },
+      {
+        "name": "フエの建造物群",
+        "description": "歴代王朝の宮殿や陵墓などが残ります。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  bj: {
+    "catchphrase": "王国の歴史と伝統文化が息づく国",
+    "introduction": "西アフリカのギニア湾沿岸に位置する国。南部の海岸から北部のサバンナまで、多様な自然や信仰・文化が見られます。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,481万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 112622
+      },
+      "officialLanguages": [
+        "フランス語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "CFAフラン（西アフリカ）",
+          "code": "XOF"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "緑",
+          "text": "ベナン政府の説明では、民主主義の再生への希望を表します。"
+        },
+        {
+          "color": "黄",
+          "text": "国の貴重な宝を守り伝えることを呼びかけています。"
+        },
+        {
+          "color": "赤",
+          "text": "先人たちの勇気を表します。"
+        }
+      ]
+    },
+    "trivia": [
+      "正式な首都はポルトノボですが、政府の主要機能はコトヌにあります。",
+      "かつて国名はダホメでした。",
+      "緑・黄・赤は汎アフリカ色として知られます。ベナンでは1975年に別の旗へ変更され、1990年に現在の三色旗が復活しました。"
+    ],
+    "foodCulture": "アカサ：発酵させたトウモロコシの生地を葉で包む料理。魚や唐辛子のソースなどと食べます。南部ではトウモロコシ、北部ではヤムイモや雑穀を使う料理がよく見られます。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "アボメイの王宮群",
+        "description": "ダホメ王国の王たちが築いた宮殿。",
+        "illustrationId": null
+      },
+      {
+        "name": "クタマク、バタマリバ人の土地",
+        "description": "特徴的な土造りの住居が残るトーゴとの共有遺産。ベナン側は2023年拡張。",
+        "illustrationId": null
+      },
+      {
+        "name": "W-アーリー-ペンジャリ保護地域群",
+        "description": "ベナン・ブルキナファソ・ニジェールにまたがる保護地域。2017年にベナンなどへ拡張。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  ve: {
+    "catchphrase": "天空の滝とカリブの海が出会う国",
+    "introduction": "南アメリカ北部にあり、カリブ海沿岸、アンデス山脈、広い平原、ギアナ高地など多様な地形があります。",
+    "basicInfo": {
+      "population": {
+        "display": "約2,646万人",
+        "statYear": 2024
+      },
+      "area": {
+        "km2": 912050
+      },
+      "officialLanguages": [
+        "スペイン語（公用語）",
+        "先住民族の言語（先住民族にとって公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ボリバル",
+          "code": "VES"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "黄",
+          "text": "国土の豊かさを表すとされます。"
+        },
+        {
+          "color": "青",
+          "text": "海や人々の勇気を表すなど複数の解釈があります。"
+        },
+        {
+          "color": "赤",
+          "text": "独立のために流された血を表すとされます。"
+        },
+        {
+          "color": "白",
+          "text": "星の色。7つの星は1811年の独立宣言に加わった7州を表します。2006年には、歴史的なグアヤナ州を表す8番目の星が加わりました。"
+        }
+      ]
+    },
+    "trivia": [
+      "コロンビアやエクアドルの国旗にも黄・青・赤が使われ、大コロンビアなどの歴史的なつながりがあります。",
+      "国の正式名称には独立運動の指導者ボリバルの名が入っています。"
+    ],
+    "foodCulture": "アレパ：トウモロコシの粉で作る丸い生地を焼くなどし、肉やチーズなどを挟むこともあります。パベジョン・クリオージョ：米、黒豆、ほぐした牛肉などを組み合わせる料理。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "カナイマ国立公園",
+        "description": "卓状の山々が広がる国立公園。エンジェルフォールはここにある世界有数の落差の滝です。",
+        "illustrationId": null
+      },
+      {
+        "name": "コロとその港",
+        "description": "土を用いた建築が残る歴史地区。保存上の課題から2005年に危機遺産となり、2026年も指定が続いています。",
+        "illustrationId": null
+      },
+      {
+        "name": "カラカスの大学都市",
+        "description": "建築と芸術を組み合わせた大学キャンパス。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  by: {
+    "catchphrase": "森と湖に受け継がれる中世の歴史",
+    "introduction": "東ヨーロッパの国。平坦な地形に森林や湿地、湖が広がります。周辺地域との歴史的なつながりも深い国です。",
+    "basicInfo": {
+      "population": {
+        "display": "約906万人",
+        "statYear": 2026
+      },
+      "area": {
+        "km2": 207600
+      },
+      "officialLanguages": [
+        "ベラルーシ語・ロシア語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ベラルーシ・ルーブル",
+          "code": "BYN"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "歴史や国を守るための犠牲を表すとされます。"
+        },
+        {
+          "color": "緑",
+          "text": "森林や自然、生命を象徴するとされます。"
+        },
+        {
+          "text": "旗竿側の白地に赤で描かれた部分は、伝統的な織物の装飾文様(オルナメント)を旗に取り入れたものです。"
+        }
+      ]
+    },
+    "trivia": [
+      "ミンスクと仙台市は1973年4月6日に姉妹都市提携を結びました。",
+      "ベラルーシは海に面していない内陸国です。"
+    ],
+    "foodCulture": "ドラニキ：すりおろしたジャガイモを生地にし、フライパンで焼く料理。キノコやジャガイモを使う料理が親しまれています。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ミール地方の城と関連建物群",
+        "description": "塔と城壁を備えた歴史ある城。 ゴシック様式など複数の時代の建築様式が見られます。",
+        "illustrationId": null
+      },
+      {
+        "name": "ネースヴィジのラジヴィール家の建築、住居、文化的複合体",
+        "description": "貴族の宮殿とその周辺に残る建築群。",
+        "illustrationId": null
+      },
+      {
+        "name": "ビャウォヴィエジャの森",
+        "description": "ポーランドとの共有遺産。1992年・2014年に拡張。 ポーランドとの国境をまたいでいます。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  bz: {
+    "catchphrase": "サンゴ礁とマヤの歴史が眠る国",
+    "introduction": "中央アメリカ北東部に位置し、カリブ海に面する国です。熱帯林には豊かな生物が暮らし、内陸にはマヤ文明の遺跡も残ります。",
+    "basicInfo": {
+      "population": {
+        "display": "約42万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 22970
+      },
+      "officialLanguages": [
+        "英語（公用語）"
+      ],
+      "officialLanguagesNote": "スペイン語、クレオール語、マヤ系言語なども使用されています。",
+      "currencies": [
+        {
+          "name": "ベリーズ・ドル",
+          "code": "BZD"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "青",
+          "text": "独立運動で用いられた旗の地色に由来します。"
+        },
+        {
+          "color": "赤",
+          "text": "独立時に上下の赤い帯が加えられ、異なる政治的立場を含む国の団結を表すデザインになりました。"
+        },
+        {
+          "text": "中央の紋章は、マホガニーの木や木材を扱う道具、2人の人物で林業と人々の歴史を、盾の帆船で海上の歴史を伝えます。"
+        },
+        {
+          "text": "紋章を囲む50枚の葉(scorn-of-the-earthと呼ばれる植物)は、近代の独立運動が始まった1950年を表します。"
+        },
+        {
+          "text": "紋章の下にあるラテン語の標語「SUB UMBRA FLOREO」は「木陰で栄える」という意味です。"
+        }
+      ]
+    },
+    "trivia": [
+      "沖合のグレート・ブルーホールは、海中にぽっかりと開いた大きな陥没地形。世界遺産の保護区の一部です。",
+      "ベルモパンは内陸にあり、旧首都ベリーズ・シティとは別の都市です。"
+    ],
+    "foodCulture": "ライス・アンド・ビーンズ：米と豆をココナッツミルクなどで炊く料理。フライ・ジャック：小麦粉の生地を揚げた朝食などの定番。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ベリーズのバリア・リーフ保護区",
+        "description": "サンゴ礁や環礁、マングローブを含む7つの保護区。保全対策が進み、2018年に危機遺産リストから外れました。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  pe: {
+    "catchphrase": "アンデスに刻まれた文明の足跡",
+    "introduction": "南アメリカの太平洋側に位置し、海岸の乾燥地帯、アンデス山脈、アマゾンの熱帯林があります。インカ帝国をはじめとする古代文明の遺産や、各地の多様な食文化が魅力です。",
+    "basicInfo": {
+      "population": {
+        "display": "約3,457万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 1290000
+      },
+      "officialLanguages": [
+        "スペイン語（公用語）"
+      ],
+      "officialLanguagesNote": "ケチュア語、アイマラ語などは、主に使われる地域で公用語とされています。",
+      "currencies": [
+        {
+          "name": "ソル",
+          "code": "PEN"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "赤",
+          "text": "独立のために払われた犠牲を象徴すると説明されます。"
+        },
+        {
+          "color": "白",
+          "text": "平和などを象徴するとされます。"
+        },
+        {
+          "text": "一般の国旗は縦3本の帯のみで紋章がなく、政府用などには紋章付きの旗もあります。"
+        }
+      ]
+    },
+    "trivia": [
+      "チチカカ湖には、トトラという水辺の植物で作られたウロスの浮島があります。",
+      "アンデスはジャガイモ栽培の歴史が古い地域です。"
+    ],
+    "foodCulture": "セビーチェ：生魚などを柑橘果汁、唐辛子、塩などで味付けする料理。その調理や食べ方に関する文化は2023年にUNESCOの無形文化遺産に登録されました。ロモ・サルタード：牛肉と野菜を炒めた料理。多様なジャガイモやトウモロコシが料理に使われます。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "マチュ・ピチュの歴史保護区",
+        "description": "山の尾根に築かれたインカ時代の遺構と、周囲の山岳自然を保護する遺産。",
+        "illustrationId": null
+      },
+      {
+        "name": "ナスカとパルパの地上絵",
+        "description": "乾燥した大地に描かれた、動物や幾何学模様などの巨大な図形。",
+        "illustrationId": null
+      },
+      {
+        "name": "クスコ市街",
+        "description": "インカ時代の石組みとスペイン統治期の建築が残る都市。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  be: {
+    "catchphrase": "三つの言葉と欧州が交わる国",
+    "introduction": "西ヨーロッパに位置する国。中世からの歴史を伝える建築や美術など、多様な文化で知られます。",
+    "basicInfo": {
+      "population": {
+        "display": "約1,187万人",
+        "statYear": 2026
+      },
+      "area": {
+        "km2": 30528
+      },
+      "officialLanguages": [
+        "オランダ語・フランス語・ドイツ語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ユーロ",
+          "code": "EUR"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "黒",
+          "text": "ブラバント公の紋章に描かれた黒い地に由来します。"
+        },
+        {
+          "color": "黄",
+          "text": "同じ紋章の黄色（紋章学上の金色）のライオンに由来します。"
+        },
+        {
+          "color": "赤",
+          "text": "ライオンの赤い爪と舌に由来します。"
+        }
+      ]
+    },
+    "trivia": [
+      "1958年の万国博覧会のために建てられたアトミウムは、鉄の結晶構造を巨大化した9つの球からなる建物です。",
+      "ブリュッセルにはEUの主要機関があります。",
+      "ブリュッセルの街角には「タンタン」などの漫画の登場人物を描いた壁画が点在しています。"
+    ],
+    "foodCulture": "ベルギーワッフル：ブリュッセル風やリエージュ風などがあります。フリッツ：揚げたジャガイモ。チョコレート：プラリネなど多彩な菓子があります。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ブリュッセルのグラン・プラス",
+        "description": "華やかなギルドハウスなどに囲まれた広場。",
+        "illustrationId": null
+      },
+      {
+        "name": "ブルージュ歴史地区",
+        "description": "運河と中世の街並みが残る都市。",
+        "illustrationId": null
+      },
+      {
+        "name": "ベルギーとフランスの鐘楼群",
+        "description": "都市の自治や発展を伝える鐘楼群。2005年拡張。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  pl: {
+    "catchphrase": "歴史をつなぎ、よみがえった街並み",
+    "introduction": "中央ヨーロッパにあり、北はバルト海、南には山岳地帯があります。長い歴史の中で国の独立を取り戻してきました。",
+    "basicInfo": {
+      "population": {
+        "display": "約3,720万人",
+        "statYear": 2026
+      },
+      "area": {
+        "km2": 313900
+      },
+      "officialLanguages": [
+        "ポーランド語（公用語）"
+      ],
+      "currencies": [
+        {
+          "name": "ズロチ",
+          "code": "PLN"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "白",
+          "text": "ポーランドの白いワシと、歴史的なリトアニアの白い騎士の紋章に由来します。"
+        },
+        {
+          "color": "赤",
+          "text": "両者の紋章の赤い地に由来します。"
+        }
+      ]
+    },
+    "trivia": [
+      "白と赤の並びは、インドネシアやモナコの国旗とは上下が逆です。",
+      "作曲家ショパンはポーランド出身です。",
+      "ドイツやチェコなど、陸上で7か国と国境を接しています。"
+    ],
+    "foodCulture": "ピエロギ：ジャガイモやチーズ、肉などの具を生地で包む料理。ゆでたり焼いたりして食べます。ビゴス：発酵キャベツと肉などの煮込み料理。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "ワルシャワ歴史地区",
+        "description": "戦争による破壊から歴史的街並みを復元した地区。",
+        "illustrationId": null
+      },
+      {
+        "name": "クラクフ歴史地区",
+        "description": "広場や教会、王宮などが残る古都。",
+        "illustrationId": null
+      },
+      {
+        "name": "アウシュヴィッツ・ビルケナウ ナチス・ドイツの強制・絶滅収容所（1940–1945年）",
+        "description": "迫害と大量虐殺の歴史を伝え、平和と人権について考える遺産。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
+  ba: {
+    "catchphrase": "石橋がつなぐ多彩な文化",
+    "introduction": "バルカン半島西部の山がちな国。オスマン帝国やオーストリア・ハンガリー帝国などの影響を受け、多様な文化が交わっています。",
+    "basicInfo": {
+      "population": {
+        "display": "約314万人",
+        "statYear": 2025
+      },
+      "area": {
+        "km2": 51000
+      },
+      "officialLanguages": [
+        "ボスニア語・セルビア語・クロアチア語（公用語として使用）"
+      ],
+      "currencies": [
+        {
+          "name": "兌換マルク",
+          "code": "BAM"
+        }
+      ]
+    },
+    "flagMeaning": {
+      "items": [
+        {
+          "color": "黄色",
+          "text": "三角形の色。1998年の制定時の説明では、3つの頂点はボシュニャク人、クロアチア人、セルビア人という3つの構成民族を表し、希望を象徴する太陽を表すとされます。"
+        },
+        {
+          "color": "青",
+          "text": "制定時の説明ではヨーロッパを象徴しています。"
+        },
+        {
+          "color": "白",
+          "text": "星の色。制定時の説明ではヨーロッパを表すとされます。上下の端では星が途中で切れ、旗の外へ続くように見えるデザインです。"
+        }
+      ]
+    },
+    "trivia": [
+      "サラエボでは1984年に冬季オリンピックが開催されました。",
+      "ネウム周辺に短いアドリア海沿岸があります。"
+    ],
+    "foodCulture": "チェヴァピ：細長く形を整えたひき肉を焼く料理。パンやタマネギを添えることもあります。ブレク：薄い生地で肉を包んで焼く料理。チーズや野菜を使う別の種類のパイもあります。ボスニア式コーヒー：細かくひいた豆を煮出す伝統的な飲み方。",
+    "heritageStatus": "listed",
+    "heritageSites": [
+      {
+        "name": "モスタル旧市街の古橋地区",
+        "description": "ネレトヴァ川の石橋と歴史地区。古橋は紛争で失われた後、再建されました。",
+        "illustrationId": null
+      },
+      {
+        "name": "ヴィシェグラードのメフメド・パシャ・ソコロヴィッチ橋",
+        "description": "オスマン帝国時代に築かれた石造アーチ橋。",
+        "illustrationId": null
+      },
+      {
+        "name": "中世墓碑ステチュツィの墓所群",
+        "description": "彫刻のある中世の石墓碑が残る複数国の共有遺産。",
+        "illustrationId": null
+      }
+    ],
+    "illustrationId": null,
+    "illustrations": {
+      "food": null
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み用。ブラウザでは
