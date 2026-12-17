@@ -16,9 +16,9 @@
 // ENCYCLOPEDIA_PROFILES・ENCYCLOPEDIA_REGION_DETAILSに、本番に存在しない
 // 一時的なテスト専用ID(zzfixture_*)のフィクスチャを追加し、
 // EncyclopediaModule.openDetailById()で直接開いて検証する。
-// 既存207件(国198+地域9)のCOUNTRIES/MAP_ONLY_REGIONS/
-// ENCYCLOPEDIA_PROFILESそのものは一切変更しない(追加のみ、既存要素の
-// 削除・上書きなし)。
+// 既存216件(国198+地域18、第2弾の9地域は本番データとして実装済み)の
+// COUNTRIES/MAP_ONLY_REGIONS/ENCYCLOPEDIA_PROFILESそのものは一切変更
+// しない(追加のみ、既存要素の削除・上書きなし)。
 //
 // 実行方法: node tests/playwright_encyclopedia_special02_fixture_safety.test.js
 // ==========================================================
@@ -136,9 +136,9 @@ async function backToList(page) {
   await page.click("#btn-mode-encyclopedia");
   await page.waitForSelector("#ency-grid .ency-card");
 
-  // 既存207件がフィクスチャ追加前後で変化しないことの前提確認
+  // 既存216件がフィクスチャ追加前後で変化しないことの前提確認
   const countBefore = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-  check("テスト1: フィクスチャ追加前のENCYCLOPEDIA_PROFILESは207件", countBefore === 207);
+  check("テスト1: フィクスチャ追加前のENCYCLOPEDIA_PROFILESは216件", countBefore === 216);
 
   // --- フィクスチャ1: research型、非旗アイコン、人口・面積・通貨すべて欠落 ---
   const researchFixture = {
@@ -234,10 +234,10 @@ async function backToList(page) {
   check("テスト3[geography型・部分欠落]: 新規コンソールエラーが発生していない", r2.newConsoleErrors === 0);
   await backToList(page);
 
-  // フィクスチャ追加後も既存207件そのものの件数・内容が変わっていないこと
-  // (フィクスチャは新規キー追加のみで、既存の207キーには一切触れていない)
+  // フィクスチャ追加後も既存216件そのものの件数・内容が変わっていないこと
+  // (フィクスチャは新規キー追加のみで、既存の216キーには一切触れていない)
   const countAfter = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-  check("テスト4: フィクスチャ追加後もENCYCLOPEDIA_PROFILESは207件+フィクスチャ2件=209件(既存207件は削除・上書きされていない)", countAfter === 209);
+  check("テスト4: フィクスチャ追加後もENCYCLOPEDIA_PROFILESは216件+フィクスチャ2件=218件(既存216件は削除・上書きされていない)", countAfter === 218);
   const existingIntact = await page.evaluate(() => {
     return typeof ENCYCLOPEDIA_PROFILES.jp === "object" && ENCYCLOPEDIA_PROFILES.jp.catchphrase && typeof ENCYCLOPEDIA_PROFILES.hk === "object";
   });

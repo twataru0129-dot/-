@@ -675,12 +675,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       await backToList(page);
     }
 
-    // ---------- テスト16: 第20弾(最終弾)追加後、ENCYCLOPEDIA_PROFILESの
-    // 登録件数は198件(アイスランド+第1弾〜第20弾の各10か国・第20弾のみ7か国)
-    // で、全198か国・地域の図鑑が完成している。特別編第1弾(その他の地域9件:
-    // gl/hk/mo/fo/hawaii/guam/curacao/nc/fk)の追加後は207件となり、うち
-    // COUNTRIES(198件)のidに一致するものが198件、MAP_ONLY_REGIONSのidに
-    // 一致するものが9件であることを区別して確認する ----------
+    // ---------- テスト16: 特別編第2弾(残り9地域:
+    // tf/gs/nu/ck/eh/antarctica/cyn/sol/kas)の追加後、ENCYCLOPEDIA_PROFILESの
+    // 登録件数は216件(国198件+地域18件)となり、全18地域の登録が完了する。
+    // うちCOUNTRIES(198件)のidに一致するものが198件、MAP_ONLY_REGIONSの
+    // idに一致するものが18件であることを区別して確認する ----------
     const profileCounts = await page.evaluate(() => {
       const keys = Object.keys(ENCYCLOPEDIA_PROFILES);
       const countryIds = new Set(COUNTRIES.map((c) => c.id));
@@ -691,9 +690,9 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
         regionCount: keys.filter((k) => mapOnlyIds.has(k)).length,
       };
     });
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が207件(国198件+特別編第1弾の地域9件)", profileCounts.total === 207);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が216件(国198件+地域18件、特別編第1・2弾完了)", profileCounts.total === 216);
     check("テスト16: うち国(COUNTRIES)のidが198件(全198か国・地域、図鑑完成を維持)", profileCounts.countryCount === 198);
-    check("テスト16: うち地域(MAP_ONLY_REGIONS)のidが9件(特別編第1弾)", profileCounts.regionCount === 9);
+    check("テスト16: うち地域(MAP_ONLY_REGIONS)のidが18件(特別編第1・2弾完了)", profileCounts.regionCount === 18);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -2169,8 +2168,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト60[hawaii]: 世界遺産カードに登録国(アメリカ合衆国)が明記される", hawaiiHeritageCheck.heritageStates.every((s) => s.includes("アメリカ合衆国")));
     await backToList(page);
 
-    // ---------- テスト60: 既存198か国・未登録の残り9地域には一切影響しない
-    // (地域→国→未登録地域→地域の往復で残留がないことを含む回帰確認) ----------
+    // ---------- テスト60: 既存198か国には一切影響しない(regionDetailを
+    // 持たない国の往復で残留がないことを含む回帰確認) ----------
     // 直前までのテストで「その他の地域」タブに切り替えたままのため、
     // 国・地域タブの一覧に戻してからopenDetail()を使う(openDetail()自体は
     // 既存のタブ切り替えを行わない前提の既存ヘルパーのため変更しない)
@@ -2183,9 +2182,75 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト60: アイスランド(国)は地位チップ・地域の位置づけ・歴史年表が全てhiddenのまま", isAfterSpecial01.statusChipHidden === true && isAfterSpecial01.politicalHidden === true && isAfterSpecial01.historyHidden === true);
     check("テスト60: アイスランド(国)の世界遺産は引き続き3件のまま(unconfirmed_zero等の影響を受けない)", isAfterSpecial01.heritageItemCount === 3 && isAfterSpecial01.heritageUnconfirmedHidden === true);
     await backToList(page);
-    await openRegionDetail(page, "tf");
-    const tfUnenhanced = await dumpDetail(page);
-    check("テスト60: 未登録の残り9地域(例: フランス領南方・南極地域tf)は従来どおり専用UIがすべてhidden", tfUnenhanced.statusChipHidden === true && tfUnenhanced.politicalHidden === true && tfUnenhanced.historyHidden === true && tfUnenhanced.introTitle === "国の紹介" && tfUnenhanced.flagMeaningTitle === "国旗の意味");
+
+    // ---------- テスト61: 世界図鑑 特別編第2弾(残り9地域:
+    // tf/gs/nu/ck/eh/antarctica/cyn/sol/kas)の掲載内容・専用UIを確認する。
+    // これで18地域すべてが登録され、「未登録の地域」は存在しなくなる ----------
+    const special02Expected = {
+      tf: { name: "フランス領南方・南極地域", capitalLabel: "行政本部（地域外）", capitalValue: "レユニオン島サンピエール", flagHeadingPart: "領域旗", flagAltPart: "領域旗", timelineCount: 3, heritage: "listed", heritageCount: 1, swatched: true, extraSection: true },
+      gs: { name: "サウスジョージア・サウスサンドウィッチ諸島", capitalLabel: "現地行政拠点", capitalValue: "キング・エドワード・ポイント", flagHeadingPart: "海外領土旗", flagAltPart: "海外領土旗", timelineCount: 1, heritage: "unconfirmed_zero", swatched: false, sovereignty: true, extraSection: true },
+      nu: { name: "ニウエ", capitalLabel: "首都", capitalValue: "アロフィ", flagHeadingPart: "国旗", flagAltPart: "国旗", timelineCount: 3, heritage: "none_confirmed", swatched: true },
+      ck: { name: "クック諸島", capitalLabel: "首都", capitalValue: "アバルア", flagHeadingPart: "国旗", flagAltPart: "国旗", timelineCount: 3, heritage: "none_confirmed", swatched: true },
+      eh: { name: "西サハラ", capitalLabel: "主な都市", capitalValue: "ラユーン（モロッコ統治下）", flagHeadingPart: "SADR", flagAltPart: "サハラ・アラブ民主共和国", timelineCount: 3, heritage: "unconfirmed_zero", swatched: true, sovereignty: true },
+      cyn: { name: "北キプロス", capitalLabel: "北部の行政中心", capitalValue: "北ニコシア（レフコシャ）", timelineCount: 2, heritage: "unconfirmed_zero", noFlagMeaning: true, sovereignty: true },
+      sol: { name: "ソマリランド", capitalLabel: "行政中心", capitalValue: "ハルゲイサ", timelineCount: 3, heritage: "none_confirmed", noFlagMeaning: true, sovereignty: true },
+    };
+    for (const [id, exp] of Object.entries(special02Expected)) {
+      await openRegionDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト61[${id}]: 地域名が一致`, d.name === exp.name);
+      check(`テスト61[${id}]: 地位チップが表示される`, d.statusChipHidden === false && typeof d.statusChip === "string" && d.statusChip.length > 0);
+      check(`テスト61[${id}]: 首都ピルがadministrativeCenterで上書きされる(ラベル)`, d.capitalLabel === exp.capitalLabel);
+      check(`テスト61[${id}]: 首都ピルがadministrativeCenterで上書きされる(値)`, d.capital === exp.capitalValue);
+      check(`テスト61[${id}]: 「地域の紹介」見出しに差し替わる`, d.introTitle === "地域の紹介");
+      check(`テスト61[${id}]: 「地域の位置づけ」セクションが表示される`, d.politicalHidden === false && typeof d.politicalText === "string" && d.politicalText.length > 0);
+      check(`テスト61[${id}]: 「歴史と成り立ち」セクションが表示される`, d.historyHidden === false && typeof d.historyText === "string" && d.historyText.length > 0);
+      check(`テスト61[${id}]: 歴史年表の件数が実装データと一致`, d.historyTimelineItems.length === exp.timelineCount);
+      if (exp.noFlagMeaning) {
+        check(`テスト61[${id}]: 非旗地域のため国旗の意味セクションがhidden`, d.flagMeaningHidden === true);
+      } else {
+        check(`テスト61[${id}]: 国旗見出しが地域の種別に応じて差し替わる`, d.flagMeaningTitle.includes(exp.flagHeadingPart));
+        check(`テスト61[${id}]: 国旗画像のaltが地域の種別に応じて差し替わる`, d.flagAlt.includes(exp.flagAltPart));
+      }
+      check(`テスト61[${id}]: 自然環境・科学研究セクションは${exp.extraSection ? "表示される" : "今回データ無しのためhidden"}`, d.regionExtraHidden === !exp.extraSection);
+      if (exp.heritage === "listed") {
+        check(`テスト61[${id}]: 世界遺産セクションが表示され、件数が実装データと一致`, d.heritageHidden === false && d.heritageItemCount === exp.heritageCount);
+        check(`テスト61[${id}]: 「掲載情報なし（確認中）」は表示されない`, d.heritageUnconfirmedHidden === true);
+      } else if (exp.heritage === "unconfirmed_zero") {
+        check(`テスト61[${id}]: heritageStatus="unconfirmed_zero"は0件断定ではなく「掲載情報なし（確認中）」を表示する`, d.heritageUnconfirmedHidden === false && d.heritageNoneHidden === true && d.heritageItemCount === 0);
+      } else if (exp.heritage === "none_confirmed") {
+        check(`テスト61[${id}]: heritageStatus="none_confirmed"は確定0件を表示する`, d.heritageNoneHidden === false && d.heritageUnconfirmedHidden === true && d.heritageItemCount === 0);
+      }
+      if (exp.swatched) {
+        const swatchCount = await page.evaluate(() => document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-swatch").length);
+        check(`テスト61[${id}]: 地域専用の検証済み色見本が少なくとも1件表示される`, swatchCount >= 1);
+      }
+      if (exp.sovereignty) {
+        check(`テスト61[${id}]: 双方の主張が併記される`, d.sovereigntyHidden === false && d.sovereigntyItems.length === 2);
+      } else {
+        check(`テスト61[${id}]: 「双方の主張」一覧は主権係争地域以外では表示されない`, d.sovereigntyHidden === true);
+      }
+      await backToList(page);
+    }
+    // antarctica/kas: regionDetailにadministrativeCenterを設定していないため
+    // 首都/行政中心ピルは地域自身のinfoLabel/infoValue(「区分」等)のまま、
+    // heritageStatus自体を設定していないためheritageセクション全体がhidden
+    await openRegionDetail(page, "antarctica");
+    const antarcticaDump = await dumpDetail(page);
+    check("テスト61[antarctica]: 地域名が一致", antarcticaDump.name === "南極大陸");
+    check("テスト61[antarctica]: administrativeCenter未設定のため区分ピルは地域自身のデフォルトのまま", antarcticaDump.capitalLabel === "区分" && antarcticaDump.capital === "大陸");
+    check("テスト61[antarctica]: 非旗のため国旗の意味セクションがhidden", antarcticaDump.flagMeaningHidden === true);
+    check("テスト61[antarctica]: 自然環境・科学研究セクションが表示される", antarcticaDump.regionExtraHidden === false);
+    check("テスト61[antarctica]: heritageStatus未設定のため世界遺産セクション全体がhidden(0件断定を回避)", antarcticaDump.heritageHidden === true);
+    await backToList(page);
+    await openRegionDetail(page, "kas");
+    const kasDump = await dumpDetail(page);
+    check("テスト61[kas]: 地域名が一致", kasDump.name === "シアチェン氷河");
+    check("テスト61[kas]: administrativeCenter未設定のため区分ピルは地域自身のデフォルトのまま", kasDump.capitalLabel === "区分" && kasDump.capital === "領有権をめぐる係争地");
+    check("テスト61[kas]: basicInfo未設定のため基本情報セクション全体がhidden", kasDump.basicInfoHidden === true);
+    check("テスト61[kas]: 非旗のため国旗の意味セクションがhidden", kasDump.flagMeaningHidden === true);
+    check("テスト61[kas]: 自然環境・科学研究セクションが表示される", kasDump.regionExtraHidden === false);
+    check("テスト61[kas]: heritageStatus未設定のため世界遺産セクション全体がhidden(0件断定を回避)", kasDump.heritageHidden === true);
     await backToList(page);
     await page.click("#ency-tab-country");
     await page.waitForSelector("#ency-grid .ency-card");

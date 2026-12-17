@@ -11942,6 +11942,694 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+  tf: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "TAAF(フランス領南方・南極地域)公式サイト",
+        "url": "https://taaf.fr/collectivites/presentation/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "定住人口なしの事実・旗の図柄は本文確認。公用語の表示は原典未確認のため格上げしない。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "TAAF公式70周年記念資料(DOSSIER-DE-PRESSE-70-ANS-2025.pdf、p.9)",
+            "url": "https://taaf.fr/content/uploads/2025/04/DOSSIER-DE-PRESSE-70-ANS-2025.pdf",
+            "note": "原文画像確認(2026-12-17)。恒久的な定住人口がないことを確認。",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "候補データ(v4)の自由記述。フランス語が行政で使用されるとする個別のv4出典(URL付き)は無い。",
+            "note": "原典未確認のため格上げしない(フランス海外領域の一般的な行政慣行としての記載)",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "フランス法制局(Légifrance)、1955年設置法ほか関連法令",
+            "url": "https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000879815/LEGISCTA000006087726/",
+            "note": "検索結果確認(2026-12-16)",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "TAAF公式70周年記念資料",
+        "url": "https://taaf.fr/content/uploads/2025/04/DOSSIER-DE-PRESSE-70-ANS-2025.pdf",
+        "note": "原文画像確認(2026-12-17)。星の個別の象徴は資料で確認できていない。",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "TAAF公式サイト(研究基地・保護区)",
+        "url": "https://taaf.fr/collectivites/presentation/ ; https://taaf.fr/missions-et-activites/protection-de-lenvironnement/conservation-des-territoires/rnn-australe/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター個別資産(ID 1603)",
+        "url": "https://whc.unesco.org/en/list/1603/",
+        "note": "本文確認(2026-12-16)。領域全体の追加資産の有無は再精査事項として残る。",
+        "status": "confirmed"
+      },
+      "politicalStatusNote": {
+        "sourceName": "南極条約事務局(ATS)第1・4条の説明",
+        "url": "https://www.ats.aq/e/peaceful.html",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "historyNote": {
+        "sourceName": "TAAF公式サイト(行政区分・行政本部・研究基地)",
+        "url": "https://taaf.fr/collectivites/presentation/",
+        "note": "本文確認(2026-12-16)。5地区・行政本部移転・散在諸島編入の経緯を含む。",
+        "status": "confirmed"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "TAAF公式サイト(行政区分・行政本部)",
+        "url": "https://taaf.fr/collectivites/presentation/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      }
+    },
+    "omittedFields": {
+      "foodCulture": "恒久的な住民の伝統料理は設定しない(候補データv4のnotApplicableOrPendingに準拠)",
+      "populationStatYear": "恒久的な定住人口なし(0人)のため統計年は設定しない"
+    }
+  },
+  gs: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "サウスジョージア・サウスサンドウィッチ諸島政府公式サイト",
+        "url": "https://gov.gs/about-sgssi/",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積・通貨は本文確認。人口・公用語は検索結果確認または原典未確認にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "地域政府公式サイト(FAQ)",
+            "url": "https://gov.gs/frequently-asked-questions/",
+            "note": "検索結果確認(本文未再確認)",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "地域政府公式サイト(陸上保護区説明)",
+            "url": "https://gov.gs/terrestrial-protected-area/",
+            "note": "本文確認(2026-12-16)",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "候補データ(v4)の自由記述。英語が行政で使用されるとする個別のv4出典(URL付き)は無い。",
+            "note": "原典未確認のため格上げしない",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "地域政府官報(2024年第4号、2024年通貨条例第1・3・5条)",
+            "url": "https://laws.gov.gs/wp-content/uploads/2024/10/SGSSI-Gazette-No-4-dated-31-October-2024.pdf",
+            "note": "官報・法令原文画像確認(2026-12-16)",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "旧CIA World Factbook転載サイト・地域政府2019年報告書表紙",
+        "url": "https://www.thefactbook.org/south-georgia-and-the-south-sandwich-islands/flag ; https://www.gov.gs/wp-content/uploads/2022/10/Annual-Visitor-Report-2018-2019.pdf",
+        "note": "旗の基本構成は検索結果確認(本文未再確認)。紋章・標語は報告書表紙の原文画像確認(2026-12-17)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "地域政府公式サイト(陸上保護区)",
+        "url": "https://gov.gs/terrestrial-protected-area/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "候補データ(v4)の記述。英国等の登録資産の所在地確認は未了。",
+        "note": "原典未確認のため0件断定を避ける(unconfirmed_zero)",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "地域政府公式サイト・アルゼンチン外務省・英国政府2026年国連声明",
+        "url": "https://gov.gs/about-sgssi/ ; https://www.cancilleria.gob.ar/dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-georgias-del-sur-y-0 ; https://www.gov.uk/government/speeches/the-uk-is-committed-to-respecting-and-defending-the-right-of-the-people-of-its-overseas-territories-to-determine-their-own-future-uk-statement-at-the-",
+        "note": "地域政府側の統治事実は本文確認。アルゼンチン・英国双方の主権主張は検索結果確認(直接本文未取得)。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "地域政府公式サイト",
+        "url": "https://gov.gs/about-sgssi/",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "地域政府2019年報告書表紙",
+        "url": "https://www.gov.gs/wp-content/uploads/2022/10/Annual-Visitor-Report-2018-2019.pdf",
+        "note": "原文画像確認(2026-12-17)",
+        "status": "confirmed"
+      },
+      "sovereigntyClaimsNote": {
+        "sourceName": "アルゼンチン外務省・英国政府2026年国連声明",
+        "url": "https://www.cancilleria.gob.ar/dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-georgias-del-sur-y-0 ; https://cancilleria.gob.ar/en/malvinas-national-council-ratified-commitment-contribute-strengthening-state-policies ; https://www.gov.uk/government/speeches/the-uk-is-committed-to-respecting-and-defending-the-right-of-the-people-of-its-overseas-territories-to-determine-their-own-future-uk-statement-at-the-",
+        "note": "両当事者とも当事者資料の検索結果確認(直接本文未取得)",
+        "status": "confirmed_partial"
+      }
+    },
+    "omittedFields": {
+      "foodCulture": "独自の定住食文化は設定しない(候補データv4のnotApplicableOrPendingに準拠)",
+      "populationStatYear": "恒久的な定住人口なし(0人)のため統計年は設定しない"
+    }
+  },
+  nu: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "日本外務省(基本情報・歴史)",
+        "url": "https://www.mofa.go.jp/mofaj/area/niue/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed",
+        "note": "人口・面積・公用語・通貨とも本文確認。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "ニウエ統計局(2025年人口動態資料、2022年国勢調査値を再掲)",
+            "url": "https://niuestatistics.nu/social/vital-statistics/niue-vital-statistics-2025/",
+            "note": "本文確認(2026-12-16)",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "日本外務省掲載の面積",
+            "url": "https://www.mofa.go.jp/mofaj/area/niue/data.html",
+            "note": "本文確認",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "2012年ニウエ語法第5・6条",
+            "url": "https://gov.nu/media/pages/information/1b266d005b-1764012776/act-321-vagahau-niue-act-2012.pdf",
+            "note": "官報・法令原文画像確認(2026-12-16)",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "日本外務省(基本情報)",
+            "url": "https://www.mofa.go.jp/mofaj/area/niue/data.html",
+            "note": "本文確認",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "ニウエ国旗法(WIPO Lex登載)",
+        "url": "https://www.wipo.int/wipolex/en/text/427816",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "DarkSky公式サイト・ニウエ観光局",
+        "url": "https://darksky.org/places/niue-dark-sky-community/ ; https://www.niueisland.com/discover-niue/blog/post/south-pacific-travel-guide",
+        "note": "DarkSky認定は本文確認(2026-12-16)。海外のニウエ人の記述は検索結果確認(本文未再確認)。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "ニウエ観光局公式サイト",
+        "url": "https://www.niueisland.com/see-and-do/eating-and-drinking",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター国別一覧(ニウエ)",
+        "url": "https://whc.unesco.org/en/statesparties/nu/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "politicalStatusNote": {
+        "sourceName": "ニュージーランド外務貿易省・日本外務省(国家承認)",
+        "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue ; https://www.mofa.go.jp/mofaj/area/world.html",
+        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認時期(2015年5月15日)は検索結果確認(本文未取得、2026-12-16)。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "日本外務省(基本情報・歴史)",
+        "url": "https://www.mofa.go.jp/mofaj/area/niue/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "日本外務省(基本情報)",
+        "url": "https://www.mofa.go.jp/mofaj/area/niue/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      }
+    }
+  },
+  ck: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "日本外務省(基本情報・日本の国家承認)",
+        "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積・公用語・通貨は本文確認。人口の6月総人口分は検索結果確認(本文未取得)にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "クック諸島統計局(2025年3月・6月四半期常住人口推計)",
+            "url": "https://stats.gov.ck/vital-statistics-and-population-estimates-march-quarter-2025/ ; https://stats.gov.ck/vital-statistics-and-population-estimates-june-quarter-2025/",
+            "note": "3月分は本文確認(2026-12-17)。6月分は検索結果確認(本文未取得、2026-12-16)。",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "日本外務省掲載の概数",
+            "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html",
+            "note": "本文確認",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "2003年Te Reo Maori Act第4・5条(UNESCO文化遺産法データベース所収)",
+            "url": "https://media.unesco.org/sites/default/files/webform/mhm001/ck_tereomaoriact03_enorof_0.pdf",
+            "note": "原文画像確認(2026-12-17)",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "日本外務省(基本情報)。独自硬貨の記述は政府観光資料による。",
+            "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html",
+            "note": "本文確認",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "クック諸島憲法第76C条・第3附則",
+        "url": "https://parliament.gov.ck/wp-content/uploads/2022/07/CONSTITUTION-OF-THE-COOK-ISLANDS-JUNE-2022.pdf",
+        "note": "PDF原文画像確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "日本外務省・クック諸島図書館博物館",
+        "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html ; https://cook-islands-library-museum.org/the-cook-islands-vibrant-music-and-dance-traditions/",
+        "note": "黒真珠は本文確認。地中炉は検索結果確認(本文未再確認)。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "クック諸島観光局公式サイト",
+        "url": "https://cookislands.travel/public-relations/what-eat-and-drink-cook-islands-food-trucks-feasts",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター国別一覧(クック諸島)",
+        "url": "https://whc.unesco.org/en/statesparties/ck",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "politicalStatusNote": {
+        "sourceName": "ニュージーランド外務貿易省・日本外務省(国家承認)",
+        "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands?l=en_NZ ; https://www.mofa.go.jp/mofaj/area/cook/data.html",
+        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認(2011年3月25日)は本文確認。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "日本外務省(基本情報・歴史)",
+        "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "日本外務省(基本情報)",
+        "url": "https://www.mofa.go.jp/mofaj/area/cook/data.html",
+        "note": "本文確認",
+        "status": "confirmed"
+      }
+    }
+  },
+  eh: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "国連統計局(西サハラ)",
+        "url": "https://data.un.org/legacy/en/iso/eh.html",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed",
+        "note": "人口・面積・通貨とも国連統計で本文確認。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "国連統計局(西サハラ)",
+            "url": "https://data.un.org/legacy/en/iso/eh.html",
+            "note": "本文確認(2026-12-16)",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "国連統計局(西サハラ)",
+            "url": "https://data.un.org/legacy/en/iso/eh.html",
+            "note": "本文確認(2026-12-16)",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "国連統計局(西サハラ、通貨欄)",
+            "url": "https://data.un.org/legacy/en/iso/eh.html",
+            "note": "本文確認(2026-12-16)",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "旗資料サイト(crwflags)",
+        "url": "https://crwflags.com/FotW/Flags/eh.html",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "ハーバード大学人権プログラム・国連非植民地化部",
+        "url": "https://hrp.law.harvard.edu/fifty-years-in-exile-human-rights-and-the-forgotten-crisis-in-western-sahara/ ; https://dppa.un.org/en/decolonization",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "SADR側外交機関公式サイト",
+        "url": "https://www.sahrawi-emb-au.com/culture/",
+        "note": "検索結果確認(本文未取得、2026-12-16)",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "候補データ(v4)の記述。所在地・登録の全件確認は残る。",
+        "note": "原典未確認のため0件断定を避ける(unconfirmed_zero)",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "国連非植民地化部・国連平和維持活動局(MINURSO任期満了)",
+        "url": "https://dppa.un.org/en/decolonization ; https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso-0",
+        "note": "非自治地域の分類は検索結果確認。MINURSO任期満了(2026-11-01)は検索結果確認・直接取得不可(2026-12-16)。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "国連安保理記録・国連総会記録(2026年11月)",
+        "url": "https://main.un.org/securitycouncil/en/content/repertoire/africa ; https://transcripts.un.org/en/ga/81/42",
+        "note": "MINURSO設置・活動終了の経緯は本文確認(2026-12-17)。2026年10月の任期延長不成立は検索結果確認(本文未取得、2026-12-16)。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。ラユーンを直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない",
+        "status": "confirmed_partial"
+      },
+      "sovereigntyClaimsNote": {
+        "sourceName": "国連非植民地化部・国連総会記録",
+        "url": "https://dppa.un.org/en/decolonization ; https://transcripts.un.org/en/ga/81/39",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  antarctica: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "英国南極調査所(BAS)ファクトシート",
+        "url": "https://www.bas.ac.uk/about/education-and-schools/antarctic-factsheet/",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "定住者なしの一般的事実は検索結果確認。面積はBAS資料の検索取得値(PDF認証画面のため直接確認不可)。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "英国南極調査所(BAS)ファクトシート",
+            "url": "https://www.bas.ac.uk/about/education-and-schools/antarctic-factsheet/",
+            "note": "検索結果確認(本文未再確認)",
+            "status": "confirmed_partial"
+          },
+          "area": {
+            "sourceName": "英国南極調査所(BAS)2026年2月資料",
+            "url": "https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf",
+            "note": "検索結果確認。PDF直接取得時は認証画面となったため原表画像は未確認(2026-12-16)。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "trivia": {
+        "sourceName": "英国南極調査所(BAS)",
+        "url": "https://www.bas.ac.uk/about/where-we-work/antarctica/",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "南極条約事務局(ATS)第1・4条の説明",
+        "url": "https://www.ats.aq/e/peaceful.html",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "historyNote": {
+        "sourceName": "南極条約事務局(ATS)条約概要",
+        "url": "https://www.ats.aq/e/antarctictreaty.html",
+        "note": "検索結果確認(本文未取得、2026-12-16)",
+        "status": "confirmed_partial"
+      }
+    },
+    "omittedFields": {
+      "flagMeaning": "国旗ではなく中立的なアイコン(雪の結晶)のため国旗の意味は設定しない",
+      "foodCulture": "独自の定住食文化なし(候補データv4のnotApplicableOrPendingに準拠)",
+      "heritageStatus": "南極本体と亜南極島嶼の遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ",
+      "populationStatYear": "恒久的な住民なしのため統計年は設定しない"
+    }
+  },
+  cyn: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "国連平和維持活動(UNFICYP)による経緯説明",
+        "url": "https://unficyp.unmissions.org/en/operations-1974",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed",
+        "note": "人口・面積は集計範囲確認待ちのため非掲載。通貨のみ本文取得確認。詳細はsubfieldsを参照。",
+        "subfields": {
+          "currencies": {
+            "sourceName": "北部観光資料(visitncy.com)",
+            "url": "https://www.visitncy.com/discover/hellim/",
+            "note": "本文取得(2026-12-16)",
+            "status": "confirmed"
+          }
+        }
+      },
+      "trivia": {
+        "sourceName": "国連平和維持活動(UNFICYP)・欧州委員会",
+        "url": "https://unficyp.unmissions.org/en/about-buffer-zone ; https://commission.europa.eu/news-and-media/news/first-turkish-cypriot-halloymi-halloumihellim-cheese-awarded-protected-designation-origin-2023-03-28_en",
+        "note": "緩衝地帯は検索結果確認(本文未取得、2026-12-16)。ヘリムPDOは本文確認(2026-12-17)。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "北部観光資料(visitncy.com)",
+        "url": "https://www.visitncy.com/discover/hellim/ ; https://www.visitncy.com/discover/pilavuna/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター国別一覧(キプロス)",
+        "url": "https://whc.unesco.org/en/statesparties/cy",
+        "note": "本文確認(2026-12-16)。キプロス登録3件を確認したが、北部との境界照合は残るため0件断定を避ける(unconfirmed_zero)。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "国連安保理決議541(国連文書館)",
+        "url": "https://digitallibrary.un.org/record/58970/usage",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "国連平和維持活動(UNFICYP)",
+        "url": "https://unficyp.unmissions.org/en/operations-1974",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。北ニコシアを直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない",
+        "status": "confirmed_partial"
+      },
+      "sovereigntyClaimsNote": {
+        "sourceName": "国連安保理決議541(国連文書館)",
+        "url": "https://digitallibrary.un.org/record/58970/usage",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      }
+    },
+    "omittedFields": {
+      "flagMeaning": "国旗ではなく中立的なアイコンのため国旗の意味は設定しない"
+    }
+  },
+  sol: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "候補データ(v4)の自由記述。地理の概要を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "公用語のみ現地統治主体の憲法条文の検索結果確認。人口・面積・通貨は原表確認待ちのため非掲載。詳細はsubfieldsを参照。",
+        "subfields": {
+          "officialLanguages": {
+            "sourceName": "現地統治主体の憲法第6条(英訳PDF検索結果)",
+            "url": "https://www.icla.up.ac.za/images/constitutions/somaliland_constitution.pdf",
+            "note": "検索結果確認(本文未取得、2026-12-16)",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "trivia": {
+        "sourceName": "大英博物館・言語学術論文",
+        "url": "https://africanrockart.britishmuseum.org/country/somalia-somaliland/laas-geel/ ; https://link.springer.com/article/10.1186/s42779-022-00138-3",
+        "note": "岩絵は検索結果確認(本文未取得、2026-12-16)。食文化の広がりは本文確認。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "食文化学術論文",
+        "url": "https://link.springer.com/article/10.1186/s42779-022-00138-3",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター国別一覧(ソマリア)",
+        "url": "https://whc.unesco.org/en/statesparties/so/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "politicalStatusNote": {
+        "sourceName": "イスラエル外務省・アフリカ連合声明",
+        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283",
+        "note": "イスラエルの承認は検索結果確認(本文未取得)。AUの声明は本文確認(2026-12-16)。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "国連・アフリカ連合の説明",
+        "url": "https://dppa.dfs.un.org/en/mtg-sc-10084-asg-khiari-29-dec-2025 ; https://static.au.int/en/pressreleases/20251226/auc-chairperson-rejects-any-recognition-somaliland",
+        "note": "検索結果確認(本文未再確認)",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "現地統治主体の外務当局公式サイト",
+        "url": "https://mfagovsomaliland.org/about/country-profile",
+        "note": "検索結果確認(本文未取得、2026-12-16)",
+        "status": "confirmed_partial"
+      },
+      "sovereigntyClaimsNote": {
+        "sourceName": "イスラエル外務省・アフリカ連合声明",
+        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283",
+        "note": "当事者・第三者の主張はいずれも検索結果確認",
+        "status": "confirmed_partial"
+      }
+    },
+    "omittedFields": {
+      "flagMeaning": "国旗ではなく中立的なアイコンのため国旗の意味は設定しない"
+    }
+  },
+  kas: {
+    "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "NASA地球観測記事(2024年3月17日)",
+        "url": "https://science.nasa.gov/earth/earth-observatory/siachen-glacier-152572/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "NASA地球観測記事",
+        "url": "https://science.nasa.gov/earth/earth-observatory/siachen-glacier-152572/",
+        "note": "本文確認(2026-12-16)",
+        "status": "confirmed"
+      },
+      "politicalStatusNote": {
+        "sourceName": "候補データ(v4)の自由記述。実効支配の状況を直接主題とした個別のv4出典は無い(BBC記事は未確認の参照候補として別管理)。",
+        "note": "原典未確認のため格上げしない",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "候補データ(v4)の自由記述。カシミール問題の経緯を直接主題とした個別のv4出典は無い(BBC記事は未確認の参照候補として別管理)。",
+        "note": "原典未確認のため格上げしない",
+        "status": "confirmed_partial"
+      }
+    },
+    "omittedFields": {
+      "basicInfo": "人口・面積・言語・通貨のいずれも該当なし(氷河のため、候補データv4のnotApplicableOrPendingに準拠)",
+      "flagMeaning": "国家の旗ではなく中立的なアイコンのため国旗の意味は設定しない",
+      "foodCulture": "該当なし(氷河のため、候補データv4のnotApplicableOrPendingに準拠)",
+      "heritageStatus": "氷河と近隣の世界遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ"
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
