@@ -225,7 +225,7 @@ const ENCYCLOPEDIA_REGION_DETAILS = {
   },
   antarctica: {
     uiType: "geography",
-    statusChip: "どの国の主権下にもない大陸（南極条約の枠組み）",
+    statusChip: "南極条約の枠組みで管理される大陸",
     politicalStatus: "独立国ではない。南極条約は平和的利用と科学調査の自由を重視し、第4条は既存の領有権主張の立場を保全しつつ、新たな主張や拡大を認めない。",
     history: "1957〜1958年の国際地球観測年を背景に1959年に南極条約が署名され、1961年に発効した。1991年には環境保護議定書が採択された。",
     historyTimeline: [

@@ -8941,7 +8941,7 @@ const ENCYCLOPEDIA_PROFILES = {
         "km2": 259,
         "note": "外務省掲載の面積"
       },
-      "officialLanguages": ["ニウエ語", "英語"],
+      "officialLanguages": ["ニウエ語（法律上の公用語）", "英語（議会等で使用）"],
       "officialLanguagesNote": "2012年ニウエ語法第5条によりニウエ語が公用語。同法第6条では議会報告は原則として両言語を用いる。",
       "currencies": [
         { "name": "ニュージーランド・ドル", "code": "NZD" }
@@ -9086,7 +9086,7 @@ const ENCYCLOPEDIA_PROFILES = {
     "catchphrase": "アフリカの角に息づく独自の歩み",
     "introduction": "アデン湾に面するアフリカの角の北部に位置し、乾燥した平原や高地が広がる。ソマリ系の言語や文化が生活に根づく。",
     "basicInfo": {
-      "officialLanguages": ["ソマリ語", "アラビア語"],
+      "officialLanguages": ["ソマリ語（公用語）", "アラビア語（第二言語）"],
       "officialLanguagesNote": "現地統治主体の憲法による規定。英語も行政で用いられる。"
     },
     "trivia": [
