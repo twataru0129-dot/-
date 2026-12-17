@@ -687,6 +687,25 @@
   overflow-wrap: break-word;
 }
 
+/* 特別編第1弾: 地域の長い図柄名ラベル(「白いバウヒニア」「黄色い五つの星」等)
+   専用。狭い画面幅(480px以下)でのみ、ラベル+色見本を1行目、説明文を
+   2行目以降に積む縦並びへ切り替える。このクラスはregionIdが指定された
+   地域詳細でのみ付与され、通常編198件のflagMeaning項目(サフラン色等の
+   長いラベルを含む)には一切付与されないため、以下のルールが既存198件の
+   表示に影響することはない。820px以上では既存の横並びのまま(余白に
+   十分な余裕があるため) */
+@media (max-width: 480px) {
+  .ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-longlabel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .ency-detail-flagmeaning-list li.ency-detail-flagmeaning-item-longlabel
+    .ency-detail-flagmeaning-desc {
+    width: 100%;
+  }
+}
+
 /* ---------- 食文化 ---------- */
 .ency-detail-food-text {
   margin: 0;
@@ -965,7 +984,11 @@
   font-weight: 700;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--color-text-sub);
+  /* 視認性のため本文と同じ濃色(var(--color-text))を使用する。
+     このクラスは地域詳細専用で通常編198件には一切付与されないため、
+     既存の表示には影響しない(当初のcolor-text-subは背景との
+     コントラスト比が約4.45:1でWCAG AA(4.5:1)をわずかに下回っていた) */
+  color: var(--color-text);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 999px;

@@ -365,6 +365,23 @@ const EncyclopediaModule = (() => {
         const swatchColor = regionSwatch || colorNameToSwatch(it.color);
         if (swatchColor) {
           li.classList.add("ency-detail-flagmeaning-item-swatched");
+          // 地域(特別編第1弾)の長い図柄名ラベル(例:「白いバウヒニア」
+          // 「黄色い五つの星」)は、320/390px幅でラベル+説明文を1行に
+          // 収めようとすると説明文が極端に狭い列へ押し込まれるため、
+          // 狭い画面幅でのみラベルを単独行・説明文を次の行に積む
+          // 専用クラスを付与する。regionIdが指定された地域詳細
+          // (特別編第1弾の9地域)でのみ判定し、通常編198件(regionId
+          // 未指定)には絶対に付与しない。しきい値は実測で崩れを
+          // 確認した項目(6〜7文字の全角ラベル)と、崩れていない項目
+          // (4文字以下)の境界を基に設定(全角2・半角1換算で10以上)
+          if (regionId) {
+            const visualWidth = Array.from(it.color).reduce(
+              (sum, ch) => sum + (ch.codePointAt(0) > 0x2e80 ? 2 : 1), 0
+            );
+            if (visualWidth >= 10) {
+              li.classList.add("ency-detail-flagmeaning-item-longlabel");
+            }
+          }
           // 色見本+色名+コロンを1つの折り返さないラベルにまとめ、
           // 198か国規模で色名の長さ(例:「赤」「オレンジ」)が様々でも、
           // 色名とコロンの間で改行されたり(過去の不具合)、横に長い

@@ -11080,6 +11080,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   // ---------- 世界図鑑 特別編第1弾(その他の地域9件) ----------
   gl: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11095,7 +11096,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "人口・旗の由来は本文確認。面積・自治制度は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "note": "通貨コードの掲載のみ本文確認。人口・面積・公用語は検索取得情報の照合にとどまる(「旗の由来」は本フィールドの対象外。別途flagMeaningフィールドで本文確認済み)。詳細はsubfieldsを参照。",
         "subfields": {
           "population": {
             "sourceName": "グリーンランド統計局(Statistics Greenland)。2026年10月1日人口。",
@@ -11148,12 +11149,18 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター(締約国デンマーク・個別資産ID 1149/1536/1557)",
         "url": "https://whc.unesco.org/en/statesparties/dk ; https://whc.unesco.org/en/list/1149/ ; https://whc.unesco.org/en/list/1536/ ; https://whc.unesco.org/en/list/1557/",
         "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "sites": [
+          { "name": "イルリサット・アイスフィヨルド", "year": 2004, "type": "自然", "unescoId": 1149, "stateParty": "デンマーク", "status": "confirmed_partial" },
+          { "name": "クヤター：氷床の縁のノース人とイヌイットの農業景観", "year": 2017, "type": "文化", "unescoId": 1536, "stateParty": "デンマーク", "status": "confirmed_partial" },
+          { "name": "アーシヴィスイト＝ニピサット：氷と海の間のイヌイットの狩猟地", "year": 2018, "type": "文化", "unescoId": 1557, "stateParty": "デンマーク", "status": "confirmed_partial" }
+        ]
       }
     }
   },
   hk: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11228,6 +11235,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   },
   mo: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11275,10 +11283,29 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         }
       },
       "flagMeaning": {
-        "sourceName": "WIPO Lex登載の基本法第10条本文＋現行SVGの図柄比較",
-        "url": "https://www.wipo.int/wipolex/en/text/185958",
-        "note": "基本法第10条本文＋SVG比較（象徴の法定根拠は未確認）。",
-        "status": "confirmed_partial"
+        "sourceName": "下記itemsを参照",
+        "note": "項目ごとに出典が異なる（基本法第10条本文と、政府公式の区旗仕様＝第6/1999号法律付属書二の検索結果確認を区別）。詳細はitemsを参照。",
+        "status": "confirmed_partial",
+        "items": {
+          "緑": {
+            "sourceName": "WIPO Lex登載の基本法第10条本文＋現行SVGの図柄比較",
+            "url": "https://www.wipo.int/wipolex/en/text/185958",
+            "note": "基本法第10条本文＋SVG比較（象徴の法定根拠は未確認）。",
+            "status": "confirmed_partial"
+          },
+          "白いハス": {
+            "sourceName": "マカオ特別行政区政府公式サイト「国旗・地域旗及び紋章」(第6/1999号法律付属書二の区旗仕様案内)",
+            "url": "https://www.gov.mo/zh-hant/apm-info-page/funcionamento-e-procedimento-administrativos/bandeiras-e-emblemas-nacionais-e-regionais/",
+            "note": "公式資料の検索結果確認（直接本文未確認）。付属書二自体の原文テキストは未取得。",
+            "status": "confirmed_partial"
+          },
+          "黄色い五つの星": {
+            "sourceName": "WIPO Lex登載の基本法第10条本文＋現行SVGの図柄比較",
+            "url": "https://www.wipo.int/wipolex/en/text/185958",
+            "note": "基本法第10条本文＋SVG比較（象徴の法定根拠は未確認）。",
+            "status": "confirmed_partial"
+          }
+        }
       },
       "trivia": {
         "sourceName": "マカオ統計普査局・学術論文要旨",
@@ -11296,12 +11323,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 1110)",
         "url": "https://whc.unesco.org/en/list/1110/",
         "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "sites": [
+          { "name": "マカオ歴史地区", "year": 2005, "type": "文化", "unescoId": 1110, "stateParty": "中国", "status": "confirmed_partial" }
+        ]
       }
     }
   },
   fo: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11376,6 +11407,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   },
   hawaii: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11444,12 +11476,17 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 409/1326)。パパハナウモクアケアは登録範囲と州域外のミッドウェー環礁の扱いが異なるため同一視しない。",
         "url": "https://whc.unesco.org/en/list/409/ ; https://whc.unesco.org/en/list/1326/ ; https://www.papahanaumokuakea.gov/education/teachers_midway.html",
         "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。パパハナウモクアケアの州域外範囲の記述は検索結果確認（直接本文未確認）。直接本文取得は不可。",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "sites": [
+          { "name": "ハワイ火山国立公園", "year": 1987, "type": "自然", "unescoId": 409, "stateParty": "アメリカ合衆国", "status": "confirmed_partial" },
+          { "name": "パパハナウモクアケア", "year": 2010, "type": "複合", "unescoId": 1326, "stateParty": "アメリカ合衆国", "status": "confirmed_partial", "scopeNote": "保護区・世界遺産・州域は同一視しない(候補データのscopeNoteを引き継ぎ)" }
+        ]
       }
     }
   },
   guam: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11524,6 +11561,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   },
   curacao: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11592,12 +11630,16 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 819)",
         "url": "https://whc.unesco.org/en/list/819/",
         "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "sites": [
+          { "name": "ウィレムスタット歴史地区、中心市街と港", "year": 1997, "type": "文化", "unescoId": 819, "stateParty": "オランダ王国", "status": "confirmed_partial" }
+        ]
       }
     }
   },
   nc: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
@@ -11665,7 +11707,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 1115)",
         "url": "https://whc.unesco.org/en/list/1115/",
         "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "sites": [
+          { "name": "ニューカレドニアのラグーン：サンゴ礁の多様性と関連生態系", "year": 2008, "type": "自然", "unescoId": 1115, "stateParty": "フランス", "status": "confirmed_partial" }
+        ]
       },
       "politicalStatusNote": {
         "sourceName": "フランス上院・2026年憲法改正案審議状況(2026-02-24上院可決、2026-04-02国民議会否決)。制度の成立・施行とは区別する。",
@@ -11677,6 +11722,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
   },
   fk: {
     "confirmedDate": "2026-12-17",
+    "candidateCheckedOn": "2026-12-16",
     "fields": {
       "catchphrase": {
         "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
