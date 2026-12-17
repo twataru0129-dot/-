@@ -209,4 +209,11 @@ world_encyclopedia_batch18_implementation_report.md（本報告書、本PRに同
 
 ## 13. PR情報
 
-本報告書提出後にPRを作成し、実際の番号・URLをこの節に反映する（チャットでも報告する）。
+| 項目 | 値 |
+|---|---|
+| PR番号 | #181 |
+| URL | https://github.com/twataru0129-dot/-/pull/181 |
+| ブランチ | `claude/world-encyclopedia-batch18` |
+| 最新コミット | 本コミット（PR情報を追記したドキュメントのみの更新。コード・データは `74917f8` のまま変更なし） |
+
+マージはユーザーが行います。本PRはレビュー待ちの状態です。
