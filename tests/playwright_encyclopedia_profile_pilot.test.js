@@ -293,11 +293,19 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     );
     check("テスト1: 世界遺産「ゲイシール」が掲載されていない", !is1.heritageNames.includes("ゲイシール") && !is1.heritageNames.some((n) => n.includes("ゲイシール")));
 
-    // ---------- テスト2: 未登録国(ロシア)は従来表示を完全維持 ----------
-    // 第1弾(10か国)にはアイルランド(ie)が含まれるようになったため、
-    // 「未登録国」の固定テスト対象は、今後しばらく図鑑データの追加
-    // 対象にならない見込みのロシア(ru、五十音順で末尾に近い)に変更した
+    // ---------- テスト2: 未登録国は従来表示を完全維持 ----------
+    // 第20弾(最終弾)で全198か国・地域の登録が完了したため、実在する
+    // 「未登録国」はアプリ内にもう存在しない。本テストが検証している
+    // フォールバック表示(ENCYCLOPEDIA_PROFILES[id]が存在しない場合の
+    // 挙動)は、将来データ不整合が起きた場合の安全装置として引き続き
+    // コード上に残っているため、ロシア(ru)のプロフィールを一時的に
+    // モンキーパッチで取り除いてこの経路を検証し、検証後は必ず復元する
+    // (テスト57で確立した一時パッチ+復元の手法を踏襲)
     await backToList(page);
+    await page.evaluate(() => {
+      window.__ORIG_PROFILES_BACKUP_RU__ = JSON.parse(JSON.stringify(ENCYCLOPEDIA_PROFILES));
+      delete ENCYCLOPEDIA_PROFILES.ru;
+    });
     await openDetail(page, "ru");
     const ie = await dumpDetail(page);
     check("テスト2: ロシアの国名が正しく表示される", ie.name === "ロシア");
@@ -310,6 +318,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト2: 未登録国では従来のdescriptionがそのまま表示される", ie.desc && ie.desc.length > 0);
 
     // ---------- テスト3: 国切り替え時に前の国の情報が残留しない ----------
+    // (引き続きロシアのプロフィールを一時的に取り除いた状態で検証する)
     await backToList(page);
     await openDetail(page, "is");
     await backToList(page);
@@ -321,6 +330,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     const isAfterIe = await dumpDetail(page);
     check("テスト3: ロシア→アイスランドの切替後、再び全項目が正しく復元される", isAfterIe.heritageItemCount === 3 && isAfterIe.triviaItems.length === 3 && isAfterIe.basicInfoItems.length === 4);
     await backToList(page);
+    await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP_RU__); });
 
     // ---------- テスト4: 世界遺産3状態(listed/none_confirmed/未確認)の切り替えを
     // ENCYCLOPEDIA_PROFILESへの一時的なモンキーパッチで検証(実データは変更しない) ----------
@@ -564,10 +574,16 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト10: 未対応の色名では色見本を表示せず、文章のみ安全に表示する", unknownColorState.swatchCount === 0 && unknownColorState.text.includes("テスト説明"));
     await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP2__); });
 
-    // ---------- テスト11: 未登録国(ロシア)は共通の刷新済みシェル
-    // (ピル・見出し付きカード)を他の198+18件と共通で使うが、拡張
-    // セクション・横幅拡張は適用されない(意図的な仕様。詳細は報告書参照) ----------
+    // ---------- テスト11: 未登録国は共通の刷新済みシェル
+    // (ピル・見出し付きカード)を他の198か国・地域と共通で使うが、拡張
+    // セクション・横幅拡張は適用されない(意図的な仕様。詳細は報告書参照)。
+    // 第20弾で全198件の登録が完了したため、テスト2・3と同様にロシア
+    // (ru)のプロフィールを一時的に取り除いてフォールバック経路を検証する ----------
     await backToList(page);
+    await page.evaluate(() => {
+      window.__ORIG_PROFILES_BACKUP_RU2__ = JSON.parse(JSON.stringify(ENCYCLOPEDIA_PROFILES));
+      delete ENCYCLOPEDIA_PROFILES.ru;
+    });
     await openDetail(page, "ru");
     const irelandShell = await page.evaluate(() => {
       const wrap = document.getElementById("ency-detail-wrap");
@@ -581,6 +597,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     check("テスト11: 未登録国でも共通シェル(ピルのSVGアイコン)は表示される(意図的な共通テンプレート)", irelandShell.pillIconIsSvg);
     check("テスト11: 未登録国でも「国の紹介」の見出し付きカードは表示される(意図的な共通テンプレート)", irelandShell.introHasNavyHeading);
     await backToList(page);
+    await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP_RU2__); });
 
     // ---------- テスト15: 第1弾(10か国)の掲載内容が添付資料と一致する ----------
     const batch01Expected = {
@@ -613,11 +630,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       await backToList(page);
     }
 
-    // ---------- テスト16: 第19弾追加後もENCYCLOPEDIA_PROFILESの登録件数は
-    // 191件(アイスランド+第1弾〜第19弾の各10か国)のみで、無関係な国が
-    // 巻き込まれていない ----------
+    // ---------- テスト16: 第20弾(最終弾)追加後、ENCYCLOPEDIA_PROFILESの
+    // 登録件数は198件(アイスランド+第1弾〜第20弾の各10か国・第20弾のみ7か国)
+    // で、全198か国・地域の図鑑が完成している ----------
     const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が191件(アイスランド+第1弾〜第19弾の各10か国)", profileKeyCount === 191);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が198件(全198か国・地域、図鑑完成)", profileKeyCount === 198);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -1968,6 +1985,73 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       /日本の約1倍/.test(isSameAreaAsJapan.basicInfoItems[1])
     );
     await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP_JP__); });
+    await backToList(page);
+
+    // ---------- テスト58: 第20弾(最終弾・7か国)の掲載内容が実装データと一致する ----------
+    const batch20Expected = {
+      lr: { name: "リベリア", capital: "モンロビア", region: "アフリカ", heritageCount: 0, triviaCount: 2, lang: /英語/, currency: /リベリア・ドル/, currencyCode: /LRD/ },
+      ro: { name: "ルーマニア", capital: "ブカレスト", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /ルーマニア語/, currency: /ルーマニア・レウ/, currencyCode: /RON/ },
+      lu: { name: "ルクセンブルク", capital: "ルクセンブルク", region: "ヨーロッパ", heritageCount: 1, triviaCount: 2, lang: /ルクセンブルク語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      rw: { name: "ルワンダ", capital: "キガリ", region: "アフリカ", heritageCount: 2, triviaCount: 2, lang: /ルワンダ語/, currency: /ルワンダ・フラン/, currencyCode: /RWF/ },
+      ls: { name: "レソト", capital: "マセル", region: "アフリカ", heritageCount: 1, triviaCount: 2, lang: /ソト語/, currency: /ロチ/, currencyCode: /LSL/ },
+      lb: { name: "レバノン", capital: "ベイルート", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /レバノン・ポンド/, currencyCode: /LBP/ },
+      ru: { name: "ロシア", capital: "モスクワ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /ロシア語/, currency: /ロシア・ルーブル/, currencyCode: /RUB/ },
+    };
+    for (const [id, exp] of Object.entries(batch20Expected)) {
+      await openDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト58[${id}]: 国名が一致`, d.name === exp.name);
+      check(`テスト58[${id}]: 首都が一致(既存国マスターを維持)`, d.capital === exp.capital);
+      check(`テスト58[${id}]: 地域が一致(既存国マスターを維持)`, d.region === exp.region);
+      check(`テスト58[${id}]: キャッチコピーが表示される`, d.catchphraseHidden === false && typeof d.catchphrase === "string" && d.catchphrase.length > 0);
+      check(`テスト58[${id}]: 基本情報が4項目`, d.basicInfoItems.length === 4);
+      check(`テスト58[${id}]: 公用語/主な言語の表示`, exp.lang.test(d.basicInfoItems[2]));
+      check(`テスト58[${id}]: 通貨名の表示`, exp.currency.test(d.basicInfoItems[3]));
+      check(`テスト58[${id}]: 通貨コードの表示`, exp.currencyCode.test(d.basicInfoItems[3]));
+      check(`テスト58[${id}]: 国旗の意味セクションが表示される`, d.flagMeaningHidden === false);
+      check(`テスト58[${id}]: 豆知識件数が実装データと一致`, d.triviaItems.length === exp.triviaCount);
+      check(`テスト58[${id}]: 食文化セクションが表示される`, d.foodHidden === false);
+      if (exp.heritageCount === 0) {
+        check(`テスト58[${id}]: 世界遺産件数0件(未登録表示)`, d.heritageItemCount === 0 && d.heritageNoneHidden === false);
+      } else {
+        check(`テスト58[${id}]: 世界遺産件数が実装データと一致`, d.heritageItemCount === exp.heritageCount);
+      }
+      // 第20弾は候補データに記録レベルのverificationStatusが無いため、
+      // 主要7項目ごとに出典の留保語を機械判定してstatusを個別付与した
+      // (js/encyclopedia-profiles-meta.jsのfields.*.status)。liberiaを
+      // 除く6か国は共通JS変更例外なしのため、id===jpの面積比較特例が
+      // 引き続きこの7か国にも及んでいることを確認する
+      check(`テスト58[${id}]: 面積カードに日本との比較表示が維持される(jp以外は特例対象外)`, /日本の(約|1\/)/.test(d.basicInfoItems[1]));
+      await backToList(page);
+    }
+
+    // ---------- テスト59: 第20弾(最終弾)追加後も第1弾〜第19弾(アイスランド
+    // 含む)・面積表示統一仕様(PR #171)・第19弾の日本面積比較非表示特例
+    // (PR #182)に変化が無いこと(回帰確認)。全198か国・地域の完成を
+    // もって世界図鑑モード強化プロジェクトの全弾実装が完了する ----------
+    await openDetail(page, "is");
+    const isAfterBatch20 = await dumpDetail(page);
+    check("テスト59: アイスランドの世界遺産が引き続き3件", isAfterBatch20.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "ch");
+    const chAfterBatch20 = await dumpDetail(page);
+    check("テスト59: 第8弾(スイス)の正方形国旗表示が引き続き維持される", chAfterBatch20.flagSquareClass === true);
+    await backToList(page);
+    await openDetail(page, "my");
+    const myAfterBatch20 = await dumpDetail(page);
+    check("テスト59: 第17弾(マレーシア)の世界遺産が引き続き3件", myAfterBatch20.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "za");
+    const zaAfterBatch20 = await dumpDetail(page);
+    check("テスト59: 第18弾(南アフリカ)の世界遺産が引き続き3件", zaAfterBatch20.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "li");
+    const liAfterBatch20 = await dumpDetail(page);
+    check("テスト59: 第19弾(リヒテンシュタイン)の世界遺産0件表示が引き続き維持される", liAfterBatch20.heritageItemCount === 0 && liAfterBatch20.heritageNoneHidden === false);
+    await backToList(page);
+    await openDetail(page, "jp");
+    const jpAfterBatch20 = await dumpDetail(page);
+    check("テスト59[jp]: 第19弾の日本面積比較非表示特例(PR #182)が第20弾追加後も引き続き維持される", !jpAfterBatch20.basicInfoItems[1].includes("日本の"));
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
