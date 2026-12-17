@@ -10462,6 +10462,620 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+
+  // ---------------- 第20弾(最終弾): 7か国(No.192-198) ----------------
+  lr: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/liberia/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行の総人口推計",
+            "url": "https://data.worldbank.org/country/liberia",
+            "statYear": 2025,
+            "rawValue": 5731206,
+            "note": "表示は「約573万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "外務省の国土面積（国連値111369との差は1km²）",
+            "url": "https://www.mofa.go.jp/mofaj/area/liberia/data.html",
+            "rawValueKm2": 111370,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.mofa.go.jp/mofaj/area/liberia/data.html",
+            "note": "候補データの原記述: 「英語（公用語）。クペレ語など多様な地域言語も使われる。」",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "リベリア・ドル(LRD)が公式通貨。米ドル(USD)は中央銀行・IMFの検索結果で法定通貨としての併用を確認。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://www.mofa.gov.lr/node/6597",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 赤(先例の許容上限55.5をわずかに超えるため見送り。)、青(リベリア国旗の紺青は辞書の青と大きく乖離。)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://www.mofa.go.jp/mofaj/area/liberia/data.html ; https://www.nobelpeaceprize.org/laureates/2011",
+        "note": "首都の名前: 本文確認。ノーベル平和賞: ノーベル平和賞公式機関本文確認",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://www.cbd.int/doc/world/lr/lr-nbsap-01-p1-en.pdf",
+        "note": "パームバター: 国家戦略本文で地域と料理・米の食文化を確認。調理詳細は補助出典。。キャッサバの葉の煮込み: 国家戦略本文で地域と料理・米の食文化を確認。調理詳細は補助出典。",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/lr",
+        "note": "国別登録総数0件(越境重複を含む単純合算)。掲載は0件。",
+        "status": "confirmed",
+        "items": []
+      }
+    }
+  },
+  ro: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "国家統計局値の外務省掲載概数",
+            "url": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+            "statYear": 2025,
+            "rawValue": 19040000,
+            "note": "表示は「約1,904万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "国連UNDataの総面積",
+            "url": "https://data.un.org/legacy/en/iso/ro.html",
+            "rawValueKm2": 238391,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+            "note": "候補データの原記述: 「ルーマニア語（公用語）。ハンガリー語なども使われる。」",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "ルーマニア・レウ(RON)。欧州中央銀行(ECB)の参照レート一覧で2026年12月時点の掲載を確認。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://www.cdep.ro/ords/pls/dic/site.page?id=371&idl=2&par1=1 ; https://www.countryspec.com/country/romania/flag ; https://www.consilium.europa.eu/media/45459/qc0420093enn_002.pdf#page=70",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黄(実測#ffde00と辞書#facc15の距離28.1)、赤(実測#de2110と辞書#dc2626の距離22.7)。 見送った項目: 青(先例の許容上限を超えるため見送り。)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+        "note": "EU加盟: 本文確認。シェンゲン協定: 本文確認",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://www.euraxess.gov.ro/romania/information-assistance/daily-life/romanian-cuisine",
+        "note": "サルマーレ: v2本文確認を継承。ママリガ: v2本文確認を継承",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/ro",
+        "note": "国別登録総数11件(越境重複を含む単純合算)。掲載は3件。UNESCO検索取得本文で説明・年・IDを確認。直接アクセスは失敗。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "ドナウ・デルタ",
+            "category": "自然",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/list/588"
+          },
+          {
+            "name": "シギショアラ歴史地区",
+            "category": "文化",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/list/902"
+          },
+          {
+            "name": "モルダヴィアの教会群",
+            "category": "文化",
+            "year": 1993,
+            "url": "https://whc.unesco.org/en/list/598",
+            "note": "拡張登録年: 2010。"
+          }
+        ]
+      }
+    }
+  },
+  lu: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "2026年1月・国家統計機関の外務省掲載概数",
+            "url": "https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+            "statYear": 2026,
+            "rawValue": 691000,
+            "note": "表示は「約69万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "外務省",
+            "url": "https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+            "rawValueKm2": 2586,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://luxembourg.public.lu/en/society-and-culture/languages/languages-spoken-luxembourg.html ; https://luxembourg.public.lu/en/society-and-culture/languages/luxembourgish-language-history.html ; https://mcult.gouvernement.lu/fr/actualites/mes-actualites/2024/fevrier/sproochegesetz-40-joer.html ; https://legilux.public.lu/eli/etat/leg/loi/1984/02/24/n1/jo/fr",
+            "note": "候補データの原記述: 「国語はルクセンブルク語。行政・司法ではルクセンブルク語、フランス語、ドイツ語が用いられ、法令はフランス語で作成される。」 文化省の2024年記事(1984年言語制度・2018年手話関連改正・2023年憲法第4条)で政府の説明を直接本文確認済み。一方、根拠となる1984年言語法そのものの全文は、Legiluxで検索取得した記述の確認にとどまり、直接開いたページから全文を取得できていない(この点のみ部分確認。政府の要約説明と法令原文全文の確認レベルを区別する)。",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "ユーロ(EUR)。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://luxembourg.public.lu/en/societe-et-culture/systeme-politique/symboles-nationaux.html",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ed2939と辞書#dc2626の距離25.7)、白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 空色(候補データのラベル自体が「空色」であり、既存辞書に完全一致する色名がないため対象外(水色#38bdf8とも距離67.8で範囲外)。)。",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://luxembourg.public.lu/en/living/mobility/public-transport.html ; https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+        "note": "公共交通の無料化: 政府本文確認（2020年2月29日開始・1等車は有料）。大公国: 本文確認",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://www.luxembourg-city.com/en/about-luxembourg-city/meng-stad-my-city/luxembourg-cuisine",
+        "note": "ジュッド・マット・ガールデボーネン: 市観光局本文確認。グロンペレキッシェルヒャー: 市観光局本文確認",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/lu",
+        "note": "国別登録総数1件(越境重複を含む単純合算)。掲載は1件。UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "ルクセンブルク市：その古い街並みと要塞群",
+            "category": "文化",
+            "year": 1994,
+            "url": "https://whc.unesco.org/en/list/699"
+          }
+        ]
+      }
+    }
+  },
+  rw: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/rwanda/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行の総人口推計",
+            "url": "https://data.worldbank.org/country/rwanda",
+            "statYear": 2025,
+            "rawValue": 14569341,
+            "note": "表示は「約1,457万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "国連UNDataの総面積",
+            "url": "https://data.un.org/legacy/en/iso/rw.html",
+            "rawValueKm2": 26338,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.gov.rw/about ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.6._Public_Seal/1.1.7.1._Kiswahili_official_language_Law_n___02_of_2017.pdf",
+            "note": "候補データの原記述: 「ルワンダ語（キニヤルワンダ語）、英語、フランス語、スワヒリ語（公用語）。ルワンダ語は国語でもある。」 4公用語はgov.rw政府概要ページで直接本文確認済み。スワヒリ語の公用語指定は、組織法02/2017/OLの官報原文(2017年5月1日号、印刷5頁/PDF3頁目、第1条・第4条)を直接確認済み(確認済み)。 2023年憲法自体の言語に関する組織法規定は検索結果のみの確認で、PDF本文は未取得(この点のみ部分確認)。",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "ルワンダ・フラン(RWF)。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://www.rwandainjapan.gov.rw/info/practical-info ; https://www.gov.rw/about ; https://www.newtimes.co.rw/article/161345/Lifestyle/relating-to-use-of-the-national-flag/amp ; https://www.rlrc.gov.rw/mandate/laws-of-rwanda?cHash=110396dfa38547d9491c055654bfa151&tx_filelist_filelist%5Baction%5D=list&tx_filelist_filelist%5Bcontroller%5D=File&tx_filelist_filelist%5Bpath%5D=/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/ ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.1._National_flag_Law_n___34_of_2008.pdf ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.2._National_flag_Law__n___06_of_2013_amendment.pdf ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.3._National_flag_Law_n___42_of_2018_amendment.pdf",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黄(実測#fad201と辞書#facc15の距離20.9)。 見送った項目: 青(先例の許容上限を超えるため見送り。)、緑(ルワンダの深緑は辞書の緑より大きく暗く、先例の許容上限を超えるため見送り。)。 国旗法34/2008第5条本文(色の法定の意味)は2026-12-16付で官報原文(2009年4月20日号、印刷30頁/PDF12頁目、英仏語併記、ページ画像を含む)を直接確認済み。2013年・2018年の改正法も官報本文で第5条の意味に変更が無いことを確認済み。一方、国旗の使用慣行に関する補足記事(New Times紙、検索結果のみの確認)は副次的な補強情報であり、法定の意味の根拠としては用いていない。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://www.mofa.go.jp/mofaj/area/rwanda/data.html ; https://www.gov.rw/about",
+        "note": "独立の年: 外務省本文確認。日付は省略して確実な年のみ掲載。。伝統的な編みかご: 政府概要本文確認",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://www.kcc.rw/tips/popular-foods-in-rwanda/",
+        "note": "イソンベ: 本文確認。ウガリ（ウブガリ）: 本文確認",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/rw",
+        "note": "国別登録総数2件(越境重複を含む単純合算)。掲載は2件。UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 2026-12-15 UNESCO個別本文直接確認（末尾スラッシュURL）：ID1697、2023年登録、自然基準(x)、山地熱帯雨林・湿地・チンパンジー。v3危機遺産一覧照合継承。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "ジェノサイドの記憶の場：ニャマタ、ムランビ、ギソジ、ビセセロ",
+            "category": "文化",
+            "year": 2023,
+            "url": "https://whc.unesco.org/en/list/1586"
+          },
+          {
+            "name": "ニュングウェ国立公園",
+            "category": "自然",
+            "year": 2023,
+            "url": "https://whc.unesco.org/en/list/1697"
+          }
+        ]
+      }
+    }
+  },
+  ls: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/lesotho/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行の総人口推計",
+            "url": "https://data.worldbank.org/country/lesotho",
+            "statYear": 2025,
+            "rawValue": 2363325,
+            "note": "表示は「約236万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "国連UNDataの総面積",
+            "url": "https://data.un.org/legacy/en/iso/ls.html",
+            "rawValueKm2": 30355,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.mofa.go.jp/mofaj/area/lesotho/data.html",
+            "note": "候補データの原記述: 「ソト語（セソト語）、英語（公用語）。」",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "ロチ(LSL、単数形loti、複数形maloti)が公式通貨。南アフリカ・ランド(ZAR)は中央銀行資料で法定通貨として併用され、ロチと等価であることを確認。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://www.sadc.int/sites/default/files/2021-07/SADC_CORPORATE_IDENTITY_MANUAL.pdf ; https://archive.gazettes.africa/archive/ls/2006/ls-government-gazette-dated-2006-10-04-no-50.pdf ; https://www.icao.int/sites/default/files/postalhistory/lesotho_1994_50th_anniversary_of_icao.htm",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 白(実測#ffffffと辞書#ffffffの距離0)、緑(実測#009543と辞書#16a34aの距離27)。 見送った項目: 青(先例の許容上限を超えるため見送り。)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://centralbank.org.ls/about-the-kingdom-of-lesotho/ ; https://www.icao.int/sites/default/files/postalhistory/lesotho_1994_50th_anniversary_of_icao.htm",
+        "note": "高い場所にある国: 中央銀行本文確認。独立40周年の国旗: ICAO検索取得記述で採用日を確認。官報の施行日とは区別。",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://centralbank.org.ls/about-the-kingdom-of-lesotho/",
+        "note": "パパ: v2中央銀行本文確認を継承。モトホ: v2中央銀行本文確認を継承",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/ls",
+        "note": "国別登録総数1件(越境重複を含む単純合算)。掲載は1件。UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "マロティ＝ドラケンスバーグ公園",
+            "category": "複合",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/985",
+            "note": "拡張登録年: 2013。"
+          }
+        ]
+      }
+    }
+  },
+  lb: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行の総人口推計。難民・移動等の影響で推計に不確実性がある。",
+            "url": "https://data.worldbank.org/country/lebanon",
+            "statYear": 2025,
+            "rawValue": 5849421,
+            "note": "表示は「約585万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "外務省",
+            "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html",
+            "rawValueKm2": 10452,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html ; https://cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+            "note": "候補データの原記述: 「アラビア語（公用語・国語）。フランス語の使用場面は法律で定められる。英語も広く使われる。」 フランス語の使用場面に関する規定(第11条)は、憲法評議会公式英訳で直接確認済み。",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "レバノン・ポンド(LBP)。世界銀行資料で給与等のドル化が進んでいることを確認したが、米ドル自体の法定通貨性の根拠としては採用していない。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/ ; https://www.thefactbook.org/lebanon/2024",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ee161fと辞書#dc2626の距離25.1)、白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 緑(レバノン杉)(候補ラベルが「緑のレバノン杉」という複合ラベルのため、単色見本化の対象外(形状・固有名詞を保持)。)。 国旗の図柄(赤白赤+緑のレバノン杉)自体は、憲法評議会公式英訳の第5条本文で直接確認済み。色・杉の象徴的な意味の一般的解釈は、二次資料(thefactbook)の検索結果確認にとどまり、公式解釈ではない(候補データのbasisにも明記されている区別を踏襲)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html ; https://whc.unesco.org/en/tentativelists/6949/",
+        "note": "独立の年: 本文確認。地中海の交易: UNESCO掲載の比較資料本文確認（暫定リストの比較節）",
+        "status": "confirmed"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000 ; https://www.iheritage.eu/featured_item/tabbouleh/",
+        "note": "マヌーシェ: UNESCO無形文化遺産への登録事実(2023年)・主な材料はUNESCO登録ページ・登録決議の検索取得記述で確認できたが、個別の登録ページ本文そのものは直接取得できていない(confirmed_partial)。タッブーレ: iHeritage文化遺産事業の本文で直接確認済み(confirmed)。2品のうち1品に未確認部分が残るため、食文化全体をconfirmed_partialとする。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/lb",
+        "note": "国別登録総数7件(越境重複を含む単純合算)。掲載は3件。UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "バールベック",
+            "category": "文化",
+            "year": 1984,
+            "url": "https://whc.unesco.org/en/list/294"
+          },
+          {
+            "name": "ビブロス",
+            "category": "文化",
+            "year": 1984,
+            "url": "https://whc.unesco.org/en/list/295"
+          },
+          {
+            "name": "カディーシャ渓谷（聖なる谷）と神の杉の森",
+            "category": "文化",
+            "year": 1998,
+            "url": "https://whc.unesco.org/en/list/850"
+          }
+        ]
+      }
+    }
+  },
+  ru: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "外務省基礎データ等",
+        "url": "https://www.mofa.go.jp/mofaj/area/russia/data.html",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "世界銀行WDIの2025年総人口。世界銀行の方法論3.4節ではクリミアを除く。統計値は領土の法的帰属を示さない。",
+            "url": "https://data.worldbank.org/country/russian-federation ; https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RU ; https://wb-decis.github.io/population-note/index.html",
+            "statYear": 2025,
+            "rawValue": 143513328,
+            "note": "表示は「約1億4,351万人」に丸めている。",
+            "status": "confirmed"
+          },
+          "area": {
+            "sourceName": "国連UNDataの総面積（2023年）。面積欄の領域定義は個別脚注なし。国際的な領土の帰属とは区別。",
+            "url": "https://data.un.org/legacy/en/iso/ru.html ; https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf",
+            "rawValueKm2": 17098246,
+            "comparisonBasisKm2": 377973.68,
+            "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
+            "status": "confirmed_partial"
+          },
+          "officialLanguages": {
+            "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
+            "url": "https://www.mofa.go.jp/mofaj/area/russia/data.html",
+            "note": "候補データの原記述: 「ロシア語（連邦の公用語）。共和国では独自の公用語を定めることができる。」",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
+            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
+            "note": "ロシア・ルーブル(RUB)。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "政府・憲法・公式資料の国旗解説",
+        "url": "https://cis-legislation.com/document.fwx?rgn=1424 ; https://www.thefactbook.org/russia/2024 ; https://www.minjust.gov.ru/ru/documents/8048/",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 白(実測#ffffffと辞書#ffffffの距離0)、赤(実測#d52b1eと辞書#dc2626の距離11.8)。 見送った項目: 青(先例の許容上限を超えるため見送り。)。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "外務省・公的機関等",
+        "url": "https://www.prlib.ru/history/619089 ; https://www.mofa.go.jp/mofaj/area/russia/data.html",
+        "note": "首都の移り変わり: 大統領図書館の1918年の歴史記事を検索結果で確認。本文直接未取得。1712年の断定は省略。。ソ連からロシア連邦へ: 本文確認",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
+        "url": "https://www.maff.go.jp/j/shokusan/kikaku/attach/pdf/index-5.pdf ; https://crd.ndl.go.jp/reference/entry/index.php?id=1000011862&page=ref_view",
+        "note": "ペリメニ: 代表料理としての検索結果確認。材料説明はv2を継承。。ブリヌイ: 検索結果確認",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
+        "url": "https://whc.unesco.org/en/statesparties/ru",
+        "note": "国別登録総数33件(越境重複を含む単純合算)。掲載は3件。UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。 UNESCO個別ページ検索結果で名称・ID再照合。直接取得失敗。和名は編集用表記。 2026-12-15の危機遺産一覧に掲載なし。 v4で末尾スラッシュURLを再試行したが直接取得不可。",
+        "status": "confirmed_partial",
+        "items": [
+          {
+            "name": "モスクワのクレムリンと赤の広場",
+            "category": "文化",
+            "year": 1990,
+            "url": "https://whc.unesco.org/en/list/545"
+          },
+          {
+            "name": "バイカル湖",
+            "category": "自然",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/754"
+          },
+          {
+            "name": "カムチャツカの火山群",
+            "category": "自然",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/list/765",
+            "note": "拡張登録年: 2001。"
+          }
+        ]
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
