@@ -495,14 +495,27 @@ function areaMaxAlpha(img, area) {
     // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
     // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
     // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
-    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/app.js", "index.html", "css/style.css", "css/findcountry.css", "css/puzzle.css"];
+    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/app.js", "css/style.css", "css/findcountry.css", "css/puzzle.css"];
     let protectedOk = false;
+    let indexHtmlOk = false;
+    try {
+      // index.htmlは世界図鑑「特別編第1弾」で<section id="screen-encyclopedia-detail">内と
+      // encyclopedia-regions.js読み込み行のみ変更が許可されているため、その2箇所を除いた
+      // 残り全体がorigin/mainと完全一致することを確認する(ネームフレーム関連DOMは対象外)
+      const stripSpecialSections = (html) => html
+        .replace(/<section id="screen-encyclopedia-detail"[\s\S]*?\n<\/section>\n/, "")
+        .replace(/<!-- 世界図鑑 特別編第1弾: その他の地域\(mapOnly\)専用の拡張データ。\n     通常編198件のENCYCLOPEDIA_PROFILES\/COUNTRIESには一切影響しない -->\n<script src="\.\/js\/encyclopedia-regions\.js"><\/script>\n/, "");
+      const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
+      const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+      indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
+      if (!indexHtmlOk) console.log("テスト81 NG(index.htmlの保護範囲外に差分がある)");
+    } catch (e) { indexHtmlOk = false; }
     try {
       const changed = execSync(`git diff --name-only origin/main -- ${PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
       protectedOk = changed === "";
       if (!protectedOk) console.log("テスト81 NG(保護対象ファイルが変更されている):", changed);
     } catch (e) { protectedOk = false; }
-    check("テスト81: トロフィー(番号・名称・条件・判定・コレクターランク・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない", protectedOk);
+    check("テスト81: トロフィー(番号・名称・条件・判定・コレクターランク・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない(index.htmlは世界図鑑詳細画面専用セクションの追加のみ許可)", protectedOk && indexHtmlOk);
     await page.close();
   }
 

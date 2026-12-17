@@ -78,6 +78,27 @@ async function dumpDetail(page) {
       heritageNoneHidden: hidden("ency-detail-heritage-none"),
       heritageItemCount: document.querySelectorAll("#ency-detail-heritage-list .ency-detail-heritage-item").length,
       heritageNames: Array.from(document.querySelectorAll(".ency-detail-heritage-item-name")).map((el) => el.textContent),
+      heritageUnconfirmedHidden: hidden("ency-detail-heritage-unconfirmed"),
+      heritageStates: Array.from(document.querySelectorAll(".ency-detail-heritage-item-state")).map((el) => el.textContent),
+      // 世界図鑑 特別編第1弾(その他の地域9件)専用のダンプ項目。regionDetailが
+      // 無い国・未登録の残り9地域ではすべて既定値(hidden=true・空文字列等)
+      // になることを、テスト60で明示的に確認する
+      flagAlt: document.getElementById("ency-detail-flag") ? document.getElementById("ency-detail-flag").alt : null,
+      statusChip: txt("ency-detail-status-chip"),
+      statusChipHidden: hidden("ency-detail-status-chip"),
+      capitalLabel: txt("ency-detail-capital-label"),
+      introTitle: txt("ency-detail-intro-title"),
+      flagMeaningTitle: txt("ency-detail-flagmeaning-title"),
+      politicalHidden: hidden("ency-detail-political"),
+      politicalText: txt("ency-detail-political-text"),
+      internationalHidden: hidden("ency-detail-international"),
+      historyHidden: hidden("ency-detail-history"),
+      historyText: txt("ency-detail-history-text"),
+      historyTimelineHidden: hidden("ency-detail-history-timeline"),
+      historyTimelineItems: Array.from(document.querySelectorAll("#ency-detail-history-timeline li")).map((el) => el.textContent),
+      sovereigntyHidden: hidden("ency-detail-sovereignty"),
+      sovereigntyItems: Array.from(document.querySelectorAll("#ency-detail-sovereignty-list li")).map((el) => el.textContent),
+      regionExtraHidden: hidden("ency-detail-regionextra"),
     };
   });
 }
@@ -114,6 +135,26 @@ async function openDetail(page, countryId) {
   // 遅延dispatchされる仕様(js/encyclopedia.js)のため、詳細画面が一瞬
   // activeになった直後に遅れてaward画面へ切り替わることがある。
   // 1tick待ってから再度award/legendを消化し、取りこぼしを防ぐ
+  await page.waitForTimeout(50);
+  await dismissAwardIfShown(page);
+}
+
+// 世界図鑑 特別編第1弾専用: 「その他の地域」タブ(#ency-tab-region)に
+// 切り替えてから地域カードを開くヘルパー。通常のopenDetail()(国・地域
+// タブ=category:"country"のグリッドを前提)を変更せず、別関数として
+// 追加する(既存テストへの影響をゼロにするため)
+async function openRegionDetail(page, regionId) {
+  const active0 = await page.$eval(".screen.active", (el) => el.id);
+  if (active0 !== "screen-encyclopedia-list") {
+    await page.click("#btn-mode-encyclopedia");
+    await page.waitForSelector("#ency-grid .ency-card");
+  }
+  await page.click("#ency-tab-region");
+  await page.waitForSelector(`#ency-grid .ency-card[data-id="${regionId}"]`);
+  await page.click(`#ency-grid .ency-card[data-id="${regionId}"]`);
+  await page.waitForSelector("#screen-trophy-award.active, #screen-encyclopedia-detail.active", { timeout: 15000 });
+  await dismissAwardIfShown(page);
+  await page.waitForSelector("#screen-encyclopedia-detail.active");
   await page.waitForTimeout(50);
   await dismissAwardIfShown(page);
 }
@@ -542,8 +583,12 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       };
     });
     // 6セクション(国の紹介・基本情報・国旗の意味・豆知識・食文化・世界遺産)
-    // 全てに見出しアイコンが1つずつ(計6個)存在すること
-    check("テスト10: 6セクション全ての見出しにSVGアイコンが存在する(計6個)", refine1.sectionIconCount === 6);
+    // 全てに見出しアイコンが1つずつ(計6個)存在すること。世界図鑑 特別編
+    // 第1弾で追加した3セクション(地域の位置づけ・歴史と成り立ち・自然環境
+    // 科学研究)もHTML自体は常に(hiddenであっても)存在するため、見出し
+    // アイコンの総数は6+3=9個になる(アイスランドでは3つともhiddenのまま
+    // だが、アイコン要素自体はDOMに残る)
+    check("テスト10: 6+特別編第1弾3セクション=計9個の見出しにSVGアイコンが存在する", refine1.sectionIconCount === 9);
     check("テスト10: 見出しテキストに絵文字が含まれていない", !refine1.anyHeadingHasEmoji);
     check("テスト10: 首都・地域ピルのアイコンがSVG(<use>)になっている", refine1.pillIconIsSvg);
     check("テスト10: 拡張データ登録国ではwrapに.ency-has-profileが付与される", refine1.wrapHasProfileClass);
@@ -632,9 +677,23 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
 
     // ---------- テスト16: 第20弾(最終弾)追加後、ENCYCLOPEDIA_PROFILESの
     // 登録件数は198件(アイスランド+第1弾〜第20弾の各10か国・第20弾のみ7か国)
-    // で、全198か国・地域の図鑑が完成している ----------
-    const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が198件(全198か国・地域、図鑑完成)", profileKeyCount === 198);
+    // で、全198か国・地域の図鑑が完成している。特別編第1弾(その他の地域9件:
+    // gl/hk/mo/fo/hawaii/guam/curacao/nc/fk)の追加後は207件となり、うち
+    // COUNTRIES(198件)のidに一致するものが198件、MAP_ONLY_REGIONSのidに
+    // 一致するものが9件であることを区別して確認する ----------
+    const profileCounts = await page.evaluate(() => {
+      const keys = Object.keys(ENCYCLOPEDIA_PROFILES);
+      const countryIds = new Set(COUNTRIES.map((c) => c.id));
+      const mapOnlyIds = new Set(MAP_ONLY_REGIONS.map((r) => r.id));
+      return {
+        total: keys.length,
+        countryCount: keys.filter((k) => countryIds.has(k)).length,
+        regionCount: keys.filter((k) => mapOnlyIds.has(k)).length,
+      };
+    });
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が207件(国198件+特別編第1弾の地域9件)", profileCounts.total === 207);
+    check("テスト16: うち国(COUNTRIES)のidが198件(全198か国・地域、図鑑完成を維持)", profileCounts.countryCount === 198);
+    check("テスト16: うち地域(MAP_ONLY_REGIONS)のidが9件(特別編第1弾)", profileCounts.regionCount === 9);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -2053,6 +2112,83 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     const jpAfterBatch20 = await dumpDetail(page);
     check("テスト59[jp]: 第19弾の日本面積比較非表示特例(PR #182)が第20弾追加後も引き続き維持される", !jpAfterBatch20.basicInfoItems[1].includes("日本の"));
     await backToList(page);
+
+    // ---------- テスト60: 世界図鑑 特別編第1弾(その他の地域9件:
+    // gl/hk/mo/fo/hawaii/guam/curacao/nc/fk)の掲載内容・専用UIを確認する ----------
+    const special01Expected = {
+      gl: { name: "グリーンランド", capitalLabel: "行政中心地", capitalValue: "ヌーク", flagHeadingPart: "地域旗", flagAltPart: "地域旗", timelineCount: 2, heritage: "listed", heritageCount: 3, swatched: false },
+      hk: { name: "香港", capitalLabel: "行政中心", capitalValue: "香港（行政機関は中環・添馬など）", flagHeadingPart: "区旗", flagAltPart: "区旗", timelineCount: 1, heritage: "unconfirmed_zero", swatched: true },
+      mo: { name: "マカオ", capitalLabel: "行政中心", capitalValue: "マカオ（半島部に行政機関）", flagHeadingPart: "区旗", flagAltPart: "区旗", timelineCount: 1, heritage: "listed", heritageCount: 1, swatched: true },
+      fo: { name: "フェロー諸島", capitalLabel: "行政中心地", capitalValue: "トースハウン", flagHeadingPart: "地域旗", flagAltPart: "地域旗", timelineCount: 1, heritage: "unconfirmed_zero", swatched: true },
+      hawaii: { name: "ハワイ", capitalLabel: "州都", capitalValue: "ホノルル", flagHeadingPart: "州旗", flagAltPart: "州旗", timelineCount: 3, heritage: "listed", heritageCount: 2, swatched: false },
+      guam: { name: "グアム", capitalLabel: "行政中心地", capitalValue: "ハガニア", flagHeadingPart: "地域旗", flagAltPart: "地域旗", timelineCount: 2, heritage: "unconfirmed_zero", swatched: true },
+      curacao: { name: "キュラソー", capitalLabel: "首都（構成国）", capitalValue: "ウィレムスタット", flagHeadingPart: "国旗", flagAltPart: "国旗", timelineCount: 1, heritage: "listed", heritageCount: 1, swatched: true },
+      nc: { name: "ニューカレドニア", capitalLabel: "行政中心地", capitalValue: "ヌメア", flagHeadingPart: "地域旗", flagAltPart: "カナク人民旗", timelineCount: 5, heritage: "listed", heritageCount: 1, swatched: true },
+      fk: { name: "フォークランド諸島", capitalLabel: "行政中心地", capitalValue: "スタンリー", flagHeadingPart: "地域旗", flagAltPart: "地域旗", timelineCount: 2, heritage: "unconfirmed_zero", swatched: false, sovereignty: true },
+    };
+    for (const [id, exp] of Object.entries(special01Expected)) {
+      await openRegionDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト60[${id}]: 地域名が一致`, d.name === exp.name);
+      check(`テスト60[${id}]: 地位チップが表示される`, d.statusChipHidden === false && typeof d.statusChip === "string" && d.statusChip.length > 0);
+      check(`テスト60[${id}]: 首都ピルがadministrativeCenterで上書きされる(ラベル)`, d.capitalLabel === exp.capitalLabel);
+      check(`テスト60[${id}]: 首都ピルがadministrativeCenterで上書きされる(値)`, d.capital === exp.capitalValue);
+      check(`テスト60[${id}]: 「地域の紹介」見出しに差し替わる`, d.introTitle === "地域の紹介");
+      check(`テスト60[${id}]: 「地域の位置づけ」セクションが表示される`, d.politicalHidden === false && typeof d.politicalText === "string" && d.politicalText.length > 0);
+      check(`テスト60[${id}]: 「歴史と成り立ち」セクションが表示される`, d.historyHidden === false && typeof d.historyText === "string" && d.historyText.length > 0);
+      check(`テスト60[${id}]: 歴史年表の件数が実装データと一致`, d.historyTimelineItems.length === exp.timelineCount);
+      check(`テスト60[${id}]: 国旗見出しが地域の種別に応じて差し替わる`, d.flagMeaningTitle.includes(exp.flagHeadingPart));
+      check(`テスト60[${id}]: 国旗画像のaltが地域の種別に応じて差し替わる`, d.flagAlt.includes(exp.flagAltPart));
+      check(`テスト60[${id}]: 自然環境・科学研究セクションは今回データ無しのためhidden`, d.regionExtraHidden === true);
+      if (exp.heritage === "listed") {
+        check(`テスト60[${id}]: 世界遺産セクションが表示され、件数が実装データと一致`, d.heritageHidden === false && d.heritageItemCount === exp.heritageCount);
+        check(`テスト60[${id}]: 「掲載情報なし（確認中）」は表示されない`, d.heritageUnconfirmedHidden === true);
+      } else {
+        check(`テスト60[${id}]: heritageStatus="unconfirmed_zero"は0件断定(登録されている世界遺産はありません)ではなく「掲載情報なし（確認中）」を表示する`, d.heritageUnconfirmedHidden === false && d.heritageNoneHidden === true && d.heritageItemCount === 0);
+      }
+      if (exp.swatched) {
+        const swatchCount = await page.evaluate(() => document.querySelectorAll("#ency-detail-flagmeaning-list .ency-detail-flagmeaning-swatch").length);
+        check(`テスト60[${id}]: 地域専用の検証済み色見本が少なくとも1件表示される`, swatchCount >= 1);
+      }
+      if (exp.sovereignty) {
+        check(`テスト60[${id}]: 主権係争地域(disputed)の「双方の主張」一覧が表示される`, d.sovereigntyHidden === false && d.sovereigntyItems.length === 2);
+      } else {
+        check(`テスト60[${id}]: 「双方の主張」一覧は主権係争地域以外では表示されない`, d.sovereigntyHidden === true);
+      }
+      await backToList(page);
+    }
+    // 世界遺産の所在地と登録国の区別(stateParty)。グリーンランドは
+    // デンマークが登録国、マカオ・キュラソー・ニューカレドニアもそれぞれ
+    // 異なる登録国を持つ
+    await openRegionDetail(page, "gl");
+    const glHeritageCheck = await dumpDetail(page);
+    check("テスト60[gl]: 世界遺産カードに登録国(デンマーク)が明記される", glHeritageCheck.heritageStates.every((s) => s.includes("デンマーク")));
+    await backToList(page);
+    await openRegionDetail(page, "hawaii");
+    const hawaiiHeritageCheck = await dumpDetail(page);
+    check("テスト60[hawaii]: 世界遺産カードに登録国(アメリカ合衆国)が明記される", hawaiiHeritageCheck.heritageStates.every((s) => s.includes("アメリカ合衆国")));
+    await backToList(page);
+
+    // ---------- テスト60: 既存198か国・未登録の残り9地域には一切影響しない
+    // (地域→国→未登録地域→地域の往復で残留がないことを含む回帰確認) ----------
+    // 直前までのテストで「その他の地域」タブに切り替えたままのため、
+    // 国・地域タブの一覧に戻してからopenDetail()を使う(openDetail()自体は
+    // 既存のタブ切り替えを行わない前提の既存ヘルパーのため変更しない)
+    await page.click("#ency-tab-country");
+    await page.waitForSelector("#ency-grid .ency-card");
+    await openDetail(page, "is");
+    const isAfterSpecial01 = await dumpDetail(page);
+    check("テスト60: アイスランド(国)の見出しは引き続き「国の紹介」のまま", isAfterSpecial01.introTitle === "国の紹介");
+    check("テスト60: アイスランド(国)の国旗見出しは引き続き「国旗の意味」のまま", isAfterSpecial01.flagMeaningTitle === "国旗の意味");
+    check("テスト60: アイスランド(国)は地位チップ・地域の位置づけ・歴史年表が全てhiddenのまま", isAfterSpecial01.statusChipHidden === true && isAfterSpecial01.politicalHidden === true && isAfterSpecial01.historyHidden === true);
+    check("テスト60: アイスランド(国)の世界遺産は引き続き3件のまま(unconfirmed_zero等の影響を受けない)", isAfterSpecial01.heritageItemCount === 3 && isAfterSpecial01.heritageUnconfirmedHidden === true);
+    await backToList(page);
+    await openRegionDetail(page, "tf");
+    const tfUnenhanced = await dumpDetail(page);
+    check("テスト60: 未登録の残り9地域(例: フランス領南方・南極地域tf)は従来どおり専用UIがすべてhidden", tfUnenhanced.statusChipHidden === true && tfUnenhanced.politicalHidden === true && tfUnenhanced.historyHidden === true && tfUnenhanced.introTitle === "国の紹介" && tfUnenhanced.flagMeaningTitle === "国旗の意味");
+    await backToList(page);
+    await page.click("#ency-tab-country");
+    await page.waitForSelector("#ency-grid .ency-card");
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------
     check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);

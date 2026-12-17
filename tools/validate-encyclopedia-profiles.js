@@ -169,6 +169,12 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
           err(`${ctx}.basicInfo.population.statYear: 1900〜2100の整数である必要があります(値: ${y})`);
         }
       }
+      // population.note(世界図鑑 特別編第1弾で追加): 国勢調査・住民登録・
+      // 推計等、対象年・常住/推計の範囲を示す任意の補足。国198件は
+      // 従来どおり未設定のままで表示に影響しない
+      if (bi.population.note !== undefined && !isNonEmptyString(bi.population.note)) {
+        err(`${ctx}.basicInfo.population.note: 設定する場合は空でない文字列である必要があります`);
+      }
     }
     if (bi.area) {
       if (typeof bi.area.km2 !== "number" || !(bi.area.km2 > 0) || bi.area.km2 > 20000000) {
@@ -181,6 +187,12 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
       // いる場合(過去バッチ分の後方互換)は、空文字列でないことだけ確認する
       if (bi.area.display !== undefined && !isNonEmptyString(bi.area.display)) {
         err(`${ctx}.basicInfo.area.display: 設定する場合は空でない文字列である必要があります`);
+      }
+      // area.note(世界図鑑 特別編第1弾で追加): 氷床を含む/陸地のみ・
+      // 概数等、面積の対象範囲を示す任意の補足。国198件は従来どおり
+      // 未設定のままで表示に影響しない
+      if (bi.area.note !== undefined && !isNonEmptyString(bi.area.note)) {
+        err(`${ctx}.basicInfo.area.note: 設定する場合は空でない文字列である必要があります`);
       }
     }
     if (bi.officialLanguages !== undefined) {
@@ -200,6 +212,12 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
           }
         });
       }
+    }
+    // currenciesNote(世界図鑑 特別編第1弾で追加): 独自紙幣の法定通用力等、
+    // 通貨の実際の法的地位を示す任意の補足。国198件は従来どおり未設定の
+    // ままで表示に影響しない
+    if (bi.currenciesNote !== undefined && !isNonEmptyString(bi.currenciesNote)) {
+      err(`${ctx}.basicInfo.currenciesNote: 設定する場合は空でない文字列である必要があります`);
     }
   }
 
@@ -231,8 +249,14 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
   }
 
   if (entry.heritageStatus !== undefined) {
-    if (!["listed", "none_confirmed"].includes(entry.heritageStatus)) {
-      err(`${ctx}.heritageStatus: "listed"または"none_confirmed"である必要があります(値: ${entry.heritageStatus})`);
+    // "unconfirmed_zero"は世界図鑑 特別編第1弾で追加した第3の状態。
+    // 「候補0件を確認した(none_confirmed)」とは異なり、「登録資産の
+    // 所在地精査が未完了で0件と断定できない」地域(hk/fo/guam/fk等)向け。
+    // 0件断定を禁止しつつ、未確認のまま表示しない(セクションごと非表示に
+    // しない)ための状態で、国向けの厳格性は一切弱めていない(国側は
+    // これまでどおりlisted/none_confirmedの2択のみを正常として扱う)
+    if (!["listed", "none_confirmed", "unconfirmed_zero"].includes(entry.heritageStatus)) {
+      err(`${ctx}.heritageStatus: "listed"・"none_confirmed"・"unconfirmed_zero"のいずれかである必要があります(値: ${entry.heritageStatus})`);
     }
     if (entry.heritageStatus === "listed") {
       if (!Array.isArray(entry.heritageSites) || entry.heritageSites.length === 0) {
@@ -245,11 +269,17 @@ Object.keys(ENCYCLOPEDIA_PROFILES).forEach((id) => {
           if (!s || !isNonEmptyString(s.name) || !isNonEmptyString(s.description)) {
             err(`${ctx}.heritageSites[${i}]: name・descriptionとも空でない文字列である必要があります`);
           }
+          // stateParty(世界図鑑 特別編第1弾で追加): 所在地(この国・地域
+          // 自体)と世界遺産条約の登録国が異なる場合に明記する任意項目。
+          // 国198件はこれまで通り設定しない(所在地=登録国のため不要)
+          if (s && s.stateParty !== undefined && !isNonEmptyString(s.stateParty)) {
+            err(`${ctx}.heritageSites[${i}].stateParty: 指定する場合は空でない文字列である必要があります`);
+          }
         });
       }
     }
-    if (entry.heritageStatus === "none_confirmed" && entry.heritageSites !== undefined && entry.heritageSites.length > 0) {
-      warn(`${ctx}: heritageStatusが"none_confirmed"なのにheritageSitesが指定されています(無視されます)`);
+    if ((entry.heritageStatus === "none_confirmed" || entry.heritageStatus === "unconfirmed_zero") && entry.heritageSites !== undefined && entry.heritageSites.length > 0) {
+      warn(`${ctx}: heritageStatusが"${entry.heritageStatus}"なのにheritageSitesが指定されています(無視されます)`);
     }
   } else if (entry.heritageSites !== undefined) {
     warn(`${ctx}: heritageStatus未指定でheritageSitesのみ指定されています(heritageStatus:"listed"の指定漏れの可能性)`);
@@ -272,6 +302,80 @@ sourceIds.forEach((id) => {
     err(`id「${id}」はENCYCLOPEDIA_PROFILE_SOURCES(出典管理)にありますが、ENCYCLOPEDIA_PROFILESに掲載データがありません(孤立した出典情報)`);
   }
 });
+
+// ---------- 3.5. 世界図鑑 特別編第1弾: ENCYCLOPEDIA_REGION_DETAILSの検証 ----------
+// js/encyclopedia-regions.js(mapOnly地域専用の拡張データ)。通常編198件
+// (COUNTRIES)には存在してはならず、MAP_ONLY_REGIONSのidのみを許可する。
+// 本ファイルが存在しない・読み込めない場合は警告のみに留め、検証全体を
+// 失敗させない(将来このファイル自体を削除する判断もあり得るため)
+const REGION_DETAILS_PATH = path.join(ROOT, "js", "encyclopedia-regions.js");
+let ENCYCLOPEDIA_REGION_DETAILS = null;
+if (fs.existsSync(REGION_DETAILS_PATH)) {
+  try {
+    ENCYCLOPEDIA_REGION_DETAILS = require(REGION_DETAILS_PATH).ENCYCLOPEDIA_REGION_DETAILS;
+  } catch (e) {
+    warn("js/encyclopedia-regions.js の読み込みに失敗しました: " + e.message);
+  }
+}
+if (ENCYCLOPEDIA_REGION_DETAILS) {
+  const regionDetailsSrc = fs.readFileSync(REGION_DETAILS_PATH, "utf8");
+  const dupRegionKeys = findDuplicateTopLevelKeys(regionDetailsSrc, "ENCYCLOPEDIA_REGION_DETAILS");
+  dupRegionKeys.forEach((k) => err(`ENCYCLOPEDIA_REGION_DETAILS内でid「${k}」が重複しています(ソーステキスト走査で検出)`));
+
+  const countryIdSet = new Set(COUNTRIES.map((c) => c.id));
+  const mapOnlyIdSet = new Set(MAP_ONLY_REGIONS.map((r) => r.id));
+  const UI_TYPES = ["governance", "research", "disputed", "geography"];
+  Object.keys(ENCYCLOPEDIA_REGION_DETAILS).forEach((id) => {
+    const rd = ENCYCLOPEDIA_REGION_DETAILS[id];
+    const ctx = `ENCYCLOPEDIA_REGION_DETAILS.${id}`;
+    if (countryIdSet.has(id)) {
+      err(`${ctx}: 国(COUNTRIES)のidには地域専用データ(regionDetail)を登録できません`);
+    } else if (!mapOnlyIdSet.has(id)) {
+      err(`${ctx}: 存在しない地域id「${id}」です(MAP_ONLY_REGIONSに無い)`);
+    }
+    if (!ENCYCLOPEDIA_PROFILES[id]) {
+      err(`${ctx}: 対応するENCYCLOPEDIA_PROFILES.${id}(掲載データ)がありません(regionDetailだけ先行登録しない)`);
+    }
+    if (rd.uiType !== undefined && !UI_TYPES.includes(rd.uiType)) {
+      err(`${ctx}.uiType: ${UI_TYPES.join("/")}のいずれかである必要があります(値: ${rd.uiType})`);
+    }
+    ["statusChip", "flagHeading", "flagAlt", "politicalStatus", "internationalStatus", "history"].forEach((f) => {
+      if (rd[f] !== undefined && !isNonEmptyString(rd[f])) {
+        err(`${ctx}.${f}: 設定する場合は空でない文字列である必要があります`);
+      }
+    });
+    if (rd.administrativeCenter !== undefined) {
+      const ac = rd.administrativeCenter;
+      if (!ac || !isNonEmptyString(ac.label) || !isNonEmptyString(ac.name)) {
+        err(`${ctx}.administrativeCenter: label・nameとも空でない文字列である必要があります`);
+      }
+    }
+    if (rd.historyTimeline !== undefined) {
+      if (!Array.isArray(rd.historyTimeline) || !rd.historyTimeline.length) {
+        err(`${ctx}.historyTimeline: 設定する場合は1件以上の配列である必要があります`);
+      } else {
+        rd.historyTimeline.forEach((t, i) => {
+          if (!t || !isNonEmptyString(t.year) || !isNonEmptyString(t.text)) {
+            err(`${ctx}.historyTimeline[${i}]: year・textとも空でない文字列である必要があります`);
+          }
+        });
+      }
+    }
+    if (rd.sovereigntyClaims !== undefined) {
+      if (!Array.isArray(rd.sovereigntyClaims) || !rd.sovereigntyClaims.length) {
+        err(`${ctx}.sovereigntyClaims: 設定する場合は1件以上の配列である必要があります`);
+      } else {
+        rd.sovereigntyClaims.forEach((c, i) => {
+          if (!c || !isNonEmptyString(c.party) || !isNonEmptyString(c.text)) {
+            err(`${ctx}.sovereigntyClaims[${i}]: party・textとも空でない文字列である必要があります`);
+          }
+        });
+      }
+    }
+  });
+} else {
+  warn("js/encyclopedia-regions.js からENCYCLOPEDIA_REGION_DETAILSを取得できませんでした(特別編第1弾の地域専用検証を省略)");
+}
 
 // ---------- 4. --strict: 正式登録時の厳格な品質検証 ----------
 if (STRICT) {
