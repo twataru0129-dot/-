@@ -66,6 +66,18 @@ const EncyclopediaModule = (() => {
     return (p && typeof p === "object") ? p : null;
   }
 
+  // ---------- 世界図鑑 特別編第1弾(その他の地域: gl/hk/mo/fo/hawaii/
+  // guam/curacao/nc/fk) ----------
+  // js/encyclopedia-regions.js(ENCYCLOPEDIA_REGION_DETAILS)が読み込まれて
+  // いない、または対象idのデータが無い場合は必ずnullを返す。呼び出し側は
+  // 全てnullの場合、地域専用セクションをhiddenのままにする(=通常編198件・
+  // 未登録の残り9地域では一切描画に影響しない)
+  function getRegionDetail(id) {
+    if (typeof ENCYCLOPEDIA_REGION_DETAILS === "undefined") return null;
+    const r = ENCYCLOPEDIA_REGION_DETAILS[id];
+    return (r && typeof r === "object") ? r : null;
+  }
+
   // プロジェクト指定の統一基準(377,973.68km²)
   const JAPAN_AREA_KM2 = 377973.68;
 
@@ -212,11 +224,17 @@ const EncyclopediaModule = (() => {
     const items = [];
     if (bi) {
       if (bi.population && typeof bi.population.display === "string" && bi.population.display.trim()) {
+        const popSubs = [];
+        if (bi.population.statYear) popSubs.push({ text: `（${bi.population.statYear}年）` });
+        // population.noteは地域専用(特別編第1弾)の補足で、国勢調査・住民登録・
+        // 推計等、対象年・常住/推計の範囲を示す。未設定の国(既存198件)の
+        // 表示には一切影響しない
+        if (typeof bi.population.note === "string" && bi.population.note.trim()) popSubs.push({ text: bi.population.note.trim() });
         items.push({
           icon: "icon-ency-person",
           label: "人口",
           value: bi.population.display,
-          sub: bi.population.statYear ? `（${bi.population.statYear}年）` : "",
+          subList: popSubs,
         });
       }
       // 面積の表示文字列・日本との面積比較は、国別データが持つ
@@ -235,13 +253,18 @@ const EncyclopediaModule = (() => {
           // 維持する)。formatAreaRatio自体・面積の生値・共通計算ロジック・
           // 他国の表示は一切変更しない
           const ratioText = (countryId === "jp") ? "" : formatAreaRatio(bi.area.km2);
+          const areaSubs = [];
+          if (ratioText) areaSubs.push({ html: `（日本の<span class="ency-nowrap">${ratioText}</span>）` });
+          // area.noteは地域専用(特別編第1弾)の補足で、氷床を含む/陸地のみ・
+          // 概数等、面積の対象範囲を示す。未設定の国(既存198件)の表示には
+          // 一切影響しない
+          if (typeof bi.area.note === "string" && bi.area.note.trim()) areaSubs.push({ text: bi.area.note.trim() });
           items.push({
             icon: "icon-ency-mountain",
             label: "面積",
             value: areaText,
             valueHtml: `<span class="ency-nowrap">${areaText}</span>`,
-            sub: ratioText ? `（日本の${ratioText}）` : "",
-            subHtml: ratioText ? `（日本の<span class="ency-nowrap">${ratioText}</span>）` : "",
+            subList: areaSubs,
           });
         }
       }
@@ -252,13 +275,17 @@ const EncyclopediaModule = (() => {
         // 両立させたい国(例: エチオピアの2020年追加言語)だけが設定する
         // 任意項目で、未設定の国の表示には一切影響しない
         const langsNote = (typeof bi.officialLanguagesNote === "string" && bi.officialLanguagesNote.trim()) ? bi.officialLanguagesNote : "";
-        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), sub: langsNote });
+        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), subList: langsNote ? [{ text: langsNote }] : [] });
       }
       if (Array.isArray(bi.currencies) && bi.currencies.length) {
         const valid = bi.currencies.filter((c) => c && typeof c.name === "string" && c.name.trim());
         if (valid.length) {
           const text = valid.map((c) => (c.code ? `${c.name}（${c.code}）` : c.name)).join("、");
-          items.push({ icon: "icon-ency-coin", label: "通貨", value: text, sub: "" });
+          // currenciesNoteは地域専用(特別編第1弾)の補足で、独自紙幣の
+          // 法定通用力等、通貨の実際の法的地位を示す。未設定の国
+          // (既存198件)の表示には一切影響しない
+          const curNote = (typeof bi.currenciesNote === "string" && bi.currenciesNote.trim()) ? bi.currenciesNote.trim() : "";
+          items.push({ icon: "icon-ency-coin", label: "通貨", value: text, subList: curNote ? [{ text: curNote }] : [] });
         }
       }
     }
@@ -277,20 +304,25 @@ const EncyclopediaModule = (() => {
       labelRow.appendChild(labelText);
       const valueDiv = document.createElement("div");
       valueDiv.className = "ency-detail-basicinfo-item-value";
-      // valueHtml/subHtmlは本モジュール自身が生成した安全なマークアップ
-      // (nowrap指定のための<span>のみ)に限って使う。外部由来・自由
-      // 入力の文字列を直接innerHTMLに渡すことはない
+      // valueHtmlは本モジュール自身が生成した安全なマークアップ(nowrap
+      // 指定のための<span>のみ)に限って使う。外部由来・自由入力の
+      // 文字列を直接innerHTMLに渡すことはない
       if (item.valueHtml) valueDiv.innerHTML = item.valueHtml;
       else valueDiv.textContent = item.value;
       card.appendChild(labelRow);
       card.appendChild(valueDiv);
-      if (item.sub) {
+      // subList: 1項目につき複数行の補足を許可する(特別編第1弾で、
+      // 統計年・対象範囲・法的地位等を併記する場合があるため)。各行は
+      // {text}(textContent)または{html}(本モジュール生成の安全な
+      // マークアップのみ)のいずれか
+      (item.subList || []).forEach((sub) => {
+        if (!sub || (!sub.text && !sub.html)) return;
         const subDiv = document.createElement("div");
         subDiv.className = "ency-detail-basicinfo-item-sub";
-        if (item.subHtml) subDiv.innerHTML = item.subHtml;
-        else subDiv.textContent = item.sub;
+        if (sub.html) subDiv.innerHTML = sub.html;
+        else subDiv.textContent = sub.text;
         card.appendChild(subDiv);
-      }
+      });
       grid.appendChild(card);
     });
     section.classList.remove("hidden");
@@ -298,9 +330,17 @@ const EncyclopediaModule = (() => {
 
   // 国旗の意味。色別の説明("青：山の青"のような項目)と、色を持たない
   // 文章だけの項目(「十字は〜」等)の両方を同じ配列で表現できる構造
-  function renderFlagMeaning(profile) {
+  function renderFlagMeaning(profile, regionDetail, regionId) {
     const section = $("ency-detail-flagmeaning");
     const list = $("ency-detail-flagmeaning-list");
+    const titleEl = $("ency-detail-flagmeaning-title");
+    // 見出しは既定で「国旗の意味」のまま。regionDetail.flagHeadingが
+    // 設定されている地域(特別編第1弾)だけ「地域旗の意味」「区旗の意味」
+    // 「州旗の意味」等に差し替える。通常編198件・未登録の残り9地域の
+    // 表示には一切影響しない
+    titleEl.textContent = (regionDetail && typeof regionDetail.flagHeading === "string" && regionDetail.flagHeading.trim())
+      ? regionDetail.flagHeading
+      : "国旗の意味";
     list.innerHTML = "";
     const items = (profile && profile.flagMeaning && Array.isArray(profile.flagMeaning.items))
       ? profile.flagMeaning.items.filter((it) => it && typeof it.text === "string" && it.text.trim())
@@ -312,10 +352,17 @@ const EncyclopediaModule = (() => {
     items.forEach((it) => {
       const li = document.createElement("li");
       if (typeof it.color === "string" && it.color.trim()) {
+        // 地域専用(特別編第1弾)の検証済みSVG単色hex(js/encyclopedia-regions.js
+        // のREGION_FLAG_SWATCHES)を優先して使う。該当が無ければ既存の
+        // 国向け色辞書(FLAG_COLOR_SWATCHES、55.5閾値)にフォールバックする。
+        // 国向け辞書自体は一切変更しない
+        const regionSwatch = (regionDetail && typeof getRegionFlagSwatch === "function")
+          ? getRegionFlagSwatch(regionId, it.color)
+          : null;
         // 既知の色名であれば実際の色を示す色見本を表示する。未対応の色名
         // (表記ゆれ・将来の新しい色名)の場合はnullが返り、色見本なしの
         // 通常の文章表示に安全にフォールバックする
-        const swatchColor = colorNameToSwatch(it.color);
+        const swatchColor = regionSwatch || colorNameToSwatch(it.color);
         if (swatchColor) {
           li.classList.add("ency-detail-flagmeaning-item-swatched");
           // 色見本+色名+コロンを1つの折り返さないラベルにまとめ、
@@ -394,15 +441,27 @@ const EncyclopediaModule = (() => {
     const section = $("ency-detail-heritage");
     const listEl = $("ency-detail-heritage-list");
     const noneEl = $("ency-detail-heritage-none");
+    const unconfirmedEl = $("ency-detail-heritage-unconfirmed");
     const countEl = $("ency-detail-heritage-count");
     listEl.innerHTML = "";
     delete listEl.dataset.count;
     noneEl.classList.add("hidden");
+    unconfirmedEl.classList.add("hidden");
     countEl.textContent = "";
 
     const status = profile && profile.heritageStatus;
     if (status === "none_confirmed") {
       noneEl.classList.remove("hidden");
+      section.classList.remove("hidden");
+      return;
+    }
+    // 特別編第1弾で追加した第3の状態。「候補0件を確認した(none_confirmed)」
+    // とは異なり、「登録資産の所在地精査が未完了で0件と断定できない」
+    // 地域(hk/fo/guam/fk)向け。0件断定を禁止する一方、確認が取れるまでは
+    // セクション自体を非表示にもしない(spec:「0件未確定なら『掲載情報
+    // なし（確認中）』か非表示」のうち前者を採用)
+    if (status === "unconfirmed_zero") {
+      unconfirmedEl.classList.remove("hidden");
       section.classList.remove("hidden");
       return;
     }
@@ -434,6 +493,16 @@ const EncyclopediaModule = (() => {
       nameP.className = "ency-detail-heritage-item-name";
       nameP.textContent = s.name;
       item.appendChild(nameP);
+      // stateParty: 地域専用(特別編第1弾)。所在地(この地域自体)と登録国
+      // (世界遺産条約の締約国)が異なる場合に明記する(例: グリーンランド
+      // の遺産はデンマークが登録国)。未設定の国(既存198件)の表示には
+      // 一切影響しない
+      if (typeof s.stateParty === "string" && s.stateParty.trim()) {
+        const stateP = document.createElement("p");
+        stateP.className = "ency-detail-heritage-item-state";
+        stateP.textContent = `登録国：${s.stateParty}`;
+        item.appendChild(stateP);
+      }
       if (typeof s.description === "string" && s.description.trim()) {
         const descP = document.createElement("p");
         descP.className = "ency-detail-heritage-item-desc";
@@ -451,6 +520,105 @@ const EncyclopediaModule = (() => {
     const text = (profile && typeof profile.catchphrase === "string") ? profile.catchphrase.trim() : "";
     el.textContent = text;
     el.classList.toggle("hidden", !text);
+  }
+
+  // ---------- 世界図鑑 特別編第1弾: 地域専用セクション ----------
+  // 以下4関数はregionDetail(js/encyclopedia-regions.jsのENCYCLOPEDIA_
+  // REGION_DETAILS)が無ければ必ず全セクションをhiddenに戻す。通常編
+  // 198件・未登録の残り9地域(mapOnly===trueだが拡張プロフィールが無い)
+  // では一切描画に影響しない
+
+  // 地位チップ(クリック不要の中立的な1行表示)
+  function renderStatusChip(regionDetail) {
+    const el = $("ency-detail-status-chip");
+    const text = (regionDetail && typeof regionDetail.statusChip === "string") ? regionDetail.statusChip.trim() : "";
+    el.textContent = text;
+    el.classList.toggle("hidden", !text);
+  }
+
+  // 地域の位置づけ・国際的な位置づけ
+  function renderPoliticalStatus(regionDetail) {
+    const section = $("ency-detail-political");
+    const textEl = $("ency-detail-political-text");
+    const intlWrap = $("ency-detail-international");
+    const intlText = $("ency-detail-international-text");
+    const text = (regionDetail && typeof regionDetail.politicalStatus === "string") ? regionDetail.politicalStatus.trim() : "";
+    textEl.textContent = text;
+    const intl = (regionDetail && typeof regionDetail.internationalStatus === "string") ? regionDetail.internationalStatus.trim() : "";
+    intlText.textContent = intl;
+    intlWrap.classList.toggle("hidden", !intl);
+    section.classList.toggle("hidden", !text);
+  }
+
+  // 歴史と成り立ち(本文+任意の年表+fk等の主権主張一覧)
+  function renderHistory(regionDetail) {
+    const section = $("ency-detail-history");
+    const textEl = $("ency-detail-history-text");
+    const timelineEl = $("ency-detail-history-timeline");
+    const sovWrap = $("ency-detail-sovereignty");
+    const sovList = $("ency-detail-sovereignty-list");
+    timelineEl.innerHTML = "";
+    sovList.innerHTML = "";
+
+    const text = (regionDetail && typeof regionDetail.history === "string") ? regionDetail.history.trim() : "";
+    textEl.textContent = text;
+
+    // historyTimeline: 原稿にある明示的な年代だけを構造化したもの。
+    // 年の捏造はしない(regionDetail作成時に原稿の年表記のみを転記する)
+    const timeline = (regionDetail && Array.isArray(regionDetail.historyTimeline))
+      ? regionDetail.historyTimeline.filter((t) => t && typeof t.year === "string" && typeof t.text === "string" && t.text.trim())
+      : [];
+    if (timeline.length) {
+      timeline.forEach((t) => {
+        const li = document.createElement("li");
+        const yearSpan = document.createElement("span");
+        yearSpan.className = "ency-detail-history-timeline-year";
+        yearSpan.textContent = t.year;
+        li.appendChild(yearSpan);
+        li.appendChild(document.createTextNode(t.text));
+        timelineEl.appendChild(li);
+      });
+      timelineEl.classList.remove("hidden");
+    } else {
+      timelineEl.classList.add("hidden");
+    }
+
+    // sovereigntyClaims: フォークランド諸島(fk)等、主権が係争中の地域で
+    // 各当事者の主張をそのまま併記する(いずれか一方の主張を結論として
+    // 採用しない)
+    const claims = (regionDetail && Array.isArray(regionDetail.sovereigntyClaims))
+      ? regionDetail.sovereigntyClaims.filter((c) => c && typeof c.party === "string" && typeof c.text === "string" && c.text.trim())
+      : [];
+    if (claims.length) {
+      claims.forEach((c) => {
+        const li = document.createElement("li");
+        const partySpan = document.createElement("span");
+        partySpan.className = "ency-detail-sovereignty-party";
+        partySpan.textContent = `${c.party}：`;
+        li.appendChild(partySpan);
+        li.appendChild(document.createTextNode(c.text));
+        sovList.appendChild(li);
+      });
+      sovWrap.classList.remove("hidden");
+    } else {
+      sovWrap.classList.add("hidden");
+    }
+
+    section.classList.toggle("hidden", !text);
+  }
+
+  // 自然環境・科学研究等(今回のgovernance/disputed9件には実データを
+  // 登録しない。第2弾のresearch/geographyタイプ向けの拡張点のみ)
+  function renderRegionExtra(regionDetail) {
+    const section = $("ency-detail-regionextra");
+    const titleEl = $("ency-detail-regionextra-title");
+    const textEl = $("ency-detail-regionextra-text");
+    const extra = regionDetail && regionDetail.extraSection;
+    const heading = (extra && typeof extra.heading === "string" && extra.heading.trim()) ? extra.heading.trim() : "自然環境・科学研究";
+    const text = (extra && typeof extra.text === "string") ? extra.text.trim() : "";
+    titleEl.textContent = heading;
+    textEl.textContent = text;
+    section.classList.toggle("hidden", !text);
   }
 
   // ---------- 検索の表記ゆれ吸収 ----------
@@ -754,23 +922,49 @@ const EncyclopediaModule = (() => {
     // 国・地域ではnullになり、以降の各render関数が自動的に該当
     // セクションを非表示のままにする
     const profile = getProfile(id);
-    // 拡張データ登録国に限り、iPad・PC等の十分な表示幅で上部レイアウト
+    // 世界図鑑 特別編第1弾: mapOnly===trueかつ拡張regionDetailが登録
+    // されている地域(gl/hk/mo/fo/hawaii/guam/curacao/nc/fk)でのみ
+    // 専用UIを有効にする。カテゴリー(category変数)だけでは判定しない
+    // (地図直リンク・前後移動でも必ずid単位で再判定するため)
+    const regionDetail = getRegionDetail(id);
+    // 拡張データ登録国・地域に限り、iPad・PC等の十分な表示幅で上部レイアウト
     // (国旗+国名を横並び)・コンテナ幅の拡張を有効にする。共通の
     // チップ/カードへの刷新そのものは198+18件全てに共通のテンプレート
-    // だが、幅の拡張は今はまだ内容が少ない未登録国には適用しない
+    // だが、幅の拡張は今はまだ内容が少ない未登録国・地域には適用しない
     $("ency-detail-wrap").classList.toggle("ency-has-profile", !!profile);
 
     const flagImg = $("ency-detail-flag");
     flagImg.src = entry.flag;
-    flagImg.alt = entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`;
+    // flagAlt: 特別編第1弾の地域だけ、地域旗/区旗/州旗/国旗等の区別を
+    // altにも反映する(regionDetailが無ければ既定のまま変更しない)
+    flagImg.alt = (regionDetail && typeof regionDetail.flagAlt === "string" && regionDetail.flagAlt.trim())
+      ? regionDetail.flagAlt
+      : (entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`);
     // スイス(ch)は公式国旗が正方形のため、図鑑詳細画面の表示に限り正方形補正する。
     // 共有SVG・他画面(国旗クイズ/一覧/プロフィール等)の表示には一切影響しない。
     flagImg.classList.toggle("ency-detail-flag-square", id === "ch");
     $("ency-detail-name").textContent = entry.name;
     $("ency-detail-english").textContent = entry.englishName || "";
     renderCatchphrase(profile);
+    renderStatusChip(regionDetail);
 
-    const { label, value, supplementEntries } = resolveCapitalDisplay(entry);
+    const resolved = resolveCapitalDisplay(entry);
+    // administrativeCenter(特別編第1弾): 既存のentry.infoLabel/infoValue
+    // (「区分：中国の特別行政区」等)と、候補データのadministrativeCenter
+    // (「行政中心：香港」等)は異なる情報だが、gl/fo/nc/fkの4地域は
+    // infoLabelが既に「中心都市」で同じ都市名を指しており、両方を
+    // 表示すると全く同じ情報が重複する。そのためregionDetailが
+    // administrativeCenterを持つ場合は、この首都/行政中心ピルの
+    // ラベル・値をadministrativeCenterの内容で上書きする(「地域」ピル・
+    // supplementEntriesはそのまま維持する。UI_SPECの「区分との重複を
+    // 避ける」を、新規カードを増やさずこのピルの上書きで満たす設計)
+    const label = (regionDetail && regionDetail.administrativeCenter && typeof regionDetail.administrativeCenter.label === "string")
+      ? regionDetail.administrativeCenter.label
+      : resolved.label;
+    const value = (regionDetail && regionDetail.administrativeCenter && typeof regionDetail.administrativeCenter.name === "string")
+      ? regionDetail.administrativeCenter.name
+      : resolved.value;
+    const supplementEntries = resolved.supplementEntries;
     $("ency-detail-capital-label").textContent = label;
     $("ency-detail-capital-value").textContent = value;
     const supplementEl = $("ency-detail-supplement");
@@ -793,6 +987,10 @@ const EncyclopediaModule = (() => {
       ? profile.introduction
       : (entry.description || "");
     $("ency-detail-desc").textContent = introText;
+    // 見出しは既定で「国の紹介」のまま。regionDetailが登録されている
+    // 9地域だけ「地域の紹介」に差し替える(通常編198件・未登録の残り
+    // 9地域の表示には一切影響しない)
+    $("ency-detail-intro-title").textContent = regionDetail ? "地域の紹介" : "国の紹介";
 
     // 首都クイズで使っている既存のcapitalNote(南アフリカ・ボリビア・
     // ナウル等19件)をそのまま表示する。capitals配列による補足(上の
@@ -817,10 +1015,17 @@ const EncyclopediaModule = (() => {
     // 国を切り替えるたびに必ず呼び出し、前の国の内容が残らないように
     // する(各関数の先頭でinnerHTML/textContentを都度リセットしている)
     renderBasicInfo(profile, id);
-    renderFlagMeaning(profile);
+    renderFlagMeaning(profile, regionDetail, id);
     renderTrivia(profile);
     renderFoodCulture(profile);
     renderHeritage(profile);
+
+    // 世界図鑑 特別編第1弾の地域専用セクション。regionDetailが無い
+    // (=通常編198件・未登録の残り9地域)場合は、各関数が自動的に
+    // 全セクションをhiddenへ戻すため、無条件で毎回呼び出す
+    renderPoliticalStatus(regionDetail);
+    renderHistory(regionDetail);
+    renderRegionExtra(regionDetail);
 
     // イギリスを構成する4つの国(世界図鑑専用)。entry.id==="gb"のときだけ
     // 表示し、他の国・地域では必ず非表示にする

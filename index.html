@@ -1216,6 +1216,11 @@
              ENCYCLOPEDIA_PROFILES[id].catchphraseが無い国・地域では常に
              hiddenのままにする ============ -->
         <p id="ency-detail-catchphrase" class="ency-detail-catchphrase hidden"></p>
+        <!-- ============ 世界図鑑 特別編第1弾: 地位チップ ============
+             regionDetail.statusChipがある地域(gl/hk/mo/fo/hawaii/guam/
+             curacao/nc/fk)でのみ表示する中立的な1行表示(クリック不要)。
+             通常編198件・未登録の残り9地域では常にhiddenのまま ============ -->
+        <p id="ency-detail-status-chip" class="ency-detail-status-chip hidden"></p>
       </div>
     </div>
 
@@ -1240,12 +1245,46 @@
     <button id="ency-detail-map-btn" class="ency-detail-map-btn" type="button">🌍 地図で場所を見る</button>
 
     <div class="ency-detail-section">
-      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-doc"/></svg><span>国の紹介</span></h3>
+      <!-- 見出しテキストはjs側で動的に設定する。既定(通常編198件・未登録の
+           残り9地域)は「国の紹介」のまま変更しない。regionDetailが登録
+           されている9地域だけ「地域の紹介」に差し替える -->
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-doc"/></svg><span id="ency-detail-intro-title">国の紹介</span></h3>
       <div class="ency-detail-section-body">
         <p id="ency-detail-desc" class="ency-detail-desc"></p>
       </div>
     </div>
     <p id="ency-detail-note" class="ency-detail-note hidden"></p>
+
+    <!-- ============ 世界図鑑 特別編第1弾: 地域の位置づけ・国際的な位置づけ
+         ============
+         regionDetail.politicalStatusがある地域だけ表示。国際的な位置づけ
+         (internationalStatus)は任意で、無ければ独立して非表示のまま ============ -->
+    <div id="ency-detail-political" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-globe"/></svg><span>地域の位置づけ</span></h3>
+      <div class="ency-detail-section-body">
+        <p id="ency-detail-political-text" class="ency-detail-desc"></p>
+        <div id="ency-detail-international" class="ency-detail-international hidden">
+          <p class="ency-detail-political-sub-heading">国際的な位置づけ</p>
+          <p id="ency-detail-international-text" class="ency-detail-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 世界図鑑 特別編第1弾: 歴史と成り立ち ============
+         regionDetail.historyがある地域だけ表示。明示的な年代があれば
+         年表(ency-detail-history-timeline)を、無ければ本文のみ表示する。
+         fk(係争地)のsovereigntyClaimsは各当事者の主張として明記する ============ -->
+    <div id="ency-detail-history" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-doc"/></svg><span>歴史と成り立ち</span></h3>
+      <div class="ency-detail-section-body">
+        <p id="ency-detail-history-text" class="ency-detail-desc"></p>
+        <ol id="ency-detail-history-timeline" class="ency-detail-history-timeline hidden"></ol>
+        <div id="ency-detail-sovereignty" class="ency-detail-sovereignty hidden">
+          <p class="ency-detail-political-sub-heading">双方の主張</p>
+          <ul id="ency-detail-sovereignty-list" class="ency-detail-sovereignty-list"></ul>
+        </div>
+      </div>
+    </div>
 
     <!-- ============ 世界図鑑モード強化(先行実装: アイスランド)
          以下5セクションはすべてENCYCLOPEDIA_PROFILES[id]に対応する項目が
@@ -1259,7 +1298,9 @@
     </div>
 
     <div id="ency-detail-flagmeaning" class="ency-detail-section hidden">
-      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-flag"/></svg><span>国旗の意味</span></h3>
+      <!-- 見出しは既定で「国旗の意味」のまま。regionDetail.flagHeadingが
+           ある地域だけ「地域旗の意味」「州旗の意味」等に動的に差し替える -->
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-flag"/></svg><span id="ency-detail-flagmeaning-title">国旗の意味</span></h3>
       <div class="ency-detail-section-body">
         <ul id="ency-detail-flagmeaning-list" class="ency-detail-flagmeaning-list"></ul>
       </div>
@@ -1279,11 +1320,23 @@
       </div>
     </div>
 
+    <!-- ============ 世界図鑑 特別編第1弾: 自然環境・科学研究等 ============
+         今回(gl/hk/mo/fo/hawaii/guam/curacao/nc/fk)は実データを登録しない
+         (governance/disputedタイプには該当しないため)。第2弾(tf/gs/
+         antarctica/kas、research/geographyタイプ)向けの拡張点のみ用意する ============ -->
+    <div id="ency-detail-regionextra" class="ency-detail-section hidden">
+      <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-info"/></svg><span id="ency-detail-regionextra-title">自然環境・科学研究</span></h3>
+      <div class="ency-detail-section-body">
+        <p id="ency-detail-regionextra-text" class="ency-detail-desc"></p>
+      </div>
+    </div>
+
     <div id="ency-detail-heritage" class="ency-detail-section hidden">
       <h3 class="ency-detail-section-title"><svg class="ency-detail-section-icon" aria-hidden="true"><use href="#icon-ency-landmark"/></svg><span>代表的な世界遺産</span><span id="ency-detail-heritage-count" class="ency-detail-heritage-count"></span></h3>
       <div class="ency-detail-section-body">
         <div id="ency-detail-heritage-list" class="ency-detail-heritage-list"></div>
         <p id="ency-detail-heritage-none" class="ency-detail-heritage-none hidden">登録されている世界遺産はありません</p>
+        <p id="ency-detail-heritage-unconfirmed" class="ency-detail-heritage-none hidden">掲載情報なし（確認中）</p>
       </div>
     </div>
 
@@ -1611,6 +1664,9 @@
      出典管理専用のjs/encyclopedia-profiles-meta.jsは、通常画面の
      読み込み対象にしないため、ここでは読み込まない -->
 <script src="./js/encyclopedia-profiles.js"></script>
+<!-- 世界図鑑 特別編第1弾: その他の地域(mapOnly)専用の拡張データ。
+     通常編198件のENCYCLOPEDIA_PROFILES/COUNTRIESには一切影響しない -->
+<script src="./js/encyclopedia-regions.js"></script>
 <script src="./js/storage.js"></script>
 <script src="./js/trophy.js"></script>
 <script src="./js/sound.js"></script>

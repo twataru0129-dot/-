@@ -11076,6 +11076,684 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+
+  // ---------- 世界図鑑 特別編第1弾(その他の地域9件) ----------
+  gl: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "デンマーク首相府(自治・言語)",
+        "url": "https://english.stm.dk/the-prime-ministers-office/the-unity-of-the-realm/greenland/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・旗の由来は本文確認。面積・自治制度は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "グリーンランド統計局(Statistics Greenland)。2026年10月1日人口。",
+            "url": "https://stat.gl/en/statistics/inuit/BE/kvartal.html",
+            "note": "検索結果確認",
+            "status": "confirmed_partial",
+            "rawValue": 56853,
+            "statYear": 2026
+          },
+          "area": {
+            "sourceName": "グリーンランド統計局「Greenland in Figures 2026」。氷床を含む陸地面積。",
+            "url": "https://stat.gl/publ/EN/GF/2026/pdf/Greenland%20in%20Figures%202026.pdf",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 2166086
+          },
+          "officialLanguages": {
+            "sourceName": "デンマーク首相府(自治法上の公用語)",
+            "url": "https://english.stm.dk/the-prime-ministers-office/the-unity-of-the-realm/greenland/",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（DKKコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認（ISO 4217管理機関ページ https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html も参照）。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "北欧協力機関(Nordic Council)公式解説",
+        "url": "https://www.norden.org/en/information/greenland-flag",
+        "note": "本文確認",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "Visit Greenland公式サイト",
+        "url": "https://visitgreenland.com/plan-your-trip/travelling-around-greenland/ ; https://visitgreenland.com/activities/midnight-sun/",
+        "note": "海からの移動・白夜と極夜ともに検索結果確認（個別本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Visit Greenland公式サイト「Greenlandic Gastronomy」",
+        "url": "https://visitgreenland.com/activities/greenlandic-gastronomy-a-taste-of-greenland/",
+        "note": "スアーサット・マッタックともに本文確認（2026-12-16）。",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター(締約国デンマーク・個別資産ID 1149/1536/1557)",
+        "url": "https://whc.unesco.org/en/statesparties/dk ; https://whc.unesco.org/en/list/1149/ ; https://whc.unesco.org/en/list/1536/ ; https://whc.unesco.org/en/list/1557/",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  hk: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "香港特別行政区政府(基本法)",
+        "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・区旗図柄は本文確認。面積・言語は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "香港政府新聞公報(2026年央暫定値)。通常居住者7,252,800人と移動居住者265,500人の合計。2027年2月改定予定。",
+            "url": "https://www.info.gov.hk/gia/general/202608/18/P2026081800255p.htm",
+            "note": "本文確認",
+            "status": "confirmed",
+            "rawValue": 7518300,
+            "statYear": 2026
+          },
+          "area": {
+            "sourceName": "地政総署「Hong Kong Geographic Data Sheet」(2026年1月)",
+            "url": "https://www.landsd.gov.hk/doc/en/Pamphlet/hk_geographic_data_sheet.pdf",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 1114.57
+          },
+          "officialLanguages": {
+            "sourceName": "香港経済貿易代表部「Hong Kong at a Glance」",
+            "url": "https://www.hketosin.gov.hk/hong-kong-at-a-glance.php",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（HKDコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "香港政府儀文統籌處(Protocol Division)公式解説・基本法第10条",
+        "url": "https://www.protocol.gov.hk/en/flags-emblems-anthem.html ; https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
+        "note": "区旗の法定図柄は本文確認。基本法第10条は検索取得情報の照合にとどまる。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "Discover Hong Kong公式サイト・地質公園事務処",
+        "url": "https://www.discoverhongkong.com/eng/tours/trace-and-taste-of-central.html ; https://www.geopark.gov.hk/en/about_us/news/columnar-rock-HKGP-selected-1-first-100-iugs",
+        "note": "二階建て路面電車・地質公園ともに検索結果確認（個別本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Discover Hong Kong公式サイト",
+        "url": "https://www.discoverhongkong.com/eng/themed-travel/muslim-travel/top-yummy-halal-food-spots.html ; https://www.discoverhongkong.com/eng/place-to-go/travel.guide-mak-s-noodle.html",
+        "note": "点心・雲吞麺ともに公式資料の検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター一覧・登録国(中国)別ページ",
+        "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/cn",
+        "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  mo: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "マカオ特別行政区政府(基本法)",
+        "url": "https://www.gov.mo/en/content/laws/constitutional-documents/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "埋立地コタイに関する豆知識は本文確認だが、人口・面積・言語・通貨は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "マカオ統計普査局(DSEC)",
+            "url": "https://www.dsec.gov.mo/CMSPages/e_mn_indicator.aspx",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValue": 688000,
+            "statYear": 2026
+          },
+          "area": {
+            "sourceName": "マカオ統計普査局(DSEC)。埋立により変化するため測定時点は別途確認。",
+            "url": "https://www.dsec.gov.mo/CMSPages/e_mn_indicator.aspx",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 33.4
+          },
+          "officialLanguages": {
+            "sourceName": "マカオ特別行政区政府(基本法第9条)",
+            "url": "https://www.gov.mo/en/content/laws/constitutional-documents/",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（MOPコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "WIPO Lex登載の基本法第10条本文＋現行SVGの図柄比較",
+        "url": "https://www.wipo.int/wipolex/en/text/185958",
+        "note": "基本法第10条本文＋SVG比較（象徴の法定根拠は未確認）。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "マカオ統計普査局・学術論文要旨",
+        "url": "https://www.dsec.gov.mo/CMSPages/c_mn_indicator.aspx ; https://www.tandfonline.com/doi/abs/10.1080/14708477.2024.2376608",
+        "note": "埋立地のコタイは本文確認。二言語の街路表示は学術論文の要旨確認（全文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "マカオ政府観光局公式サイト",
+        "url": "https://www.macaotourism.gov.mo/en/dining/taste-of-macao/macanese-and-portuguese-dishes ; https://www.macaotourism.gov.mo/en/events/whatson/13003/",
+        "note": "ミンチー・エッグタルトともに検索結果確認（個別本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター個別資産(ID 1110)",
+        "url": "https://whc.unesco.org/en/list/1110/",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  fo: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "フェロー諸島自治政府(自治制度)",
+        "url": "https://www.government.fo/en/foreign-relations/constitutional-status/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・独自紙幣の法定地位は本文確認。言語・通貨コードは検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "フェロー統計局(Hagstova Føroya)。2026年10月1日、住民登録に基づく人口。",
+            "url": "https://hagstova.fo/en/news/population-above-55600-1-october-16-year-year",
+            "note": "本文確認",
+            "status": "confirmed",
+            "rawValue": 55616,
+            "statYear": 2026
+          },
+          "area": {
+            "sourceName": "フェロー諸島自治政府「Facts and Figures」",
+            "url": "https://www.faroeislands.fo/the-big-picture/facts-and-figures",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 1399
+          },
+          "officialLanguages": {
+            "sourceName": "フェロー諸島自治政府(自治法)",
+            "url": "https://www.government.fo/en/foreign-relations/the-home-rule-act",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "デンマーク国立銀行「Faroese banknote series」＋EU TED/OpenPeppol 2026-Q4版（DKKコードの代替照合）",
+            "url": "https://www.nationalbanken.dk/en/what-we-do/notes-and-coins/faroese-banknote-series ; https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "独自図柄の紙幣・硬貨の法定地位は本文確認。通貨コードの代替照合は本文確認（SIX原表未確認）。",
+            "status": "confirmed"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "フェロー諸島自治政府「National Symbols: Flag」公式紹介",
+        "url": "https://www.faroeislands.fo/the-big-picture/national-symbols/flag/",
+        "note": "地域政府公式紹介・本文確認",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "フェロー諸島自治政府・Visit Faroe Islands公式サイト",
+        "url": "https://www.government.fo/en/news/news/the-sandoy-tunnel-is-now-open ; https://visitfaroeislands.com/en/whatson/places/place/duvugardar0?lang=en",
+        "note": "海底トンネル・草屋根ともに検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Visit Faroe Islands公式サイト",
+        "url": "https://visitfaroeislands.com/en/about-vfi/people-society/faroese-food ; https://visitfaroeislands.com/en/about-vfi/people-society/faroese-food/sheep-farming-in-the-faroe-islands",
+        "note": "スケルピキョット・発酵乾燥魚ともに検索結果確認（個別本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター一覧・登録国(デンマーク)別ページ",
+        "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/dk",
+        "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  hawaii: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "米国国勢調査局QuickFacts: Hawaii",
+        "url": "https://www.census.gov/quickfacts/HI",
+        "note": "検索取得本文表を確認（人口1,432,820人・6,422.48平方マイル）",
+        "status": "confirmed"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・面積は国勢調査局の本文表で確認。州旗8島の由来・州憲法の言語条項は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "米国国勢調査局QuickFacts(2025年7月1日推計)",
+            "url": "https://www.census.gov/quickfacts/HI",
+            "note": "検索取得本文表を確認",
+            "status": "confirmed",
+            "rawValue": 1432820,
+            "statYear": 2025
+          },
+          "area": {
+            "sourceName": "米国国勢調査局QuickFactsの2020年陸地面積6,422.48平方マイル×2.589988110336を小数第2位に丸めた値。海域は含めない。",
+            "url": "https://www.census.gov/quickfacts/HI",
+            "note": "検索取得本文表を確認",
+            "status": "confirmed",
+            "rawValueKm2": 16634.15
+          },
+          "officialLanguages": {
+            "sourceName": "ハワイ州憲法第15条第4節",
+            "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0015-0004.htm",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（USDコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "ハワイ州副知事室公式解説・州法(HRS §5-19)",
+        "url": "https://ltgov.hawaii.gov/virtual-tour-history-of-the-hawai%CA%BBi-flag/ ; https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0005/HRS_0005-0019.htm",
+        "note": "州副知事室の公式解説・検索結果確認／歴史の詳細は追加確認。州法の法定図柄は検索取得情報の照合にとどまる。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "Go Hawaii公式サイト・米国地質調査所(USGS)",
+        "url": "https://www.gohawaii.com/ja/experiences/food-dining ; https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-hawaii-volcanoes-national-park",
+        "note": "フラ・ホットスポットともに公式資料の検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Go Hawaii公式サイト「Hawaiian Language Guide」",
+        "url": "https://www.gohawaii.com/hawaiian-culture/hawaiian-language-guide",
+        "note": "ポイ・ポケともに本文確認（2026-12-16）",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター個別資産(ID 409/1326)。パパハナウモクアケアは登録範囲と州域外のミッドウェー環礁の扱いが異なるため同一視しない。",
+        "url": "https://whc.unesco.org/en/list/409/ ; https://whc.unesco.org/en/list/1326/ ; https://www.papahanaumokuakea.gov/education/teachers_midway.html",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。パパハナウモクアケアの州域外範囲の記述は検索結果確認（直接本文未確認）。直接本文取得は不可。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  guam: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "国連総会第4委員会(非自治地域リスト)",
+        "url": "https://transcripts.un.org/en/ga/c4/81/2",
+        "note": "検索結果確認（直接本文未確認）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・面積・言語いずれも検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "米国国勢調査局(2020年国勢調査、4月1日)",
+            "url": "https://www.census.gov/newsroom/press-releases/2021/2020-census-guam.html",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValue": 153836,
+            "statYear": 2020
+          },
+          "area": {
+            "sourceName": "グアム政府(BSP沿岸管理プログラム)。約212平方マイルから換算（概数、調査により異なる）。",
+            "url": "https://bsp.guam.gov/gcmp-coastal-hazards/",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 549.08
+          },
+          "officialLanguages": {
+            "sourceName": "グアム法典1 GCA §706(法典転載、公式原典ではない)",
+            "url": "https://law.justia.com/codes/guam/title-1/chapter-7/",
+            "note": "本文確認（法典転載、公式原典ではない）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（USDコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "グアム・チャモロ委員会公式解説(GitHub現行SVGのG/U/A/Mのaria-labelとパスを確認)",
+        "url": "https://kumisionchamoru.guam.gov/prudukto-siha-products/i-banderan-guahan-guam-flag-and-seal/",
+        "note": "GitHub現行SVGのG/U/A/Mのaria-labelとパスを確認。色ごとの法定の象徴は未確認。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "Visit Guam公式サイト・グアム博物館財団",
+        "url": "https://www.visitguam.com/instaguam/about-instaguam/ ; https://www.guammuseumfoundation.org/two-chamoru-peskadot-tending-to-their-galaide-in-malesso-in-prewar-guam/",
+        "note": "ラッテ・ストーン・伝統の航海術ともに検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Visit Guam公式サイト",
+        "url": "https://www.visitguam.com/blog/post/how-to-travel-to-guam-all-you-need-to-know/ ; https://www.visitguam.com/things-to-do/virtual/taste-smell/",
+        "note": "ケラグエン・レッドライスともに検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター一覧・登録国(米国)別ページ",
+        "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/us",
+        "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  curacao: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "オランダ政府(王国の構成)",
+        "url": "https://www.government.nl/themes/justice-security-and-defence/security-strategy-for-the-kingdom-of-the-netherlands/question-and-answer/what-are-the-different-parts-of-the-kingdom-of-the-netherlands",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・面積・言語は検索取得情報の照合にとどまる。通貨(XCG新設)は中央銀行・ISO4217管理機関双方で確認。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "キュラソー統計局(CBS)。2026年1月1日、住民登録に基づく統計局の値。",
+            "url": "https://www.cbs.cw/general-facts-of-curacao",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValue": 158006,
+            "statYear": 2026
+          },
+          "area": {
+            "sourceName": "キュラソー統計局(CBS)掲載面積",
+            "url": "https://www.cbs.cw/general-facts-of-curacao",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValueKm2": 444
+          },
+          "officialLanguages": {
+            "sourceName": "キュラソー統計局(CBS)",
+            "url": "https://www.cbs.cw/general-facts-of-curacao",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "キュラソー・シントマールテン中央銀行(カリブ・ギルダーFAQ)＋ISO 4217管理機関によるXCG新設告知(改正176)",
+            "url": "https://www.centralbank.cw/functions/banknotes-coins/caribbean-guilder/frequently-asked-questions ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-176.pdf",
+            "note": "中央銀行の説明は検索取得情報の照合にとどまる。ISO 4217管理機関のXCG新設告知は検索結果確認（PDF本文・画像未確認）。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "旧CIA World Factbook転載サイト(thefactbook.org)",
+        "url": "https://www.thefactbook.org/curacao/2024",
+        "note": "旧CIA World Factbook転載・検索結果（一般的解釈、法定の意味未確認）。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "Curacao.com公式サイト",
+        "url": "https://www.curacao.com/en/article/bridges",
+        "note": "浮橋は検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "Curacao.com公式サイト「Guide to Curacao Local Food and Drinks」",
+        "url": "https://www.curacao.com/en/article/guide-to-curacao-local-food-and-drinks",
+        "note": "ストバ・ディ・カブリト／フンチ／青いリキュールの名前ともに本文確認（2026-12-16）",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター個別資産(ID 819)",
+        "url": "https://whc.unesco.org/en/list/819/",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
+  nc: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "フランス領ニューカレドニア高等弁務官府・ヌメア協定",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/Actualites/Accord-Elysee-Oudinot",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口は本文確認。面積は原典未確認の概数。言語・通貨は検索取得情報の照合にとどまる。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "ISEE(ニューカレドニア統計経済研究所)、2025年国勢調査",
+            "url": "https://isee.nc/recensement-2025-la-nouvelle-caledonie-compte-officiellement-264-596-habitants",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValue": 264596,
+            "statYear": 2025
+          },
+          "area": {
+            "sourceName": "概数、陸地面積（原典未確認）。候補データの自由記述をそのまま引き継ぎ、原典の特定には至っていない。",
+            "note": "原典未確認",
+            "status": "confirmed_partial",
+            "rawValueKm2": 18575
+          },
+          "officialLanguages": {
+            "sourceName": "オーストラリア外務貿易省(DFAT)「New Caledonia country brief」",
+            "url": "https://www.dfat.gov.au/geo/new-caledonia/new-caledonia-country-brief",
+            "note": "検索結果確認（直接本文未確認）",
+            "status": "confirmed_partial"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（XPFコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "flag-icons由来の現行SVG実測色(緑/赤/青/黄/黒)。象徴の意味は資料により異なるため断定しない。カナク人民旗とフランス国旗(公式)の違いは国連第4委員会記録・仏政府資料で確認。",
+        "url": "https://transcripts.un.org/en/ga/c4/81/2 ; https://www.dfat.gov.au/geo/new-caledonia/new-caledonia-country-brief",
+        "note": "色の意味は資料によって説明が異なるため断定しない。カナク人民旗／フランス国旗の区別は検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "trivia": {
+        "sourceName": "New Caledonia Tourism公式サイト",
+        "url": "https://www.newcaledonia.travel/inspiration/preserved-nature/ ; https://www.newcaledonia.travel/destination/noumea/tjibaou-cultural-centre/",
+        "note": "固有の植物・伝統家屋ともに公式資料の検索結果確認（直接本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "New Caledonia Tourism公式サイト",
+        "url": "https://www.newcaledonia.travel/activities/local-gastronomy/where-to-eat-bougna/ ; https://www.newcaledonia.travel/activities/local-gastronomy/local-produce/",
+        "note": "ブーニャ・鹿肉料理ともに検索結果確認（個別本文未確認）。",
+        "status": "confirmed_partial"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター個別資産(ID 1115)",
+        "url": "https://whc.unesco.org/en/list/1115/",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "フランス上院・2026年憲法改正案審議状況(2026-02-24上院可決、2026-04-02国民議会否決)。制度の成立・施行とは区別する。",
+        "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-constitutionnelle-relatif-a-la-nouvelle-caledonie.html ; https://www.legifrance.gouv.fr/eli/convention/2026/1/24/MOMX2602246X/jo/texte",
+        "note": "本文確認（2026-12-16）。2026年12月16日の上院公開ページでは引き続き審議中。",
+        "status": "confirmed"
+      }
+    }
+  },
+  fk: {
+    "confirmedDate": "2026-12-17",
+    "fields": {
+      "catchphrase": {
+        "sourceName": "編集部要約(国の紹介・基本情報の確認済み事実に基づく)",
+        "note": "外部の単一の引用元は無く、本ファイルの他項目で確認済みの事実から要約した編集文言。",
+        "status": "confirmed"
+      },
+      "introduction": {
+        "sourceName": "国連総会第4委員会(非自治地域リスト)",
+        "url": "https://transcripts.un.org/en/ga/c4/81/2",
+        "note": "検索結果確認（直接本文未確認）",
+        "status": "confirmed_partial"
+      },
+      "basicInfo": {
+        "sourceName": "下記subfieldsを参照",
+        "status": "confirmed_partial",
+        "note": "人口・言語いずれも検索取得情報の照合にとどまる。面積は原典の単位を再確認中。詳細はsubfieldsを参照。",
+        "subfields": {
+          "population": {
+            "sourceName": "フォークランド諸島政府、2021年国勢調査の通常居住人口。軍関係者等の取扱いの異なる値と区別する。",
+            "url": "https://www.gov.fk/policy/2021-census/",
+            "note": "検索取得情報で照合（個別本文の全件確認は未実施）",
+            "status": "confirmed_partial",
+            "rawValue": 3662,
+            "statYear": 2021
+          },
+          "area": {
+            "sourceName": "約4,700平方マイル相当（概数、原典の単位を再確認中）。候補データの自由記述をそのまま引き継ぎ、原典の特定には至っていない。",
+            "note": "原典の単位を再確認中",
+            "status": "confirmed_partial",
+            "rawValueKm2": 12173
+          },
+          "officialLanguages": {
+            "sourceName": "フォークランド諸島政府公式サイト",
+            "url": "https://www.gov.fk/about/",
+            "note": "地域政府の説明・本文確認（日本語は説明訳）",
+            "status": "confirmed"
+          },
+          "currencies": {
+            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（FKPコードの代替照合）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "status": "confirmed_partial"
+          }
+        }
+      },
+      "flagMeaning": {
+        "sourceName": "フォークランド諸島政府公式サイト",
+        "url": "https://www.gov.fk/about/",
+        "note": "地域政府の説明・本文確認（日本語は説明訳）",
+        "status": "confirmed"
+      },
+      "trivia": {
+        "sourceName": "フォークランド諸島政府観光局公式サイト",
+        "url": "https://www.falklandislands.com/plan-your-trip/visitor-information/faqs ; https://www.falklandislands.com/things-to-do/eat-and-drink",
+        "note": "ペンギンの繁殖地は公式資料の検索結果確認（直接本文未確認）。スモコは本文確認（2026-12-16）。",
+        "status": "confirmed_partial"
+      },
+      "foodCulture": {
+        "sourceName": "フォークランド諸島政府観光局公式サイト「Eat and Drink」",
+        "url": "https://www.falklandislands.com/things-to-do/eat-and-drink",
+        "note": "ラム肉料理・魚介料理ともに本文確認（2026-12-16）",
+        "status": "confirmed"
+      },
+      "heritageStatus": {
+        "sourceName": "UNESCO世界遺産センター一覧・登録国(英国)別ページ",
+        "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/gb",
+        "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      },
+      "sovereigntyClaimsNote": {
+        "sourceName": "英国外務省(共同声明)・アルゼンチン外務省(2026年1月3日声明)・国連条約集",
+        "url": "https://www.gov.uk/government/news/joint-statement-on-the-falkland-islands-from-the-foreign-secretary-and-attorney-general ; https://www.cancilleria.gob.ar/en/announcements/news/question-malvinas-islands-argentina-reaffirms-its-legitimate-sovereignty-rights-2 ; https://treaties.un.org/pages/ViewDetails.aspx?chapter=4&mtdsg_no=IV-9&src=TREATY",
+        "note": "英国政府の立場・アルゼンチン政府の立場ともに本文確認。国連条約集の記録は検索結果確認（当事国の声明を含む）。",
+        "status": "confirmed_partial"
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
