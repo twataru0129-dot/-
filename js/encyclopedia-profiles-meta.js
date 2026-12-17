@@ -8131,6 +8131,1128 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+  fm: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "人口は外務省掲載の現地政府統計2023年値。国旗の象徴は補助資料による説明。 連邦法第501条は青地と白い4つの星の意匠を規定。象徴の説明は法文の定義ではない。食材は観光サイトで確認。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 75817,
+            "year": 2023,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 700,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.thefactbook.org/micronesia/2024",
+          "https://www.fsmlaw.org/fsm/code/title01/t1ch5_2014.html",
+          "https://visit-micronesia.fm/local-food-drink/",
+          "https://www.yapstate.gov.fm/post/acting-governor-issued-a-proclamation-no-2025-02-of-the-half-mast-display-of-yap-state-flag-in-hono"
+        ],
+        "note": "人口は外務省掲載の現地政府統計2023年値。国旗の象徴は補助資料による説明。 連邦法第501条は青地と白い4つの星の意匠を規定。象徴の説明は法文の定義ではない。食材は観光サイトで確認。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.thefactbook.org/micronesia/2024",
+          "https://www.fsmlaw.org/fsm/code/title01/t1ch5_2014.html",
+          "https://visit-micronesia.fm/local-food-drink/",
+          "https://www.yapstate.gov.fm/post/acting-governor-issued-a-proclamation-no-2025-02-of-the-half-mast-display-of-yap-state-flag-in-hono"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.thefactbook.org/micronesia/2024",
+          "https://www.fsmlaw.org/fsm/code/title01/t1ch5_2014.html",
+          "https://visit-micronesia.fm/local-food-drink/",
+          "https://www.yapstate.gov.fm/post/acting-governor-issued-a-proclamation-no-2025-02-of-the-half-mast-display-of-yap-state-flag-in-hono"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/fm",
+        "note": "国別登録総数1件(単純合算)。掲載は1件。",
+        "items": [
+          {
+            "name": "ナン・マドール：東ミクロネシアの祭祀中心地",
+            "nameEn": "Nan Madol: Ceremonial Centre of Eastern Micronesia",
+            "category": "文化",
+            "year": 2016,
+            "url": "https://whc.unesco.org/en/statesparties/fm",
+            "note": "人工島の上に玄武岩などを積み上げた石造遺跡。"
+          }
+        ]
+      }
+    }
+  },
+  za: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "公用語名の表記は既存辞書と照合。首都マスターを維持し、司法の説明は憲法裁判所（ヨハネスブルク）と区別。 大統領府による国旗解説と観光局の食文化記事を追加。世界遺産12件はUNESCO国別一覧を再確認。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 64000000,
+            "year": 2024,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 1220000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.gov.za/about-sa/national-flag-0",
+          "https://www.gov.za/about-sa/south-africas-people",
+          "https://www.presidency.gov.za/south-african-flag",
+          "https://www.southafrica.net/gl/en/travel/article/iconic-south-african-foods-taste-all-the-flavours-of-the-rainbow-nation"
+        ],
+        "note": "公用語名の表記は既存辞書と照合。首都マスターを維持し、司法の説明は憲法裁判所（ヨハネスブルク）と区別。 大統領府による国旗解説と観光局の食文化記事を追加。世界遺産12件はUNESCO国別一覧を再確認。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.gov.za/about-sa/national-flag-0",
+          "https://www.gov.za/about-sa/south-africas-people",
+          "https://www.presidency.gov.za/south-african-flag",
+          "https://www.southafrica.net/gl/en/travel/article/iconic-south-african-foods-taste-all-the-flavours-of-the-rainbow-nation"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.gov.za/about-sa/national-flag-0",
+          "https://www.gov.za/about-sa/south-africas-people",
+          "https://www.presidency.gov.za/south-african-flag",
+          "https://www.southafrica.net/gl/en/travel/article/iconic-south-african-foods-taste-all-the-flavours-of-the-rainbow-nation"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/za",
+        "note": "国別登録総数12件(単純合算)。掲載は3件。",
+        "items": [
+          {
+            "name": "ロベン島",
+            "nameEn": "Robben Island",
+            "category": "文化",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/statesparties/za",
+            "note": "人種隔離政策の時代に政治犯が収容された島。"
+          },
+          {
+            "name": "南アフリカの人類化石遺跡群",
+            "nameEn": "Fossil Hominid Sites of South Africa",
+            "category": "文化",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/statesparties/za",
+            "note": "初期人類の化石などが見つかった遺跡群。2005年拡張。"
+          },
+          {
+            "name": "ケープ植物区保護地域群",
+            "nameEn": "Cape Floral Region Protected Areas",
+            "category": "自然",
+            "year": 2004,
+            "url": "https://whc.unesco.org/en/statesparties/za",
+            "note": "多様な植物が生育する地域。2015年拡張。"
+          }
+        ]
+      }
+    }
+  },
+  ss: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "UNESCO個別ページ1808および決議48 COM 8B.2で2026年登録を再確認。日本語名は世界遺産検定の専門資料に合わせた。国旗の象徴は大統領府掲載の説明を参照。 登録決議を再確認。食文化は補助資料によるため、独占的な起源や国民全体の習慣とは断定しない。 最終仕上げ：アフリカ開発銀行資料本文のkisra・asseedaを確認（PDF画像取得不可）。FAO資料で魚の乾燥・燻製を確認し、根拠が弱いカジャイクを置換。48 COM 8B.2の第4項で危機遺産登録を確認。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 11940000,
+            "year": 2024,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 640000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://op.gov.ss/south-sudan/national-symbols",
+          "https://whc.unesco.org/en/list/1808/",
+          "https://whc.unesco.org/en/decisions/9153/",
+          "https://en.wikivoyage.org/wiki/South_Sudan",
+          "https://bakukitchen.com/category/countries/c-south-sudan/",
+          "https://pamon.sekaken.jp/wh-list/boma-badingilo/",
+          "https://www.afdb.org/sites/default/files/documents/publications/south_sudan-_mp_-_dakar_2_4.pdf",
+          "https://www.fao.org/hand-in-hand/previous-editions/hih-IF-2024/south-sudan/en"
+        ],
+        "note": "UNESCO個別ページ1808および決議48 COM 8B.2で2026年登録を再確認。日本語名は世界遺産検定の専門資料に合わせた。国旗の象徴は大統領府掲載の説明を参照。 登録決議を再確認。食文化は補助資料によるため、独占的な起源や国民全体の習慣とは断定しない。 最終仕上げ：アフリカ開発銀行資料本文のkisra・asseedaを確認（PDF画像取得不可）。FAO資料で魚の乾燥・燻製を確認し、根拠が弱いカジャイクを置換。48 COM 8B.2の第4項で危機遺産登録を確認。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://op.gov.ss/south-sudan/national-symbols",
+          "https://whc.unesco.org/en/list/1808/",
+          "https://whc.unesco.org/en/decisions/9153/",
+          "https://en.wikivoyage.org/wiki/South_Sudan",
+          "https://bakukitchen.com/category/countries/c-south-sudan/",
+          "https://pamon.sekaken.jp/wh-list/boma-badingilo/",
+          "https://www.afdb.org/sites/default/files/documents/publications/south_sudan-_mp_-_dakar_2_4.pdf",
+          "https://www.fao.org/hand-in-hand/previous-editions/hih-IF-2024/south-sudan/en"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://op.gov.ss/south-sudan/national-symbols",
+          "https://whc.unesco.org/en/list/1808/",
+          "https://whc.unesco.org/en/decisions/9153/",
+          "https://en.wikivoyage.org/wiki/South_Sudan",
+          "https://bakukitchen.com/category/countries/c-south-sudan/",
+          "https://pamon.sekaken.jp/wh-list/boma-badingilo/",
+          "https://www.afdb.org/sites/default/files/documents/publications/south_sudan-_mp_-_dakar_2_4.pdf",
+          "https://www.fao.org/hand-in-hand/previous-editions/hih-IF-2024/south-sudan/en"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/ss",
+        "note": "国別登録総数1件(単純合算)。掲載は1件。",
+        "items": [
+          {
+            "name": "ボマとバディンギロにおける動物の渡りの景観",
+            "nameEn": "Boma–Badingilo Migratory Landscape",
+            "category": "自然",
+            "year": 2026,
+            "url": "https://whc.unesco.org/en/statesparties/ss",
+            "note": "ボマ国立公園とバディンギロ国立公園を含む広大な草原や湿地で、レイヨウなどが季節に応じて大移動する。2026年に危機遺産にも登録された。"
+          }
+        ]
+      }
+    }
+  },
+  mm: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "国旗法2010年第4・5条：三色は独立運動時代の旗にも由来する。五芒星の形自体の別の意味は条文に明記されないため断定しない。2024年本報告値を採用し、速報51,316,756人および2019年推計と区別。PDF本文を確認、画像取得は失敗。 食文化の観光資料を追加。統計は調査範囲の注記を残す。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "2024年人口・住宅国勢調査 本報告（未調査地域の推計19,191,728人を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 51375327,
+            "year": 2024,
+            "sourceName": "2024年人口・住宅国勢調査 本報告（未調査地域の推計19,191,728人を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 680000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.wipo.int/wipolex/es/text/579903",
+          "https://www.crwflags.com/FotW/flags/mm.html",
+          "https://dop.gov.mm/sites/dop.gov.mm/files/publication_docs/2024mphc_unionreport_en.pdf",
+          "https://www.wipo.int/wipolex/en/text/579903",
+          "https://www.visitsoutheastasia.travel/guides/dining-in-myanmar/",
+          "https://www.visitsoutheastasia.travel/guides/where-to-find-the-best-food-in-myanmar-an-adventurers-guide/",
+          "https://myanmar.com/travel/myanmar-food-guide/"
+        ],
+        "note": "国旗法2010年第4・5条：三色は独立運動時代の旗にも由来する。五芒星の形自体の別の意味は条文に明記されないため断定しない。2024年本報告値を採用し、速報51,316,756人および2019年推計と区別。PDF本文を確認、画像取得は失敗。 食文化の観光資料を追加。統計は調査範囲の注記を残す。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.wipo.int/wipolex/es/text/579903",
+          "https://www.crwflags.com/FotW/flags/mm.html",
+          "https://dop.gov.mm/sites/dop.gov.mm/files/publication_docs/2024mphc_unionreport_en.pdf",
+          "https://www.wipo.int/wipolex/en/text/579903",
+          "https://www.visitsoutheastasia.travel/guides/dining-in-myanmar/",
+          "https://www.visitsoutheastasia.travel/guides/where-to-find-the-best-food-in-myanmar-an-adventurers-guide/",
+          "https://myanmar.com/travel/myanmar-food-guide/"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.wipo.int/wipolex/es/text/579903",
+          "https://www.crwflags.com/FotW/flags/mm.html",
+          "https://dop.gov.mm/sites/dop.gov.mm/files/publication_docs/2024mphc_unionreport_en.pdf",
+          "https://www.wipo.int/wipolex/en/text/579903",
+          "https://www.visitsoutheastasia.travel/guides/dining-in-myanmar/",
+          "https://www.visitsoutheastasia.travel/guides/where-to-find-the-best-food-in-myanmar-an-adventurers-guide/",
+          "https://myanmar.com/travel/myanmar-food-guide/"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mm",
+        "note": "国別登録総数2件(単純合算)。掲載は2件。",
+        "items": [
+          {
+            "name": "バガン",
+            "nameEn": "Bagan",
+            "category": "文化",
+            "year": 2019,
+            "url": "https://whc.unesco.org/en/statesparties/mm",
+            "note": "多くの仏塔や寺院が残る古都。"
+          },
+          {
+            "name": "ピュー古代都市群",
+            "nameEn": "Pyu Ancient Cities",
+            "category": "文化",
+            "year": 2014,
+            "url": "https://whc.unesco.org/en/statesparties/mm",
+            "note": "古代の城壁都市や仏教文化の遺跡。"
+          }
+        ]
+      }
+    }
+  },
+  mx: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "人口は2020年国勢調査の外務省掲載値。スペイン語を唯一の法定公用語と断定しない。 色の象徴は政府広報で紹介される解釈であり、国旗法の固定的定義とは区別。国旗・国章・国歌法第2条の原文とPDF画像（3ページ目）で枝と三色のリボンを確認。 農業省・外務省の食文化記事を追加。UNESCO国別一覧36件を再確認。2020年人口は国勢調査値として保持し、現時点の推計値とは区別。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 126010000,
+            "year": 2020,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 1960000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.gob.mx/agricultura/dgsiap/articulos/dia-de-la-bandera-358497?idiom=es",
+          "https://www.gob.mx/cultura/prensa/lenguas-indigenas-reconocidas-como-nacionales-al-igual-que-el-espanol?idiom=es-MX",
+          "https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_sobre_el_Escudo_la_Bandera_y_el_Himno.pdf",
+          "https://www.gob.mx/agricultura/articulos/mexico-se-disfruta-con-la-gran-variedad-de-platillos-tradicionales-elaborados-con-productos-del-campo-y-el-mar",
+          "https://www.gob.mx/sre/articulos/el-tamal-embajador-de-la-gastronomiamx"
+        ],
+        "note": "人口は2020年国勢調査の外務省掲載値。スペイン語を唯一の法定公用語と断定しない。 色の象徴は政府広報で紹介される解釈であり、国旗法の固定的定義とは区別。国旗・国章・国歌法第2条の原文とPDF画像（3ページ目）で枝と三色のリボンを確認。 農業省・外務省の食文化記事を追加。UNESCO国別一覧36件を再確認。2020年人口は国勢調査値として保持し、現時点の推計値とは区別。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.gob.mx/agricultura/dgsiap/articulos/dia-de-la-bandera-358497?idiom=es",
+          "https://www.gob.mx/cultura/prensa/lenguas-indigenas-reconocidas-como-nacionales-al-igual-que-el-espanol?idiom=es-MX",
+          "https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_sobre_el_Escudo_la_Bandera_y_el_Himno.pdf",
+          "https://www.gob.mx/agricultura/articulos/mexico-se-disfruta-con-la-gran-variedad-de-platillos-tradicionales-elaborados-con-productos-del-campo-y-el-mar",
+          "https://www.gob.mx/sre/articulos/el-tamal-embajador-de-la-gastronomiamx"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.gob.mx/agricultura/dgsiap/articulos/dia-de-la-bandera-358497?idiom=es",
+          "https://www.gob.mx/cultura/prensa/lenguas-indigenas-reconocidas-como-nacionales-al-igual-que-el-espanol?idiom=es-MX",
+          "https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_sobre_el_Escudo_la_Bandera_y_el_Himno.pdf",
+          "https://www.gob.mx/agricultura/articulos/mexico-se-disfruta-con-la-gran-variedad-de-platillos-tradicionales-elaborados-con-productos-del-campo-y-el-mar",
+          "https://www.gob.mx/sre/articulos/el-tamal-embajador-de-la-gastronomiamx"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mx",
+        "note": "国別登録総数36件(単純合算)。掲載は3件。",
+        "items": [
+          {
+            "name": "古代都市チチェン・イッツァ",
+            "nameEn": "Pre-Hispanic City of Chichen-Itza",
+            "category": "文化",
+            "year": 1988,
+            "url": "https://whc.unesco.org/en/statesparties/mx",
+            "note": "マヤ文明の建築や天文知識を伝える遺跡。"
+          },
+          {
+            "name": "古代都市テオティワカン",
+            "nameEn": "Pre-Hispanic City of Teotihuacan",
+            "category": "文化",
+            "year": 1987,
+            "url": "https://whc.unesco.org/en/statesparties/mx",
+            "note": "巨大なピラミッドが残る古代都市。"
+          },
+          {
+            "name": "オオカバマダラ生物圏保護区",
+            "nameEn": "Monarch Butterfly Biosphere Reserve",
+            "category": "自然",
+            "year": 2008,
+            "url": "https://whc.unesco.org/en/statesparties/mx",
+            "note": "多数のチョウが越冬する森林。"
+          }
+        ]
+      }
+    }
+  },
+  mu: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "2022年国旗法第5条・第二附則第1部（官報77頁、図版確認済み）、憲法第49条に基づく。国全体の唯一の法定公用語とはしない。観光当局資料で食文化・七色の大地を補強。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 1260000,
+            "year": 2024,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 2040,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.crwflags.com/FOTW/FLAGS/mu.html",
+          "https://www.thefactbook.org/mauritius/2024",
+          "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2023/03/act0522.pdf",
+          "https://www.constituteproject.org/constitution/Mauritius_2016?lang=en",
+          "https://mauritiusnow.com/blog/things-to-do/mauritian-food/",
+          "https://mauritiusnow.com/blog/things-to-do/waterfalls-in-mauritius/"
+        ],
+        "note": "2022年国旗法第5条・第二附則第1部（官報77頁、図版確認済み）、憲法第49条に基づく。国全体の唯一の法定公用語とはしない。観光当局資料で食文化・七色の大地を補強。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.crwflags.com/FOTW/FLAGS/mu.html",
+          "https://www.thefactbook.org/mauritius/2024",
+          "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2023/03/act0522.pdf",
+          "https://www.constituteproject.org/constitution/Mauritius_2016?lang=en",
+          "https://mauritiusnow.com/blog/things-to-do/mauritian-food/",
+          "https://mauritiusnow.com/blog/things-to-do/waterfalls-in-mauritius/"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.crwflags.com/FOTW/FLAGS/mu.html",
+          "https://www.thefactbook.org/mauritius/2024",
+          "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2023/03/act0522.pdf",
+          "https://www.constituteproject.org/constitution/Mauritius_2016?lang=en",
+          "https://mauritiusnow.com/blog/things-to-do/mauritian-food/",
+          "https://mauritiusnow.com/blog/things-to-do/waterfalls-in-mauritius/"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mu",
+        "note": "国別登録総数2件(単純合算)。掲載は2件。",
+        "items": [
+          {
+            "name": "アープラヴァシ・ガート",
+            "nameEn": "Aapravasi Ghat",
+            "category": "文化",
+            "year": 2006,
+            "url": "https://whc.unesco.org/en/statesparties/mu",
+            "note": "契約労働者の移住の歴史を伝える施設跡。"
+          },
+          {
+            "name": "ル・モーンの文化的景観",
+            "nameEn": "Le Morne Cultural Landscape",
+            "category": "文化",
+            "year": 2008,
+            "url": "https://whc.unesco.org/en/statesparties/mu",
+            "note": "奴隷制から逃れた人々の歴史と自由の記憶を伝える山。"
+          }
+        ]
+      }
+    }
+  },
+  mr: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "2017-021/P.R（2017年8月15日官報）憲法第8条で赤帯を含む意匠を確認。色の象徴は旧CIA World Factbookの保存版による一般的解釈で、憲法本文の規定ではない。官報の画像取得は失敗。旧コードMROは使用しない。 食文化は大使館の検索結果と補助資料。大使館ページ全文は取得できず、特定の料理名の断定を避けた。 最終仕上げ：AU掲載の国別案内5ページ（本文・画像）で3項目を確認。クスクスの無形文化遺産登録はUNESCOで確認し、世界遺産件数には含めない。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 5320000,
+            "year": 2025,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 1030000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg",
+          "https://msgg.gov.mr/sites/default/files/2020-11/JO%201393%20F%20BIS%20DU%2015.08.2017.pdf",
+          "https://thefactbook.org/mauritania/2024",
+          "https://www.ambarim-beijing.com/About%20Mauritania.asp",
+          "https://www.globalfactbook.com/mauritania/food",
+          "https://au.int/sites/default/files/newsevents/workingdocuments/33070-wd-information_note_mauritania_english.pdf",
+          "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602"
+        ],
+        "note": "2017-021/P.R（2017年8月15日官報）憲法第8条で赤帯を含む意匠を確認。色の象徴は旧CIA World Factbookの保存版による一般的解釈で、憲法本文の規定ではない。官報の画像取得は失敗。旧コードMROは使用しない。 食文化は大使館の検索結果と補助資料。大使館ページ全文は取得できず、特定の料理名の断定を避けた。 最終仕上げ：AU掲載の国別案内5ページ（本文・画像）で3項目を確認。クスクスの無形文化遺産登録はUNESCOで確認し、世界遺産件数には含めない。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg",
+          "https://msgg.gov.mr/sites/default/files/2020-11/JO%201393%20F%20BIS%20DU%2015.08.2017.pdf",
+          "https://thefactbook.org/mauritania/2024",
+          "https://www.ambarim-beijing.com/About%20Mauritania.asp",
+          "https://www.globalfactbook.com/mauritania/food",
+          "https://au.int/sites/default/files/newsevents/workingdocuments/33070-wd-information_note_mauritania_english.pdf",
+          "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg",
+          "https://msgg.gov.mr/sites/default/files/2020-11/JO%201393%20F%20BIS%20DU%2015.08.2017.pdf",
+          "https://thefactbook.org/mauritania/2024",
+          "https://www.ambarim-beijing.com/About%20Mauritania.asp",
+          "https://www.globalfactbook.com/mauritania/food",
+          "https://au.int/sites/default/files/newsevents/workingdocuments/33070-wd-information_note_mauritania_english.pdf",
+          "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mr",
+        "note": "国別登録総数2件(単純合算)。掲載は2件。",
+        "items": [
+          {
+            "name": "ウアダン、シンゲッティ、ティシット、ウアラタの古いクスール",
+            "nameEn": "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
+            "category": "文化",
+            "year": 1996,
+            "url": "https://whc.unesco.org/en/statesparties/mr",
+            "note": "サハラ交易とイスラム文化の歴史を伝える4つの町。"
+          },
+          {
+            "name": "バン・ダルガン国立公園",
+            "nameEn": "Banc d'Arguin National Park",
+            "category": "自然",
+            "year": 1989,
+            "url": "https://whc.unesco.org/en/statesparties/mr",
+            "note": "砂漠と海が接し、渡り鳥が集まる沿岸の自然保護区。"
+          }
+        ]
+      }
+    }
+  },
+  mz: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "国旗は大使館の説明。国境をまたぐ遺産は初回登録年と当国追加年を区別。 UNESCO個別ページ・決議47 COM 8B.3で確認。 マプト市文化案内の魚料理と観光資料を引用する民間記事を追加。 最終仕上げ：日本語名は世界遺産検定2025年資料の検索結果に準拠。yearは遺産全体の初回登録年1999を維持し、説明に当国の追加年2025を明記。表示欄は可能なら1999年登録／2025年拡張。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 34630000,
+            "year": 2024,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 799000,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.embamocsantase.org/en/national-symbols/",
+          "https://www.wipo.int/wipolex/en/legislation/details/21389",
+          "https://whc.unesco.org/en/list/914/",
+          "https://acmm.co.mz/gastronomia?lang=en&page=0",
+          "https://www.verdewavetravel.com/en/destinos/mocambique/livro/gastronomia",
+          "https://www.sekaken.jp/pdf/202507_new.pdf",
+          "https://www.tbs.co.jp/heritage/list/122.html"
+        ],
+        "note": "国旗は大使館の説明。国境をまたぐ遺産は初回登録年と当国追加年を区別。 UNESCO個別ページ・決議47 COM 8B.3で確認。 マプト市文化案内の魚料理と観光資料を引用する民間記事を追加。 最終仕上げ：日本語名は世界遺産検定2025年資料の検索結果に準拠。yearは遺産全体の初回登録年1999を維持し、説明に当国の追加年2025を明記。表示欄は可能なら1999年登録／2025年拡張。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.embamocsantase.org/en/national-symbols/",
+          "https://www.wipo.int/wipolex/en/legislation/details/21389",
+          "https://whc.unesco.org/en/list/914/",
+          "https://acmm.co.mz/gastronomia?lang=en&page=0",
+          "https://www.verdewavetravel.com/en/destinos/mocambique/livro/gastronomia",
+          "https://www.sekaken.jp/pdf/202507_new.pdf",
+          "https://www.tbs.co.jp/heritage/list/122.html"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.embamocsantase.org/en/national-symbols/",
+          "https://www.wipo.int/wipolex/en/legislation/details/21389",
+          "https://whc.unesco.org/en/list/914/",
+          "https://acmm.co.mz/gastronomia?lang=en&page=0",
+          "https://www.verdewavetravel.com/en/destinos/mocambique/livro/gastronomia",
+          "https://www.sekaken.jp/pdf/202507_new.pdf",
+          "https://www.tbs.co.jp/heritage/list/122.html"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mz",
+        "note": "国別登録総数2件(単純合算)。掲載は2件。",
+        "items": [
+          {
+            "name": "モザンビーク島",
+            "nameEn": "Island of Mozambique",
+            "category": "文化",
+            "year": 1991,
+            "url": "https://whc.unesco.org/en/statesparties/mz",
+            "note": "インド洋交易で栄えた島の歴史的建造物群。"
+          },
+          {
+            "name": "イシマンガリソ湿地公園とマプト国立公園",
+            "nameEn": "iSimangaliso Wetland Park – Maputo National Park",
+            "category": "自然",
+            "year": 1999,
+            "url": "https://whc.unesco.org/en/statesparties/mz",
+            "note": "南アフリカの湿地公園とモザンビークのマプト国立公園にまたがる自然遺産。1999年に初回登録され、2025年にモザンビーク側が追加された。"
+          }
+        ]
+      }
+    }
+  },
+  mc: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "外務省2.02 km²と現地統計・EEAS 2.08 km²が相違。現地統計を優先し2.08を採用。埋め立て分を二重加算しない。面積の集計範囲差の詳細は未確定。人口は2026年4月10日付官報で確認。首都は既存マスター維持。 憲法資料を追加。国旗の色と公家の紋章の歴史的関係は補助資料に基づく。 最終仕上げ：現地統計2024年版17頁本文（208 ha）とEEAS 2026年資料24頁（画像も確認、2.08 km²）で採用値を再確認。資料間の集計範囲差は未確定。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "モナコ官報 2026-174号（2025年公式人口）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 38857,
+            "year": 2025,
+            "sourceName": "モナコ官報 2026-174号（2025年公式人口）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 2.08,
+            "sourceName": "モナコ政府統計 Monaco en chiffres（208 ha）およびEEAS 2026年国別資料"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://monacovoice.com/en/article/thenational-flagof-theprincipality-of-monaco",
+          "https://www.crwflags.net/FOTW/Flags/mc.html",
+          "https://data.consilium.europa.eu/doc/document/WK-3179-2026-INIT/en/pdf",
+          "https://www.gouv.mc/content/download/525365/6021062/file/MAGAZINE_160x240_IMSEE_Monaco%20en%20Chiffres%202024_09-06-2023_interactif-compress%C3%A9.pdf",
+          "https://legimonaco.mc/tnc/arrete-ministeriel/2026/04-10-2026-174",
+          "https://www.france.fr/en/article/monaco-food-and-drinks-specialties/",
+          "https://journaldemonaco.gouv.mc/Journaux/2002/Journal-7542/Constitution-du-17-decembre-1962-revisee-par-la-loi-n-1.249-du-2-avril-2002",
+          "https://www.monacostatistics.mc/content/download/525246/6019179/file/Monaco%20en%20Chiffres%202024%20-%201.%20Territoire%20et%20Environnement.pdf"
+        ],
+        "note": "外務省2.02 km²と現地統計・EEAS 2.08 km²が相違。現地統計を優先し2.08を採用。埋め立て分を二重加算しない。面積の集計範囲差の詳細は未確定。人口は2026年4月10日付官報で確認。首都は既存マスター維持。 憲法資料を追加。国旗の色と公家の紋章の歴史的関係は補助資料に基づく。 最終仕上げ：現地統計2024年版17頁本文（208 ha）とEEAS 2026年資料24頁（画像も確認、2.08 km²）で採用値を再確認。資料間の集計範囲差は未確定。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://monacovoice.com/en/article/thenational-flagof-theprincipality-of-monaco",
+          "https://www.crwflags.net/FOTW/Flags/mc.html",
+          "https://data.consilium.europa.eu/doc/document/WK-3179-2026-INIT/en/pdf",
+          "https://www.gouv.mc/content/download/525365/6021062/file/MAGAZINE_160x240_IMSEE_Monaco%20en%20Chiffres%202024_09-06-2023_interactif-compress%C3%A9.pdf",
+          "https://legimonaco.mc/tnc/arrete-ministeriel/2026/04-10-2026-174",
+          "https://www.france.fr/en/article/monaco-food-and-drinks-specialties/",
+          "https://journaldemonaco.gouv.mc/Journaux/2002/Journal-7542/Constitution-du-17-decembre-1962-revisee-par-la-loi-n-1.249-du-2-avril-2002",
+          "https://www.monacostatistics.mc/content/download/525246/6019179/file/Monaco%20en%20Chiffres%202024%20-%201.%20Territoire%20et%20Environnement.pdf"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://monacovoice.com/en/article/thenational-flagof-theprincipality-of-monaco",
+          "https://www.crwflags.net/FOTW/Flags/mc.html",
+          "https://data.consilium.europa.eu/doc/document/WK-3179-2026-INIT/en/pdf",
+          "https://www.gouv.mc/content/download/525365/6021062/file/MAGAZINE_160x240_IMSEE_Monaco%20en%20Chiffres%202024_09-06-2023_interactif-compress%C3%A9.pdf",
+          "https://legimonaco.mc/tnc/arrete-ministeriel/2026/04-10-2026-174",
+          "https://www.france.fr/en/article/monaco-food-and-drinks-specialties/",
+          "https://journaldemonaco.gouv.mc/Journaux/2002/Journal-7542/Constitution-du-17-decembre-1962-revisee-par-la-loi-n-1.249-du-2-avril-2002",
+          "https://www.monacostatistics.mc/content/download/525246/6019179/file/Monaco%20en%20Chiffres%202024%20-%201.%20Territoire%20et%20Environnement.pdf"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mc",
+        "note": "国別登録総数0件(単純合算)。掲載は0件。",
+        "items": []
+      }
+    }
+  },
+  mv: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "note": "世界遺産は0件。サンゴ石のモスクは暫定リストであり登録遺産に含めない。 観光当局の食文化資料で3品を照合。 豆知識と紹介文の重複を抑え、環礁の地形を説明。"
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等"
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省 基礎データ掲載値（概数を含む）",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 527000,
+            "year": 2024,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 298,
+            "sourceName": "外務省 基礎データ掲載値（概数を含む）"
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2026-11-18更新、2026-09-17版SIX List Oneに準拠すると明記する二次一覧で国・コードを照合（一致）。SIX公式XML/XLSは2026-12-15再取得不能。直接照合は実装前に必要。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://www.iban.com/currency-codes"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館等の国旗解説",
+        "urls": [
+          "https://www.thefactbook.org/maldives/flag",
+          "https://presidency.gov.mv/Press/Article/5304",
+          "https://www.wipo.int/wipolex/en/text/496733",
+          "https://visitmaldives.com/en/experience/mas-huni-recipe",
+          "https://visitmaldives.com/en/experience/viva-la-veg-eaters",
+          "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors"
+        ],
+        "note": "世界遺産は0件。サンゴ石のモスクは暫定リストであり登録遺産に含めない。 観光当局の食文化資料で3品を照合。 豆知識と紹介文の重複を抑え、環礁の地形を説明。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・政府観光局等",
+        "urls": [
+          "https://www.thefactbook.org/maldives/flag",
+          "https://presidency.gov.mv/Press/Article/5304",
+          "https://www.wipo.int/wipolex/en/text/496733",
+          "https://visitmaldives.com/en/experience/mas-huni-recipe",
+          "https://visitmaldives.com/en/experience/viva-la-veg-eaters",
+          "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・政府資料等",
+        "urls": [
+          "https://www.thefactbook.org/maldives/flag",
+          "https://presidency.gov.mv/Press/Article/5304",
+          "https://www.wipo.int/wipolex/en/text/496733",
+          "https://visitmaldives.com/en/experience/mas-huni-recipe",
+          "https://visitmaldives.com/en/experience/viva-la-veg-eaters",
+          "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mv",
+        "note": "国別登録総数0件(単純合算)。掲載は0件。",
+        "items": []
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)
