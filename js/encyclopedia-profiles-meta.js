@@ -9253,6 +9253,1215 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     }
   },
+  md: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/moldova/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/moldova/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 2365600,
+            "year": 2026,
+            "sourceName": "国家統計局、2026年1月1日の通常居住人口の暫定推計。ドニエストル川左岸・ベンデル市など一部地域を除く。",
+            "urls": [
+              "https://statistica.gov.md/index.php/en/population-with-usually-resident-population-by-sex-and-age-group-9578_62481.html",
+              "https://statistica.gov.md/index.php/en/the-elderly-in-the-republic-of-moldova-in-2025-9578_62658.html"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 33843,
+            "sourceName": "外務省掲載の国全体面積。人口の集計範囲とは異なる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/moldova/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "ロシア語も広く通用する。ガガウズ自治地域等の言語の扱いは全国の公用語と区別する。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/moldova/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://presedinte.md/eng/simbolurile-statului"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/moldova/data.html",
+          "https://moldova.travel/en/a/7-reasons-to-visit-moldova",
+          "https://statistica.gov.md/index.php/en/the-elderly-in-the-republic-of-moldova-in-2025-9578_62658.html"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://antrim.md/moldova-travel-guide-a-culture-to-discover/",
+          "https://moldova.travel/en/a/7-reasons-to-visit-moldova"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/md",
+        "note": "国別登録総数1件(越境重複を含む単純合算)。掲載は1件。唯一の登録資産は10か国にまたがる越境遺産。",
+        "items": [
+          {
+            "name": "シュトゥルーヴェの三角点アーチ観測地点群",
+            "nameEn": "Struve Geodetic Arc",
+            "category": "文化",
+            "year": 2005,
+            "url": "https://whc.unesco.org/en/list/1187",
+            "note": "19世紀に地球の大きさと形を調べるために設けられた測量地点群。現在の10か国にまたがる。"
+          }
+        ]
+      }
+    }
+  },
+  ma: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/morocco/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/morocco/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 38430770,
+            "year": 2025,
+            "sourceName": "世界銀行2025年推計。西サハラを除く外務省面積との集計範囲の一致は未検証。",
+            "urls": [
+              "https://data.worldbank.org/country/morocco"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 446000,
+            "sourceName": "西サハラを除く（外務省の掲載値）。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/morocco/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2011年憲法第5条はアラビア語とアマジク語を公用語と定める。フランス語も広く使われるが公用語ではない。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/morocco/data.html",
+              "https://www.chambredesrepresentants.ma/fr/titre-premier-dispositions-generales",
+              "https://codices.coe.int/codices/documents/constitution/6ca4b96b-6880-41bc-a2e7-c768cf7d95bb"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.crwflags.com/fotw/flags/ma.html"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#c1272dと辞書#dc2626の距離27.9)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/morocco/data.html"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602",
+          "https://www.visitmorocco.com/en/travel-info/food-drinks"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/ma",
+        "note": "国別登録総数9件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "フェス旧市街",
+            "nameEn": "Medina of Fez",
+            "category": "文化",
+            "year": 1981,
+            "url": "https://whc.unesco.org/en/list/170/",
+            "note": "歴史ある建築や路地が残る旧市街。"
+          },
+          {
+            "name": "マラケシ旧市街",
+            "nameEn": "Medina of Marrakesh",
+            "category": "文化",
+            "year": 1985,
+            "url": "https://whc.unesco.org/en/list/331/",
+            "note": "市場や広場、歴史的建造物が集まる旧市街。"
+          },
+          {
+            "name": "アイット・ベン・ハドゥの集落",
+            "nameEn": "Ksar of Ait-Ben-Haddou",
+            "category": "文化",
+            "year": 1987,
+            "url": "https://whc.unesco.org/en/list/444/",
+            "note": "土を使った伝統建築が集まる要塞化された集落。"
+          }
+        ]
+      }
+    }
+  },
+  mn: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/mongolia/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/mongolia/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 3591000,
+            "year": 2025,
+            "sourceName": "出典の統計年・集計範囲に準拠",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/mongolia/data.html"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 1564100,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/mongolia/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "国家公用語はモンゴル語。カザフ語なども使われる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/mongolia/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.icao.int/sites/default/files/postalhistory/mongolia_60th_anniversary_of_admission_to_the_united_nations.htm"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#da2032と辞書#dc2626の距離13.6)、青(実測#0066b3と辞書#1d4ed8の距離52.8)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/mongolia/data.html",
+          "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mongol-ger-and-its-associated-customs-00872?RL=00872"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.ifad.org/en/w/recipes-for-change/mongolia-buuz-and-lapsha",
+          "https://ich.unesco.org/en/RL/traditional-technique-of-making-airag-in-khokhuur-and-its-associated-customs-01172"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/mn",
+        "note": "国別登録総数7件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "オルホン渓谷文化的景観",
+            "nameEn": "Orkhon Valley Cultural Landscape",
+            "category": "文化",
+            "year": 2004,
+            "url": "https://whc.unesco.org/en/list/1081/",
+            "note": "遊牧社会や歴代の国家の歴史を伝える草原の文化的景観。"
+          },
+          {
+            "name": "鹿石および青銅器時代の関連遺跡群",
+            "nameEn": "Deer Stone Monuments and Related Bronze Age Sites",
+            "category": "文化",
+            "year": 2023,
+            "url": "https://whc.unesco.org/en/list/1621/",
+            "note": "動物の文様が刻まれた石碑と関連遺跡群。"
+          },
+          {
+            "name": "匈奴の貴族の墓地遺跡群",
+            "nameEn": "The Cemetery Complexes of the Xiongnu Nobility",
+            "category": "文化",
+            "year": 2026,
+            "url": "https://whc.unesco.org/en/list/1759",
+            "note": "古代の遊牧国家・匈奴の貴族の墓地8か所からなる遺跡群。出土品は当時の社会や暮らしを伝える。"
+          }
+        ]
+      }
+    }
+  },
+  me: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/montenegro/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/montenegro/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 623130,
+            "year": 2025,
+            "sourceName": "2025年・世界銀行推計（千人単位の表示値は丸め）",
+            "urls": [
+              "https://data.worldbank.org/indicator/SP.POP.TOTL?most_recent_value_desc=true"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 13812,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/montenegro/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "憲法第13条ではセルビア語、ボスニア語、アルバニア語、クロアチア語も公的使用言語。キリル文字とラテン文字は同等とされる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/montenegro/data.html",
+              "https://www.wipo.int/wipolex/en/legislation/details/6920"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.crwflags.com/FOTW/FLAGS/me_l.html",
+          "https://www.crwflags.net/FOTW/flags/me.html"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://whc.unesco.org/en/statesparties/me",
+          "https://www.mofa.go.jp/mofaj/area/montenegro/data.html",
+          "https://economy-finance.ec.europa.eu/euro/use-euro/euro-outside-euro-area_en"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.montenegro.travel/en/explore-montenegro/food-wine/food-routes"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/me",
+        "note": "国別登録総数4件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "コトルの自然と文化・歴史地域",
+            "nameEn": "Natural and Culturo-Historical Region of Kotor",
+            "category": "文化",
+            "year": 1979,
+            "url": "https://whc.unesco.org/en/list/125/",
+            "note": "湾と山に囲まれた歴史ある港町や周辺地域。"
+          },
+          {
+            "name": "ドゥルミトル国立公園",
+            "nameEn": "Durmitor National Park",
+            "category": "自然",
+            "year": 1980,
+            "url": "https://whc.unesco.org/en/list/100/",
+            "note": "山岳、氷河湖、深い峡谷などの自然景観。"
+          },
+          {
+            "name": "中世墓碑ステチュツィの墓所群",
+            "nameEn": "Stećci Medieval Tombstone Graveyards",
+            "category": "文化",
+            "year": 2016,
+            "url": "https://whc.unesco.org/en/list/1504/",
+            "note": "バルカン半島の複数国に残る中世の石造墓碑群。"
+          }
+        ]
+      }
+    }
+  },
+  jo: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/jordan/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/jordan/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 11520684,
+            "year": 2025,
+            "sourceName": "世界銀行2025年推計。世界銀行の総人口。",
+            "urls": [
+              "https://data.worldbank.org/country/jordan"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 89000,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/jordan/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "英語も通用するが、公用語と区別する。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/jordan/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.rhc.jo/en/the-jordanian-flag-and-the-national-anthem"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黒(実測#000001と辞書#111827の距離48.1)、白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 緑(先例の許容範囲を超えるため見送り、通常の文章表示のまま。)、赤(先例の許容範囲を超えるため見送り、通常の文章表示のまま。)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/jordan/data.html",
+          "https://www.rhc.jo/en/the-jordanian-flag-and-the-national-anthem"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-social-and-cultural-meanings-01849",
+          "https://edutravel.visitjordan.com/en/page/79/Food-and-Drinks"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/jo",
+        "note": "国別登録総数8件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "ペトラ",
+            "nameEn": "Petra",
+            "category": "文化",
+            "year": 1985,
+            "url": "https://whc.unesco.org/en/list/326/",
+            "note": "岩山を削って造った建築が残る古代交易都市。"
+          },
+          {
+            "name": "ワディ・ラム保護地域",
+            "nameEn": "Wadi Rum Protected Area",
+            "category": "複合",
+            "year": 2011,
+            "url": "https://whc.unesco.org/en/list/1377/",
+            "note": "岩山と砂漠の景観、古代の岩絵などを含む保護地域。"
+          },
+          {
+            "name": "アカバ海洋保護区",
+            "nameEn": "Aqaba Marine Reserve",
+            "category": "自然",
+            "year": 2026,
+            "url": "https://whc.unesco.org/en/list/1742",
+            "note": "紅海の北端に位置し、サンゴ礁や海草が育つ海域を守る自然遺産。2026年登録。"
+          }
+        ]
+      }
+    }
+  },
+  la: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/laos/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/laos/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 7873050,
+            "year": 2025,
+            "sourceName": "2025年・世界銀行推計（千人単位の表示値は丸め）",
+            "urls": [
+              "https://data.worldbank.org/indicator/SP.POP.TOTL?most_recent_value_desc=true"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 240000,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/laos/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "ラオ語とも呼ばれる。国内には多様な民族の言語がある。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/laos/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://na.gov.la/about-the-lao-pdr/?lang=en"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ce1126と辞書#dc2626の距離25.2)。 見送った項目: 濃い青(候補データのラベル自体が単色名(「青」)と完全一致しないため、既存辞書との照合対象外とし通常の文章表示のまま。)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/laos/data.html",
+          "https://ich.unesco.org/en/RL/music-of-the-khaen-01296"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.tourismlaos.org/welcome/authentic-culture/"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/la",
+        "note": "国別登録総数4件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "ルアン・パバンの町",
+            "nameEn": "Town of Luang Prabang",
+            "category": "文化",
+            "year": 1995,
+            "url": "https://whc.unesco.org/en/list/479/",
+            "note": "仏教寺院と伝統的な建物、植民地期の建築が残る町。"
+          },
+          {
+            "name": "シエンクワーンの巨大石壺遺跡群（ジャール平原）",
+            "nameEn": "Megalithic Jar Sites in Xiengkhuang – Plain of Jars",
+            "category": "文化",
+            "year": 2019,
+            "url": "https://whc.unesco.org/en/list/1587/",
+            "note": "大きな石の壺が各地に残る考古遺跡。"
+          },
+          {
+            "name": "フォンニャ＝ケバン国立公園とヒンナムノー国立公園",
+            "nameEn": "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+            "category": "自然",
+            "year": 2003,
+            "url": "https://whc.unesco.org/en/list/951",
+            "note": "ベトナムで2003年に登録された石灰岩の山地・洞窟の自然遺産。2015年に拡張され、2025年にはラオスのヒンナムノー国立公園が加わった。"
+          }
+        ]
+      }
+    }
+  },
+  lv: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/latvia/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/latvia/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 1845096,
+            "year": 2026,
+            "sourceName": "EU公式国別情報（Eurostat 2026年値）。",
+            "urls": [
+              "https://data.worldbank.org/indicator/SP.POP.TOTL?most_recent_value_desc=true",
+              "https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 64594,
+            "sourceName": "EU公式国別情報（Eurostat 2026年掲載値）。外務省の概数65,000 km²から更新。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/latvia/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "ロシア語などを使う住民もいる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/latvia/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.president.lv/en/national-symbols?consent=true",
+          "https://likumi.lv/ta/en/id/200642-law-on-the-national-flag-of-latvia"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: えんじ色(実測#981e32と辞書#8d1b3dの距離15.8)、白(実測#ffffffと辞書#ffffffの距離0)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/latvia/data.html",
+          "https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://guide.michelin.com/en/article/travel/an-introduction-to-latvia-its-cuisine"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/lv",
+        "note": "国別登録総数3件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "リガ歴史地区",
+            "nameEn": "Historic Centre of Riga",
+            "category": "文化",
+            "year": 1997,
+            "url": "https://whc.unesco.org/en/list/852/",
+            "note": "中世の街並みやアール・ヌーヴォー建築が残る歴史地区。"
+          },
+          {
+            "name": "クルディーガ旧市街",
+            "nameEn": "Old town of Kuldīga",
+            "category": "文化",
+            "year": 2023,
+            "url": "https://whc.unesco.org/en/list/1658",
+            "note": "歴史ある小都市の街路や伝統建築が残る。"
+          },
+          {
+            "name": "シュトゥルーヴェの三角点アーチ観測地点群",
+            "nameEn": "Struve Geodetic Arc",
+            "category": "文化",
+            "year": 2005,
+            "url": "https://whc.unesco.org/en/list/1187",
+            "note": "19世紀に地球の大きさと形を調べるために設けられた測量地点群。現在の10か国にまたがる。"
+          }
+        ]
+      }
+    }
+  },
+  lt: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/lithuania/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/lithuania/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 2887592,
+            "year": 2026,
+            "sourceName": "EU公式国別情報（Eurostat 2026年値）。",
+            "urls": [
+              "https://data.worldbank.org/indicator/SP.POP.TOTL?most_recent_value_desc=true",
+              "https://european-union.europa.eu/principles-countries-history/eu-countries/lithuania_en"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 65284,
+            "sourceName": "EU公式国別情報（Eurostat 2026年掲載値）。外務省の概数65,000 km²から更新。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/lithuania/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "ポーランド語、ロシア語なども使われる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/lithuania/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.lrs.lt/sip/portal.show?p_k=2&p_r=35580",
+          "https://www.lrs.lt/sip/portal.show?p_a=1745&p_k=2&p_kade_id=9&p_r=38111",
+          "https://www.lrs.lt/pls/inter/w5_show?p_b=3804&p_d=49324&p_k=2&p_r=4056"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黄(実測#fdb913と辞書#facc15の距離19.3)、赤(実測#c1272dと辞書#dc2626の距離27.9)。 見送った項目: 緑(先例の許容範囲を超えるため見送り、通常の文章表示のまま。)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://ich.unesco.org/en/RL/sodai-straw-gardens-in-lithuania-01987",
+          "https://www.mofa.go.jp/mofaj/area/lithuania/data.html",
+          "https://ich.unesco.org/en/RL/the-baltic-song-and-dance-celebrations-00087"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://lithuania.travel/en/what-to-do/food-and-drink/lithuanian-products/cepelinai",
+          "https://lithuania.travel/en/what-to-do/food-and-drink/"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/lt",
+        "note": "国別登録総数5件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "ヴィルニュスの歴史地区",
+            "nameEn": "Vilnius Historic Centre",
+            "category": "文化",
+            "year": 1994,
+            "url": "https://whc.unesco.org/en/list/541/",
+            "note": "多様な時代の教会や歴史建築が残る旧市街。"
+          },
+          {
+            "name": "クルシュー砂州",
+            "nameEn": "Curonian Spit",
+            "category": "文化",
+            "year": 2000,
+            "url": "https://whc.unesco.org/en/list/994/",
+            "note": "砂丘と人々の暮らしがつくった細長い砂州の景観。ロシアと共有。"
+          },
+          {
+            "name": "モダニズム建築の都市カウナス：楽観主義の建築（1919〜1939年）",
+            "nameEn": "Modernist Kaunas: Architecture of Optimism, 1919-1939",
+            "category": "文化",
+            "year": 2023,
+            "url": "https://whc.unesco.org/en/list/1661/documents/",
+            "note": "戦間期に発展したカウナスの近代建築群。"
+          }
+        ]
+      }
+    }
+  },
+  ly: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/libya/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/libya/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 7458555,
+            "year": 2025,
+            "sourceName": "出典の統計年・集計範囲に準拠",
+            "urls": [
+              "https://data.worldbank.org/country/libya"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 1760000,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/libya/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "2011年暫定憲法ではアラビア語を公用語とする。アマジク語など他の文化集団の言語は国語として扱い、公用語と区別する。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/libya/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://mohammedelsenussi.org/history/flag-and-crown/",
+          "https://www.thefactbook.org/libya/flag?edition=2013",
+          "https://www.thefactbook.org/libya/flag?edition=2010"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#e70013と辞書#dc2626の距離43.9)、黒(実測#000001と辞書#111827の距離48.1)、緑(実測#239e46と辞書#16a34aの距離14.5)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/libya/data.html",
+          "https://whc.unesco.org/en/statesparties/ly"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://libyanheritagehouse.org/arts-culture/libyan-cuisine"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/ly",
+        "note": "国別登録総数5件(越境重複を含む単純合算)。掲載は3件。国別登録数。代表例は最大3件。越境資産を含む。",
+        "items": [
+          {
+            "name": "レプティス・マグナの古代遺跡",
+            "nameEn": "Archaeological Site of Leptis Magna",
+            "category": "文化",
+            "year": 1982,
+            "url": "https://whc.unesco.org/en/list/183/",
+            "note": "地中海交易で栄えた古代ローマ都市の遺跡。2026年の委員会決議では危機遺産指定が継続。"
+          },
+          {
+            "name": "クーリナの古代遺跡",
+            "nameEn": "Archaeological Site of Cyrene",
+            "category": "文化",
+            "year": 1982,
+            "url": "https://whc.unesco.org/en/list/190/",
+            "note": "古代ギリシャ・ローマ時代の建造物や遺構。2026年の委員会決議では危機遺産指定が継続。"
+          },
+          {
+            "name": "ガダーミスの旧市街",
+            "nameEn": "Old Town of Ghadamès",
+            "category": "文化",
+            "year": 1986,
+            "url": "https://whc.unesco.org/en/list/362",
+            "note": "サハラのオアシスに発展した伝統的な街並み。2025年に危機遺産一覧から外れたが、世界遺産登録は継続。"
+          }
+        ]
+      }
+    }
+  },
+  li: {
+    "confirmedDate": "2026-12-15",
+    "fields": {
+      "catchphrase": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/liechtenstein/data.html"
+        ]
+      },
+      "introduction": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省基礎データ等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/liechtenstein/data.html"
+        ]
+      },
+      "basicInfo": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・世界銀行・EU(Eurostat)等の公式統計",
+        "subfields": {
+          "population": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "value": 41228,
+            "year": 2025,
+            "sourceName": "2025年12月末の常住人口",
+            "urls": [
+              "https://www.llv.li/en/news/topics-lt%3Cbevoelkerungsstand%3Egt-and-lt%3Cerwerbstaetigkeit%3Egt-updated-7"
+            ]
+          },
+          "area": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "km2": 160,
+            "sourceName": "外務省基礎データ等",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/liechtenstein/data.html"
+            ]
+          },
+          "officialLanguages": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "日常会話ではアレマン系の方言も使われる。",
+            "urls": [
+              "https://www.mofa.go.jp/mofaj/area/liechtenstein/data.html"
+            ]
+          },
+          "currencies": {
+            "status": "confirmed_partial",
+            "confirmedDate": "2026-12-15",
+            "note": "通貨コードをEU TED公式コード一覧の検索結果で再照合した。SIX List One XMLの直接取得は失敗しており、原表との直接照合は未完了のため出典ステータスはconfirmed_partialとする。",
+            "urls": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/currency.html"
+            ]
+          }
+        }
+      },
+      "flagMeaning": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "政府・大使館・議会等の国旗解説",
+        "urls": [
+          "https://www.llv.li/en/national-administration/government-chancellery-unit/coat-of-arms-and-colors-of-liechtenstein/colors",
+          "https://flaginstitute.org/flag-of-liechtenstein/",
+          "https://www.konsulate.li/liechtenstein/?lang=en"
+        ],
+        "note": "候補データの色・形状の象徴説明を、既存のFLAG_COLOR_SWATCHES辞書との実測RGB距離を確認したうえで色見本付き表示へ変換した。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ce1126と辞書#dc2626の距離25.2)。 見送った項目: 青(先例の許容範囲を大きく超えるため見送り、通常の文章表示のまま。)。"
+      },
+      "trivia": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "外務省・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://www.mofa.go.jp/mofaj/area/liechtenstein/data.html"
+        ]
+      },
+      "foodCulture": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "観光局・UNESCO無形文化遺産一覧等",
+        "urls": [
+          "https://en.tourismus.li/kaesknoepfle-essen-in-liechtenstein.html"
+        ]
+      },
+      "heritageStatus": {
+        "status": "confirmed_partial",
+        "confirmedDate": "2026-12-15",
+        "sourceName": "UNESCO世界遺産センター",
+        "url": "https://whc.unesco.org/en/statesparties/?action=table",
+        "note": "UNESCO世界遺産条約締約国一覧にLiechtensteinの掲載がなく、国別ページも存在しない(2026-12-15確認)。世界遺産登録なし。",
+        "items": []
+      }
+    }
+  },
 };
 
 // Node(オフライン検証ツール等)からの読み込み専用。ブラウザ(index.html)

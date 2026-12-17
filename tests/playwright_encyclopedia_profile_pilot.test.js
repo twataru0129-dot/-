@@ -613,11 +613,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       await backToList(page);
     }
 
-    // ---------- テスト16: 第18弾追加後もENCYCLOPEDIA_PROFILESの登録件数は
-    // 181件(アイスランド+第1弾〜第18弾の各10か国)のみで、無関係な国が
+    // ---------- テスト16: 第19弾追加後もENCYCLOPEDIA_PROFILESの登録件数は
+    // 191件(アイスランド+第1弾〜第19弾の各10か国)のみで、無関係な国が
     // 巻き込まれていない ----------
     const profileKeyCount = await page.evaluate(() => Object.keys(ENCYCLOPEDIA_PROFILES).length);
-    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が181件(アイスランド+第1弾〜第18弾の各10か国)", profileKeyCount === 181);
+    check("テスト16: ENCYCLOPEDIA_PROFILESの登録件数が191件(アイスランド+第1弾〜第19弾の各10か国)", profileKeyCount === 191);
 
     // ---------- テスト17: 第1弾品質改善①: 国旗の意味の色ラベル(色名+コロン)
     // が折り返されず、色見本・色名・説明文が適切に配置される ----------
@@ -1855,6 +1855,119 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     await openDetail(page, "my");
     const myAfterBatch18 = await dumpDetail(page);
     check("テスト54: 第17弾(マレーシア)の世界遺産が引き続き3件", myAfterBatch18.heritageItemCount === 3);
+    await backToList(page);
+
+    // ---------- テスト55: 第19弾(10か国)の掲載内容が実装データと一致する ----------
+    const batch19Expected = {
+      md: { name: "モルドバ", capital: "キシナウ", region: "ヨーロッパ", heritageCount: 1, triviaCount: 3, lang: /ルーマニア語/, currency: /モルドバ・レイ/, currencyCode: /MDL/ },
+      ma: { name: "モロッコ", capital: "ラバト", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /モロッコ・ディルハム/, currencyCode: /MAD/ },
+      mn: { name: "モンゴル", capital: "ウランバートル", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /モンゴル語/, currency: /トゥグルグ/, currencyCode: /MNT/ },
+      me: { name: "モンテネグロ", capital: "ポドゴリツァ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /モンテネグロ語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      jo: { name: "ヨルダン", capital: "アンマン", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /ヨルダン・ディナール/, currencyCode: /JOD/ },
+      la: { name: "ラオス", capital: "ビエンチャン", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ラオス語/, currency: /キープ/, currencyCode: /LAK/ },
+      lv: { name: "ラトビア", capital: "リガ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /ラトビア語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      lt: { name: "リトアニア", capital: "ビリニュス", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /リトアニア語/, currency: /ユーロ/, currencyCode: /EUR/ },
+      ly: { name: "リビア", capital: "トリポリ", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /アラビア語/, currency: /リビア・ディナール/, currencyCode: /LYD/ },
+      li: { name: "リヒテンシュタイン", capital: "ファドゥーツ", region: "ヨーロッパ", heritageCount: 0, triviaCount: 2, lang: /ドイツ語/, currency: /スイス・フラン/, currencyCode: /CHF/ },
+    };
+    for (const [id, exp] of Object.entries(batch19Expected)) {
+      await openDetail(page, id);
+      const d = await dumpDetail(page);
+      check(`テスト55[${id}]: 国名が一致`, d.name === exp.name);
+      check(`テスト55[${id}]: 首都が一致(既存国マスターを維持)`, d.capital === exp.capital);
+      check(`テスト55[${id}]: 地域が一致(既存国マスターを維持)`, d.region === exp.region);
+      check(`テスト55[${id}]: キャッチコピーが表示される`, d.catchphraseHidden === false && typeof d.catchphrase === "string" && d.catchphrase.length > 0);
+      check(`テスト55[${id}]: 基本情報が4項目`, d.basicInfoItems.length === 4);
+      check(`テスト55[${id}]: 公用語/主な言語の表示`, exp.lang.test(d.basicInfoItems[2]));
+      check(`テスト55[${id}]: 通貨名の表示`, exp.currency.test(d.basicInfoItems[3]));
+      check(`テスト55[${id}]: 通貨コードの表示`, exp.currencyCode.test(d.basicInfoItems[3]));
+      check(`テスト55[${id}]: 国旗の意味セクションが表示される`, d.flagMeaningHidden === false);
+      check(`テスト55[${id}]: 豆知識件数が実装データと一致`, d.triviaItems.length === exp.triviaCount);
+      check(`テスト55[${id}]: 食文化セクションが表示される`, d.foodHidden === false);
+      if (exp.heritageCount === 0) {
+        check(`テスト55[${id}]: 世界遺産件数0件(未登録表示)`, d.heritageItemCount === 0 && d.heritageNoneHidden === false);
+      } else {
+        check(`テスト55[${id}]: 世界遺産件数が実装データと一致`, d.heritageItemCount === exp.heritageCount);
+      }
+      // 第19弾の特例対象(jp)以外の国は、面積カードに日本との比較表示が
+      // 引き続き維持されていること(面積比較の特例がid==="jp"のみに
+      // 限定されていることの裏付け)
+      check(`テスト55[${id}]: 面積カードに日本との比較表示が維持される(jp以外は特例対象外)`, /日本の(約|1\/)/.test(d.basicInfoItems[1]));
+      await backToList(page);
+    }
+
+    // ---------- テスト56: 第19弾追加後も第1弾〜第18弾(アイスランド含む)の
+    // 表示内容・面積表示統一仕様(PR #171)・直近の品質改善ラウンドの変更に
+    // 変化が無いこと(回帰確認) ----------
+    await openDetail(page, "is");
+    const isAfterBatch19 = await dumpDetail(page);
+    check("テスト56: アイスランドの世界遺産が引き続き3件", isAfterBatch19.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "ch");
+    const chAfterBatch19 = await dumpDetail(page);
+    check("テスト56: 第8弾(スイス)の正方形国旗表示が引き続き維持される", chAfterBatch19.flagSquareClass === true);
+    await backToList(page);
+    await openDetail(page, "my");
+    const myAfterBatch19 = await dumpDetail(page);
+    check("テスト56: 第17弾(マレーシア)の世界遺産が引き続き3件", myAfterBatch19.heritageItemCount === 3);
+    await backToList(page);
+    await openDetail(page, "za");
+    const zaAfterBatch19 = await dumpDetail(page);
+    check("テスト56: 第18弾(南アフリカ)の世界遺産が引き続き3件", zaAfterBatch19.heritageItemCount === 3);
+    await backToList(page);
+
+    // ---------- テスト57: 第19弾の特例: 日本(jp)の面積カードから
+    // 「日本の約1倍」の比較表示だけを取り除き、面積値自体(約37.8万km²)は
+    // 従来どおり表示する。前後のナビゲーション(他国→日本→他国)でも
+    // 比較表示が残留・消失しないことを確認する ----------
+    await openDetail(page, "jp");
+    const jpDetail = await dumpDetail(page);
+    check("テスト57[jp]: 面積の値(約37.8万km²)は引き続き表示される", /約37\.8万km²/.test(jpDetail.basicInfoItems[1]));
+    check("テスト57[jp]: 「日本の」という比較表示の文言が一切含まれない", !jpDetail.basicInfoItems[1].includes("日本の"));
+    check("テスト57[jp]: 括弧付きの比較表示(例:「（日本の約1倍）」)が一切含まれない", !/（.*倍.*）|（.*1\/.*）/.test(jpDetail.basicInfoItems[1]));
+    const jpAreaSubHidden = await page.evaluate(() => {
+      const items = Array.from(document.querySelectorAll("#ency-detail-basicinfo-grid .ency-detail-basicinfo-item"));
+      const areaItem = items.find((el) => el.textContent.includes("面積"));
+      return areaItem ? !areaItem.querySelector(".ency-detail-basicinfo-item-sub") : null;
+    });
+    check("テスト57[jp]: 面積カードの比較表示用DOM要素(sub)自体が生成されない(CSSで隠しているだけではない)", jpAreaSubHidden === true);
+    await backToList(page);
+    // 他国(例: フランス)を経由してから日本に戻っても、比較表示が復活
+    // (残留)しないことを確認する
+    await openDetail(page, "fr");
+    await backToList(page);
+    await openDetail(page, "jp");
+    const jpDetail2 = await dumpDetail(page);
+    check("テスト57[jp]: 他国→日本の遷移後も比較表示が復活しない", !jpDetail2.basicInfoItems[1].includes("日本の"));
+    await backToList(page);
+    // 日本→他国の遷移でも、他国側に日本の非表示設定が誤って引き継がれ
+    // ないことを確認する(IDベースの判定であることの裏付け)
+    await openDetail(page, "jp");
+    await backToList(page);
+    await openDetail(page, "fr");
+    const frAfterJp = await dumpDetail(page);
+    check("テスト57[fr]: 日本の直後に開いても、他国の比較表示は維持される(id===\"jp\"のみの特例であることの確認)", /日本の(約|1\/)/.test(frAfterJp.basicInfoItems[1]));
+    await backToList(page);
+    // formatAreaRatioForTest自体(id非依存の純粋関数)は、日本と全く同じ
+    // 面積値を渡しても「約1倍」を返すこと。本番の特例はrenderBasicInfo
+    // 側のid==="jp"分岐だけで実現しており、面積の値そのものや
+    // formatAreaRatioの計算ロジックでは一切判定していないことの証明
+    const sameAreaRatio = await page.evaluate(() => EncyclopediaModule.formatAreaRatioForTest(377973.68));
+    check("テスト57: formatAreaRatioForTest自体は日本と同じ面積値でも「約1倍」を計算する(値ベースの判定ではないことの証明)", sameAreaRatio === "約1倍");
+    // 仮に日本と全く同じ面積値を持つ別の国(id!=="jp")があったとしても、
+    // 比較表示が維持されることをモンキーパッチで直接検証する
+    await page.evaluate(() => {
+      window.__ORIG_PROFILES_BACKUP_JP__ = JSON.parse(JSON.stringify(ENCYCLOPEDIA_PROFILES));
+      if (!ENCYCLOPEDIA_PROFILES.is) throw new Error("fixture country is missing");
+      ENCYCLOPEDIA_PROFILES.is.basicInfo.area = { km2: 377973.68 };
+    });
+    await openDetail(page, "is");
+    const isSameAreaAsJapan = await dumpDetail(page);
+    check(
+      "テスト57[is疑似]: 日本と全く同じ面積値(377973.68km²)を持つ別の国(id!==\"jp\")では比較表示が維持される(IDベースの判定であることの直接証明)",
+      /日本の約1倍/.test(isSameAreaAsJapan.basicInfoItems[1])
+    );
+    await page.evaluate(() => { Object.assign(ENCYCLOPEDIA_PROFILES, window.__ORIG_PROFILES_BACKUP_JP__); });
     await backToList(page);
 
     // ---------- テスト9: コンソール/ページエラーが一切発生していない ----------

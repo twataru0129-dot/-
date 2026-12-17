@@ -204,7 +204,7 @@ const EncyclopediaModule = (() => {
 
   // 基本情報(人口・面積・公用語・通貨)。4項目のうち実際にデータが
   // 揃っている項目だけをカードとして並べる(一部だけ未入力でも安全)
-  function renderBasicInfo(profile) {
+  function renderBasicInfo(profile, countryId) {
     const section = $("ency-detail-basicinfo");
     const grid = $("ency-detail-basicinfo-grid");
     grid.innerHTML = "";
@@ -228,7 +228,13 @@ const EncyclopediaModule = (() => {
       if (bi.area && typeof bi.area.km2 === "number") {
         const areaText = formatAreaDisplay(bi.area.km2);
         if (areaText) {
-          const ratioText = formatAreaRatio(bi.area.km2);
+          // 第19弾の特例: 日本(id==="jp")自身の面積カードでは、基準との
+          // 比較(「日本の約1倍」)に意味がないため、比較文字列を組み立てない。
+          // IDのみで判定し、面積値が基準と一致するかどうかでは判定しない
+          // (仮に他国が日本と同じ面積値を持っても、その国の比較表示は
+          // 維持する)。formatAreaRatio自体・面積の生値・共通計算ロジック・
+          // 他国の表示は一切変更しない
+          const ratioText = (countryId === "jp") ? "" : formatAreaRatio(bi.area.km2);
           items.push({
             icon: "icon-ency-mountain",
             label: "面積",
@@ -810,7 +816,7 @@ const EncyclopediaModule = (() => {
     // 世界図鑑モード強化(先行実装: アイスランド)。5セクションとも、
     // 国を切り替えるたびに必ず呼び出し、前の国の内容が残らないように
     // する(各関数の先頭でinnerHTML/textContentを都度リセットしている)
-    renderBasicInfo(profile);
+    renderBasicInfo(profile, id);
     renderFlagMeaning(profile);
     renderTrivia(profile);
     renderFoodCulture(profile);
