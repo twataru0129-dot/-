@@ -11155,6 +11155,23 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           { "name": "クヤター：氷床の縁のノース人とイヌイットの農業景観", "year": 2017, "type": "文化", "unescoId": 1536, "stateParty": "デンマーク", "status": "confirmed_partial" },
           { "name": "アーシヴィスイト＝ニピサット：氷と海の間のイヌイットの狩猟地", "year": 2018, "type": "文化", "unescoId": 1557, "stateParty": "デンマーク", "status": "confirmed_partial" }
         ]
+      },
+      "politicalStatusNote": {
+        "sourceName": "デンマーク首相府(自治・言語)",
+        "url": "https://english.stm.dk/the-prime-ministers-office/the-unity-of-the-realm/greenland/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "デンマーク首相府(自治・言語)",
+        "url": "https://english.stm.dk/the-prime-ministers-office/the-unity-of-the-realm/greenland/",
+        "note": "1979年自治制度・2009年自治法(権限拡大・独立選択時の手続)ともに検索取得情報で照合（個別本文の全件確認は未実施）。historyTimelineの各出来事も同一出典に基づく。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(ヌーク)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。広く知られた事実として扱うが、本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
       }
     }
   },
@@ -11229,6 +11246,23 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター一覧・登録国(中国)別ページ",
         "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/cn",
         "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "香港特別行政区政府(基本法)",
+        "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "香港特別行政区政府(基本法)",
+        "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
+        "note": "1997年7月1日の返還・特別行政区発足は検索取得情報で照合（個別本文の全件確認は未実施）。historyTimelineの出来事も同一出典に基づく。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(香港)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
         "status": "confirmed_partial"
       }
     }
@@ -11327,6 +11361,23 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sites": [
           { "name": "マカオ歴史地区", "year": 2005, "type": "文化", "unescoId": 1110, "stateParty": "中国", "status": "confirmed_partial" }
         ]
+      },
+      "politicalStatusNote": {
+        "sourceName": "マカオ特別行政区政府(基本法)",
+        "url": "https://www.gov.mo/en/content/laws/constitutional-documents/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "マカオ特別行政区政府(基本法)",
+        "url": "https://www.gov.mo/en/content/laws/constitutional-documents/",
+        "note": "16世紀以降のポルトガル統治・1999年12月20日の返還ともに検索取得情報で照合（個別本文の全件確認は未実施）。historyTimelineの出来事も同一出典に基づく。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(マカオ)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
       }
     }
   },
@@ -11401,6 +11452,23 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター一覧・登録国(デンマーク)別ページ",
         "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/dk",
         "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "フェロー諸島自治政府(自治制度)",
+        "url": "https://www.government.fo/en/foreign-relations/constitutional-status/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "フェロー諸島自治政府(自治制度・自治法)",
+        "url": "https://www.government.fo/en/foreign-relations/constitutional-status/ ; https://www.government.fo/en/foreign-relations/the-home-rule-act",
+        "note": "北欧系の人々の定住・1948年自治法の確立ともに検索取得情報で照合（個別本文の全件確認は未実施）。historyTimelineの出来事も同一出典に基づく。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(トースハウン)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
         "status": "confirmed_partial"
       }
     }
@@ -11481,6 +11549,21 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           { "name": "ハワイ火山国立公園", "year": 1987, "type": "自然", "unescoId": 409, "stateParty": "アメリカ合衆国", "status": "confirmed_partial" },
           { "name": "パパハナウモクアケア", "year": 2010, "type": "複合", "unescoId": 1326, "stateParty": "アメリカ合衆国", "status": "confirmed_partial", "scopeNote": "保護区・世界遺産・州域は同一視しない(候補データのscopeNoteを引き継ぎ)" }
         ]
+      },
+      "politicalStatusNote": {
+        "sourceName": "候補データ(v4)の自由記述。「米国の州」という記述を直接主題としたv4出典(URL付き)は無い(introductionの国勢調査局出典は人口・面積のみを対象とする)。",
+        "note": "原典未確認のため格上げしない。広く知られた統治形態として扱うが、本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "候補データ(v4)の自由記述。王政転覆(1893年)・併合(1898年)・州昇格(1959年)の歴史叙述を直接主題としたv4出典(URL付き)は無い。",
+        "note": "原典未確認のため格上げしない。historyTimelineの出来事についても同様(本ラウンドでは独自の一次資料URLは特定していない、総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。州都名(ホノルル)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
       }
     }
   },
@@ -11555,6 +11638,22 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "UNESCO世界遺産センター一覧・登録国(米国)別ページ",
         "url": "https://whc.unesco.org/en/list ; https://whc.unesco.org/en/statesparties/us",
         "note": "検索結果確認、登録資産全件の所在地精査は未完了。確定0件とは断定せず「掲載情報なし（確認中）」として表示している。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "国連総会第4委員会(非自治地域リスト)",
+        "url": "https://transcripts.un.org/en/ga/c4/81/2",
+        "note": "検索結果確認（直接本文未確認）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "候補データ(v4)の自由記述。スペイン統治(〜1898年)・日本占領(第二次世界大戦中)・1950年Organic Actの歴史叙述を直接主題としたv4出典(URL付き)は、Organic Actの枠組み部分を除き無い。",
+        "note": "米国統治下となった経緯・日本占領の記述自体は原典未確認のため格上げしない。historyTimelineの出来事についても同様(本ラウンドでは独自の一次資料URLは特定していない、総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(ハガニア)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
         "status": "confirmed_partial"
       }
     }
@@ -11634,6 +11733,22 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sites": [
           { "name": "ウィレムスタット歴史地区、中心市街と港", "year": 1997, "type": "文化", "unescoId": 819, "stateParty": "オランダ王国", "status": "confirmed_partial" }
         ]
+      },
+      "politicalStatusNote": {
+        "sourceName": "オランダ政府(王国の構成)",
+        "url": "https://www.government.nl/themes/justice-security-and-defence/security-strategy-for-the-kingdom-of-the-netherlands/question-and-answer/what-are-the-different-parts-of-the-kingdom-of-the-netherlands",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "候補データ(v4)の自由記述。オランダの植民地支配・奴隷制・オランダ領アンティル編入の歴史叙述を直接主題としたv4出典(URL付き)は、2010年10月10日の解体(王国の構成への再編)部分を除き無い。",
+        "note": "植民地期の歴史叙述自体は原典未確認のため格上げしない。historyTimelineの出来事についても同様(本ラウンドでは独自の一次資料URLは特定していない、総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。首都名(ウィレムスタット)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
       }
     }
   },
@@ -11717,6 +11832,17 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-constitutionnelle-relatif-a-la-nouvelle-caledonie.html ; https://www.legifrance.gouv.fr/eli/convention/2026/1/24/MOMX2602246X/jo/texte",
         "note": "本文確認（2026-12-16）。2026年12月16日の上院公開ページでは引き続き審議中。",
         "status": "confirmed"
+      },
+      "historyNote": {
+        "sourceName": "オーストラリア外務貿易省(DFAT)「New Caledonia country brief」(現行制度とヌメア協定・組織法) ／ フランス政府補完合意官報",
+        "url": "https://www.dfat.gov.au/geo/new-caledonia/new-caledonia-country-brief ; https://www.legifrance.gouv.fr/eli/convention/2026/1/24/MOMX2602246X/jo/texte",
+        "note": "1998年ヌメア協定以降の制度・2025年ブージヴァル合意／2026年1月エリゼ＝ウディノ補完合意は検索結果確認（直接本文未確認、補完合意官報は検索結果確認）。1853年のフランス領有宣言自体は候補データ(v4)の自由記述で、直接主題としたv4出典(URL付き)は無く原典未確認のため格上げしない。憲法改正案の審議経過はpoliticalStatusNoteと同一出典(本文確認)。historyTimelineの出来事も同様の出典区分に基づく。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(ヌメア)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
       }
     }
   },
@@ -11796,6 +11922,22 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "英国外務省(共同声明)・アルゼンチン外務省(2026年1月3日声明)・国連条約集",
         "url": "https://www.gov.uk/government/news/joint-statement-on-the-falkland-islands-from-the-foreign-secretary-and-attorney-general ; https://www.cancilleria.gob.ar/en/announcements/news/question-malvinas-islands-argentina-reaffirms-its-legitimate-sovereignty-rights-2 ; https://treaties.un.org/pages/ViewDetails.aspx?chapter=4&mtdsg_no=IV-9&src=TREATY",
         "note": "英国政府の立場・アルゼンチン政府の立場ともに本文確認。国連条約集の記録は検索結果確認（当事国の声明を含む）。",
+        "status": "confirmed_partial"
+      },
+      "politicalStatusNote": {
+        "sourceName": "英国外務省(共同声明)・国連総会第4委員会(非自治地域リスト)。sovereigntyClaimsNoteと一部出典を共有する。",
+        "url": "https://www.gov.uk/government/news/joint-statement-on-the-falkland-islands-from-the-foreign-secretary-and-attorney-general ; https://transcripts.un.org/en/ga/c4/81/2",
+        "note": "英国の海外領土・自治政府・英国政府の主権主張は本文確認。国連非自治地域リストへの掲載は検索結果確認（直接本文未確認）。アルゼンチンの主張併記部分はsovereigntyClaimsNoteを参照。",
+        "status": "confirmed_partial"
+      },
+      "historyNote": {
+        "sourceName": "候補データ(v4)の自由記述。1833年以降の英国統治・1982年紛争の歴史叙述を直接主題としたv4出典(URL付き)は、紛争後の主権問題未解決という結論部分を除き無い。",
+        "note": "1833年以降の統治経緯自体は原典未確認のため格上げしない。主権問題が未解決である点は国連条約集の記録(検索結果確認)・英国政府/アルゼンチン政府双方の声明(本文確認)に基づく。historyTimelineの出来事についても同様(本ラウンドでは独自の一次資料URLは特定していない、総合品質点検へ引き継ぎ)。",
+        "status": "confirmed_partial"
+      },
+      "administrativeCenterNote": {
+        "sourceName": "候補データ(v4)の自由記述。行政中心地名(スタンリー)を直接主題とした個別のv4出典は無い。",
+        "note": "原典未確認のため格上げしない。本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
         "status": "confirmed_partial"
       }
     }

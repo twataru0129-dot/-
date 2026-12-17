@@ -262,6 +262,104 @@ async function backToList(page) {
   check("テスト5: フィクスチャを2件開いた後でも、日本(国)の表示は正常(地位チップ・主権主張はhiddenのまま)", jpAfterFixtures.name === "日本" && jpAfterFixtures.statusChipHidden === true && jpAfterFixtures.sovereigntyHidden === true);
   await backToList(page);
 
+  // --- フィクスチャ3(ラウンド2追加): 地域専用のregionSwatch未登録かつ
+  // 国向け辞書FLAG_COLOR_SWATCHESには登録済みの色名("赤")を使い、
+  // renderFlagMeaningが国向け辞書へフォールバックしないことを確認する。
+  // 「赤」はjs/encyclopedia.jsのFLAG_COLOR_SWATCHESに#dc2626として
+  // 登録されているが、本フィクスチャの地域ID(zzfixture_swatch)は
+  // REGION_FLAG_SWATCHESに一切登録していないため、色見本(スウォッチ)
+  // 無しの文章のみの項目として描画されるのが正しい(ラウンド2での
+  // フォールバック除去の回帰防止)
+  const swatchFixture = {
+    region: {
+      id: "zzfixture_swatch", name: "テスト用スウォッチ地域", englishName: "Test Swatch Area",
+      region: "asia", regionJa: "アジア", flag: "./assets/flags/jp.svg",
+      aliases: ["テスト用スウォッチ地域"], mapCode: "ZZ3", lat: 0, lng: 0,
+      infoLabel: "区分", infoValue: "テスト用(色見本フォールバック確認)",
+      description: "テスト用の説明3。", mapOnly: true, quizEligible: false,
+      isFlagImage: false, randomEligible: false,
+    },
+    profile: {
+      catchphrase: "テスト用キャッチコピー3",
+      introduction: "テスト用の紹介文3。",
+      flagMeaning: {
+        items: [
+          { color: "赤", text: "テスト用の赤の説明(地域専用辞書には未登録)。" },
+          { text: "色を持たない項目(比較対照用)。" },
+        ],
+      },
+    },
+    regionDetail: {
+      uiType: "geography",
+      flagHeading: "地域の象徴",
+      flagAlt: "テスト用スウォッチ地域のアイコン",
+      politicalStatus: null,
+      internationalStatus: null,
+      history: null,
+      historyTimeline: [],
+      sovereigntyClaims: [],
+      administrativeCenter: null,
+    },
+  };
+
+  const r3 = await openFixture(page, swatchFixture);
+  const r3Detail = await page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list li"));
+    return items.map((li) => ({
+      swatched: li.classList.contains("ency-detail-flagmeaning-item-swatched"),
+      hasSwatchEl: !!li.querySelector(".ency-detail-flagmeaning-swatch"),
+      text: li.textContent.trim(),
+    }));
+  });
+  check("テスト6[色見本フォールバック防止・赤]: renderDetailが例外を投げない", r3.threw === null);
+  check("テスト6[色見本フォールバック防止・赤]: flagMeaningセクションが表示される", r3.dump.flagMeaningHidden === false);
+  check("テスト6[色見本フォールバック防止・赤]: 「赤」項目に色見本クラスが付与されない(国向け辞書へフォールバックしていない)", r3Detail[0] && r3Detail[0].swatched === false);
+  check("テスト6[色見本フォールバック防止・赤]: 「赤」項目に実際の色見本<span>要素が存在しない", r3Detail[0] && r3Detail[0].hasSwatchEl === false);
+  check("テスト6[色見本フォールバック防止・赤]: 「赤」項目のテキストは文章のみで正しく表示される", r3Detail[0] && r3Detail[0].text === "赤：テスト用の赤の説明(地域専用辞書には未登録)。");
+  check("テスト6[色見本フォールバック防止・赤]: 色を持たない比較項目も通常どおり表示される", r3Detail[1] && r3Detail[1].text === "色を持たない項目(比較対照用)。" && r3Detail[1].swatched === false);
+  check("テスト6[色見本フォールバック防止・赤]: 新規コンソールエラーが発生していない", r3.newConsoleErrors === 0);
+  await backToList(page);
+
+  // 通常編(国)側は引き続きFLAG_COLOR_SWATCHESで「赤」が色見本付きで
+  // 表示されることを確認する(国向け辞書自体・描画ロジックが
+  // ラウンド2の変更で壊れていないことの回帰確認)
+  const countryRedFixture = {
+    region: {
+      id: "zzfixture_countryred", name: "テスト用国フィクスチャ", englishName: "Test Country Fixture",
+      region: "asia", regionJa: "アジア", flag: "./assets/flags/jp.svg",
+      aliases: ["テスト用国フィクスチャ"], mapCode: "ZZ4", lat: 0, lng: 0,
+      infoLabel: "首都", infoValue: "テスト用首都",
+      description: "テスト用の説明4。", mapOnly: true, quizEligible: false,
+      isFlagImage: true, randomEligible: false,
+    },
+    profile: {
+      catchphrase: "テスト用キャッチコピー4",
+      introduction: "テスト用の紹介文4。",
+      flagMeaning: { items: [{ color: "赤", text: "テスト用の赤の説明(国向け辞書に登録済み)。" }] },
+    },
+    regionDetail: null,
+  };
+  // regionId=nullでopenFixtureを呼ぶため、ENCYCLOPEDIA_REGION_DETAILSには
+  // 敢えて登録しない(通常編の国と同じ経路を通すための最小フィクスチャ)
+  await page.evaluate((fx) => {
+    MAP_ONLY_REGIONS.push(fx.region);
+    ENCYCLOPEDIA_PROFILES[fx.region.id] = fx.profile;
+  }, countryRedFixture);
+  await page.evaluate((id) => { EncyclopediaModule.openDetailById(id); }, countryRedFixture.region.id);
+  await page.waitForSelector("#screen-trophy-award.active, #screen-encyclopedia-detail.active", { timeout: 5000 }).catch(() => {});
+  await dismissAwardIfShown(page);
+  await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(80);
+  const r4Detail = await page.evaluate(() => {
+    const items = Array.from(document.querySelectorAll("#ency-detail-flagmeaning-list li"));
+    return items.map((li) => ({
+      swatched: li.classList.contains("ency-detail-flagmeaning-item-swatched"),
+      bg: li.querySelector(".ency-detail-flagmeaning-swatch") ? li.querySelector(".ency-detail-flagmeaning-swatch").style.backgroundColor : null,
+    }));
+  });
+  check("テスト7[国向け辞書の回帰確認]: regionId未指定(通常編扱い)の「赤」は従来どおり色見本付きで表示される", r4Detail[0] && r4Detail[0].swatched === true && r4Detail[0].bg === "rgb(220, 38, 38)");
+  await backToList(page);
+
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   await browser.close();
   server.close();

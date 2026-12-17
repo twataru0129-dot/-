@@ -352,17 +352,20 @@ const EncyclopediaModule = (() => {
     items.forEach((it) => {
       const li = document.createElement("li");
       if (typeof it.color === "string" && it.color.trim()) {
-        // 地域専用(特別編第1弾)の検証済みSVG単色hex(js/encyclopedia-regions.js
-        // のREGION_FLAG_SWATCHES)を優先して使う。該当が無ければ既存の
-        // 国向け色辞書(FLAG_COLOR_SWATCHES、55.5閾値)にフォールバックする。
-        // 国向け辞書自体は一切変更しない
-        const regionSwatch = (regionDetail && typeof getRegionFlagSwatch === "function")
-          ? getRegionFlagSwatch(regionId, it.color)
-          : null;
-        // 既知の色名であれば実際の色を示す色見本を表示する。未対応の色名
-        // (表記ゆれ・将来の新しい色名)の場合はnullが返り、色見本なしの
-        // 通常の文章表示に安全にフォールバックする
-        const swatchColor = regionSwatch || colorNameToSwatch(it.color);
+        // renderDetail()はrenderFlagMeaningの第3引数に常にentryのidを
+        // 渡す(通常編198件も含め、regionIdは常にtruthy)。そのため
+        // 地域/国の判定はregionIdの有無ではなく、regionDetail(=
+        // ENCYCLOPEDIA_REGION_DETAILS[id]、特別編第1弾の9地域にのみ
+        // 登録済み)の有無で行う。regionDetailが登録されている地域は、
+        // 地域専用の検証済みSVG単色hex(js/encyclopedia-regions.jsの
+        // REGION_FLAG_SWATCHES)だけを使い、該当が無い場合は国向け色辞書
+        // (FLAG_COLOR_SWATCHES)へフォールバックしない(地域側で検証して
+        // いない色を誤って表示することを防ぐため)。regionDetail未登録の
+        // 通常編198件は従来どおりFLAG_COLOR_SWATCHESのみを使う
+        // (国向け辞書自体・判定条件は一切変更しない)
+        const swatchColor = regionDetail
+          ? (typeof getRegionFlagSwatch === "function" ? getRegionFlagSwatch(regionId, it.color) : null)
+          : colorNameToSwatch(it.color);
         if (swatchColor) {
           li.classList.add("ency-detail-flagmeaning-item-swatched");
           // 地域(特別編第1弾)の長い図柄名ラベル(例:「白いバウヒニア」
