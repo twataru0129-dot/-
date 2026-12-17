@@ -10555,7 +10555,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
         "subfields": {
           "population": {
             "sourceName": "国家統計局値の外務省掲載概数",
@@ -10671,8 +10671,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           "officialLanguages": {
             "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
             "url": "https://luxembourg.public.lu/en/society-and-culture/languages/languages-spoken-luxembourg.html ; https://luxembourg.public.lu/en/society-and-culture/languages/luxembourgish-language-history.html ; https://mcult.gouvernement.lu/fr/actualites/mes-actualites/2024/fevrier/sproochegesetz-40-joer.html ; https://legilux.public.lu/eli/etat/leg/loi/1984/02/24/n1/jo/fr",
-            "note": "候補データの原記述: 「国語はルクセンブルク語。行政・司法ではルクセンブルク語、フランス語、ドイツ語が用いられ、法令はフランス語で作成される。」",
-            "status": "confirmed"
+            "note": "候補データの原記述: 「国語はルクセンブルク語。行政・司法ではルクセンブルク語、フランス語、ドイツ語が用いられ、法令はフランス語で作成される。」 文化省の2024年記事(1984年言語制度・2018年手話関連改正・2023年憲法第4条)で政府の説明を直接本文確認済み。一方、根拠となる1984年言語法そのものの全文は、Legiluxで検索取得した記述の確認にとどまり、直接開いたページから全文を取得できていない(この点のみ部分確認。政府の要約説明と法令原文全文の確認レベルを区別する)。",
+            "status": "confirmed_partial"
           },
           "currencies": {
             "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
@@ -10732,7 +10732,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
         "subfields": {
           "population": {
             "sourceName": "世界銀行の総人口推計",
@@ -10748,12 +10748,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "rawValueKm2": 26338,
             "comparisonBasisKm2": 377973.68,
             "note": "面積原数値は上記出典の値。日本との比較基準はプロジェクト指定値(377,973.68km²)。",
-            "status": "confirmed"
+            "status": "confirmed_partial"
           },
           "officialLanguages": {
             "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
-            "url": "https://www.mofa.go.jp/mofaj/area/rwanda/data.html",
-            "note": "候補データの原記述: 「ルワンダ語（キニヤルワンダ語）、英語、フランス語、スワヒリ語（公用語）。ルワンダ語は国語でもある。」",
+            "url": "https://www.gov.rw/about ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.6._Public_Seal/1.1.7.1._Kiswahili_official_language_Law_n___02_of_2017.pdf",
+            "note": "候補データの原記述: 「ルワンダ語（キニヤルワンダ語）、英語、フランス語、スワヒリ語（公用語）。ルワンダ語は国語でもある。」 4公用語はgov.rw政府概要ページで直接本文確認済み。スワヒリ語の公用語指定は、組織法02/2017/OLの官報原文(2017年5月1日号、印刷5頁/PDF3頁目、第1条・第4条)を直接確認済み(確認済み)。 2023年憲法自体の言語に関する組織法規定は検索結果のみの確認で、PDF本文は未取得(この点のみ部分確認)。",
             "status": "confirmed"
           },
           "currencies": {
@@ -10767,7 +10767,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "flagMeaning": {
         "sourceName": "政府・憲法・公式資料の国旗解説",
         "url": "https://www.rwandainjapan.gov.rw/info/practical-info ; https://www.gov.rw/about ; https://www.newtimes.co.rw/article/161345/Lifestyle/relating-to-use-of-the-national-flag/amp ; https://www.rlrc.gov.rw/mandate/laws-of-rwanda?cHash=110396dfa38547d9491c055654bfa151&tx_filelist_filelist%5Baction%5D=list&tx_filelist_filelist%5Bcontroller%5D=File&tx_filelist_filelist%5Bpath%5D=/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/ ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.1._National_flag_Law_n___34_of_2008.pdf ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.2._National_flag_Law__n___06_of_2013_amendment.pdf ; https://www.rlrc.gov.rw/fileadmin/user_upload/RLRC/Laws_of_Rwanda_v2/Domestic_laws/Laws_in_force/1._Fundamental/1.1._National_Instruments/1.1.5._National_flag/1.1.5.3._National_flag_Law_n___42_of_2018_amendment.pdf",
-        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黄(実測#fad201と辞書#facc15の距離20.9)。 見送った項目: 青(先例の許容上限を超えるため見送り。)、緑(ルワンダの深緑は辞書の緑より大きく暗く、先例の許容上限を超えるため見送り。)。",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 黄(実測#fad201と辞書#facc15の距離20.9)。 見送った項目: 青(先例の許容上限を超えるため見送り。)、緑(ルワンダの深緑は辞書の緑より大きく暗く、先例の許容上限を超えるため見送り。)。 国旗法34/2008第5条本文(色の法定の意味)は2026-12-16付で官報原文(2009年4月20日号、印刷30頁/PDF12頁目、英仏語併記、ページ画像を含む)を直接確認済み。2013年・2018年の改正法も官報本文で第5条の意味に変更が無いことを確認済み。一方、国旗の使用慣行に関する補足記事(New Times紙、検索結果のみの確認)は副次的な補強情報であり、法定の意味の根拠としては用いていない。",
         "status": "confirmed_partial"
       },
       "trivia": {
@@ -10820,7 +10820,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
         "subfields": {
           "population": {
             "sourceName": "世界銀行の総人口推計",
@@ -10923,8 +10923,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           },
           "officialLanguages": {
             "sourceName": "外務省基礎データ等(候補データの自由記述を言語ごとの法的区分に分解)",
-            "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html",
-            "note": "候補データの原記述: 「アラビア語（公用語・国語）。フランス語の使用場面は法律で定められる。英語も広く使われる。」",
+            "url": "https://www.mofa.go.jp/mofaj/area/lebanon/data.html ; https://cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+            "note": "候補データの原記述: 「アラビア語（公用語・国語）。フランス語の使用場面は法律で定められる。英語も広く使われる。」 フランス語の使用場面に関する規定(第11条)は、憲法評議会公式英訳で直接確認済み。",
             "status": "confirmed"
           },
           "currencies": {
@@ -10937,8 +10937,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "flagMeaning": {
         "sourceName": "政府・憲法・公式資料の国旗解説",
-        "url": "https://www.thefactbook.org/lebanon/2024",
-        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ee161fと辞書#dc2626の距離25.1)、白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 緑(レバノン杉)(候補ラベルが「緑のレバノン杉」という複合ラベルのため、単色見本化の対象外(形状・固有名詞を保持)。)。",
+        "url": "https://cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/ ; https://www.thefactbook.org/lebanon/2024",
+        "note": "候補データの色・形状の象徴説明を、実測RGB距離に基づき色見本化の採否を判断して変換した(第19弾の先例の許容上限55.5を踏襲)。共通JS・CSS・色見本辞書・国旗SVGは一切変更していない。 色見本化した項目: 赤(実測#ee161fと辞書#dc2626の距離25.1)、白(実測#ffffffと辞書#ffffffの距離0)。 見送った項目: 緑(レバノン杉)(候補ラベルが「緑のレバノン杉」という複合ラベルのため、単色見本化の対象外(形状・固有名詞を保持)。)。 国旗の図柄(赤白赤+緑のレバノン杉)自体は、憲法評議会公式英訳の第5条本文で直接確認済み。色・杉の象徴的な意味の一般的解釈は、二次資料(thefactbook)の検索結果確認にとどまり、公式解釈ではない(候補データのbasisにも明記されている区別を踏襲)。",
         "status": "confirmed_partial"
       },
       "trivia": {
@@ -10950,8 +10950,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "foodCulture": {
         "sourceName": "観光局・政府資料・UNESCO無形文化遺産一覧等",
         "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000 ; https://www.iheritage.eu/featured_item/tabbouleh/",
-        "note": "マヌーシェ: UNESCO登録ページと登録決議の検索取得記述で材料・2023年登録確認。直接全文取得は未完了。。タッブーレ: iHeritage文化遺産事業の本文で確認。",
-        "status": "confirmed"
+        "note": "マヌーシェ: UNESCO無形文化遺産への登録事実(2023年)・主な材料はUNESCO登録ページ・登録決議の検索取得記述で確認できたが、個別の登録ページ本文そのものは直接取得できていない(confirmed_partial)。タッブーレ: iHeritage文化遺産事業の本文で直接確認済み(confirmed)。2品のうち1品に未確認部分が残るため、食文化全体をconfirmed_partialとする。",
+        "status": "confirmed_partial"
       },
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
@@ -10997,7 +10997,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "note": "面積(area、国連UNData等の検索結果確認にとどまる原典)・通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
         "subfields": {
           "population": {
             "sourceName": "世界銀行WDIの2025年総人口。世界銀行の方法論3.4節ではクリミアを除く。統計値は領土の法的帰属を示さない。",
