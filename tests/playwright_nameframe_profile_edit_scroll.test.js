@@ -102,8 +102,8 @@ const {
 
   // ========================================================
   // テスト4: プロフィール管理画面(既存の「ネームフレームを変更」ボタン)
-  // から開いた場合は、従来どおりプロフィール管理画面へ戻る(戻り先が
-  // 入口によって正しく切り替わる)
+  // から開いた場合は、従来どおり確定後も選択画面に留まる(マイプロフィール
+  // 起点のみ確定後に自動で戻る、という入口ごとの仕様を維持する)
   // ========================================================
   {
     const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
@@ -118,14 +118,17 @@ const {
     await page.waitForSelector("#screen-nameframe-select.active");
     const idx1 = await page.evaluate(() => NameFrameModule.getAllDefinitions().findIndex((d) => d.frameId === "frame_005") + 1);
     await page.locator("#nameframe-select-list .nameframe-option").nth(idx1).click();
-    await page.waitForSelector("#screen-profile-manage.active", { timeout: 3000 });
-    check("テスト4: プロフィール管理画面から開いた場合は、確定後プロフィール管理画面へ戻る(従来どおり)", true);
+    await page.waitForTimeout(150);
+    const afterEquip = await page.evaluate(() => ({
+      stillOnSelect: document.getElementById("screen-nameframe-select").classList.contains("active"),
+      nameFrameId: ProfileModule.getActiveProfile().nameFrameId,
+    }));
+    check("テスト4: プロフィール管理画面から開いた場合は、確定後も選択画面に留まる(従来どおり)", afterEquip.stillOnSelect);
+    check("テスト4: 確定した変更自体はその場でProfileModuleに反映される", afterEquip.nameFrameId === "frame_005");
 
-    await page.click("#btn-profile-change-nameframe");
-    await page.waitForSelector("#screen-nameframe-select.active");
     await page.click("#btn-nameframe-select-back");
     await page.waitForSelector("#screen-profile-manage.active", { timeout: 3000 });
-    check("テスト4: プロフィール管理画面から開いて戻るを押した場合も、プロフィール管理画面へ戻る(従来どおり)", true);
+    check("テスト4: プロフィール管理画面から開いて戻るを押した場合は、プロフィール管理画面へ戻る(従来どおり)", true);
     await page.context().close();
   }
 
@@ -322,6 +325,151 @@ const {
     await waitForHomeReady(page);
     const p2Id = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
     check("テスト11: マイプロフィールからの直接変更は、別プロフィール(p2)には波及しない", p2Id === null);
+    await page.context().close();
+  }
+
+  // ========================================================
+  // テスト12: 鉛筆バッジの「枠の外へはみ出した部分」を正確にタップしても、
+  // ネームフレーム選択画面が開く(マイプロフィールのネームフレーム要素
+  // #myprofile-name-frame自体の外側にあたる座標でクリックする)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    const clickInfo = await page.evaluate(() => {
+      const el = document.getElementById("myprofile-name-frame");
+      const badge = document.querySelector(".myprofile-nameframe-edit-badge");
+      const elRect = el.getBoundingClientRect();
+      const badgeRect = badge.getBoundingClientRect();
+      // バッジは円形(border-radius:50%)のため、当たり判定も円の内側に
+      // 限られる(bounding box の四隅は円の外になりヒットしない)。
+      // バッジの垂直中心の高さで、#myprofile-name-frame自体の右端より
+      // 外側にある点を選べば、確実に円の内側かつ枠の外側になる
+      const cy = badgeRect.top + badgeRect.height / 2;
+      const x = elRect.right + 2;
+      const y = cy;
+      const outsideButton = x > elRect.right || y > elRect.bottom;
+      return { x, y, outsideButton };
+    });
+    check("テスト12: クリック予定の座標が#myprofile-name-frame自体の矩形の外側にある(はみ出し部分の検証になっている)", clickInfo.outsideButton);
+    await page.mouse.click(clickInfo.x, clickInfo.y);
+    await page.waitForSelector("#screen-nameframe-select.active", { timeout: 3000 });
+    check("テスト12: 鉛筆バッジの枠外のはみ出し部分をタップしても選択画面が開く", true);
+    await page.context().close();
+  }
+
+  // ========================================================
+  // テスト13: 鉛筆バッジのクリック動作を追加しても、既存の名前表示領域・
+  // フォントサイズ調整(fitNameTextForFrame)には影響しない
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile({ name: "とても長いプレイヤー名のテストです" })], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await awardTrophyForTest(page, "trophy_5");
+    await page.evaluate(() => ProfileModule.changeProfileNameFrame("p1", "frame_005"));
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    const before = await page.evaluate(() => {
+      const name = document.getElementById("myprofile-name");
+      const cs = getComputedStyle(name);
+      return { fontSize: cs.fontSize, left: cs.getPropertyValue("--frame-text-left") || "" };
+    });
+    const badge = await page.evaluate(() => {
+      const r = document.querySelector(".myprofile-nameframe-edit-badge").getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    await page.mouse.click(badge.x, badge.y);
+    await page.waitForSelector("#screen-nameframe-select.active");
+    await page.click("#btn-nameframe-select-back");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    const after = await page.evaluate(() => {
+      const name = document.getElementById("myprofile-name");
+      const cs = getComputedStyle(name);
+      return { fontSize: cs.fontSize, left: cs.getPropertyValue("--frame-text-left") || "" };
+    });
+    check("テスト13: 鉛筆バッジのタップ動作を追加しても、名前のフォントサイズ算出結果は変わらない", before.fontSize === after.fontSize);
+    check("テスト13: 鉛筆バッジのタップ動作を追加しても、安全表示領域(--frame-text-left)は変わらない", before.left === after.left);
+    await page.context().close();
+  }
+
+  // ========================================================
+  // テスト14: マイプロフィールのネームフレームをタップして開いた場合も、
+  // 未解放のフレームは装備できない(既存の保護がそのまま働く)
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#myprofile-name-frame");
+    await page.waitForSelector("#screen-nameframe-select.active");
+    const idx5 = await page.evaluate(() => NameFrameModule.getAllDefinitions().findIndex((d) => d.frameId === "frame_005") + 1);
+    const lockedCard = await page.evaluate((n) => {
+      const card = document.querySelectorAll("#nameframe-select-list .nameframe-option")[n];
+      return { disabled: card.disabled, locked: card.classList.contains("is-locked") };
+    }, idx5);
+    check("テスト14: マイプロフィール起点でも未獲得フレームはロック表示(押せない)のまま", lockedCard.disabled && lockedCard.locked);
+    const idOnActive = await page.evaluate(() => ProfileModule.changeProfileNameFrame("p1", "frame_005"));
+    check("テスト14: マイプロフィール起点でも未解放フレームの直接装備(API経由)は拒否される", idOnActive.ok === false);
+    await page.context().close();
+  }
+
+  // ========================================================
+  // テスト15: マイプロフィールからの変更内容は、再読み込み後も保持される
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    await awardTrophyForTest(page, "trophy_5");
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#myprofile-name-frame");
+    await page.waitForSelector("#screen-nameframe-select.active");
+    const idx5 = await page.evaluate(() => NameFrameModule.getAllDefinitions().findIndex((d) => d.frameId === "frame_005") + 1);
+    await page.locator("#nameframe-select-list .nameframe-option").nth(idx5).click();
+    await page.waitForSelector("#screen-profile-myprofile.active", { timeout: 3000 });
+    await page.reload({ waitUntil: "load" });
+    await waitForHomeReady(page);
+    const afterReload = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
+    check("テスト15: マイプロフィールから変更した内容は、再読み込み後も保持される", afterReload === "frame_005");
+    await page.context().close();
+  }
+
+  // ========================================================
+  // テスト16: 最下部まで移動した状態で、最後のカードとスクロールボタンが
+  // 実際に(矩形として)重ならないことを直接検証する
+  // ========================================================
+  {
+    const page = await newPageWithProfiles(browser, [baseProfile()], "p1");
+    await page.goto(base, { waitUntil: "load" });
+    await waitForHomeReady(page);
+    const allTrophyIds = await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.trophyId));
+    for (const tid of allTrophyIds) await awardTrophyForTest(page, tid);
+    await page.click("#btn-profile-open");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#myprofile-name-frame");
+    await page.waitForSelector("#screen-nameframe-select.active");
+    await page.click("#btn-nameframe-scroll-bottom");
+    await page.waitForFunction(() => {
+      const d = document.scrollingElement;
+      return d.scrollTop >= d.scrollHeight - d.clientHeight - 2;
+    }, { timeout: 3000 });
+    const overlapInfo = await page.evaluate(() => {
+      const cards = document.querySelectorAll("#nameframe-select-list .nameframe-option");
+      const last = cards[cards.length - 1];
+      const nav = document.querySelector(".nameframe-scroll-nav");
+      const lastRect = last.getBoundingClientRect();
+      const navRect = nav.getBoundingClientRect();
+      const overlap = !(lastRect.right <= navRect.left || lastRect.left >= navRect.right || lastRect.bottom <= navRect.top || lastRect.top >= navRect.bottom);
+      return { overlap };
+    });
+    check("テスト16: 一覧の最下部まで移動しても、最後のカードとスクロールボタンの矩形が重ならない", overlapInfo.overlap === false);
     await page.context().close();
   }
 

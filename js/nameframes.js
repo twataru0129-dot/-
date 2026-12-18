@@ -1005,7 +1005,15 @@ const NameFrameModule = (() => {
       return;
     }
     if (typeof MyProfileModule !== "undefined") MyProfileModule.render();
-    closeSelectScreen();
+    // マイプロフィール画面から開いた場合のみ、確定後にマイプロフィールへ
+    // 自動的に戻る。従来どおりプロフィール編集画面から開いた場合は、
+    // 確定後も選択画面に留まり一覧を再描画する(既存仕様を維持)
+    if (nameFrameSelectReturnTo === "screen-profile-myprofile") {
+      closeSelectScreen();
+    } else {
+      renderSelectScreen();
+      updateScrollNavState();
+    }
   }
 
   function renderSelectScreen() {

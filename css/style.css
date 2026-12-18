@@ -1199,15 +1199,32 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    判定を誤検出させることが分かったため、この構造にしている */
 .myprofile-nameframe-wrap {
   position: relative;
-  display: block;
+  display: inline-block;
   max-width: 100%;
+  vertical-align: top;
+}
+/* 専用フレーム装備時は、ラッパー自身を基準(10:3・最大420px)として
+   確保し、内側の#myprofile-name-frame(button)をそのラッパーいっぱいに
+   広げる。標準(ピル型)時のラッパーはdisplay:inline-blockで内容(button)
+   に合わせて自動的に縮む(このときは.myprofile-name-frame自体のinline-
+   blockサイズがそのまま見た目を決める) */
+.myprofile-nameframe-wrap.has-custom-frame {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+.myprofile-nameframe-wrap.has-custom-frame .myprofile-name-frame.has-custom-frame {
+  width: 100%;
+  max-width: none;
 }
 /* ネームフレームが変更可能であることを示す小さな鉛筆バッジ。名前の
    文字やフレーム画像の装飾(中央〜縁にかけて描かれることが多い)と
    重ならないよう、枠の外側(右下の角から半分はみ出す位置)に配置する。
    標準フレーム(ピル型)・専用フレーム(10:3の画像)のどちらでも
    ラッパーのサイズは内側の.myprofile-name-frameに追従するため、
-   同じ座標指定で両方に対応できる */
+   同じ座標指定で両方に対応できる。バッジ自体にもクリック処理を登録
+   している(js/myprofile.js)ため、pointer-events:autoにして、枠の
+   外へはみ出した部分を含むバッジ全体をタップ可能にする */
 .myprofile-nameframe-edit-badge {
   position: absolute;
   right: -6px;
@@ -1221,7 +1238,8 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   background: linear-gradient(145deg, var(--tl-gold-strong), var(--tl-gold-deep));
   border: 1.5px solid var(--tl-bg);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-  pointer-events: none;
+  cursor: pointer;
+  pointer-events: auto;
 }
 .myprofile-nameframe-edit-icon { width: 12px; height: 12px; color: var(--tl-bg); }
 /* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は
@@ -4157,7 +4175,17 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    (.nameframe-select-list)にだけ下部の余白を追加する(カード自体の
    横幅・サイズ・配置は変更しない) */
 .nameframe-select-list {
-  padding-bottom: 92px;
+  /* フローティングボタン4個分の縦の長さ(ボタン42px×4+間隔9px×3=195px)+
+     画面端からのオフセット(14px)+余裕(21px)を確保し、最上部〜最下部移動
+     の過程で最後のカードの文字・装飾がボタン列と重ならないようにする */
+  padding-bottom: 230px;
+}
+@media (min-width: 700px) {
+  .nameframe-select-list {
+    /* iPad・PC幅ではボタンが46pxへ拡大される分(46px×4+9px×3=211px)、
+       必要な余白も合わせて広げる */
+    padding-bottom: 246px;
+  }
 }
 .nameframe-scroll-nav {
   position: fixed;
