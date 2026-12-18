@@ -417,6 +417,19 @@ const MyProfileModule = (() => {
       });
     }
 
+    // ネームフレーム(プレイヤー名を含む枠全体、標準フレーム時も同様)を
+    // タップすると、既存のネームフレーム選択画面を直接開く。選択・保存・
+    // 解放条件は既存のNameFrameModule/ProfileModuleにそのまま委譲し、
+    // 戻り先だけマイプロフィール自身を指定する(国旗・称号と同じ経路)
+    const nameFrameWrap = $("myprofile-name-frame");
+    if (nameFrameWrap) {
+      nameFrameWrap.addEventListener("click", () => {
+        if (typeof NameFrameModule !== "undefined" && typeof NameFrameModule.openSelectScreen === "function") {
+          NameFrameModule.openSelectScreen({ returnTo: "screen-profile-myprofile" });
+        }
+      });
+    }
+
     // iPadの縦横回転等、この画面を表示したままビューポート幅が変わった
     // 場合に、プレイヤー名のフォントサイズ(fitNameText)を再計算する
     let resizeTimer = null;

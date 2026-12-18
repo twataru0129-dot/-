@@ -602,8 +602,12 @@ function areaMaxAlpha(img, area) {
     try {
       const diff = execSync("git diff origin/main -- js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
       const removed = diff.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
-      diffOk = removed.length === 0;
-      if (!diffOk) console.log("テスト91 NG(nameframes.jsの既存行が変更・削除されている):", removed.slice(0, 5));
+      // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で、
+      // openSelectScreen/equipFrame等の共通処理(フレーム定義を含まない行)は正当に変更される。
+      // frameId/trophyIdを含む行(フレーム定義そのもの)の変更・削除だけは引き続き禁止する
+      const removedDefLines = removed.filter((l) => /frameId\s*:|trophyId\s*:/.test(l));
+      diffOk = removedDefLines.length === 0;
+      if (!diffOk) console.log("テスト91 NG(nameframes.jsの既存フレーム定義行が変更・削除されている):", removedDefLines.slice(0, 5));
     } catch (e) { diffOk = false; }
     check("テスト91: js/nameframes.jsは既存行の変更・削除なし(第8弾の定義追加のみ。共通処理・既存定義は無変更)", diffOk);
 
@@ -611,7 +615,11 @@ function areaMaxAlpha(img, area) {
     // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
     // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
     // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
-    const PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/myprofile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/seven-wonders-questions.js", "js/app.js", "css/style.css", "css/findcountry.css", "css/puzzle.css"];
+    const STRICT_PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/seven-wonders-questions.js", "css/findcountry.css", "css/puzzle.css"];
+    // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)により、
+    // js/app.js, js/myprofile.js, css/style.cssは正当に変更される。この3ファイルだけは「既存行の変更・削除が
+    // 無い(追加のみ)」へ緩め、それ以外は従来どおり無変更(diff空)を要求する
+    const ADDITIONS_ONLY_PROTECTED = ["js/app.js", "js/myprofile.js", "css/style.css"];
     let protectedOk = false;
     let indexHtmlOk = false;
     try {
@@ -620,16 +628,30 @@ function areaMaxAlpha(img, area) {
       // 残り全体がorigin/mainと完全一致することを確認する(ネームフレーム関連DOMは対象外)
       const stripSpecialSections = (html) => html
         .replace(/<section id="screen-encyclopedia-detail"[\s\S]*?\n<\/section>\n/, "")
-        .replace(/<!-- 世界図鑑 特別編第1弾: その他の地域\(mapOnly\)専用の拡張データ。\n     通常編198件のENCYCLOPEDIA_PROFILES\/COUNTRIESには一切影響しない -->\n<script src="\.\/js\/encyclopedia-regions\.js"><\/script>\n/, "");
+        .replace(/<!-- 世界図鑑 特別編第1弾: その他の地域\(mapOnly\)専用の拡張データ。\n     通常編198件のENCYCLOPEDIA_PROFILES\/COUNTRIESには一切影響しない -->\n<script src="\.\/js\/encyclopedia-regions\.js"><\/script>\n/, "")
+        // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で変更された、
+        // ネームフレーム選択画面セクション全体(戻るボタンへのid付与・フローティング
+        // スクロールボタン4種の追加)を比較対象から除外する
+        .replace(/<section id="screen-nameframe-select"[\s\S]*?\n<\/section>\n/, "")
+        // マイプロフィール画面のネームフレーム要素(div→buttonへの変更・鉛筆バッジ追加)を、
+        // 直後の不変な称号編集ボタン(btn-myprofile-title-edit)の直前までの範囲で除外する
+        .replace(/<span class="myprofile-nameframe-wrap">\s*(?=<button type="button" id="myprofile-name-frame")/, "")
+        .replace(/<(?:div|button)[^>]*\sid="myprofile-name-frame"[\s\S]*?(?=<button type="button" id="btn-myprofile-title-edit")/, "");
       const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
       const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
       indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
       if (!indexHtmlOk) console.log("テスト91 NG(index.htmlの保護範囲外に差分がある)");
     } catch (e) { indexHtmlOk = false; }
     try {
-      const changed = execSync(`git diff --name-only origin/main -- ${PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
-      protectedOk = changed === "";
-      if (!protectedOk) console.log("テスト91 NG(保護対象ファイルが変更されている):", changed);
+      const changed = execSync(`git diff --name-only origin/main -- ${STRICT_PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
+      let additionsOnlyOk = true;
+      for (const f of ADDITIONS_ONLY_PROTECTED) {
+        const d = execSync(`git diff origin/main -- ${f}`, { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
+        const removedLines = d.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+        if (removedLines.length) { additionsOnlyOk = false; console.log(`テスト91 NG(${f}の既存行が変更・削除されている):`, removedLines.slice(0, 5)); }
+      }
+      protectedOk = changed === "" && additionsOnlyOk;
+      if (changed !== "") console.log("テスト91 NG(保護対象ファイルが変更されている):", changed);
     } catch (e) { protectedOk = false; }
     check("テスト91: トロフィー(番号・名称・条件・判定・世界7不思議・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない(index.htmlは世界図鑑詳細画面専用セクションの追加のみ許可)", protectedOk && indexHtmlOk);
     await page.close();

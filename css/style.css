@@ -1176,8 +1176,54 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   border: 1.5px solid rgba(231, 196, 104, 0.55);
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(231, 196, 104, 0.16), rgba(10, 15, 30, 0.3));
+  /* ネームフレーム直接変更機能により、divからbuttonに変更(タップで
+     ネームフレーム選択画面を開く)。標準フレーム・専用フレームいずれの
+     見た目も上記の既存ルール/.has-custom-frameのルールでそのまま決まる
+     ため、ここではbuttonの既定見た目だけを打ち消す */
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.myprofile-name-frame:focus-visible {
+  outline: 2px solid var(--tl-gold);
+  outline-offset: 2px;
 }
 .myprofile-name-frame-img { display: none; }
+/* 鉛筆バッジは#myprofile-name-frame(button)自身の子要素にはせず、
+   その外側のラッパー(.myprofile-nameframe-wrap)の子として配置する。
+   バッジをbuttonの内側に置いて枠の外へわずかにはみ出させると、
+   Chromiumで#myprofile-name-frame自体のscrollWidth/scrollHeightを
+   押し上げてしまい、既存の「長い名前でもカード外にはみ出さない」
+   判定を誤検出させることが分かったため、この構造にしている */
+.myprofile-nameframe-wrap {
+  position: relative;
+  display: block;
+  max-width: 100%;
+}
+/* ネームフレームが変更可能であることを示す小さな鉛筆バッジ。名前の
+   文字やフレーム画像の装飾(中央〜縁にかけて描かれることが多い)と
+   重ならないよう、枠の外側(右下の角から半分はみ出す位置)に配置する。
+   標準フレーム(ピル型)・専用フレーム(10:3の画像)のどちらでも
+   ラッパーのサイズは内側の.myprofile-name-frameに追従するため、
+   同じ座標指定で両方に対応できる */
+.myprofile-nameframe-edit-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--tl-gold-strong), var(--tl-gold-deep));
+  border: 1.5px solid var(--tl-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.myprofile-nameframe-edit-icon { width: 12px; height: 12px; color: var(--tl-bg); }
 /* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は
    不要になる(フレーム画像自体が装飾を持つため)。コンテナを画像と同じ
    縦横比(720:216 = 10:3)の箱にし、画像を敷いて中央にプレイヤー名を
@@ -4098,6 +4144,61 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    幅を不自然に広げすぎない */
 @media (min-width: 700px) {
   .nameframe-option-preview { width: 150px; }
+}
+
+/* ネームフレーム選択画面専用のフローティングスクロールボタン4種類。
+   画面(screen-nameframe-select)自体がposition:fixedの包含ブロックを
+   作らない(transform等を持たない)ため、position:fixedは常にビューポート
+   基準で右下に固定される。外側コンテナはpointer-events:noneとし、
+   実際のボタンだけにpointer-events:autoを戻すことで、ボタンの隙間や
+   余白部分がカードのタップ領域を奪わないようにする(「専用の空白・
+   専用列・右側の余白を新設しない」「ボタンがカードの選択操作を
+   妨げないようにする」要件)。最下部のカードが隠れないよう、一覧側
+   (.nameframe-select-list)にだけ下部の余白を追加する(カード自体の
+   横幅・サイズ・配置は変更しない) */
+.nameframe-select-list {
+  padding-bottom: 92px;
+}
+.nameframe-scroll-nav {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: none;
+}
+.nameframe-scroll-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: 1.5px solid var(--tl-border-strong);
+  background: rgba(10, 15, 30, 0.78);
+  color: var(--tl-gold-strong);
+  box-shadow: var(--tl-shadow);
+  cursor: pointer;
+}
+.nameframe-scroll-btn .icon-svg { width: 20px; height: 20px; }
+.nameframe-scroll-btn:active:not(:disabled) { transform: scale(0.93); }
+.nameframe-scroll-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.nameframe-scroll-btn:focus-visible {
+  outline: 2px solid var(--tl-gold);
+  outline-offset: 2px;
+}
+/* iPad・PC: タップ領域に余裕があるぶん、視認性を少し上げる */
+@media (min-width: 700px) {
+  .nameframe-scroll-btn { width: 46px; height: 46px; }
+  .nameframe-scroll-btn .icon-svg { width: 22px; height: 22px; }
 }
 
 /* ==========================================================
