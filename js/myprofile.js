@@ -151,6 +151,11 @@ const MyProfileModule = (() => {
       ? NameFrameModule.getDefinition(frameId)
       : null;
     frameEl.classList.toggle("has-custom-frame", !!def);
+    // ラッパー(.myprofile-nameframe-wrap)自身にも同じ状態を反映する。
+    // 標準フレーム(ピル型)時はラッパーをbuttonの内容に合わせて縮め、
+    // 専用フレーム時はラッパー自身を10:3の箱として広げる(CSS側で定義)
+    const wrapEl = frameEl.closest(".myprofile-nameframe-wrap");
+    if (wrapEl) wrapEl.classList.toggle("has-custom-frame", !!def);
     if (def && imgEl) {
       imgEl.src = def.image;
       imgEl.alt = "";
@@ -416,6 +421,24 @@ const MyProfileModule = (() => {
         }
       });
     }
+
+    // ネームフレーム(プレイヤー名を含む枠全体、標準フレーム時も同様)を
+    // タップすると、既存のネームフレーム選択画面を直接開く。選択・保存・
+    // 解放条件は既存のNameFrameModule/ProfileModuleにそのまま委譲し、
+    // 戻り先だけマイプロフィール自身を指定する(国旗・称号と同じ経路)
+    const openNameFrameSelect = () => {
+      if (typeof NameFrameModule !== "undefined" && typeof NameFrameModule.openSelectScreen === "function") {
+        NameFrameModule.openSelectScreen({ returnTo: "screen-profile-myprofile" });
+      }
+    };
+    const nameFrameWrap = $("myprofile-name-frame");
+    if (nameFrameWrap) nameFrameWrap.addEventListener("click", openNameFrameSelect);
+    // 鉛筆バッジは枠の外側へわずかにはみ出す位置に配置しており(CSS参照)、
+    // その「はみ出した部分」は#myprofile-name-frame(button)自体の矩形に
+    // 含まれないため、バッジ自身にも同じクリック処理を登録し、バッジの
+    // どこをタップしても選択画面が開くようにする
+    const nameFrameEditBadge = document.querySelector(".myprofile-nameframe-edit-badge");
+    if (nameFrameEditBadge) nameFrameEditBadge.addEventListener("click", openNameFrameSelect);
 
     // iPadの縦横回転等、この画面を表示したままビューポート幅が変わった
     // 場合に、プレイヤー名のフォントサイズ(fitNameText)を再計算する

@@ -974,6 +974,27 @@ const NameFrameModule = (() => {
     return card;
   }
 
+  // この画面を閉じた時にどこへ戻るか("screen-profile-manage"または
+  // "screen-profile-myprofile")。プロフィール編集画面の「ネームフレームを
+  // 変更」ボタン・マイプロフィール画面のネームフレームタップのどちらから
+  // 開いた場合でも、正しい入口へ戻れるようにする(js/profile.jsの
+  // changeFlagモード・js/titleselect.jsのreturnScreenと同じ仕組み)
+  let nameFrameSelectReturnTo = "screen-profile-manage";
+
+  // フレームを選択(標準フレームを含む)した直後、またはこの画面の
+  // 「戻る」を押した際に呼ぶ共通の終了処理。装備の確定・取消にかかわらず
+  // 常に入口へ戻る(ネームフレーム選択はタップ即時適用のUIのため、
+  // 「戻る」=キャンセル、フレームをタップ=確定、という単純な対応にする)
+  function closeSelectScreen() {
+    const target = nameFrameSelectReturnTo;
+    nameFrameSelectReturnTo = "screen-profile-manage";
+    if (target === "screen-profile-myprofile" && typeof MyProfileModule !== "undefined" && typeof MyProfileModule.open === "function") {
+      MyProfileModule.open();
+    } else if (typeof showScreen === "function") {
+      showScreen(target);
+    }
+  }
+
   function equipFrame(frameId) {
     if (typeof ProfileModule === "undefined") return;
     const active = ProfileModule.getActiveProfile();
@@ -983,8 +1004,16 @@ const NameFrameModule = (() => {
       alert(result.error || "ネームフレームの変更に失敗しました");
       return;
     }
-    renderSelectScreen();
     if (typeof MyProfileModule !== "undefined") MyProfileModule.render();
+    // マイプロフィール画面から開いた場合のみ、確定後にマイプロフィールへ
+    // 自動的に戻る。従来どおりプロフィール編集画面から開いた場合は、
+    // 確定後も選択画面に留まり一覧を再描画する(既存仕様を維持)
+    if (nameFrameSelectReturnTo === "screen-profile-myprofile") {
+      closeSelectScreen();
+    } else {
+      renderSelectScreen();
+      updateScrollNavState();
+    }
   }
 
   function renderSelectScreen() {
@@ -999,20 +1028,111 @@ const NameFrameModule = (() => {
     });
   }
 
-  function openSelectScreen() {
+  // options.returnTo: 呼び出し元の画面ID(省略時は既存どおり
+  // "screen-profile-manage")。マイプロフィール画面のネームフレーム
+  // タップから開く場合は"screen-profile-myprofile"を指定する
+  function openSelectScreen(options) {
+    nameFrameSelectReturnTo = (options && typeof options.returnTo === "string") ? options.returnTo : "screen-profile-manage";
     renderSelectScreen();
     if (typeof showScreen === "function") showScreen("screen-nameframe-select");
+    updateScrollNavState();
+  }
+
+  // ---------- 一覧の縦スクロール用フローティングボタン(4種類) ----------
+  // この画面(screen-nameframe-select)専用。他の一覧画面(トロフィー一覧等)
+  // には一切追加しない。.screen自体がスクロールコンテナ(window/body、
+  // 既存のcss/style.css上の設計方針)であるため、ここでもwindowをスクロール
+  // させる(一覧のコンテナ自身にoverflowを持たせる変更はしない)。
+  function isNameFrameSelectScreenActive() {
+    const el = document.getElementById("screen-nameframe-select");
+    return !!(el && el.classList.contains("active"));
+  }
+
+  function getScrollMetrics() {
+    const doc = document.scrollingElement || document.documentElement;
+    const scrollTop = doc.scrollTop;
+    const maxScroll = Math.max(0, doc.scrollHeight - doc.clientHeight);
+    return { scrollTop, maxScroll, viewportHeight: doc.clientHeight };
+  }
+
+  // 1画面分の移動距離。端末の実際の表示領域(clientHeight)から算出し、
+  // 常に viewportHeight の一部を重複させる(移動前後で同じカードの一部が
+  // 見えるようにし、見落としを防ぐ)。極端に低いviewport(横向きの
+  // スマートフォン等)でも最低限の移動距離を確保する
+  function getScrollStep(viewportHeight) {
+    return Math.max(160, Math.round(viewportHeight * 0.82));
+  }
+
+  function updateScrollNavState() {
+    if (!isNameFrameSelectScreenActive()) return;
+    const topBtn = document.getElementById("btn-nameframe-scroll-top");
+    const upBtn = document.getElementById("btn-nameframe-scroll-up");
+    const downBtn = document.getElementById("btn-nameframe-scroll-down");
+    const bottomBtn = document.getElementById("btn-nameframe-scroll-bottom");
+    if (!topBtn || !upBtn || !downBtn || !bottomBtn) return;
+    const { scrollTop, maxScroll } = getScrollMetrics();
+    // 1px未満の誤差(サブピクセル・ブラウザによる丸め)を許容するための
+    // 小さな許容値
+    const epsilon = 1.5;
+    const atTop = scrollTop <= epsilon;
+    const atBottom = scrollTop >= maxScroll - epsilon;
+    topBtn.disabled = atTop;
+    upBtn.disabled = atTop;
+    downBtn.disabled = atBottom;
+    bottomBtn.disabled = atBottom;
+  }
+
+  function scrollNavTo(top) {
+    const doc = document.scrollingElement || document.documentElement;
+    if (typeof window.scrollTo === "function") {
+      window.scrollTo({ top, left: 0, behavior: "smooth" });
+    } else {
+      doc.scrollTop = top;
+    }
+  }
+
+  function initScrollNavUI() {
+    const topBtn = document.getElementById("btn-nameframe-scroll-top");
+    const upBtn = document.getElementById("btn-nameframe-scroll-up");
+    const downBtn = document.getElementById("btn-nameframe-scroll-down");
+    const bottomBtn = document.getElementById("btn-nameframe-scroll-bottom");
+    if (!topBtn || !upBtn || !downBtn || !bottomBtn) return;
+
+    topBtn.addEventListener("click", () => scrollNavTo(0));
+    bottomBtn.addEventListener("click", () => scrollNavTo(getScrollMetrics().maxScroll));
+    upBtn.addEventListener("click", () => {
+      const { scrollTop, viewportHeight } = getScrollMetrics();
+      scrollNavTo(Math.max(0, scrollTop - getScrollStep(viewportHeight)));
+    });
+    downBtn.addEventListener("click", () => {
+      const { scrollTop, maxScroll, viewportHeight } = getScrollMetrics();
+      scrollNavTo(Math.min(maxScroll, scrollTop + getScrollStep(viewportHeight)));
+    });
+
+    // 手動スクロール(指・マウス・既存のsmoothスクロール完了後を含む)の
+    // たびに有効/無効状態を更新する。他の画面が表示されている間は
+    // isNameFrameSelectScreenActive()で早期returnするため、常時監視しても
+    // 他画面のスクロール性能への影響は無視できる
+    window.addEventListener("scroll", updateScrollNavState, { passive: true });
+    window.addEventListener("resize", updateScrollNavState);
   }
 
   function initUI() {
     const btn = document.getElementById("btn-profile-change-nameframe");
-    if (btn) btn.addEventListener("click", openSelectScreen);
+    if (btn) btn.addEventListener("click", () => openSelectScreen({ returnTo: "screen-profile-manage" }));
+
+    // 「戻る」(#btn-nameframe-select-back)自体は、既存のdata-back汎用
+    // ハンドラ(js/app.js)側でclosedSelectScreen()を呼ぶよう個別に
+    // 分岐させている(そちらが唯一のクリックハンドラになるようにし、
+    // 二重登録による競合を避けるため、ここでは登録しない)。
+
+    initScrollNavUI();
   }
 
   return {
     getAllDefinitions, getDefinition, getTextArea, isUnlocked, getUnlockedDefinitions,
     isUnlockedForProfile,
-    openSelectScreen, renderSelectScreen, initUI,
+    openSelectScreen, renderSelectScreen, closeSelectScreen, initUI,
     measureTextWidthPx, fitSingleLineFontPx, fitBoxToMaxWidth,
     DEFAULT_TEXT_AREA, isValidTextAreaCandidate, getEffectiveTextArea, getEffectiveBoxFit,
   };

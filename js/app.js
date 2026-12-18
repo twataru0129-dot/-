@@ -186,6 +186,16 @@ function initTopScreen() {
         returnToTrophyListFromPuzzleBack();
         return;
       }
+      // ネームフレーム選択画面(screen-nameframe-select)の「戻る」:
+      // プロフィール編集画面・マイプロフィール画面のどちらから開いたかで
+      // 戻り先が変わるため(NameFrameModule.openSelectScreenのreturnTo)、
+      // data-backの静的な値(screen-profile-manage、フォールバック用)
+      // ではなく、NameFrameModule.closeSelectScreen()に戻り先の判断を
+      // 委ねる
+      if (btn.id === "btn-nameframe-select-back" && typeof NameFrameModule !== "undefined" && typeof NameFrameModule.closeSelectScreen === "function") {
+        NameFrameModule.closeSelectScreen();
+        return;
+      }
       showScreen(btn.dataset.back);
     });
   });
