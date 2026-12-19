@@ -291,6 +291,73 @@ async function backToList(page) {
     check("テスト6: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
   }
 
+  // ========================================================
+  // テスト7: ソマリランド(sol)・北キプロス(cyn)の画像枠は、既定の4:3では
+  // なく本来の縦横比(2:1・3:2)に上書きされ、object-fit:containの
+  // レターボックス(不要な余白)が生じない。シアチェン氷河(kas)・既存国
+  // (jp)の画像枠は既定の4:3のまま変化しない(PR #188追加レビュー対応)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await page.goto(`${base}?puzzleDev=1`, { waitUntil: "load" });
+    await page.click("#btn-mode-encyclopedia");
+    await page.waitForSelector("#ency-grid .ency-card");
+
+    await openDetail(page, "sol");
+    let d = await page.evaluate(() => {
+      const img = document.getElementById("ency-detail-flag");
+      const r = img.getBoundingClientRect();
+      return { aspect: getComputedStyle(img).aspectRatio, ratio: r.width / r.height };
+    });
+    check("テスト7: solの詳細画像のaspect-ratioが2/1に上書きされている", d.aspect === "2 / 1");
+    check("テスト7: solの詳細画像の実際の表示比率が2:1に近い(レターボックスなし)", Math.abs(d.ratio - 2) < 0.05);
+
+    await openDetail(page, "cyn");
+    d = await page.evaluate(() => {
+      const img = document.getElementById("ency-detail-flag");
+      const r = img.getBoundingClientRect();
+      return { aspect: getComputedStyle(img).aspectRatio, ratio: r.width / r.height };
+    });
+    check("テスト7: cynの詳細画像のaspect-ratioが3/2に上書きされている", d.aspect === "3 / 2");
+    check("テスト7: cynの詳細画像の実際の表示比率が3:2に近い(レターボックスなし)", Math.abs(d.ratio - 1.5) < 0.05);
+
+    // kas・jpの順に移動しても、既定の4:3から変化しない(前のid用インライン
+    // スタイルが残らないことの確認を兼ねる)
+    await openDetail(page, "kas");
+    d = await page.evaluate(() => {
+      const img = document.getElementById("ency-detail-flag");
+      return { aspect: getComputedStyle(img).aspectRatio, inlineStyle: img.getAttribute("style") };
+    });
+    check("テスト7: kasの詳細画像は既定の4:3のまま(インラインスタイル上書きなし)", d.aspect === "4 / 3" && !d.inlineStyle);
+
+    await openDetail(page, "jp");
+    d = await page.evaluate(() => {
+      const img = document.getElementById("ency-detail-flag");
+      return { aspect: getComputedStyle(img).aspectRatio, inlineStyle: img.getAttribute("style") };
+    });
+    check("テスト7: 既存国(jp)の詳細画像は既定の4:3のまま(sol/cynの上書きが残らない)", d.aspect === "4 / 3" && !d.inlineStyle);
+
+    // 一覧カードでも同様に、sol/cynのみ本来の比率で表示される
+    await backToList(page);
+    await page.click("#ency-tab-region");
+    await page.waitForTimeout(100);
+    const cardRatios = await page.evaluate(() => {
+      const out = {};
+      ["sol", "cyn", "kas"].forEach((id) => {
+        const card = document.querySelector(`.ency-card[data-id="${id}"]`);
+        const img = card.querySelector("img");
+        out[id] = img.getAttribute("style") || "";
+      });
+      return out;
+    });
+    check("テスト7: 一覧カードのsol画像にaspect-ratio:2/1のインライン指定がある", cardRatios.sol.includes("2 / 1"));
+    check("テスト7: 一覧カードのcyn画像にaspect-ratio:3/2のインライン指定がある", cardRatios.cyn.includes("3 / 2"));
+    check("テスト7: 一覧カードのkas画像にはaspect-ratioのインライン指定が無い(既定の4:3のまま)", cardRatios.kas === "");
+
+    check("テスト7: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   server.close();
   await browser.close();
