@@ -78,6 +78,35 @@ const EncyclopediaModule = (() => {
     return (r && typeof r === "object") ? r : null;
   }
 
+  // ---------- 世界図鑑専用の画像差し替え(ソマリランド・北キプロス・
+  // シアチェン氷河) ----------
+  // js/map-regions.js(MAP_ONLY_REGIONS)のflag/isFlagImage/mapOnly/
+  // quizEligible/randomEligible等は地図モード用に意図して設定された
+  // 中立アイコン仕様であり、ここでは一切変更しない。entryは複数画面で
+  // 共有される同一オブジェクトのため、entry.flagを直接書き換える
+  // (mutateする)こともしない。図鑑の一覧カード(buildCard)・詳細画面
+  // (renderDetail)の2箇所だけ、この解決関数を通して画像のsrc・alt・
+  // 画像直下の注記を差し替える。
+  // sol/cynは現用の「使用される旗」として掲載するが、既存の政治的地位・
+  // 領有権等の説明文(ENCYCLOPEDIA_REGION_DETAILS)は変更しない。画像の
+  // 掲載は国家承認の意味を持たない。kasは既存のassets/map/glacier-icon.svg
+  // (国旗ではない中立アイコン)をそのまま使うため実質的な差し替えは無く、
+  // 画像直下の注記のみ追加する
+  const ENCYCLOPEDIA_IMAGE_OVERRIDES = {
+    sol: { src: "./assets/encyclopedia/region-images/sol.svg", alt: "ソマリランドで使用される旗", caption: "" },
+    cyn: { src: "./assets/encyclopedia/region-images/cyn.svg", alt: "北キプロスで使用される旗", caption: "" },
+    kas: { src: "./assets/map/glacier-icon.svg", alt: "シアチェン氷河を示す中立的な雪山アイコン(旗ではない)", caption: "独自の旗なし" },
+  };
+  function resolveEncyclopediaImage(entry) {
+    const override = ENCYCLOPEDIA_IMAGE_OVERRIDES[entry.id];
+    if (override) return override;
+    return {
+      src: entry.flag,
+      alt: entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`,
+      caption: "",
+    };
+  }
+
   // プロジェクト指定の統一基準(377,973.68km²)
   const JAPAN_AREA_KM2 = 377973.68;
 
@@ -703,10 +732,10 @@ const EncyclopediaModule = (() => {
     card.type = "button";
     card.className = "ency-card";
     card.dataset.id = entry.id;
-    const alt = entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`;
+    const image = resolveEncyclopediaImage(entry);
     const visited = typeof Storage !== "undefined" && Storage.hasEncyclopediaVisited(entry.id);
     card.innerHTML = `
-      <img class="ency-card-flag" src="${entry.flag}" alt="${alt}" loading="lazy">
+      <img class="ency-card-flag" src="${image.src}" alt="${image.alt}" loading="lazy">
       ${visited ? `<span class="ency-card-visited" aria-label="閲覧済み" title="閲覧済み">✓</span>` : ""}
       <span class="ency-card-name">${entry.name}</span>
       <span class="ency-card-capital">${label}：${value}</span>
@@ -955,15 +984,25 @@ const EncyclopediaModule = (() => {
     $("ency-detail-wrap").classList.toggle("ency-has-profile", !!profile);
 
     const flagImg = $("ency-detail-flag");
-    flagImg.src = entry.flag;
+    const image = resolveEncyclopediaImage(entry);
+    flagImg.src = image.src;
     // flagAlt: 特別編第1弾の地域だけ、地域旗/区旗/州旗/国旗等の区別を
-    // altにも反映する(regionDetailが無ければ既定のまま変更しない)
+    // altにも反映する(regionDetailが無ければ既定のまま変更しない。
+    // sol/cyn/kasはregionDetail側にflagAltを持たないため、常に
+    // resolveEncyclopediaImage()のaltが使われる)
     flagImg.alt = (regionDetail && typeof regionDetail.flagAlt === "string" && regionDetail.flagAlt.trim())
       ? regionDetail.flagAlt
-      : (entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`);
+      : image.alt;
     // スイス(ch)は公式国旗が正方形のため、図鑑詳細画面の表示に限り正方形補正する。
     // 共有SVG・他画面(国旗クイズ/一覧/プロフィール等)の表示には一切影響しない。
     flagImg.classList.toggle("ency-detail-flag-square", id === "ch");
+    // 画像直下の注記(シアチェン氷河の「独自の旗なし」等)。別の国・地域へ
+    // 移動した際に前の注記が残らないよう、該当しない場合は必ず空にして隠す
+    const flagCaptionEl = $("ency-detail-flag-caption");
+    if (flagCaptionEl) {
+      flagCaptionEl.textContent = image.caption || "";
+      flagCaptionEl.classList.toggle("hidden", !image.caption);
+    }
     $("ency-detail-name").textContent = entry.name;
     $("ency-detail-english").textContent = entry.englishName || "";
     renderCatchphrase(profile);

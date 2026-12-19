@@ -334,6 +334,8 @@
 }
 .ency-detail-flag-wrap {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   margin-bottom: 16px;
 }
@@ -345,6 +347,14 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+}
+/* 独自の旗を持たない地域(シアチェン氷河)専用の注記。画像直下に小さく
+   表示する。resolveEncyclopediaImage()のcaptionが無い場合は常にhidden */
+.ency-detail-flag-caption {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  color: var(--color-text-sub);
+  text-align: center;
 }
 /* スイス(ch)は公式国旗が正方形のため、図鑑詳細画面に限り正方形表示に補正する。
    共有SVG(assets/flags/ch.svg)自体や他画面の表示は変更しない。
