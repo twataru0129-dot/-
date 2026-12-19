@@ -92,10 +92,16 @@ const EncyclopediaModule = (() => {
   // 掲載は国家承認の意味を持たない。kasは既存のassets/map/glacier-icon.svg
   // (国旗ではない中立アイコン)をそのまま使うため実質的な差し替えは無く、
   // 画像直下の注記のみ追加する
+  // ratio: 画像枠(一覧カード・詳細画面とも共通の既定4:3)をこの比率で
+  // 上書きする。object-fit:containのままSVGの実際の縦横比ぴったりの枠に
+  // することで、4:3の枠との差分が余白(レターボックス)として表示され、
+  // 本来の旗のデザインと誤認されることを防ぐ(北キプロスの上下の白帯等)。
+  // kasは国旗ではない中立アイコンのため、従来どおり既定の4:3枠のまま
+  // 据え置く(ratio未指定)
   const ENCYCLOPEDIA_IMAGE_OVERRIDES = {
-    sol: { src: "./assets/encyclopedia/region-images/sol.svg", alt: "ソマリランドで使用される旗", caption: "" },
-    cyn: { src: "./assets/encyclopedia/region-images/cyn.svg", alt: "北キプロスで使用される旗", caption: "" },
-    kas: { src: "./assets/map/glacier-icon.svg", alt: "シアチェン氷河を示す中立的な雪山アイコン(旗ではない)", caption: "独自の旗なし" },
+    sol: { src: "./assets/encyclopedia/region-images/sol.svg", alt: "ソマリランドで使用される旗", caption: "", ratio: "2 / 1" },
+    cyn: { src: "./assets/encyclopedia/region-images/cyn.svg", alt: "北キプロスで使用される旗", caption: "", ratio: "3 / 2" },
+    kas: { src: "./assets/map/glacier-icon.svg", alt: "シアチェン氷河を示す中立的な雪山アイコン(旗ではない)", caption: "独自の旗なし", ratio: null },
   };
   function resolveEncyclopediaImage(entry) {
     const override = ENCYCLOPEDIA_IMAGE_OVERRIDES[entry.id];
@@ -104,6 +110,7 @@ const EncyclopediaModule = (() => {
       src: entry.flag,
       alt: entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`,
       caption: "",
+      ratio: null,
     };
   }
 
@@ -733,9 +740,13 @@ const EncyclopediaModule = (() => {
     card.className = "ency-card";
     card.dataset.id = entry.id;
     const image = resolveEncyclopediaImage(entry);
+    // ratio指定時のみ、既定の4:3枠をSVG本来の比率に上書きする(レターボックス
+    // となる余白を無くす)。属性値は固定の内部データ("数字 / 数字"形式)のみで、
+    // 利用者入力やentry由来の値は含まないため、ここでのHTML生成は安全
+    const ratioStyle = image.ratio ? ` style="aspect-ratio:${image.ratio}"` : "";
     const visited = typeof Storage !== "undefined" && Storage.hasEncyclopediaVisited(entry.id);
     card.innerHTML = `
-      <img class="ency-card-flag" src="${image.src}" alt="${image.alt}" loading="lazy">
+      <img class="ency-card-flag" src="${image.src}" alt="${image.alt}" loading="lazy"${ratioStyle}>
       ${visited ? `<span class="ency-card-visited" aria-label="閲覧済み" title="閲覧済み">✓</span>` : ""}
       <span class="ency-card-name">${entry.name}</span>
       <span class="ency-card-capital">${label}：${value}</span>
@@ -996,6 +1007,11 @@ const EncyclopediaModule = (() => {
     // スイス(ch)は公式国旗が正方形のため、図鑑詳細画面の表示に限り正方形補正する。
     // 共有SVG・他画面(国旗クイズ/一覧/プロフィール等)の表示には一切影響しない。
     flagImg.classList.toggle("ency-detail-flag-square", id === "ch");
+    // image.ratio指定時のみ既定の4:3枠を上書きする(レターボックス状の余白を
+    // 無くす)。flagImgは全ID共通で使い回す単一のDOM要素のため、ratio未指定の
+    // 国・地域(kas含む全215件)では、前に開いた別の国・地域のインラインスタイル
+    // が残らないよう、ここで必ず明示的にクリアする
+    flagImg.style.aspectRatio = image.ratio || "";
     // 画像直下の注記(シアチェン氷河の「独自の旗なし」等)。別の国・地域へ
     // 移動した際に前の注記が残らないよう、該当しない場合は必ず空にして隠す
     const flagCaptionEl = $("ency-detail-flag-caption");
