@@ -1,19 +1,23 @@
 // ==========================================================
-// PR #89 第4回⑤: トロフィー一覧へのスクロール移動ボタン追加のテスト
+// PR #89 第4回⑤→PR #187: トロフィー一覧へのスクロール移動ボタンのテスト
 //
-// 対象: トロフィー一覧画面(#screen-trophy-list)右下固定のスクロール移動
-// ボタン(#trophy-scroll-buttons、先頭へ/末尾へ)。以下を確認する。
-//   - 一覧の先頭にいる時は「先頭へ」ボタンだけが隠れ、「末尾へ」は見える
-//   - 一覧の末尾にいる時は「末尾へ」ボタンだけが隠れ、「先頭へ」は見える
-//   - クリックするとそれぞれ一覧の先頭/末尾まで実際にスクロールする
+// 対象: トロフィー一覧画面(#screen-trophy-list)右下固定の4ボタン
+// (#trophy-scroll-nav、最上部へ/1画面上へ/1画面下へ/最下部へ)。
+// PR #186のネームフレーム選択画面(.nameframe-scroll-nav)と統一した
+// デザイン・無効化方式(disabled属性)になっている。以下を確認する。
+//   - 一覧の先頭にいる時は最上部へ・1画面上へボタンが無効化され、
+//     1画面下へ・最下部へは有効
+//   - 一覧の末尾にいる時は1画面下へ・最下部へボタンが無効化され、
+//     最上部へ・1画面上へは有効
+//   - クリックするとそれぞれ一覧の先頭/末尾/1画面分だけ実際に移動する
 //   - 絞り込みで表示件数が少なくスクロール可能な範囲が十分でない場合は、
-//     ボタンごと非表示になる
+//     ナビ全体が非表示になる
 //   - 詳細モーダルを開いている間は非表示になり、閉じると再表示される
 //   - 謎解き挑戦画面など他の画面では表示されない(画面がアクティブで
 //     ないため祖先ごと描画されない)
 //   - 既存のカテゴリー・検索・絞り込みの動作に影響していない
 //   - 適切なaria-labelが設定されている
-//   - タップ領域が十分な大きさ(44px以上)である
+//   - タップ領域が十分な大きさ(ネームフレーム側と統一した42px以上)である
 //   - カード(トロフィー名・問題文・挑戦ボタン等)と重ならない
 //
 // 実行方法: node tests/playwright_trophy_scroll_buttons.test.js
@@ -73,27 +77,31 @@ async function gotoTrophyList(page, base) {
   const consoleErrors = [];
 
   // ========================================================
-  // テスト1: 先頭にいる時は「先頭へ」だけが隠れ、「末尾へ」は見える
+  // テスト1: 先頭にいる時は最上部へ・1画面上へボタンが無効化され、
+  // 1画面下へ・最下部へは有効
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors);
     await gotoTrophyList(page, base);
     const info = await page.evaluate(() => ({
-      wrapHidden: document.getElementById("trophy-scroll-buttons").classList.contains("hidden"),
-      topHidden: document.getElementById("trophy-scroll-top-btn").classList.contains("hidden"),
-      bottomHidden: document.getElementById("trophy-scroll-bottom-btn").classList.contains("hidden"),
+      wrapHidden: document.getElementById("trophy-scroll-nav").classList.contains("hidden"),
+      topDisabled: document.getElementById("trophy-scroll-top-btn").disabled,
+      upDisabled: document.getElementById("trophy-scroll-up-btn").disabled,
+      downDisabled: document.getElementById("trophy-scroll-down-btn").disabled,
+      bottomDisabled: document.getElementById("trophy-scroll-bottom-btn").disabled,
     }));
-    check("テスト1: ボタン全体は表示されている(452件規模で十分なスクロール範囲がある)", info.wrapHidden === false);
-    check("テスト1: 先頭にいるので「先頭へ」ボタンは隠れている", info.topHidden === true);
-    check("テスト1: 先頭にいても「末尾へ」ボタンは見える", info.bottomHidden === false);
+    check("テスト1: ナビ全体は表示されている(452件規模で十分なスクロール範囲がある)", info.wrapHidden === false);
+    check("テスト1: 先頭にいるので最上部へ・1画面上へボタンは無効化されている", info.topDisabled === true && info.upDisabled === true);
+    check("テスト1: 先頭にいても1画面下へ・最下部へボタンは有効", info.downDisabled === false && info.bottomDisabled === false);
 
     check("テスト1: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
   // ========================================================
-  // テスト2: 末尾にいる時は「末尾へ」だけが隠れ、「先頭へ」は見える。
-  // 実際にボタンをクリックして末尾・先頭まで移動できる
+  // テスト2: 末尾にいる時は1画面下へ・最下部へボタンが無効化され、
+  // 最上部へ・1画面上へは有効。実際にボタンをクリックして末尾・先頭まで
+  // 移動できる
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors);
@@ -105,20 +113,74 @@ async function gotoTrophyList(page, base) {
       return {
         scrollY: window.scrollY,
         maxScroll: doc.scrollHeight - window.innerHeight,
-        topHidden: document.getElementById("trophy-scroll-top-btn").classList.contains("hidden"),
-        bottomHidden: document.getElementById("trophy-scroll-bottom-btn").classList.contains("hidden"),
+        topDisabled: document.getElementById("trophy-scroll-top-btn").disabled,
+        downDisabled: document.getElementById("trophy-scroll-down-btn").disabled,
+        bottomDisabled: document.getElementById("trophy-scroll-bottom-btn").disabled,
       };
     });
-    check("テスト2: 「末尾へ」クリックで実際に一覧の末尾まで移動する", Math.abs(info.scrollY - info.maxScroll) < 5);
-    check("テスト2: 末尾にいるので「末尾へ」ボタンは隠れている", info.bottomHidden === true);
-    check("テスト2: 末尾にいても「先頭へ」ボタンは見える", info.topHidden === false);
+    check("テスト2: 「最下部へ」クリックで実際に一覧の末尾まで移動する", Math.abs(info.scrollY - info.maxScroll) < 5);
+    check("テスト2: 末尾にいるので1画面下へ・最下部へボタンは無効化されている", info.downDisabled === true && info.bottomDisabled === true);
+    check("テスト2: 末尾にいても最上部へボタンは有効", info.topDisabled === false);
 
     await page.click("#trophy-scroll-top-btn");
     await page.waitForTimeout(300);
     const scrollYAfterTop = await page.evaluate(() => window.scrollY);
-    check("テスト2: 「先頭へ」クリックで実際に一覧の先頭(0)まで移動する", scrollYAfterTop === 0);
+    check("テスト2: 「最上部へ」クリックで実際に一覧の先頭(0)まで移動する", scrollYAfterTop === 0);
 
     check("テスト2: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト2b: 1画面上へ・1画面下へボタンで、端末の表示領域に応じた
+  // 距離だけ移動する(見落とし防止のため、移動前後でカードが一部重複
+  // 表示される=1画面分未満の移動量になる)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await gotoTrophyList(page, base);
+    const viewportHeight = await page.evaluate(() => window.innerHeight);
+    await page.click("#trophy-scroll-down-btn");
+    await page.waitForTimeout(400);
+    const afterDown = await page.evaluate(() => window.scrollY);
+    check("テスト2b: 「1画面下へ」ボタンで0より大きく、1画面分未満の距離だけ移動する(見落とし防止の重複表示)", afterDown > 0 && afterDown < viewportHeight);
+    await page.click("#trophy-scroll-up-btn");
+    await page.waitForTimeout(400);
+    const afterUp = await page.evaluate(() => window.scrollY);
+    check("テスト2b: 「1画面上へ」ボタンで元の位置より上へ戻る", afterUp < afterDown);
+
+    check("テスト2b: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト2c: 1画面分の移動距離は、固定ヘッダー(.trophy-list-header)の
+  // 実測高さを引いた実際の表示可能領域を基準に算出される(PR #187追加
+  // レビュー対応)。スマートフォン横向きのような縦方向に低い画面ほど
+  // ヘッダーが占める割合が無視できなくなるため、横向き相当のビューポート
+  // (844x390)で検証する
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, { width: 844, height: 390 });
+    await gotoTrophyList(page, base);
+    const before = await page.evaluate(() => {
+      const header = document.querySelector(".trophy-list-header");
+      return {
+        viewportHeight: window.innerHeight,
+        headerHeight: header.getBoundingClientRect().height,
+      };
+    });
+    const expectedStep = Math.max(120, Math.round((before.viewportHeight - before.headerHeight) * 0.82));
+    const naiveStepIgnoringHeader = Math.max(160, Math.round(before.viewportHeight * 0.82));
+    check("テスト2c: 横向き相当の画面ではヘッダーの実測高さが0より大きい(検証の前提)", before.headerHeight > 0);
+
+    await page.click("#trophy-scroll-down-btn");
+    await page.waitForTimeout(400);
+    const afterDown = await page.evaluate(() => window.scrollY);
+    check("テスト2c: 「1画面下へ」の移動距離がヘッダー分を差し引いた表示可能領域の82%と一致する", Math.abs(afterDown - expectedStep) <= 1);
+    check("テスト2c: ヘッダーを差し引かない場合の単純計算よりも実際の移動距離は短い(見落とし防止の重複がより大きく確保される)", afterDown < naiveStepIgnoringHeader);
+
+    check("テスト2c: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
@@ -137,10 +199,12 @@ async function gotoTrophyList(page, base) {
     });
     await page.waitForTimeout(100);
     const info = await page.evaluate(() => ({
-      wrapHidden: document.getElementById("trophy-scroll-buttons").classList.contains("hidden"),
+      wrapHidden: document.getElementById("trophy-scroll-nav").classList.contains("hidden"),
+      gridHasScrollNavClass: document.getElementById("trophy-grid").classList.contains("has-scroll-nav"),
       maxScroll: document.documentElement.scrollHeight - window.innerHeight,
     }));
-    check(`テスト3: スクロール可能範囲が閾値未満(${info.maxScroll}px)の場合はボタン全体が非表示になる`, info.wrapHidden === true);
+    check(`テスト3: スクロール可能範囲が閾値未満(${info.maxScroll}px)の場合はナビ全体が非表示になる`, info.wrapHidden === true);
+    check("テスト3: ナビが不要な場合は.trophy-gridに余白確保用クラスが付かない(過剰な余白を残さない)", info.gridHasScrollNavClass === false);
 
     check("テスト3: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
@@ -154,15 +218,66 @@ async function gotoTrophyList(page, base) {
     await gotoTrophyList(page, base);
     await page.evaluate(() => document.querySelector("#trophy-grid .trophy-card:not(.hidden)").click());
     await page.waitForSelector("#trophy-detail-modal:not(.hidden)");
-    const hiddenDuringModal = await page.evaluate(() => document.getElementById("trophy-scroll-buttons").classList.contains("hidden"));
+    const hiddenDuringModal = await page.evaluate(() => document.getElementById("trophy-scroll-nav").classList.contains("hidden"));
     check("テスト4: 詳細モーダル表示中はスクロール移動ボタンが非表示", hiddenDuringModal === true);
 
     await page.click("#trophy-detail-close");
     await page.waitForTimeout(150);
-    const hiddenAfterClose = await page.evaluate(() => document.getElementById("trophy-scroll-buttons").classList.contains("hidden"));
+    const hiddenAfterClose = await page.evaluate(() => document.getElementById("trophy-scroll-nav").classList.contains("hidden"));
     check("テスト4: モーダルを閉じるとスクロール移動ボタンが再表示される", hiddenAfterClose === false);
 
     check("テスト4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト4b: 一覧最下部で検索条件を設定した状態のまま詳細モーダルを
+  // 開閉しても、スクロール位置・ページ全体の高さ・検索条件(入力欄の値と
+  // state.trophyListFilter.search)が変化しない(PR #187追加レビュー対応。
+  // モーダル表示中にhas-scroll-navクラスを外すと予約余白が消えて
+  // scrollHeightが縮み、最下部付近でscrollYがクランプされてしまう
+  // 不具合の再発防止)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await gotoTrophyList(page, base);
+    await page.fill("#trophy-search-input", "の");
+    await page.waitForTimeout(100);
+    await page.click("#trophy-scroll-bottom-btn");
+    await page.waitForTimeout(300);
+    const before = await page.evaluate(() => ({
+      scrollY: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+      gridHasReserve: document.getElementById("trophy-grid").classList.contains("has-scroll-nav"),
+      searchValue: document.getElementById("trophy-search-input").value,
+      filterSearch: state.trophyListFilter.search,
+    }));
+    check("テスト4b: 検索条件を設定しても末尾付近でナビの余白確保(has-scroll-nav)が維持される(十分な件数が残っている)", before.gridHasReserve === true);
+
+    await page.evaluate(() => document.querySelector("#trophy-grid .trophy-card:not(.hidden)").click());
+    await page.waitForSelector("#trophy-detail-modal:not(.hidden)");
+    const duringModal = await page.evaluate(() => ({
+      pageHeight: document.documentElement.scrollHeight,
+      scrollY: window.scrollY,
+      gridHasReserve: document.getElementById("trophy-grid").classList.contains("has-scroll-nav"),
+    }));
+    check("テスト4b: モーダル表示中も一覧末尾の予約余白(has-scroll-nav)が外れず、ページ全体の高さが変化しない", duringModal.gridHasReserve === true && duringModal.pageHeight === before.pageHeight);
+    check("テスト4b: モーダル表示中もスクロール位置が変化しない", duringModal.scrollY === before.scrollY);
+
+    await page.click("#trophy-detail-close");
+    await page.waitForTimeout(150);
+    const after = await page.evaluate(() => ({
+      scrollY: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+      searchValue: document.getElementById("trophy-search-input").value,
+      filterSearch: state.trophyListFilter.search,
+    }));
+    check("テスト4b: モーダルを閉じても一覧最下部のスクロール位置がそのまま維持される", after.scrollY === before.scrollY);
+    check("テスト4b: モーダルを閉じてもページ全体の高さがそのまま維持される", after.pageHeight === before.pageHeight);
+    check("テスト4b: モーダルの開閉を経ても検索入力欄の値が維持される", after.searchValue === "の" && before.searchValue === "の");
+    check("テスト4b: モーダルの開閉を経てもstate.trophyListFilter.searchが維持される", after.filterSearch === "の" && before.filterSearch === "の");
+
+    check("テスト4b: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
@@ -177,7 +292,7 @@ async function gotoTrophyList(page, base) {
     await page.click('.puzzle-dev-question-btn[data-question-id="puzzle-01"]');
     await page.waitForSelector("#screen-puzzle-flag-select.active");
     const rect = await page.evaluate(() => {
-      const el = document.getElementById("trophy-scroll-buttons");
+      const el = document.getElementById("trophy-scroll-nav");
       const r = el.getBoundingClientRect();
       return { width: r.width, height: r.height };
     });
@@ -207,31 +322,28 @@ async function gotoTrophyList(page, base) {
   }
 
   // ========================================================
-  // テスト7: aria-labelとタップ領域サイズの確認
+  // テスト7: aria-labelとタップ領域サイズの確認(4ボタンすべて)。
+  // サイズはPR #186のネームフレーム選択画面(.nameframe-scroll-btn)と
+  // 統一されており、390px幅では42×42pxになる
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors);
     await gotoTrophyList(page, base);
-    // 先頭にいると「先頭へ」ボタンが隠れているため、両方とも見える
-    // 中間位置までスクロールしてからタップ領域を確認する
+    // 中間位置までスクロールし、4ボタンすべてが有効な状態で確認する
     await page.evaluate(() => window.scrollTo(0, 2000));
     await page.waitForTimeout(150);
     const info = await page.evaluate(() => {
-      const top = document.getElementById("trophy-scroll-top-btn");
-      const bottom = document.getElementById("trophy-scroll-bottom-btn");
-      const topRect = top.getBoundingClientRect();
-      const bottomRect = bottom.getBoundingClientRect();
-      return {
-        topLabel: top.getAttribute("aria-label"),
-        bottomLabel: bottom.getAttribute("aria-label"),
-        topSize: { w: topRect.width, h: topRect.height },
-        bottomSize: { w: bottomRect.width, h: bottomRect.height },
-      };
+      const ids = ["trophy-scroll-top-btn", "trophy-scroll-up-btn", "trophy-scroll-down-btn", "trophy-scroll-bottom-btn"];
+      return ids.map((id) => {
+        const el = document.getElementById(id);
+        const r = el.getBoundingClientRect();
+        return { id, label: el.getAttribute("aria-label"), w: r.width, h: r.height };
+      });
     });
-    check("テスト7: 「先頭へ」ボタンに適切なaria-labelが設定されている", !!info.topLabel && info.topLabel.length > 0);
-    check("テスト7: 「末尾へ」ボタンに適切なaria-labelが設定されている", !!info.bottomLabel && info.bottomLabel.length > 0);
-    check("テスト7: 「先頭へ」ボタンのタップ領域が44px以上", info.topSize.w >= 44 && info.topSize.h >= 44);
-    check("テスト7: 「末尾へ」ボタンのタップ領域が44px以上", info.bottomSize.w >= 44 && info.bottomSize.h >= 44);
+    for (const btn of info) {
+      check(`テスト7: #${btn.id}に適切なaria-labelが設定されている`, !!btn.label && btn.label.length > 0);
+      check(`テスト7: #${btn.id}のタップ領域が42px以上(ネームフレーム側と統一)`, btn.w >= 42 && btn.h >= 42);
+    }
 
     check("テスト7: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
@@ -295,9 +407,12 @@ async function gotoTrophyList(page, base) {
       for (let y = 0; y <= maxScroll; y += 60) {
         window.scrollTo(0, y);
         await new Promise((r) => requestAnimationFrame(r));
-        const btnWrap = document.getElementById("trophy-scroll-buttons");
+        const btnWrap = document.getElementById("trophy-scroll-nav");
         if (btnWrap.classList.contains("hidden")) continue;
-        const btns = Array.from(btnWrap.querySelectorAll(".trophy-scroll-btn")).filter((b) => !b.classList.contains("hidden"));
+        // 【PR #187】4ボタン化後は個々のボタンをhiddenクラスで隠さず、
+        // disabled属性で淡色化するだけ(表示領域自体は維持される)ため、
+        // hiddenによる絞り込みは不要(常に4つとも矩形を持つ)
+        const btns = Array.from(btnWrap.querySelectorAll(".trophy-scroll-btn"));
         const btnRects = btns.map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
         if (!btnRects.length) continue;
         strictTotal += 1;
@@ -362,7 +477,7 @@ async function gotoTrophyList(page, base) {
     for (const w of widths) {
       const page = await newPage(browser, consoleErrors, { width: w.width, height: w.height });
       await gotoTrophyList(page, base);
-      const rect = await page.evaluate(() => document.getElementById("trophy-scroll-buttons").getBoundingClientRect());
+      const rect = await page.evaluate(() => document.getElementById("trophy-scroll-nav").getBoundingClientRect());
       check(`テスト9(${w.label}): スクロール移動ボタンが画面幅からあふれない`, rect.right <= w.width + 1 && rect.left >= -1);
       await page.close();
     }
