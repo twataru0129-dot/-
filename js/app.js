@@ -3115,12 +3115,18 @@ function trophyGridScrollNavReservePx() {
   return (window.innerWidth >= 700 ? 246 : 230) - 20;
 }
 
-// 1画面分の移動距離。固定ヘッダー(.trophy-list-header)の高さ分は
-// viewportHeightに対してごく一部のため、ネームフレーム側と同じ比率
-// (82%・最小160px)をそのまま用いても、カードの見落としを防ぐ目的は
-// 十分に満たされる
+// 1画面分の移動距離。固定ヘッダー(.trophy-list-header)はスクロール後も
+// sticky表示のまま画面上部を占有し続けるため、実際に新しく見える領域は
+// viewportHeightからヘッダーの実測高さ(セーフエリアの影響で端末ごとに
+// 変動する)を引いた範囲になる。スマートフォン横向きや縦方向に低い画面では
+// ヘッダーが占める割合が無視できなくなるため、都度実測して差し引いたうえで
+// ネームフレーム側と同じ重複比率(82%・見えている範囲の18%は必ず重複させる)
+// を適用し、カードの見落としを防ぐ
 function getTrophyScrollStep(viewportHeight) {
-  return Math.max(160, Math.round(viewportHeight * 0.82));
+  const header = document.querySelector(".trophy-list-header");
+  const headerHeight = header ? header.getBoundingClientRect().height : 0;
+  const visibleArea = Math.max(0, viewportHeight - headerHeight);
+  return Math.max(120, Math.round(visibleArea * 0.82));
 }
 
 // トロフィー一覧画面がアクティブでない場合・詳細モーダル表示中は常に
@@ -3145,8 +3151,13 @@ function updateTrophyScrollButtons() {
     if (!wrap) return;
     const modalOpen = !$("trophy-detail-modal").classList.contains("hidden");
     if (modalOpen) {
+      // ボタン自体は隠すが、grid側のhas-scroll-nav(余白確保)クラスは
+      // 触らない。ここでclassList.remove()すると一覧の下端余白が
+      // 消えてdocument.documentElement.scrollHeightが縮み、特に
+      // 一覧最下部付近でモーダルを開閉した際にscrollYがクランプされて
+      // 元のスクロール位置・検索条件・絞り込み条件の表示が崩れる
+      // (値自体は保持されるが、スクロール位置が変わって見える)ため
       wrap.classList.add("hidden");
-      if (grid) grid.classList.remove("has-scroll-nav");
       return;
     }
     const { scrollY, maxScroll: rawMaxScroll } = trophyScrollMetrics();

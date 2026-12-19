@@ -154,6 +154,37 @@ async function gotoTrophyList(page, base) {
   }
 
   // ========================================================
+  // テスト2c: 1画面分の移動距離は、固定ヘッダー(.trophy-list-header)の
+  // 実測高さを引いた実際の表示可能領域を基準に算出される(PR #187追加
+  // レビュー対応)。スマートフォン横向きのような縦方向に低い画面ほど
+  // ヘッダーが占める割合が無視できなくなるため、横向き相当のビューポート
+  // (844x390)で検証する
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, { width: 844, height: 390 });
+    await gotoTrophyList(page, base);
+    const before = await page.evaluate(() => {
+      const header = document.querySelector(".trophy-list-header");
+      return {
+        viewportHeight: window.innerHeight,
+        headerHeight: header.getBoundingClientRect().height,
+      };
+    });
+    const expectedStep = Math.max(120, Math.round((before.viewportHeight - before.headerHeight) * 0.82));
+    const naiveStepIgnoringHeader = Math.max(160, Math.round(before.viewportHeight * 0.82));
+    check("テスト2c: 横向き相当の画面ではヘッダーの実測高さが0より大きい(検証の前提)", before.headerHeight > 0);
+
+    await page.click("#trophy-scroll-down-btn");
+    await page.waitForTimeout(400);
+    const afterDown = await page.evaluate(() => window.scrollY);
+    check("テスト2c: 「1画面下へ」の移動距離がヘッダー分を差し引いた表示可能領域の82%と一致する", Math.abs(afterDown - expectedStep) <= 1);
+    check("テスト2c: ヘッダーを差し引かない場合の単純計算よりも実際の移動距離は短い(見落とし防止の重複がより大きく確保される)", afterDown < naiveStepIgnoringHeader);
+
+    check("テスト2c: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
   // テスト3: 絞り込みでスクロール可能な範囲が十分でない場合は非表示になる
   // ========================================================
   {
@@ -196,6 +227,57 @@ async function gotoTrophyList(page, base) {
     check("テスト4: モーダルを閉じるとスクロール移動ボタンが再表示される", hiddenAfterClose === false);
 
     check("テスト4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト4b: 一覧最下部で検索条件を設定した状態のまま詳細モーダルを
+  // 開閉しても、スクロール位置・ページ全体の高さ・検索条件(入力欄の値と
+  // state.trophyListFilter.search)が変化しない(PR #187追加レビュー対応。
+  // モーダル表示中にhas-scroll-navクラスを外すと予約余白が消えて
+  // scrollHeightが縮み、最下部付近でscrollYがクランプされてしまう
+  // 不具合の再発防止)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await gotoTrophyList(page, base);
+    await page.fill("#trophy-search-input", "の");
+    await page.waitForTimeout(100);
+    await page.click("#trophy-scroll-bottom-btn");
+    await page.waitForTimeout(300);
+    const before = await page.evaluate(() => ({
+      scrollY: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+      gridHasReserve: document.getElementById("trophy-grid").classList.contains("has-scroll-nav"),
+      searchValue: document.getElementById("trophy-search-input").value,
+      filterSearch: state.trophyListFilter.search,
+    }));
+    check("テスト4b: 検索条件を設定しても末尾付近でナビの余白確保(has-scroll-nav)が維持される(十分な件数が残っている)", before.gridHasReserve === true);
+
+    await page.evaluate(() => document.querySelector("#trophy-grid .trophy-card:not(.hidden)").click());
+    await page.waitForSelector("#trophy-detail-modal:not(.hidden)");
+    const duringModal = await page.evaluate(() => ({
+      pageHeight: document.documentElement.scrollHeight,
+      scrollY: window.scrollY,
+      gridHasReserve: document.getElementById("trophy-grid").classList.contains("has-scroll-nav"),
+    }));
+    check("テスト4b: モーダル表示中も一覧末尾の予約余白(has-scroll-nav)が外れず、ページ全体の高さが変化しない", duringModal.gridHasReserve === true && duringModal.pageHeight === before.pageHeight);
+    check("テスト4b: モーダル表示中もスクロール位置が変化しない", duringModal.scrollY === before.scrollY);
+
+    await page.click("#trophy-detail-close");
+    await page.waitForTimeout(150);
+    const after = await page.evaluate(() => ({
+      scrollY: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+      searchValue: document.getElementById("trophy-search-input").value,
+      filterSearch: state.trophyListFilter.search,
+    }));
+    check("テスト4b: モーダルを閉じても一覧最下部のスクロール位置がそのまま維持される", after.scrollY === before.scrollY);
+    check("テスト4b: モーダルを閉じてもページ全体の高さがそのまま維持される", after.pageHeight === before.pageHeight);
+    check("テスト4b: モーダルの開閉を経ても検索入力欄の値が維持される", after.searchValue === "の" && before.searchValue === "の");
+    check("テスト4b: モーダルの開閉を経てもstate.trophyListFilter.searchが維持される", after.filterSearch === "の" && before.filterSearch === "の");
+
+    check("テスト4b: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
