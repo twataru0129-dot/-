@@ -76,3 +76,44 @@ SOFTWARE.
 
 南極大陸(ATA)の地物は、既存データと同じ1:50,000,000(1:50m)のNatural Earth
 データからそのまま抽出したもので、円・楕円等の疑似ポリゴンは使用していません。
+
+## assets/encyclopedia/region-images/ の地域画像SVG(世界図鑑専用)
+
+世界図鑑の一覧・詳細画面でのみ使用する画像です。js/map-regions.js(地図モード)
+の中立アイコン設定とは別の、図鑑専用の差し替え画像です。画像の掲載は国家承認の
+意味ではなく、いずれも「使用される旗」として扱っています。
+
+### sol.svg(ソマリランド)
+
+- 意匠の根拠: ソマリランド憲法第7条(https://www.icla.up.ac.za/images/constitutions/somaliland_constitution.pdf)、
+  ソマリランド側の公的シンボル資料(https://sl-gov.org/info/national-symbols)。
+- 原典: Wikimedia Commons, Government of Somaliland,
+  https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg
+- SVG取得元: Ultimate Geography の公開データ
+  (https://github.com/anki-geo/ultimate-geography/blob/46ce8fe14ec84eb39763310179f25d6ff9ca4c73/src/media/flags/ug-flag-somaliland.svg)。
+- ライセンス: Public domain(原典および取得元の sources.csv による)。
+- 比率2:1。取得した内容をそのままリネームして使用。アラビア文字はパス化済み。
+
+### cyn.svg(北キプロス)
+
+- 意匠・構成寸法の参照: https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg
+  (Construction sheetに公式教育省の寸法資料への参照あり)、
+  https://mfa.gov.ct.tr/uploads/files/MTY5YTMwNGI1NTZkYWU.pdf
+- 原典: Wikimedia Commons contributors, including Mike Rohsopht(2021-07-11 revision)。
+  著作者履歴全体: https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg#filehistory
+- SVG取得元: Ultimate Geography の公開データ
+  (https://github.com/anki-geo/ultimate-geography/blob/46ce8fe14ec84eb39763310179f25d6ff9ca4c73/src/media/flags/ug-flag-northern_cyprus.svg)。
+- ライセンス: 取得元の sources.csv の指定は CC BY-SA 2.5
+  (https://creativecommons.org/licenses/by-sa/2.5/)。原典ページの現行ライセンス表記は
+  CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0/)。本リポジトリでは
+  取得元の指定を保持し、出典および著作者履歴を併記しています。取得したSVGの内容は
+  変更せずにリネームしたものです。
+- 比率3:2。
+
+取得元の画像出典一覧: https://github.com/anki-geo/ultimate-geography/blob/46ce8fe14ec84eb39763310179f25d6ff9ca4c73/sources.csv
+
+### glacier-icon.svg(シアチェン氷河)で使用する既存アイコン
+
+`assets/map/glacier-icon.svg` をそのまま使用しています(内容の変更なし)。
+国旗ではない中立アイコンのため、図鑑詳細画面では画像直下に「独自の旗なし」と
+表示しています。
