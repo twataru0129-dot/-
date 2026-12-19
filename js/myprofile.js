@@ -433,12 +433,6 @@ const MyProfileModule = (() => {
     };
     const nameFrameWrap = $("myprofile-name-frame");
     if (nameFrameWrap) nameFrameWrap.addEventListener("click", openNameFrameSelect);
-    // 鉛筆バッジは枠の外側へわずかにはみ出す位置に配置しており(CSS参照)、
-    // その「はみ出した部分」は#myprofile-name-frame(button)自体の矩形に
-    // 含まれないため、バッジ自身にも同じクリック処理を登録し、バッジの
-    // どこをタップしても選択画面が開くようにする
-    const nameFrameEditBadge = document.querySelector(".myprofile-nameframe-edit-badge");
-    if (nameFrameEditBadge) nameFrameEditBadge.addEventListener("click", openNameFrameSelect);
 
     // iPadの縦横回転等、この画面を表示したままビューポート幅が変わった
     // 場合に、プレイヤー名のフォントサイズ(fitNameText)を再計算する

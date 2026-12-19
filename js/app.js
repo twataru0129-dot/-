@@ -3083,20 +3083,44 @@ function applyTrophyFilters() {
 }
 
 // ==========================================================
-// トロフィー一覧: スクロール移動ボタン(PR #89 第4回⑤)。
-// 452件規模の一覧を素早く移動できるよう、画面右下に固定の「先頭へ」
-// 「末尾へ」ボタンを表示する。既存のカテゴリー・検索・絞り込み・表示形式
-// (グリッド/一覧)の挙動には一切手を加えず、スクロール位置の監視と移動
-// だけを行う一般的な機能(謎解き専用ではない)
+// トロフィー一覧: スクロール移動ボタン(PR #89 第4回⑤→PR #187で
+// ネームフレーム選択画面(PR #186)と統一した4ボタン方式に変更)。
+// 452件規模の一覧を素早く移動できるよう、画面右下に固定の「最上部へ」
+// 「1画面上へ」「1画面下へ」「最下部へ」ボタンを表示する。既存の
+// カテゴリー・検索・絞り込み・表示形式(グリッド/一覧)の挙動には一切
+// 手を加えず、スクロール位置の監視と移動だけを行う一般的な機能
+// (謎解き専用ではない)
 // ==========================================================
-const TROPHY_SCROLL_NEAR_EDGE_PX = 24; // この距離以内ならその端にいるとみなす
-const TROPHY_SCROLL_MIN_RANGE_PX = 240; // スクロール可能な範囲がこれ未満ならボタンごと隠す
+const TROPHY_SCROLL_EDGE_EPSILON_PX = 1.5; // この距離以内ならその端に到達したとみなす(ネームフレーム側と統一)
+const TROPHY_SCROLL_MIN_RANGE_PX = 240; // スクロール可能な範囲がこれ未満ならボタンごと隠す(表示件数が少ない・検索結果0件の場合)
 
 function trophyScrollMetrics() {
   const doc = document.documentElement;
   const viewportH = window.innerHeight;
   const maxScroll = Math.max(0, doc.scrollHeight - viewportH);
-  return { scrollY: window.scrollY, maxScroll };
+  return { scrollY: window.scrollY, maxScroll, viewportHeight: viewportH };
+}
+
+// .trophy-grid.has-scroll-nav(css/style.css)がmargin-bottomに追加している
+// 予約分(クラスなし時の既定値20pxを上回る分)。表示判定(後述)では、
+// 現在すでにこのクラスが付いている状態でscrollHeightを測ると、前回分の
+// 余白がそのまま今回の「実際のコンテンツ量」に混入してしまい、件数が
+// 大きく減った直後の非表示判定を誤る。かといって判定のたびにクラスを
+// 外してから測り直すと、スクロール中に毎フレームDOMを書き換えて強制
+// 同期レイアウトを発生させてしまう(スムーズスクロール中に画面が一瞬
+// 縮んで戻るちらつきの原因にもなる)。そのため、DOMは書き換えずに
+// CSS側のブレークポイント(700px)に合わせた既知の定数を差し引くだけで
+// 「余白を含まない実際のコンテンツ量」を算出する
+function trophyGridScrollNavReservePx() {
+  return (window.innerWidth >= 700 ? 246 : 230) - 20;
+}
+
+// 1画面分の移動距離。固定ヘッダー(.trophy-list-header)の高さ分は
+// viewportHeightに対してごく一部のため、ネームフレーム側と同じ比率
+// (82%・最小160px)をそのまま用いても、カードの見落としを防ぐ目的は
+// 十分に満たされる
+function getTrophyScrollStep(viewportHeight) {
+  return Math.max(160, Math.round(viewportHeight * 0.82));
 }
 
 // トロフィー一覧画面がアクティブでない場合・詳細モーダル表示中は常に
@@ -3116,27 +3140,42 @@ function updateTrophyScrollButtons() {
   // 次の描画フレームまで計算を遅延させることで、呼び出し元がrender→
   // showScreen()のどちらの順でも、確定した高さで正しく判定できるようにする
   requestAnimationFrame(() => {
-    const wrap = $("trophy-scroll-buttons");
+    const wrap = $("trophy-scroll-nav");
+    const grid = $("trophy-grid");
     if (!wrap) return;
     const modalOpen = !$("trophy-detail-modal").classList.contains("hidden");
     if (modalOpen) {
       wrap.classList.add("hidden");
+      if (grid) grid.classList.remove("has-scroll-nav");
       return;
     }
-    const { scrollY, maxScroll } = trophyScrollMetrics();
-    if (maxScroll < TROPHY_SCROLL_MIN_RANGE_PX) {
+    const { scrollY, maxScroll: rawMaxScroll } = trophyScrollMetrics();
+    // 表示/非表示の判定だけは、現在すでに付いているかもしれない
+    // has-scroll-navの余白分を除いた「実際のコンテンツ量」で行う
+    const hasReserve = !!grid && grid.classList.contains("has-scroll-nav");
+    const contentMaxScroll = Math.max(0, rawMaxScroll - (hasReserve ? trophyGridScrollNavReservePx() : 0));
+    if (contentMaxScroll < TROPHY_SCROLL_MIN_RANGE_PX) {
       wrap.classList.add("hidden");
+      if (grid) grid.classList.remove("has-scroll-nav");
       return;
     }
     wrap.classList.remove("hidden");
-    $("trophy-scroll-top-btn").classList.toggle("hidden", scrollY <= TROPHY_SCROLL_NEAR_EDGE_PX);
-    $("trophy-scroll-bottom-btn").classList.toggle("hidden", scrollY >= maxScroll - TROPHY_SCROLL_NEAR_EDGE_PX);
+    if (grid) grid.classList.add("has-scroll-nav");
+    // ボタンの無効化判定・スクロール先の計算には、実際に今スクロール
+    // できる範囲(rawMaxScroll)を使う(上のcontentMaxScrollは表示判定専用)
+    const atTop = scrollY <= TROPHY_SCROLL_EDGE_EPSILON_PX;
+    const atBottom = scrollY >= rawMaxScroll - TROPHY_SCROLL_EDGE_EPSILON_PX;
+    $("trophy-scroll-top-btn").disabled = atTop;
+    $("trophy-scroll-up-btn").disabled = atTop;
+    $("trophy-scroll-down-btn").disabled = atBottom;
+    $("trophy-scroll-bottom-btn").disabled = atBottom;
   });
 }
 
 // 非常に長い一覧(452件規模)では、先頭↔末尾間のsmoothスクロールが
 // 何秒もかかって逆に使いづらくなるため、移動距離が大きい場合は瞬間移動に
-// 切り替える(ユーザー指定の「非常に長い一覧では瞬間移動も許容する」仕様)
+// 切り替える(ユーザー指定の「非常に長い一覧では瞬間移動も許容する」仕様。
+// 1画面分だけ移動するscrollTrophyListByStep()は距離が短く該当しない)
 const TROPHY_SCROLL_INSTANT_DISTANCE_PX = 4000;
 
 function scrollTrophyListToEdge(edge) {
@@ -3147,8 +3186,17 @@ function scrollTrophyListToEdge(edge) {
   window.scrollTo({ top, behavior: instant ? "auto" : "smooth" });
 }
 
+function scrollTrophyListByStep(direction) {
+  const { scrollY, maxScroll, viewportHeight } = trophyScrollMetrics();
+  const step = getTrophyScrollStep(viewportHeight);
+  const top = direction === "up" ? Math.max(0, scrollY - step) : Math.min(maxScroll, scrollY + step);
+  window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
 function initTrophyScrollButtons() {
   $("trophy-scroll-top-btn").addEventListener("click", () => scrollTrophyListToEdge("top"));
+  $("trophy-scroll-up-btn").addEventListener("click", () => scrollTrophyListByStep("up"));
+  $("trophy-scroll-down-btn").addEventListener("click", () => scrollTrophyListByStep("down"));
   $("trophy-scroll-bottom-btn").addEventListener("click", () => scrollTrophyListToEdge("bottom"));
   const handler = () => {
     if ($("screen-trophy-list").classList.contains("active")) updateTrophyScrollButtons();
