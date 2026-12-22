@@ -400,7 +400,7 @@ const EncyclopediaModule = (() => {
         // 両立させたい国(例: エチオピアの2020年追加言語)だけが設定する
         // 任意項目で、未設定の国の表示には一切影響しない
         const langsNote = (typeof bi.officialLanguagesNote === "string" && bi.officialLanguagesNote.trim()) ? bi.officialLanguagesNote : "";
-        if (langs.length) items.push({ icon: "icon-ency-chat", label: "公用語", value: langs.join("、"), subList: langsNote ? [{ text: langsNote }] : [] });
+        if (langs.length) items.push({ icon: "icon-ency-chat", label: "言語", value: langs.join("、"), subList: langsNote ? [{ text: langsNote }] : [] });
       }
       if (Array.isArray(bi.currencies) && bi.currencies.length) {
         const valid = bi.currencies.filter((c) => c && typeof c.name === "string" && c.name.trim());

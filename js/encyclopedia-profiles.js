@@ -1588,7 +1588,7 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約1,475万人", statYear: 2024 },
       area: { km2: 245857, display: "約24.6万km²" },
-      officialLanguages: ["国内の諸言語(公用語)", "フランス語(公用語・作業言語)"],
+      officialLanguages: ["国語とされる諸言語(公用語)", "フランス語(公用語・作業言語)"],
       officialLanguagesNote: "2025年憲法第5条に基づく。",
       currencies: [{ name: "ギニア・フラン", code: "GNF" }],
     },
@@ -3306,7 +3306,7 @@ const ENCYCLOPEDIA_PROFILES = {
     basicInfo: {
       population: { display: "約1,079万人", statYear: 2025 },
       area: { km2: 142600 },
-      officialLanguages: ["タジク語(公用語)", "ロシア語(民族間交流言語)"],
+      officialLanguages: ["タジク語(国家語)", "ロシア語(民族間交流言語)"],
       officialLanguagesNote: "憲法第2条でタジク語を国家語、ロシア語を「民族間交流言語」と規定している。",
       currencies: [{ name: "ソモニ", code: "TJS" }],
     },
@@ -3477,7 +3477,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約14億489万人", statYear: 2025 },
       area: { km2: 9600000 },
       officialLanguages: ["中国語(標準中国語・普通話)"],
-      officialLanguagesNote: "普通話は国家通用言語文字法で「国家通用言語」と位置づけられている(「公用語」という用語は使われていない)。",
+      officialLanguagesNote: "2026年施行の改正法では、普通話は法定の全国共通言語と位置づけられています。",
       currencies: [{ name: "人民元", code: "CNY" }],
     },
     flagMeaning: {
@@ -4735,8 +4735,8 @@ const ENCYCLOPEDIA_PROFILES = {
         "km2": 298170
       },
       "officialLanguages": [
-        "フィリピノ語・英語（公用語）",
-        "フィリピノ語（国語）"
+        "フィリピノ語（国語・公用語）",
+        "英語（公用語）"
       ],
       "currencies": [
         {
@@ -6867,7 +6867,7 @@ const ENCYCLOPEDIA_PROFILES = {
         "km2": 1960000
       },
       "officialLanguages": [
-        "スペイン語",
+        "スペイン語（国語）",
         "法に基づく先住民族の諸言語（国語）"
       ],
       "currencies": [
@@ -6876,7 +6876,7 @@ const ENCYCLOPEDIA_PROFILES = {
           "code": "MXN"
         }
       ],
-      "officialLanguagesNote": "スペイン語は広く使われていますが、唯一の法定公用語とはされていません。"
+      "officialLanguagesNote": "スペイン語は広く使われますが、法律上、認められた先住民族の言語と同じ効力を持つ国語です。"
     },
     "flagMeaning": {
       "items": [
