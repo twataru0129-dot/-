@@ -1011,7 +1011,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
         subfields: {
-          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          population: { sourceName: "世界銀行 World Development Indicators（Population, total / SP.POP.TOTL）", url: "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=UZ", statYear: 2025, rawValue: 37053428, note: "2026-12-22確認。2025年の年央人口推計（WDIの定義上、居住者を国籍・法的地位にかかわらず集計）。万人単位で四捨五入。旧候補資料(v3)とは別の公開統計を採用。要素の定義: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL/~/~/~/home", status: "confirmed" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 448969, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
           officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
@@ -1089,7 +1089,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
         subfields: {
-          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          population: { sourceName: "世界銀行 World Development Indicators（Population, total / SP.POP.TOTL）", url: "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EC", statYear: 2025, rawValue: 18289896, note: "2026-12-22確認。2025年の年央人口推計（WDIの定義上、居住者を国籍・法的地位にかかわらず集計）。万人単位で四捨五入。旧候補資料(v3)とは別の公開統計を採用。要素の定義: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL/~/~/~/home", status: "confirmed" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 256000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
           officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
           currencies: { sourceName: "添付資料(v3、米ドルを公式通貨として採用)", status: "confirmed" },
@@ -1129,7 +1129,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed_partial",
         note: "国土面積は約100万km²という概数で記載(添付資料v3自身の注記を継承)。",
         subfields: {
-          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          population: { sourceName: "世界銀行 World Development Indicators（Population, total / SP.POP.TOTL）", url: "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EG", statYear: 2025, rawValue: 118365995, note: "2026-12-22確認。2025年の年央人口推計（WDIの定義上、居住者を国籍・法的地位にかかわらず集計）。万人単位で四捨五入。旧候補資料(v3)とは別の公開統計を採用。要素の定義: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL/~/~/~/home", status: "confirmed" },
           area: { sourceName: "添付資料(v3、概数)", rawValueKm2: 1000000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
           officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
           currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
@@ -1167,7 +1167,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
         subfields: {
-          population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
+          population: { sourceName: "世界銀行 World Development Indicators（Population, total / SP.POP.TOTL）", url: "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EE", statYear: 2025, rawValue: 1366475, note: "2026-12-22確認。2025年の年央人口推計（WDIの定義上、居住者を国籍・法的地位にかかわらず集計）。万人単位で四捨五入。旧候補資料(v3)とは別の公開統計を採用。要素の定義: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL/~/~/~/home 第2段階取得値1,365,370とは異なる公開版の1,366,475を採用し、両版とも表示は同じ。", status: "confirmed" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 45000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
           officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
           currencies: { sourceName: "添付資料(v3、ユーロ採用国)", status: "confirmed" },
@@ -1792,12 +1792,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       foodCulture: { sourceName: "ガボン大統領府公式サイト(検索抜粋)", url: "https://presidence.ga/la-culture-du-gabon/", status: "confirmed_partial" },
       heritageStatus: {
-        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        sourceName: "UNESCO 国別一覧・決定記録（一部個別ページは未確認）",
         url: "https://whc.unesco.org/en/statesparties/ga",
         status: "confirmed_partial",
-        note: "登録総数2件(実数どおり掲載)。",
+        note: "登録総数2件(実数どおり掲載)。 2026-12-22、イヴィンド国立公園（自然遺産・2021年）の個別ページ本文・登録年を確認。元の誤リンクを訂正。他資産の確認水準は従来どおり。",
         items: [
-          { name: "Ivindo National Park", category: "自然遺産", year: 2021, url: "https://whc.unesco.org/en/list/1591/" },
+          { name: "Ivindo National Park", category: "自然遺産", year: 2021, url: "https://whc.unesco.org/en/list/1653/" },
           { name: "Ecosystem and Relict Cultural Landscape of Lopé-Okanda", category: "複合遺産", year: 2007, url: "https://whc.unesco.org/en/list/1147/" },
         ],
       },
@@ -1878,14 +1878,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       foodCulture: { sourceName: "韓国観光公社公式サイト", url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=229195", status: "confirmed_partial" },
       heritageStatus: {
-        sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
+        sourceName: "UNESCO 国別一覧・決定記録（一部個別ページは未確認）",
         url: "https://whc.unesco.org/en/statesparties/kr",
         status: "confirmed_partial",
-        note: "登録総数17件。本文では原則どおり代表3件のみを掲載。キムジャン(無形文化遺産)は世界遺産の登録総数には含めていない。",
+        note: "登録総数17件。本文では原則どおり代表3件のみを掲載。キムジャン(無形文化遺産)は世界遺産の登録総数には含めていない。 2026-12-22、済州火山島と溶岩洞窟群（自然遺産・2007年）の個別ページ本文・登録年を確認。元の誤リンクを訂正。他資産の確認水準は従来どおり。",
         items: [
           { name: "Changdeokgung Palace Complex", category: "文化遺産", year: 1997, url: "https://whc.unesco.org/en/list/816/" },
           { name: "Seokguram Grotto and Bulguksa Temple", category: "文化遺産", year: 1995, url: "https://whc.unesco.org/en/list/736/" },
-          { name: "Jeju Volcanic Island and Lava Tubes", category: "自然遺産", year: 2007, url: "https://whc.unesco.org/en/list/1142/" },
+          { name: "Jeju Volcanic Island and Lava Tubes", category: "自然遺産", year: 2007, url: "https://whc.unesco.org/en/list/1264/" },
         ],
       },
     },
@@ -2574,9 +2574,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       introduction: { sourceName: "添付資料(第7弾研究staging v3)、外務省(コソボ基礎データ)", status: "confirmed_partial", note: "日本によるコソボの国家承認(2008年)と、承認をめぐる各国の立場の相違は外務省基礎データで確認。独立承認問題を断定的に記述せず、立場が国によって異なる旨を明記した。コソボの「xk」は本アプリ内部で使用する便宜上の識別コードであり、ISO 3166-1の公式な国コードとして割り当てられたものではない(ISO 3166-1には現時点で正式なコソボ用コードは存在しない)。この点は実装側の注記であり、利用者向けの本文には記載していない。" },
       basicInfo: {
         sourceName: "外務省(コソボ基礎データ)、コソボ憲法5条(欧州評議会CODICES検索抜粋)",
-        url: "https://www.mofa.go.jp/mofaj/area/kosovo/data.html",
+        url: "https://www.mofa.go.jp/mofaj/area/kosovo/data.html ; https://bqk-kos.org/wp-content/uploads/2024/11/ENG-Rregullore-per-operacionet-me-para.pdf#page=33",
         status: "confirmed",
-        note: "アルバニア語・セルビア語が公用語であることは憲法5条の検索抜粋で確認。自治体による他言語の公的使用は憲法本文の一般的規定に基づく要約であり、officialLanguagesNoteとして基本情報カードに補足表示する(既存のsub表示機構を再利用。エチオピア等と同じ仕組み)。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。",
+        note: "アルバニア語・セルビア語が公用語であることは憲法5条の検索抜粋で確認。自治体による他言語の公的使用は憲法本文の一般的規定に基づく要約であり、officialLanguagesNoteとして基本情報カードに補足表示する(既存のsub表示機構を再利用。エチオピア等と同じ仕組み)。通貨コードはISO 4217準拠一覧(IBAN.com)で確認。 2026-12-22、コソボ中央銀行のRegulation on Cash Operations（35・36条）本文で現金決済・決済システムにユーロが用いられることを確認。https://bqk-kos.org/wp-content/uploads/2024/11/ENG-Rregullore-per-operacionet-me-para.pdf#page=33 EURコードは第2段階SIX原表照合を継承。既存の人口・面積・言語確認水準は再認定しない。",
       },
       flagMeaning: {
         sourceName: "旧CIA The World Factbookアーカイブ(govglance.org)",
@@ -5216,12 +5216,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "下記subfieldsを参照",
         status: "confirmed_partial",
-        note: "通貨コードのみ部分確認(SIX原本未照合)。人口・面積・公用語は下記subfieldsのとおり個別に確認状況が異なる。詳細はsubfieldsを参照。",
+        note: "通貨コードは第2段階のSIX原表照合を継承。流通はPMA報告書本文で確認したが最新の法定資格は未確定。人口・面積・公用語の個別確認状況はsubfields参照。",
         subfields: {
           population: { sourceName: "パレスチナ中央統計局(PCBS)", url: "https://www.pcbs.gov.ps/en/post-details/?postId=23319", statYear: 2025, note: "2025年末推計、西岸・ガザの居住人口。国外居住者を含めない。情勢の変化により推計が改訂され得る。", status: "confirmed_partial" },
           area: { sourceName: "外務省基礎データ", url: "https://www.mofa.go.jp/mofaj/area/plo/data.html", rawValueKm2: 6020, comparisonBasisKm2: 377973.68, note: "外務省基礎データの概数を採用。", status: "confirmed" },
           officialLanguages: { sourceName: "編集部要約(アラビア語が事実上の公用語という一般的な理解に基づく)", note: "パレスチナ基本法等の一次資料による公用語規定の直接確認は今回実施していない。", status: "confirmed_partial" },
-          currencies: { sourceName: "SIXの2026-09-17版に基づく二次一覧(2026-11-18更新)", url: "https://www.iban.com/currency-codes", note: "SIXの2026-09-17版に基づく2026-11-18更新の二次一覧でコード確認。SIX原本XMLは取得不可。 パレスチナの欄はNo universal currency。ILS/JOD/USDは発行国のコードと実際の流通通貨を区別する。 最終確認時も原本URLの取得不可。", status: "confirmed_partial" },
+          currencies: { sourceName: "パレスチナ通貨当局（PMA）Inflation Report 2023 Q4／SIX ISO 4217 List One（第2段階取得版）", url: "https://www.pma.ps/Portals/0/Users/002/02/2/Publications/English/Quarterly%20Reports/Inflation%20Reports/%20%282023%29%20Inflation%20Report%20%28Q-4%29.pdf?timestamp=1715749742538&ver=2024-05-15-080743-483#page=14 ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml", note: "2026-12-22にPMA報告書のFinancial Developments本文を確認。独自の全国通貨がないこと、日常取引のシェケル、投資・決済等の米ドル・ヨルダンディナールの流通を記述（2023年第4四半期報告）。SIXの2026-09-17版は第2段階の原表照合を継承。発行主体のコードと実際の流通を区別し、最新の法定資格は未確定。", status: "confirmed_partial" },
         },
       },
       flagMeaning: {
@@ -10480,7 +10480,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
         "status": "confirmed_partial",
-        "note": "通貨コード(currencies)のみ部分確認。他は本文確認済み。詳細はsubfieldsを参照。",
+        "note": "通貨は中央銀行本文と第2段階のSIX原表照合で確認。他項目は従来の個別確認記録を維持。親ステータスは一括更新しない。",
         "subfields": {
           "population": {
             "sourceName": "世界銀行の総人口推計",
@@ -10505,10 +10505,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed"
           },
           "currencies": {
-            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2025-Q4版",
-            "url": "https://docs.ted.europa.eu/eforms/latest/reference/code-lists/currency.html ; https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/codelist/ISO4217/",
-            "note": "リベリア・ドル(LRD)が公式通貨。米ドル(USD)は中央銀行・IMFの検索結果で法定通貨としての併用を確認。 SIX ISO 4217(List One)原本のXML直接取得は失敗。EU TED公式コード一覧・OpenPeppol 2025-Q4版で通貨コードを代替照合したが、原本との直接照合は未完了。",
-            "status": "confirmed_partial"
+            "sourceName": "リベリア中央銀行 Currency／SIX ISO 4217 List One（第2段階取得版）",
+            "url": "https://cbl.org.lr/general/currency ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+            "note": "2026-12-22確認。中央銀行のCurrency本文にリベリア・ドルは公式通貨、米ドルは併用される法定通貨と明記。SIXの2026-09-17版におけるLRD・USDのコード存在は第2段階原表照合を継承。USDの発行国と現地での法定通貨としての利用を区別。",
+            "status": "confirmed"
           }
         }
       },
@@ -12460,14 +12460,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
-        "status": "confirmed",
-        "note": "人口・面積は集計範囲確認待ちのため非掲載。通貨のみ本文取得確認。詳細はsubfieldsを参照。",
+        "status": "confirmed_partial",
+        "note": "人口・面積は集計範囲確認待ちのため非掲載。通貨の現地法英訳本文を確認したが最新改正履歴は未照合。詳細はsubfieldsを参照。",
         "subfields": {
           "currencies": {
-            "sourceName": "北部観光資料(visitncy.com)",
-            "url": "https://www.visitncy.com/discover/hellim/",
-            "note": "本文取得(2026-12-16)",
-            "status": "confirmed"
+            "sourceName": "北部の中央銀行法英訳（第49条）／SIX ISO 4217 List One（第2段階取得版）",
+            "url": "https://www.kktcmerkezbankasi.org/sites/default/files/mevzuat/41-01-cbl_3.pdf#page=17 ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+            "note": "2026-12-22、現地統治主体の中央銀行法英訳第49条本文でトルコ・リラの通用・支払能力の規定を確認。TRYコードは第2段階SIX原表照合を継承。キプロス全域の法定通貨と断定しない。英訳の最新改正履歴までは未照合。",
+            "status": "confirmed_partial"
           }
         }
       },
@@ -12514,7 +12514,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     },
     "omittedFields": {
-      "flagMeaning": "国旗ではなく中立的なアイコンのため国旗の意味は設定しない"
+      "flagMeaning": "図鑑では北キプロスで使用される旗を表示する。地図上の中立アイコンとは別。旗の図柄・象徴の公式根拠を十分に確認できていないため、解説の掲載は保留する。"
     }
   },
   sol: {
@@ -12546,8 +12546,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "大英博物館・言語学術論文",
-        "url": "https://africanrockart.britishmuseum.org/country/somalia-somaliland/laas-geel/ ; https://link.springer.com/article/10.1186/s42779-022-00138-3",
-        "note": "岩絵は検索結果確認(本文未取得、2026-12-16)。食文化の広がりは本文確認。",
+        "url": "https://africanrockart.britishmuseum.org/country/somalia-somaliland/laas-geel/ ; https://link.springer.com/article/10.1186/s42779-022-00138-3 ; https://bankofsomaliland.net/currency-services/",
+        "note": "岩絵は検索結果確認(本文未取得、2026-12-16)。食文化の広がりは本文確認。 2026-12-22、現地中央銀行Currency ServicesのIssuance & Design本文でシリング紙幣の発行と略記SL.SHを確認。SL.SHはISOコードとして扱わない。第2段階SIX原表では独自コード未確認。法定通貨の適用範囲・根拠法の最新改正は未確認。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -12588,7 +12588,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       }
     },
     "omittedFields": {
-      "flagMeaning": "国旗ではなく中立的なアイコンのため国旗の意味は設定しない"
+      "flagMeaning": "図鑑ではソマリランドで使用される旗を表示する。地図上の中立アイコンとは別。旗の図柄・象徴の公式根拠を十分に確認できていないため、解説の掲載は保留する。"
     }
   },
   kas: {
