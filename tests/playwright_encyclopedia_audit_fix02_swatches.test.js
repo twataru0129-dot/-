@@ -187,6 +187,44 @@ const SPECIAL_REGION_IDS = ["gl", "hk", "mo", "fo", "hawaii", "guam", "curacao",
 const UNTARGETED_REPRESENTATIVES = ["jp", "ca", "gb", "qa"];
 const SPECIAL_REPRESENTATIVES_EXTRA_WIDTH = ["hk", "sol", "kas", "antarctica"];
 
+// swatch_expectations.json の region:true 行(特別編、計44件、14 id分)。
+// antarctica/cyn/sol/kasは候補データ側にも色見本登録が無いため行自体が
+// 存在しない(=0件であることが期待値)。before===afterなので、今回の
+// パッチで地域側の色が変化していないことの期待値としてそのまま使える。
+// labelがnull/hexがnullの項目は色見本を持たない(非表示)ことの期待値
+const REGION_SWATCH_EXPECTATIONS = {
+  "gl": [{"itemIndex": 0, "label": "白と赤", "hex": null}, {"itemIndex": 1, "label": "円", "hex": null}, {"itemIndex": 2, "label": "十字のない構成", "hex": null}],
+  "hk": [{"itemIndex": 0, "label": "赤", "hex": "#EC1B2E"}, {"itemIndex": 1, "label": "白いバウヒニア", "hex": "#FFFFFF"}, {"itemIndex": 2, "label": "五つの赤い星", "hex": "#EC1B2E"}],
+  "mo": [{"itemIndex": 0, "label": "緑", "hex": "#00785E"}, {"itemIndex": 1, "label": "白いハス", "hex": "#FFFFFF"}, {"itemIndex": 2, "label": "黄色い五つの星", "hex": "#FBD116"}],
+  "fo": [{"itemIndex": 0, "label": "白", "hex": "#FFFFFF"}, {"itemIndex": 1, "label": "赤と青", "hex": null}, {"itemIndex": 2, "label": "北欧十字", "hex": null}],
+  "hawaii": [{"itemIndex": 0, "label": "白・赤・青の8本の横線", "hex": null}, {"itemIndex": 1, "label": "左上のユニオン・ジャック", "hex": null}],
+  "guam": [{"itemIndex": 0, "label": "青地と赤い縁", "hex": null}, {"itemIndex": 1, "label": "中央の紋章", "hex": null}, {"itemIndex": 2, "label": "GUAM", "hex": "#BD0728"}],
+  "curacao": [{"itemIndex": 0, "label": "青", "hex": "#002B7F"}, {"itemIndex": 1, "label": "黄", "hex": "#F9E814"}, {"itemIndex": 2, "label": "白い二つの星", "hex": "#FFFFFF"}],
+  "nc": [{"itemIndex": 0, "label": "青・赤・緑", "hex": null}, {"itemIndex": 1, "label": "黄色い円", "hex": "#FAE600"}, {"itemIndex": 2, "label": "黒い屋根飾り", "hex": "#000001"}, {"itemIndex": 3, "label": "フランス国旗との関係", "hex": null}],
+  "fk": [{"itemIndex": 0, "label": "青地・左上の英国旗", "hex": null}, {"itemIndex": 1, "label": "盾の羊", "hex": null}, {"itemIndex": 2, "label": "帆船と波", "hex": null}, {"itemIndex": 3, "label": "標語", "hex": null}],
+  "tf": [{"itemIndex": 0, "label": "青地とフランス三色旗", "hex": null}, {"itemIndex": 1, "label": "白い組み文字", "hex": "#FFFFFF"}, {"itemIndex": 2, "label": "白い星", "hex": "#FFFFFF"}],
+  "gs": [{"itemIndex": 0, "label": "英国旗と青地", "hex": null}, {"itemIndex": 1, "label": "動物の紋章", "hex": null}, {"itemIndex": 2, "label": "標語", "hex": null}],
+  "nu": [{"itemIndex": 0, "label": "金黄色", "hex": "#FEDD00"}, {"itemIndex": 1, "label": "英国旗", "hex": null}, {"itemIndex": 2, "label": "4つの小さな星", "hex": null}, {"itemIndex": 3, "label": "青い円と大きな星", "hex": null}],
+  "ck": [{"itemIndex": 0, "label": "濃青", "hex": "#000066"}, {"itemIndex": 1, "label": "英国旗", "hex": null}, {"itemIndex": 2, "label": "15個の白い星", "hex": null}],
+  "eh": [{"itemIndex": 0, "label": "黒・白・緑・赤", "hex": null}, {"itemIndex": 1, "label": "赤い三角形", "hex": "#C4111B"}, {"itemIndex": 2, "label": "赤い三日月と星", "hex": null}],
+  // antarctica/cyn/sol/kas: REGION_FLAG_SWATCHESに色見本登録が無いため、
+  // 全項目が色見本なしであることが期待値(0件)
+  "antarctica": null,
+  "cyn": null,
+  "sol": null,
+  "kas": null,
+};
+
+// swatch_expectations.json の id別行(通常編、region:false)。
+// before===afterであり、今回のCOUNTRY_FLAG_SWATCH_OVERRIDES(77か国)に
+// 含まれない対象外代表4か国の既存色が変化していないことの期待値
+const UNTARGETED_SWATCH_EXPECTATIONS = {
+  "jp": [{"itemIndex": 0, "label": "白", "hex": "#ffffff"}, {"itemIndex": 1, "label": null, "hex": null}],
+  "ca": [{"itemIndex": 0, "label": null, "hex": null}, {"itemIndex": 1, "label": null, "hex": null}, {"itemIndex": 2, "label": null, "hex": null}],
+  "gb": [{"itemIndex": 0, "label": null, "hex": null}, {"itemIndex": 1, "label": null, "hex": null}, {"itemIndex": 2, "label": null, "hex": null}, {"itemIndex": 3, "label": null, "hex": null}, {"itemIndex": 4, "label": null, "hex": null}],
+  "qa": [{"itemIndex": 0, "label": "白", "hex": "#ffffff"}, {"itemIndex": 1, "label": "えんじ色", "hex": "#8d1b3d"}, {"itemIndex": 2, "label": null, "hex": null}],
+};
+
 async function verifySwatchesAt(browser, consoleErrors, viewport, ids) {
   const page = await newPage(browser, consoleErrors, viewport);
   let server;
@@ -234,7 +272,32 @@ async function verifySwatchesAt(browser, consoleErrors, viewport, ids) {
     await verifySwatchesAt(browser, consoleErrors, { width, height: 1400 }, EXTRA_WIDTH_IDS);
   }
 
-  // テスト3: 特別編18件は390pxで全件確認(地域色・非表示の維持、一覧/画像へ影響なし)
+  // 1項目分の色見本の有無・色・ラベルをswatch_expectations.jsonの期待値と
+  // 照合する共通ヘルパー。expected.labelがnull: 色フィールド自体が無い
+  // (ラベル要素も無い)。expected.label有りでhexがnull: ラベルは表示される
+  // が色見本は出ない(対象の辞書に登録が無い色名)。hexも有り: 色見本が
+  // その色で表示される
+  function checkSwatchExpectation(prefix, id, idx, it, expected) {
+    if (expected.label === null) {
+      check(`${prefix} ${id}[${idx}]: 色フィールドが無く色見本・ラベルとも表示されない`, !it.swatched && it.label === null);
+      return;
+    }
+    const expectedLabelText = `${expected.label}：`;
+    if (expected.hex === null) {
+      const ok = !it.swatched && it.label === expectedLabelText;
+      check(`${prefix} ${id}[${idx}]「${expected.label}」: ラベルは表示されるが色見本は出ない(登録色なし)`, ok);
+      if (!ok) console.log("  detail:", JSON.stringify({ expected, actual: it }));
+      return;
+    }
+    const ok = it.swatched && it.bg === hexToRgb(expected.hex) && it.label === expectedLabelText;
+    check(`${prefix} ${id}[${idx}]「${expected.label}」: 色見本が${expected.hex}で表示される`, ok);
+    if (!ok) console.log("  detail:", JSON.stringify({ expectedRgb: hexToRgb(expected.hex), actual: it }));
+  }
+
+  // テスト3: 特別編18件は390pxで全件確認。swatch_expectations.json基準で
+  // 地域色見本の色・件数・非表示(登録色なしの項目)が維持されていることを
+  // 1項目ずつ照合する。antarctica/cyn/sol/kasはREGION_FLAG_SWATCHESに
+  // 登録が無いため、全項目が色見本なしであることを確認する
   {
     const page = await newPage(browser, consoleErrors, { width: 390, height: 1600 });
     await page.goto(`${global.__AUDIT_FIX02_BASE__}?puzzleDev=1`, { waitUntil: "load" });
@@ -243,21 +306,23 @@ async function verifySwatchesAt(browser, consoleErrors, viewport, ids) {
     for (const id of SPECIAL_REGION_IDS) {
       await openDetail(page, id);
       const items = await readFlagMeaningItems(page);
-      // 地域側は国別辞書を一切参照しない(regionDetail分岐が優先される)ため、
-      // 色見本付き項目があれば地域専用辞書(REGION_FLAG_SWATCHES)由来のまま
-      // であることだけを確認する(今回のCOUNTRY_FLAG_SWATCH_OVERRIDESの
-      // 影響を受けていない=前回Special02時点の色見本件数から変化がない)
-      const swatchedCount = items.filter((it) => it.swatched).length;
-      check(`特別編390px ${id}: ページ遷移後もコンソールエラーなく表示`, true);
-      void swatchedCount;
+      const expectedList = REGION_SWATCH_EXPECTATIONS[id];
+      if (expectedList === null) {
+        const swatchedCount = items.filter((it) => it.swatched).length;
+        check(`特別編390px ${id}: 地域専用色見本の登録が無いため色見本0件(件数も維持)`, swatchedCount === 0);
+      } else {
+        check(`特別編390px ${id}: 国旗の意味の項目数が維持されている(${expectedList.length}件)`, items.length === expectedList.length);
+        expectedList.forEach((e, idx) => checkSwatchExpectation("特別編390px", id, idx, items[idx], e));
+      }
       await backToList(page);
     }
     check("特別編390px: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
-  // テスト4: 通常の対象外代表(jp/ca/gb/qa)を390pxで確認。色変更対象外の
-  // 国でも既存の色見本表示(共通辞書FLAG_COLOR_SWATCHES由来)が壊れていない
+  // テスト4: 通常の対象外代表(jp/ca/gb/qa)を390pxで確認。swatch_expectations.json
+  // 基準で、色変更対象外の国の既存色(共通辞書FLAG_COLOR_SWATCHES由来)が
+  // 1項目ずつ一致することを確認する
   {
     const page = await newPage(browser, consoleErrors, { width: 390, height: 1600 });
     await page.goto(`${global.__AUDIT_FIX02_BASE__}?puzzleDev=1`, { waitUntil: "load" });
@@ -265,9 +330,10 @@ async function verifySwatchesAt(browser, consoleErrors, viewport, ids) {
     await page.waitForSelector("#ency-grid .ency-card");
     for (const id of UNTARGETED_REPRESENTATIVES) {
       await openDetail(page, id);
-      const sectionVisible = await page.evaluate(() => !document.getElementById("ency-detail-flagmeaning").classList.contains("hidden"));
       const items = await readFlagMeaningItems(page);
-      check(`対象外代表390px ${id}: 国旗の意味セクションが従来どおり表示される(項目${items.length}件)`, sectionVisible && items.length > 0);
+      const expectedList = UNTARGETED_SWATCH_EXPECTATIONS[id];
+      check(`対象外代表390px ${id}: 国旗の意味の項目数が維持されている(${expectedList.length}件)`, items.length === expectedList.length);
+      expectedList.forEach((e, idx) => checkSwatchExpectation("対象外代表390px", id, idx, items[idx], e));
       await backToList(page);
     }
     check("対象外代表390px: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
