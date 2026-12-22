@@ -761,7 +761,7 @@ const ENCYCLOPEDIA_PROFILES = {
     catchphrase: "シルクロードの歴史が残るオアシスの国",
     introduction: "中央アジアの内陸国。サマルカンドやブハラなど、東西の文化交流によって栄えた歴史都市が残る。",
     basicInfo: {
-      population: { display: "約3,710万人", statYear: 2025 },
+      population: { display: "約3,705万人", statYear: 2025 },
       area: { km2: 448969, display: "約44.9万km²" },
       officialLanguages: ["ウズベク語(国家語)"],
       currencies: [{ name: "スム", code: "UZS" }],
@@ -825,7 +825,7 @@ const ENCYCLOPEDIA_PROFILES = {
     catchphrase: "アンデスの山々と個性豊かな島々の国",
     introduction: "南アメリカ北西部に位置し、アンデス山脈や太平洋の島々を持つ。ガラパゴス諸島には独自の生態系が広がる。",
     basicInfo: {
-      population: { display: "約1,828万人", statYear: 2025 },
+      population: { display: "約1,829万人", statYear: 2025 },
       area: { km2: 256000, display: "約25.6万km²" },
       officialLanguages: ["スペイン語(公用語)", "キチュワ語・シュアール語(異文化間交流の公用語)"],
       currencies: [{ name: "米ドル", code: "USD" }],
@@ -857,7 +857,7 @@ const ENCYCLOPEDIA_PROFILES = {
     catchphrase: "ナイルの流れと古代文明の遺産が残る国",
     introduction: "アフリカ北東部を中心に広がる国。砂漠とナイル川の流域に、古代文明の歴史を伝える建造物が多く残っている。",
     basicInfo: {
-      population: { display: "約1億1,836万人", statYear: 2025 },
+      population: { display: "約1億1,837万人", statYear: 2025 },
       area: { km2: 1000000, display: "約100万km²" },
       officialLanguages: ["アラビア語(公用語)"],
       currencies: [{ name: "エジプト・ポンド", code: "EGP" }],
@@ -9069,7 +9069,7 @@ const ENCYCLOPEDIA_PROFILES = {
       "currencies": [
         { "name": "トルコ・リラ", "code": "TRY" }
       ],
-      "currenciesNote": "北部で広く使われる通貨。法定・実用の区別は追加確認。"
+      "currenciesNote": "北部で使われる通貨。現地統治主体の中央銀行法では支払いに用いる通貨と定められている。"
     },
     "trivia": [
       "島を横断する緩衝地帯：グリーンラインとも呼ばれる国連の緩衝地帯は、島を約180 kmにわたって横断する。1974年以降、国連平和維持活動が管理している。",
@@ -9092,7 +9092,7 @@ const ENCYCLOPEDIA_PROFILES = {
     "trivia": [
       "ラース・ゲールの岩絵：ハルゲイサとベルベラの間にある岩陰には、牛などを描いた古い岩絵が残る。牧畜文化や地域の歴史を知る手がかりになる。",
       "言葉と食文化の広がり：ソマリ系の食文化はアフリカの角だけでなく海外のソマリ系住民にも受け継がれている。",
-      "独自通貨ソマリランド・シリング：現地統治主体の外務当局が独自通貨として説明しているが、ISO 4217コードは確認できていない。"
+      "独自通貨ソマリランド・シリング：現地の中央銀行が発行する通貨です。ISO 4217コードは確認できていません。"
     ],
     "foodCulture": "ラホーホ（Laxoox）は発酵生地を薄く焼く、やや酸味のある柔らかなパンで、朝食などで親しまれている。",
     "heritageStatus": "none_confirmed",

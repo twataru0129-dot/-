@@ -106,9 +106,16 @@ const EncyclopediaModule = (() => {
   function resolveEncyclopediaImage(entry) {
     const override = ENCYCLOPEDIA_IMAGE_OVERRIDES[entry.id];
     if (override) return override;
+    // 特別編の地域旗は、詳細画面と同じflagAlt(地域旗/区旗/州旗等の区別)を
+    // 一覧カードのaltにも反映する。regionDetailにflagAltが無い通常編の
+    // 198か国やsol/cyn/kas/antarctica等はこれまでどおり既定のalt文言のまま
+    const regionDetail = getRegionDetail(entry.id);
+    const regionFlagAlt = (regionDetail && typeof regionDetail.flagAlt === "string" && regionDetail.flagAlt.trim())
+      ? regionDetail.flagAlt
+      : null;
     return {
       src: entry.flag,
-      alt: entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`,
+      alt: regionFlagAlt || (entry.isFlagImage === false ? `${entry.name}のアイコン` : `${entry.name}の国旗`),
       caption: "",
       ratio: null,
     };
