@@ -99,4 +99,4 @@ region_expectations.jsonの全18地域分をそのまま埋め込み、実装前
 
 - ブランチ: `claude/world-encyclopedia-audit-fix07`
 - 基準commit: `ee453113644b091757bab5587d4e6d0b22b1e981`(PR #195マージ済み)
-- 最新コミットSHA: (本コミット後に追記)
+- 最新コミットSHA: `62f26ac6b5a0c92351d826de3a6fceb66e97e999`
