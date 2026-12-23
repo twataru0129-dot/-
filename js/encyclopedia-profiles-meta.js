@@ -5780,10 +5780,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "heritageStatus": {
-        "sourceName": "UNESCO世界遺産センター(締約国一覧ページ)",
-        "url": "https://whc.unesco.org/en/list/266/",
+        "sourceName": "UNESCO世界遺産センター（個別資産266・米国の締約国一覧）",
+        "url": "https://whc.unesco.org/en/list/266/ ; https://whc.unesco.org/en/statesparties/us",
         "status": "confirmed_partial",
-        "note": "地域内に1件（米国の登録物件）・1件掲載（2026-12-15確認）。分類・個別URL・登録件数を実装時に照合。 国別登録総数1件はUNESCO一覧で確認したが、個別物件の分類・英名・登録年は一覧または個別ページの抜粋照合にとどまり、全文を精読したわけではないためconfirmed_partialを維持する。",
+        "note": "地域内1件・1件掲載（2026-12-15の記録）。2026-12-23、UNESCO個別資産266の説明本文・登録情報および米国の締約国一覧を照合。サン・ファンの要塞・城壁、1983年の文化遺産登録、登録国が米国であることを確認。1件は地域の掲載数であり米国全体の登録総数ではない。地域内の全構成資産・境界の網羅照合は未実施のためconfirmed_partialを維持。",
         "items": [
           {
             "name": "La Fortaleza and San Juan National Historic Site in Puerto Rico",
@@ -11150,7 +11150,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター(締約国デンマーク・個別資産ID 1149/1536/1557)",
         "url": "https://whc.unesco.org/en/statesparties/dk ; https://whc.unesco.org/en/list/1149/ ; https://whc.unesco.org/en/list/1536/ ; https://whc.unesco.org/en/list/1557/",
-        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。 2026-12-23、UNESCO個別資産1149/1536/1557の説明本文を直接取得し、イルリサットの氷河・氷塊、クヤターの異なる時代の農牧文化、アーシヴィスイト＝ニピサットの狩猟・季節移動およびグリーンランド内の所在地を照合。登録年・分類・登録国は既存一覧照合記録を継承。地域全域の網羅調査・全構成資産の境界照合・全資料の全文精読は未実施のため、確認水準は従来どおり。",
         "status": "confirmed_partial",
         "sites": [
           { "name": "イルリサット・アイスフィヨルド", "year": 2004, "type": "自然", "unescoId": 1149, "stateParty": "デンマーク", "status": "confirmed_partial" },
@@ -11358,7 +11358,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 1110)",
         "url": "https://whc.unesco.org/en/list/1110/",
-        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。 2026-12-23、UNESCO個別資産1110の説明本文を直接取得し、歴史地区の中国・ポルトガル建築、宗教施設、東西交流を照合。登録年・分類・登録国は既存一覧照合記録を継承。地域全域の網羅調査・全構成資産の境界照合・全資料の全文精読は未実施のため、確認水準は従来どおり。",
         "status": "confirmed_partial",
         "sites": [
           { "name": "マカオ歴史地区", "year": 2005, "type": "文化", "unescoId": 1110, "stateParty": "中国", "status": "confirmed_partial" }
@@ -11545,7 +11545,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 409/1326)。パパハナウモクアケアは登録範囲と州域外のミッドウェー環礁の扱いが異なるため同一視しない。",
         "url": "https://whc.unesco.org/en/list/409/ ; https://whc.unesco.org/en/list/1326/ ; https://www.papahanaumokuakea.gov/education/teachers_midway.html",
-        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。パパハナウモクアケアの州域外範囲の記述は検索結果確認（直接本文未確認）。直接本文取得は不可。",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。パパハナウモクアケアの州域外範囲の記述は検索結果確認（直接本文未確認）。直接本文取得は不可。 2026-12-23、UNESCO個別資産409/1326の説明本文を直接取得し、ハワイ島の活火山、北西ハワイ諸島・周辺海域の自然と先住ハワイアン文化を照合。 米国管理機関の2021年許可活動報告（https://www.papahanaumokuakea.gov/permit/par/21_par_web.pdf）では2006年境界の2010年登録と2016年の保護区拡張を区別。管理計画（https://www.papahanaumokuakea.gov/management/pdfs/midwayvspfinal.pdf）でミッドウェー環礁は州域外と確認。世界遺産登録範囲・拡張後の保護区・州域は同一ではない。登録年・分類・登録国は既存一覧照合記録を継承。地域全域の網羅調査・全構成資産の境界照合・全資料の全文精読は未実施のため、確認水準は従来どおり。",
         "status": "confirmed_partial",
         "sites": [
           { "name": "ハワイ火山国立公園", "year": 1987, "type": "自然", "unescoId": 409, "stateParty": "アメリカ合衆国", "status": "confirmed_partial" },
@@ -11730,7 +11730,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 819)",
         "url": "https://whc.unesco.org/en/list/819/",
-        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。 2026-12-23、UNESCO個別資産819の説明本文を直接取得し、キュラソーの港湾都市の歴史地区と交易による建築文化の交流を照合。登録年・分類・登録国は既存一覧照合記録を継承。地域全域の網羅調査・全構成資産の境界照合・全資料の全文精読は未実施のため、確認水準は従来どおり。",
         "status": "confirmed_partial",
         "sites": [
           { "name": "ウィレムスタット歴史地区、中心市街と港", "year": 1997, "type": "文化", "unescoId": 819, "stateParty": "オランダ王国", "status": "confirmed_partial" }
@@ -11823,7 +11823,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター個別資産(ID 1115)",
         "url": "https://whc.unesco.org/en/list/1115/",
-        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。",
+        "note": "UNESCO個別資産の検索取得情報を2026-12-16に再照合。直接本文取得は不可。 2026-12-23、UNESCO個別資産1115の説明本文を直接取得し、ニューカレドニアの六つの海域とサンゴ礁・関連生態系を照合。登録年・分類・登録国は既存一覧照合記録を継承。地域全域の網羅調査・全構成資産の境界照合・全資料の全文精読は未実施のため、確認水準は従来どおり。",
         "status": "confirmed_partial",
         "sites": [
           { "name": "ニューカレドニアのラグーン：サンゴ礁の多様性と関連生態系", "year": 2008, "type": "自然", "unescoId": 1115, "stateParty": "フランス", "status": "confirmed_partial" }
@@ -12441,7 +12441,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     "omittedFields": {
       "flagMeaning": "国旗ではなく中立的なアイコン(雪の結晶)のため国旗の意味は設定しない",
       "foodCulture": "独自の定住食文化なし(候補データv4のnotApplicableOrPendingに準拠)",
-      "heritageStatus": "南極本体と亜南極島嶼の遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ",
+      "heritageStatus": "南極本体と亜南極島嶼の遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ。2026-12-23の点検方針：南極大陸本体を対象とし、亜南極島嶼の登録資産を転用しない。大陸全域の登録状況は確定していないため、0件という表示も行わない。 現行の欄非表示を維持し、確認保留として台帳に残す。",
       "populationStatYear": "恒久的な住民なしのため統計年は設定しない"
     }
   },
@@ -12488,7 +12488,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "heritageStatus": {
         "sourceName": "UNESCO世界遺産センター国別一覧(キプロス)",
         "url": "https://whc.unesco.org/en/statesparties/cy",
-        "note": "本文確認(2026-12-16)。キプロス登録3件を確認したが、北部との境界照合は残るため0件断定を避ける(unconfirmed_zero)。",
+        "note": "本文確認(2026-12-16)。キプロス登録3件を確認したが、北部との境界照合は残るため0件断定を避ける(unconfirmed_zero)。 2026-12-23、UNESCOキプロス一覧の登録済み3件（パフォス79、トロードス地方の壁画教会群351、ヒロキティア848）と、壁画教会群の10構成資産を列挙した決定25 COM X.B（https://whc.unesco.org/en/decisions/2314/）を確認。パフォス・トロードス地方・南岸付近のラルナカ地区の遺産であり、北部の遺産と同一視しない。国連の停戦線・緩衝地帯資料（https://digitallibrary.un.org/record/4103354/files/A_80_607-EN.pdf）との全構成資産ポリゴン照合は未実施。確定0件の表示には変更しない。",
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
@@ -12629,7 +12629,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "basicInfo": "人口・面積・言語・通貨のいずれも該当なし(氷河のため、候補データv4のnotApplicableOrPendingに準拠)",
       "flagMeaning": "国家の旗ではなく中立的なアイコンのため国旗の意味は設定しない",
       "foodCulture": "該当なし(氷河のため、候補データv4のnotApplicableOrPendingに準拠)",
-      "heritageStatus": "氷河と近隣の世界遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ"
+      "heritageStatus": "氷河と近隣の世界遺産の混同を避けるため、本ラウンドでは掲載判断を保留し総合品質点検へ引き継ぐ。2026-12-23の点検方針：対象はシアチェン氷河であり、カシミール全域ではない。近隣の山岳・氷河・文化遺産を当該氷河の登録資産と同一視しない。登録状況を確定できないため0件とは表示しない。 現行の欄非表示を維持し、確認保留として台帳に残す。"
     }
   },
 };
