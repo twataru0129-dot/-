@@ -1,0 +1,56 @@
+{
+  "base": "762bbef43db4507ad3ff55d236693a3e18c20337",
+  "warnings": {
+    "出典部分確認": 1112,
+    "制度対象外による非掲載": 1,
+    "非該当による非掲載": 7,
+    "統計年の意図的省略": 3,
+    "世界遺産の登録範囲未確定": 2,
+    "根拠不足による旗解説非掲載": 2
+  },
+  "before": 1127,
+  "expected_after": 1141,
+  "source_rows": 2481,
+  "source_parent": 1557,
+  "source_nested": 642,
+  "research_rows": 1247,
+  "exceptions": 29,
+  "region_meta_partial_not_counted_by_strict": 47,
+  "operations": 14,
+  "ids": [
+    "sv",
+    "at",
+    "om",
+    "nl",
+    "ca",
+    "ga",
+    "cm",
+    "kr",
+    "gm",
+    "kh",
+    "kp",
+    "mk",
+    "gn",
+    "gw"
+  ],
+  "old_delta": {
+    "同一": 1122,
+    "文言変更": 4,
+    "追加": 1
+  },
+  "historical_AB": {
+    "対応済み（実装記録）": 115,
+    "見出し対応済み・本文根拠は保留": 25,
+    "必須修正（本弾）": 14,
+    "保留": 17,
+    "対応済み（理由整合）": 2
+  },
+  "production_leaf_rows": 6055,
+  "production_blank_strings": 0,
+  "production_nulls": {
+    "illustrationId": 640,
+    "food": 216
+  },
+  "ui_prior_rows": 179,
+  "source_nested_without_explicit_status": 282
+}
