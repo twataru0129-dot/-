@@ -1290,7 +1290,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       se: { name: "スウェーデン", capital: "ストックホルム", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /スウェーデン語/, currency: /スウェーデン・クローナ/, currencyCode: /SEK/ },
       sd: { name: "スーダン", capital: "ハルツーム", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /アラビア語/, currency: /スーダン・ポンド/, currencyCode: /SDG/ },
       es: { name: "スペイン", capital: "マドリード", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /スペイン語/, currency: /ユーロ/, currencyCode: /EUR/ },
-      sr: { name: "スリナム", capital: "パラマリボ", region: "南アメリカ", heritageCount: 3, triviaCount: 3, lang: /オランダ語/, currency: /スリナム・ドル/, currencyCode: /SRD/ },
+      sr: { name: "スリナム", capital: "パラマリボ", region: "南アメリカ", heritageCount: 3, triviaCount: 2, lang: /オランダ語/, currency: /スリナム・ドル/, currencyCode: /SRD/ },
       lk: { name: "スリランカ", capital: "スリジャヤワルダナプラコッテ", region: "アジア", heritageCount: 3, triviaCount: 3, lang: /シンハラ語|タミル語/, currency: /スリランカ・ルピー/, currencyCode: /LKR/ },
       sk: { name: "スロバキア", capital: "ブラチスラバ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /スロバキア語/, currency: /ユーロ/, currencyCode: /EUR/ },
       si: { name: "スロベニア", capital: "リュブリャナ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /スロベニア語/, currency: /ユーロ/, currencyCode: /EUR/ },
@@ -1733,7 +1733,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     const batch16Expected = {
       bi: { name: "ブルンジ", capital: "ギテガ", region: "アフリカ", heritageCount: 0, triviaCount: 3, lang: /キルンジ語/, currency: /ブルンジ・フラン/, currencyCode: /BIF/ },
       vn: { name: "ベトナム", capital: "ハノイ", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /ベトナム語/, currency: /ドン/, currencyCode: /VND/ },
-      bj: { name: "ベナン", capital: "ポルトノボ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /フランス語/, currency: /CFAフラン/, currencyCode: /XOF/ },
+      bj: { name: "ベナン", capital: "ポルトノボ", region: "アフリカ", heritageCount: 3, triviaCount: 2, lang: /フランス語/, currency: /CFAフラン/, currencyCode: /XOF/ },
       ve: { name: "ベネズエラ", capital: "カラカス", region: "南アメリカ", heritageCount: 3, triviaCount: 2, lang: /スペイン語/, currency: /ボリバル/, currencyCode: /VES/ },
       by: { name: "ベラルーシ", capital: "ミンスク", region: "ヨーロッパ", heritageCount: 3, triviaCount: 2, lang: /ベラルーシ語/, currency: /ベラルーシ・ルーブル/, currencyCode: /BYN/ },
       bz: { name: "ベリーズ", capital: "ベルモパン", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 1, triviaCount: 2, lang: /英語/, currency: /ベリーズ・ドル/, currencyCode: /BZD/ },
@@ -1803,7 +1803,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     // ---------- テスト51: 第17弾(10か国)の掲載内容が実装データと一致する ----------
     const batch17Expected = {
       bw: { name: "ボツワナ", capital: "ハボローネ", region: "アフリカ", heritageCount: 2, triviaCount: 3, lang: /英語/, currency: /プラ/, currencyCode: /BWP/ },
-      bo: { name: "ボリビア", capital: "スクレ", region: "南アメリカ", heritageCount: 3, triviaCount: 3, lang: /スペイン語/, currency: /ボリビアーノ/, currencyCode: /BOB/ },
+      bo: { name: "ボリビア", capital: "スクレ", region: "南アメリカ", heritageCount: 3, triviaCount: 2, lang: /スペイン語/, currency: /ボリビアーノ/, currencyCode: /BOB/ },
       pt: { name: "ポルトガル", capital: "リスボン", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /ポルトガル語/, currency: /ユーロ/, currencyCode: /EUR/ },
       hn: { name: "ホンジュラス", capital: "テグシガルパ", region: "北アメリカ・中央アメリカ・カリブ", heritageCount: 2, triviaCount: 3, lang: /スペイン語/, currency: /レンピラ/, currencyCode: /HNL/ },
       mh: { name: "マーシャル諸島", capital: "マジュロ", region: "オセアニア", heritageCount: 1, triviaCount: 3, lang: /マーシャル語/, currency: /米ドル/, currencyCode: /USD/ },
@@ -1811,7 +1811,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       mw: { name: "マラウイ", capital: "リロングウェ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /英語/, currency: /マラウイ・クワチャ/, currencyCode: /MWK/ },
       ml: { name: "マリ", capital: "バマコ", region: "アフリカ", heritageCount: 3, triviaCount: 3, lang: /国民言語/, currency: /CFAフラン/, currencyCode: /XOF/ },
       mt: { name: "マルタ", capital: "バレッタ", region: "ヨーロッパ", heritageCount: 3, triviaCount: 3, lang: /マルタ語/, currency: /ユーロ/, currencyCode: /EUR/ },
-      my: { name: "マレーシア", capital: "クアラルンプール", region: "アジア", heritageCount: 3, triviaCount: 3, lang: /マレー語/, currency: /リンギット/, currencyCode: /MYR/ },
+      my: { name: "マレーシア", capital: "クアラルンプール", region: "アジア", heritageCount: 3, triviaCount: 2, lang: /マレー語/, currency: /リンギット/, currencyCode: /MYR/ },
     };
     for (const [id, exp] of Object.entries(batch17Expected)) {
       await openDetail(page, id);

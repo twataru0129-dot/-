@@ -887,7 +887,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "元のv4豆知識(コモドオオトカゲ)は世界遺産欄と重複するため置き換えた。2件目(新首都ヌサンタラ)は政府の決定を報じた現地報道に基づくもので、政府一次資料への直接リンクではない点に留意。首都は既存国マスターどおりジャカルタのまま変更していない。",
+        note: "元のv4豆知識(コモドオオトカゲ)は世界遺産欄と重複するため置き換えた。2件目(新首都ヌサンタラ)は政府の決定を報じた現地報道に基づくもので、政府一次資料への直接リンクではない点に留意。首都は既存国マスターどおりジャカルタのまま変更していない。 総合品質点検第8弾：長文分割。法的条件と確認水準を維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         items: [
           { text: "インドネシアの島の数(約17,001島、2024年)", sourceName: "インドネシア中央統計庁(BPS)データに基づく集計(databoks/katadata)", url: "https://databoks.katadata.co.id/en/demographics/statistics/f5e84554c4fe3bf/indonesia-has-16000-islands-the-majority-of-which-are-located-in-the-east" },
           { text: "新首都ヌサンタラへの移転法と、2026年5月の憲法裁判所判断", sourceName: "The Jakarta Post(現地報道、政府・司法の決定を報じたもの)", url: "https://www.thejakartapost.com/indonesia/2026/05/15/court-ruling-raises-further-questions-over-nusantaras-future.html" },
@@ -1430,7 +1430,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           { text: "ザルツブルク歴史地区とモーツァルトの関わり", sourceName: "UNESCO世界遺産リスト該当ページ", url: "https://whc.unesco.org/en/list/784/", status: "confirmed_partial" },
         ],
       },
-      foodCulture: { sourceName: "オーストリア政府観光サイト", url: "https://www.austria.info/en-us/inspiration/culinary-vienna/", status: "confirmed_partial" },
+      foodCulture: { sourceName: "オーストリア政府観光サイト", url: "https://www.austria.info/en-us/inspiration/culinary-vienna/", status: "confirmed_partial", note: "総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。" },
       heritageStatus: {
         sourceName: "UNESCO 国別一覧・決定記録(個別ページの直接取得は失敗)",
         url: "https://whc.unesco.org/en/statesparties/at",
@@ -2050,7 +2050,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "品質改善で2件目を差し替えた。旧2件目(オフリド湖をアルバニアと共有)は国の紹介欄・世界遺産欄と3重に重複していたため、マザー・テレサの出生地という別の事実に置き換えた。",
+        note: "品質改善で2件目を差し替えた。旧2件目(オフリド湖をアルバニアと共有)は国の紹介欄・世界遺産欄と3重に重複していたため、マザー・テレサの出生地という別の事実に置き換えた。 総合品質点検第8弾：紹介のバルカン半島内陸という説明と重複する句を省略。外務省出典の確認範囲は内陸国の事実であり、隣接数の独立確認は本作業の対象外。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         items: [
           { text: "バルカン半島の内陸に位置する海のない国であること", sourceName: "外務省(北マケドニア基礎データ)", url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html", status: "confirmed" },
           { text: "マザー・テレサが現在の首都スコピエで生まれたこと", sourceName: "バチカンニュース(ローマ教皇庁公式メディア)", url: "https://www.vaticannews.va/en/pope/news/2019-05/pope-francis-north-macedonia-skopje-memorial-house-mother-teresa0.html", status: "confirmed" },
@@ -2075,7 +2075,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     confirmedDate: "2026-12-14",
     fields: {
       catchphrase: { sourceName: "編集部要約(国の紹介・基本情報に基づく)", status: "confirmed" },
-      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第5弾引き継ぎ原稿)", status: "confirmed_partial", note: "総合品質点検第8弾：ボーキサイトとアルミニウムの関係は豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。" },
       basicInfo: {
         sourceName: "外務省(ギニア基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/guinea/data.html",
@@ -2946,6 +2946,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "サンマリノ観光局公式サイト",
         url: "https://www.visitsanmarino.com/pub1/VisitSM/en/contenuto/About-San-Marino/Gastronomia.html",
         status: "confirmed_partial",
+        note: "総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3062,6 +3063,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "ジャマイカ観光局、ジャマイカ情報サービス(JIS)公式サイト",
         url: "https://www.visitjamaica.com/discover-jamaica/cuisine/jamaican-food/",
         status: "confirmed_partial",
+        note: "総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3192,7 +3194,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     confirmedDate: "2026-12-15",
     fields: {
       catchphrase: { sourceName: "編集部要約", status: "confirmed" },
-      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第8弾完成候補Ver.3)", status: "confirmed_partial", note: "総合品質点検第8弾：国名の由来は豆知識のより具体的な説明で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。" },
       basicInfo: {
         sourceName: "外務省(ジンバブエ基礎データ、2025年人口の新しい公表資料)、ジンバブエ中央銀行(RBZ)",
         url: "https://www.mofa.go.jp/mofaj/area/zimbabwe/data.html",
@@ -3291,7 +3293,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       foodCulture: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://visitsweden.com/what-to-do/food-drink/recipes/)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://visitsweden.com/what-to-do/food-drink/recipes/) 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3361,7 +3363,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       foodCulture: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.spain.info/en/recipe/paella/, https://www.spain.info/en/discover-spain/dishes-traditional-cuisine-spain/, https://www.spain.info/es/top/recetas-mas-famosas-gastronomia-espanola/)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.spain.info/en/recipe/paella/, https://www.spain.info/en/discover-spain/dishes-traditional-cuisine-spain/, https://www.spain.info/es/top/recetas-mas-famosas-gastronomia-espanola/) 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3375,7 +3377,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     confirmedDate: "2026-12-15",
     fields: {
       catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
-      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial", note: "総合品質点検第8弾：公用語情報は基本情報と豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。" },
       basicInfo: {
         sourceName: "外務省(スリナム基礎データ)、世界銀行(人口統計)",
         url: "https://www.mofa.go.jp/mofaj/area/suriname/data.html",
@@ -3391,12 +3393,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://data.worldbank.org/indicator/AG.LND.FRST.K2, https://whc.unesco.org/en/statesparties/sr, https://www.mofa.go.jp/mofaj/area/suriname/data.html, https://swititours.com/en/surinamese-cuisine/)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://data.worldbank.org/indicator/AG.LND.FRST.K2, https://whc.unesco.org/en/statesparties/sr, https://www.mofa.go.jp/mofaj/area/suriname/data.html, https://swititours.com/en/surinamese-cuisine/) 総合品質点検第8弾：内陸の熱帯雨林は紹介、保護区と熱帯雨林は世界遺産欄に掲載済み。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       foodCulture: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://kro-ncrv.nl/programmas/binnenstebuiten/roti-saoto-soep-lekkerste-surinaamse-recepten, https://swititours.com/en/food/, https://swititours.com/en/surinamese-cuisine/)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://kro-ncrv.nl/programmas/binnenstebuiten/roti-saoto-soep-lekkerste-surinaamse-recepten, https://swititours.com/en/food/, https://swititours.com/en/surinamese-cuisine/) 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3426,12 +3428,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       trivia: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.gov.lk/sri-lanka/country-overview)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.gov.lk/sri-lanka/country-overview) 総合品質点検第8弾：コロンボの商業中心という説明は首都補足に掲載済み。国会所在地は保持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       foodCulture: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.srilanka.travel/culinary-tourism/, https://www.destinationsrilanka.travel/food-in-sri-lanka/)",
+        note: "前回の出典に加え今回の資料を追加。国別注記参照。全項目の独立した一次資料確認を意味しない。(参照した資料: https://www.srilanka.travel/culinary-tourism/, https://www.destinationsrilanka.travel/food-in-sri-lanka/) 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -3515,7 +3517,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
     confirmedDate: "2026-12-15",
     fields: {
       catchphrase: { sourceName: "編集部要約", status: "confirmed_partial" },
-      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial" },
+      introduction: { sourceName: "添付資料(第9弾実装用中間データ)", status: "confirmed_partial", note: "総合品質点検第8弾：花こう岩とサンゴ礁の島の区別は豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。" },
       basicInfo: {
         sourceName: "外務省(セーシェル基礎データ)、世界銀行(人口統計)",
         url: "https://www.mofa.go.jp/mofaj/area/seychelles/data.html",
@@ -3675,7 +3677,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       foodCulture: {
         sourceName: "下記を参照",
         status: "confirmed_partial",
-        note: "国民料理(ソルトフィッシュの煮込み)は政府公式サイト、ゴート・ウォーターは観光事業者資料に基づく別の伝統料理として掲載し、重複を避けた。参照した資料: https://www.gov.kn/skn-national-symbols/, https://www.princess.com/en-int/blog/st-kitts-restaurants",
+        note: "国民料理(ソルトフィッシュの煮込み)は政府公式サイト、ゴート・ウォーターは観光事業者資料に基づく別の伝統料理として掲載し、重複を避けた。参照した資料: https://www.gov.kn/skn-national-symbols/, https://www.princess.com/en-int/blog/st-kitts-restaurants 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -4085,7 +4087,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       foodCulture: {
         sourceName: "北京市・上海市公式サイト",
         status: "confirmed_partial",
-        note: "参照した資料: https://english.beijing.gov.cn/beijinginfo/culture/202005/t20200525_1908295.html, https://english.shanghai.gov.cn/en-StudentStories/20240205/075f7fd0d9274c91880b121891163a2e.html",
+        note: "参照した資料: https://english.beijing.gov.cn/beijinginfo/culture/202005/t20200525_1908295.html, https://english.shanghai.gov.cn/en-StudentStories/20240205/075f7fd0d9274c91880b121891163a2e.html 総合品質点検第8弾：長文の分割・括弧整理。料理名、材料、調理法、文化的背景は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
       },
       heritageStatus: {
         sourceName: "UNESCO国別一覧",
@@ -5149,7 +5151,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       trivia: {
         sourceName: "下記を参照",
-        note: "【2026-12-16品質改善】重複していた項目「国旗は表と裏で紋章が異なります。」を差し替え(理由: 国旗の意味セクションで表裏の紋章をすでに詳述しており、単純な繰り返しだったため、異なる知識(ダム)に差し替え。)。併せて項目「スペイン語に加え先住民のグアラニー語も公用語です。」も差し替え(理由: 公用語の事実は基本情報セクションにすでに表示されており(スペイン語(公用語)・グアラニー語(公用語))、重複のため文化的知識に差し替え。)。【2026-12-16最終確認】ユーザー指定の一次資料URL(itaipu.gov.pyの発表記事、cultura.gov.pyの2件のÑandutí関連記事)は、本セッションのネットワークアクセス許可の対象外(.gov.pyドメイン全体がDNS解決不可)で直接確認できなかった。イタイプダムの項目は、2025年の年間発電量約72,879GWh(前年比+8.6%)・パラグアイの消費電力の約87〜88%をまかなったという数値について、ABC Color(https://www.abc.com.py/economia/2026/06/17/itaipu-cubrio-casi-el-88-del-consumo-paraguayo-segun-informe-anual-2025/)・La Nación(https://www.lanacion.com.py/negocios/2026/01/04/itaipu-genero-en-2025-energia-suficiente-para-abastecer-al-mundo-por-un-dia/)等の複数の独立したパラグアイ国内報道で相互確認した(いずれもイタイプ自身の年次報告書・発表を引用)。ニャンドゥティの項目は、2019年にパラグアイ国家文化事務局の決議第497/2019号により「国家無形文化遺産」に指定されたという事実を、ABC Color(https://www.abc.com.py/nacionales/2019/07/23/la-confeccion-de-nanduti-fue-declarada-patrimonio-nacional-cultural/)・Infonegocios(https://infonegocios.com.py/default/nanduti-el-patrimonio-cultural-nacional-al-que-mas-de-10-000-personas-dedican-su-vida)の2つの独立した報道で相互確認した(いずれもcultura.gov.pyの決議原文を引用)。一次資料(政府サイト)への直接アクセスはできていないため、ステータスはconfirmed_partialを維持する。",
+        note: "【2026-12-16品質改善】重複していた項目「国旗は表と裏で紋章が異なります。」を差し替え(理由: 国旗の意味セクションで表裏の紋章をすでに詳述しており、単純な繰り返しだったため、異なる知識(ダム)に差し替え。)。併せて項目「スペイン語に加え先住民のグアラニー語も公用語です。」も差し替え(理由: 公用語の事実は基本情報セクションにすでに表示されており(スペイン語(公用語)・グアラニー語(公用語))、重複のため文化的知識に差し替え。)。【2026-12-16最終確認】ユーザー指定の一次資料URL(itaipu.gov.pyの発表記事、cultura.gov.pyの2件のÑandutí関連記事)は、本セッションのネットワークアクセス許可の対象外(.gov.pyドメイン全体がDNS解決不可)で直接確認できなかった。イタイプダムの項目は、2025年の年間発電量約72,879GWh(前年比+8.6%)・パラグアイの消費電力の約87〜88%をまかなったという数値について、ABC Color(https://www.abc.com.py/economia/2026/06/17/itaipu-cubrio-casi-el-88-del-consumo-paraguayo-segun-informe-anual-2025/)・La Nación(https://www.lanacion.com.py/negocios/2026/01/04/itaipu-genero-en-2025-energia-suficiente-para-abastecer-al-mundo-por-un-dia/)等の複数の独立したパラグアイ国内報道で相互確認した(いずれもイタイプ自身の年次報告書・発表を引用)。ニャンドゥティの項目は、2019年にパラグアイ国家文化事務局の決議第497/2019号により「国家無形文化遺産」に指定されたという事実を、ABC Color(https://www.abc.com.py/nacionales/2019/07/23/la-confeccion-de-nanduti-fue-declarada-patrimonio-nacional-cultural/)・Infonegocios(https://infonegocios.com.py/default/nanduti-el-patrimonio-cultural-nacional-al-que-mas-de-10-000-personas-dedican-su-vida)の2つの独立した報道で相互確認した(いずれもcultura.gov.pyの決議原文を引用)。一次資料(政府サイト)への直接アクセスはできていないため、ステータスはconfirmed_partialを維持する。 総合品質点検第8弾：長文分割。既存統計年・数値・供給の説明は維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         status: "confirmed_partial",
       },
       foodCulture: {
@@ -5568,7 +5570,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "introduction": {
         "sourceName": "編集部要約",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "note": "総合品質点検第8弾：白夜の季節と意味は豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。"
       },
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
@@ -6467,7 +6470,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
-        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。",
+        "note": "候補データ(statusSuggestion: partial)をそのまま採用。v5パッケージの重複点検で整理済み。 総合品質点検第8弾：首都と政府機能所在地は既存首都欄に掲載済み。既存コトヌー表記も維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -7188,7 +7191,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       "introduction": {
         "sourceName": "外務省 基礎データ",
         "url": "https://www.mofa.go.jp/mofaj/area/botswana/data.html",
-        "status": "confirmed_partial"
+        "status": "confirmed_partial",
+        "note": "総合品質点検第8弾：ダイヤモンド産業は豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。"
       },
       "basicInfo": {
         "sourceName": "下記subfieldsを参照",
@@ -7326,7 +7330,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
-        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。 総合品質点検第8弾：首都と政府所在地の区別は紹介と既存首都欄で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -8094,7 +8098,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "trivia": {
         "sourceName": "編集部要約",
-        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。",
+        "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。 総合品質点検第8弾：首都と行政中心地は既存首都欄に掲載済み。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。",
         "status": "confirmed_partial"
       },
       "foodCulture": {
@@ -9451,7 +9455,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "外務省・UNESCO無形文化遺産一覧等",
         "urls": [
           "https://www.mofa.go.jp/mofaj/area/morocco/data.html"
-        ]
+        ],
+        "note": "総合品質点検第8弾：大西洋と地中海に面する説明は紹介で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。"
       },
       "foodCulture": {
         "status": "confirmed_partial",
@@ -10264,7 +10269,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "sourceName": "外務省基礎データ等",
         "urls": [
           "https://www.mofa.go.jp/mofaj/area/libya/data.html"
-        ]
+        ],
+        "note": "総合品質点検第8弾：石油産業の重要性は豆知識で維持。掲載済み情報の整理であり、出典・確認水準・確認日は引き上げない。"
       },
       "basicInfo": {
         "status": "confirmed_partial",
