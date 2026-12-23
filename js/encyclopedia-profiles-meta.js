@@ -11166,9 +11166,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         ]
       },
       "politicalStatusNote": {
-        "sourceName": "デンマーク首相府(自治・言語)",
+        "sourceName": "デンマーク首相府",
         "url": "https://english.stm.dk/the-prime-ministers-office/the-unity-of-the-realm/greenland/",
-        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。 2026-12-23：自治法・王国内の地位について首相府ページ直接本文照合。個々の外交権限の範囲は全条文未精査。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11258,9 +11258,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "香港特別行政区政府(基本法)",
-        "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
-        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "sourceName": "香港政府基本法",
+        "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html ; https://www.basiclaw.gov.hk/en/basiclaw/chapter2.html?s=09",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。 2026-12-23：第1・2条は直接本文確認、第12〜14条は検索取得本文で中央政府の外交・防衛責任を照合。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11372,9 +11372,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         ]
       },
       "politicalStatusNote": {
-        "sourceName": "マカオ特別行政区政府(基本法)",
-        "url": "https://www.gov.mo/en/content/laws/constitutional-documents/",
-        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "sourceName": "マカオ政府基本法・WIPO Lex所収基本法",
+        "url": "https://www.gov.mo/en/content/laws/constitutional-documents/ ; https://www.wipo.int/wipolex/en/legislation/details/13124",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。 2026-12-23：WIPO Lex基本法第12〜17条の直接本文確認で特別行政区、自治、外交・防衛、行政・立法の規定を照合。通貨については第5弾の既存確認を保持。全条文と最新改正の網羅確認は未実施。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11464,9 +11464,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "フェロー諸島自治政府(自治制度)",
-        "url": "https://www.government.fo/en/foreign-relations/constitutional-status/",
-        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "sourceName": "フェロー諸島自治政府",
+        "url": "https://www.government.fo/en/foreign-relations/constitutional-status/ ; https://www.government.fo/en/foreign-relations/about-the-faroe-islands/",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。 2026-12-23：自治制度ページ直接本文とEU域外の政府説明の検索取得本文を照合。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11560,9 +11560,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         ]
       },
       "politicalStatusNote": {
-        "sourceName": "候補データ(v4)の自由記述。「米国の州」という記述を直接主題としたv4出典(URL付き)は無い(introductionの国勢調査局出典は人口・面積のみを対象とする)。",
-        "note": "原典未確認のため格上げしない。広く知られた統治形態として扱うが、本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。",
-        "status": "confirmed_partial"
+        "sourceName": "ハワイ州政府・米国国立公文書館",
+        "note": "原典未確認のため格上げしない。広く知られた統治形態として扱うが、本ラウンドでは独自の一次資料URLは特定していない(総合品質点検へ引き継ぎ)。 2026-12-23：州政府・米国国立公文書館の検索取得本文で1959年の50番目の州への加入を照合。州制度全体の法令精査は未実施。",
+        "status": "confirmed_partial",
+        "url": "https://budget.hawaii.gov/budget/state-of-hawaii-background-information/ ; https://www.archives.gov/legislative/features/hawaii"
       },
       "historyNote": {
         "sourceName": "候補データ(v4)の自由記述。王政転覆(1893年)・併合(1898年)・州昇格(1959年)の歴史叙述を直接主題としたv4出典(URL付き)は無い。",
@@ -11650,9 +11651,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "国連総会第4委員会(非自治地域リスト)",
-        "url": "https://transcripts.un.org/en/ga/c4/81/2",
-        "note": "検索結果確認（直接本文未確認）。introductionと同一出典。",
+        "sourceName": "米国法典48 USC §1421a・国連非植民地化ガイド",
+        "url": "https://transcripts.un.org/en/ga/c4/81/2 ; https://uscode.house.gov/us/usc/119-136/t48/s1421a/ ; https://www.un.org/sites/un2.un.org/files/quick_guide_un_and_decolonization.pdf#page=10",
+        "note": "検索結果確認（直接本文未確認）。introductionと同一出典。 2026-12-23：米国法典第48編1421aの検索取得条文で未編入領域と自治政府の枠組みを照合。国連ガイド地域一覧で非自治地域を照合。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11744,9 +11745,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         ]
       },
       "politicalStatusNote": {
-        "sourceName": "オランダ政府(王国の構成)",
+        "sourceName": "オランダ政府",
         "url": "https://www.government.nl/themes/justice-security-and-defence/security-strategy-for-the-kingdom-of-the-netherlands/question-and-answer/what-are-the-different-parts-of-the-kingdom-of-the-netherlands",
-        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。",
+        "note": "検索取得情報で照合（個別本文の全件確認は未実施）。introductionと同一出典。 2026-12-23：王国の構成国について政府ページ直接本文照合。通貨等、同ページの別項目は今回の根拠としない。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -11934,9 +11935,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "英国外務省(共同声明)・国連総会第4委員会(非自治地域リスト)。sovereigntyClaimsNoteと一部出典を共有する。",
-        "url": "https://www.gov.uk/government/news/joint-statement-on-the-falkland-islands-from-the-foreign-secretary-and-attorney-general ; https://transcripts.un.org/en/ga/c4/81/2",
-        "note": "英国の海外領土・自治政府・英国政府の主権主張は本文確認。国連非自治地域リストへの掲載は検索結果確認（直接本文未確認）。アルゼンチンの主張併記部分はsovereigntyClaimsNoteを参照。",
+        "sourceName": "英国外務省・アルゼンチン外務省・国連",
+        "url": "https://www.gov.uk/government/news/joint-statement-on-the-falkland-islands-from-the-foreign-secretary-and-attorney-general ; https://transcripts.un.org/en/ga/c4/81/2 ; https://www.un.org/sites/un2.un.org/files/quick_guide_un_and_decolonization.pdf#page=10 ; https://cancilleria.gob.ar/en/announcements/news/question-malvinas-islands-argentina-reaffirms-its-legitimate-sovereignty-rights-2",
+        "note": "英国の海外領土・自治政府・英国政府の主権主張は本文確認。国連非自治地域リストへの掲載は検索結果確認（直接本文未確認）。アルゼンチンの主張併記部分はsovereigntyClaimsNoteを参照。 2026-12-23：国連非植民地化ガイドの一覧と脚注の検索取得本文で非自治地域・二国間の主権問題を照合。アルゼンチン外務省2026-01-03声明も検索取得本文照合。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12009,10 +12010,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed"
       },
       "politicalStatusNote": {
-        "sourceName": "南極条約事務局(ATS)第1・4条の説明",
-        "url": "https://www.ats.aq/e/peaceful.html",
-        "note": "本文確認(2026-12-16)",
-        "status": "confirmed"
+        "sourceName": "南極条約事務局(ATS)第1・4条の説明・TAAF行政機関・国連所収のモーリシャス政府報告・国連公開調査資料",
+        "url": "https://www.ats.aq/e/peaceful.html ; https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/ ; https://digitallibrary.un.org/record/4053060/files/E_C.12_MUS_6-EN.pdf#page=4 ; https://www.un.org/oceancapacity/sites/default/files/ogs_mzb_advance-unedited_feb_2026.pdf#page=18",
+        "note": "本文確認(2026-12-16) 2026-12-23：TAAF公式資料の散在諸島の所属、モーリシャス政府報告のトロメリン島の主権問題、国連公開調査資料のマダガスカルとの主権問題を検索取得本文で照合。各島の全主張・境界までは未確認のため部分確認。",
+        "status": "confirmed_partial"
       },
       "historyNote": {
         "sourceName": "TAAF公式サイト(行政区分・行政本部・研究基地)",
@@ -12095,9 +12096,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "地域政府公式サイト・アルゼンチン外務省・英国政府2026年国連声明",
-        "url": "https://gov.gs/about-sgssi/ ; https://www.cancilleria.gob.ar/dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-georgias-del-sur-y-0 ; https://www.gov.uk/government/speeches/the-uk-is-committed-to-respecting-and-defending-the-right-of-the-people-of-its-overseas-territories-to-determine-their-own-future-uk-statement-at-the-",
-        "note": "地域政府側の統治事実は本文確認。アルゼンチン・英国双方の主権主張は検索結果確認(直接本文未取得)。",
+        "sourceName": "地域政府公式サイト・アルゼンチン外務省・英国政府",
+        "url": "https://gov.gs/about-sgssi/ ; https://www.cancilleria.gob.ar/dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-georgias-del-sur-y-0 ; https://www.gov.uk/government/speeches/the-uk-is-committed-to-respecting-and-defending-the-right-of-the-people-of-its-overseas-territories-to-determine-their-own-future-uk-statement-at-the- ; https://cancilleria.gob.ar/en/announcements/news/question-malvinas-islands-argentina-reaffirms-its-legitimate-sovereignty-rights-2",
+        "note": "地域政府側の統治事実は本文確認。アルゼンチン・英国双方の主権主張は検索結果確認(直接本文未取得)。 2026-12-23：地域政府とアルゼンチン外務省2026-01-03声明の検索取得本文で現統治と主権主張を照合。従来の英国側資料と併用。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12195,9 +12196,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed"
       },
       "politicalStatusNote": {
-        "sourceName": "ニュージーランド外務貿易省・日本外務省(国家承認)",
-        "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue ; https://www.mofa.go.jp/mofaj/area/world.html",
-        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認時期(2015年5月15日)は検索結果確認(本文未取得、2026-12-16)。",
+        "sourceName": "ニュージーランド外務貿易省・日本外務省",
+        "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue ; https://www.mofa.go.jp/mofaj/area/world.html ; https://www.mofa.go.jp/mofaj/area/niue/data.html ; https://www.mfat.govt.nz/assets/Countries-and-Regions/Pacific/Niue/New-Zealand-Niue-Political-Declaration-Signed-November-2025.pdf#page=2",
+        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認時期(2015年5月15日)は検索結果確認(本文未取得、2026-12-16)。 2026-12-23：日本外務省基礎データの検索取得本文で国家承認・外交関係開設日を確認。NZ・ニウエ2025年政治宣言の検索取得本文で自由連合を照合。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12285,9 +12286,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed"
       },
       "politicalStatusNote": {
-        "sourceName": "ニュージーランド外務貿易省・日本外務省(国家承認)",
+        "sourceName": "ニュージーランド外務貿易省・日本外務省",
         "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands?l=en_NZ ; https://www.mofa.go.jp/mofaj/area/cook/data.html",
-        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認(2011年3月25日)は本文確認。",
+        "note": "自由連合の説明は検索結果確認(本文未再確認)。日本の国家承認(2011年3月25日)は本文確認。 2026-12-23：NZ外務貿易省のページ直接本文で自由連合と独自の国際法上の主体性を照合。国家承認日は既存の外務省本文確認を継承。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12369,14 +12370,14 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "politicalStatusNote": {
         "sourceName": "国連非植民地化部・国連平和維持活動局(MINURSO任期満了)",
-        "url": "https://dppa.un.org/en/decolonization ; https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso-0",
-        "note": "非自治地域の分類は検索結果確認。MINURSO任期満了(2026-11-01)は検索結果確認・直接取得不可(2026-12-16)。",
+        "url": "https://dppa.un.org/en/decolonization ; https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso-0 ; https://www.un.org/sites/un2.un.org/files/quick_guide_un_and_decolonization.pdf#page=10 ; https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso",
+        "note": "従来は非自治地域分類とMINURSO任期満了を検索結果確認。2026-12-23、国連非植民地化ガイドの地域一覧と国連平和維持活動局の2026-11-01記事の検索取得本文で、任期満了は10月31日、11月1日は活動終了に向けた撤収開始段階と照合。記事の直接表示は取得不可。最終地位は未解決であり、国連は和平努力への支援継続を表明。確認水準維持。",
         "status": "confirmed_partial"
       },
       "historyNote": {
         "sourceName": "国連安保理記録・国連総会記録(2026年11月)",
-        "url": "https://main.un.org/securitycouncil/en/content/repertoire/africa ; https://transcripts.un.org/en/ga/81/42",
-        "note": "MINURSO設置・活動終了の経緯は本文確認(2026-12-17)。2026年10月の任期延長不成立は検索結果確認(本文未取得、2026-12-16)。",
+        "url": "https://main.un.org/securitycouncil/en/content/repertoire/africa ; https://transcripts.un.org/en/ga/81/42 ; https://peacekeeping.un.org/en/news/western-sahara-un-stands-ready-to-keep-supporting-peace-efforts-as-minurso",
+        "note": "MINURSO設置・活動終了の経緯は本文確認(2026-12-17)。2026年10月の任期延長不成立は検索結果確認(本文未取得、2026-12-16)。 2026-12-23：国連平和維持活動局11月1日付記事の検索取得本文で10月31日任期満了と11月1日の撤収開始段階を照合。直接表示不可。全撤収完了日を断定しない。",
         "status": "confirmed_partial"
       },
       "administrativeCenterNote": {
@@ -12499,9 +12500,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "politicalStatusNote": {
-        "sourceName": "国連安保理決議541(国連文書館)",
-        "url": "https://digitallibrary.un.org/record/58970/usage",
-        "note": "検索結果確認(本文未再確認)",
+        "sourceName": "国連安保理決議541・550（国連文書及び決議要約）・OECD/EU資料のトルコ政府注記",
+        "url": "https://digitallibrary.un.org/record/58970/usage ; https://digitallibrary.un.org/record/58970?ln=en&v=pdf ; https://digitallibrary.un.org/nanna/record/149004/files/A_47_100-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=111 ; https://health.ec.europa.eu/document/download/1e23af78-d146-4c84-be77-690fc6044655_en?filename=2024_healthatglance_rep_en.pdf&prefLang=es#page=4",
+        "note": "検索結果確認(本文未再確認) 2026-12-23：第2段階の決議541第7項確認を継承。国連総会資料A/47/100の決議550要約（検索取得本文）で非承認要請とキプロス共和国の主権尊重を照合。OECD・EU資料のトルコ政府注記でトルコの承認を照合。決議原文の再取得不可、承認国の全世界網羅は未実施。国連と領有権当事者を同一視しない。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12516,9 +12517,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed_partial"
       },
       "sovereigntyClaimsNote": {
-        "sourceName": "国連安保理決議541(国連文書館)",
-        "url": "https://digitallibrary.un.org/record/58970/usage",
-        "note": "検索結果確認(本文未再確認)",
+        "sourceName": "国連安保理決議541・550（国連文書及び決議要約）・OECD/EU資料のトルコ政府注記",
+        "url": "https://digitallibrary.un.org/record/58970/usage ; https://digitallibrary.un.org/record/58970?ln=en&v=pdf ; https://digitallibrary.un.org/nanna/record/149004/files/A_47_100-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=111 ; https://health.ec.europa.eu/document/download/1e23af78-d146-4c84-be77-690fc6044655_en?filename=2024_healthatglance_rep_en.pdf&prefLang=es#page=4",
+        "note": "検索結果確認(本文未再確認) 2026-12-23：第2段階の決議541第7項確認を継承。国連総会資料A/47/100の決議550要約（検索取得本文）で非承認要請とキプロス共和国の主権尊重を照合。OECD・EU資料のトルコ政府注記でトルコの承認を照合。決議原文の再取得不可、承認国の全世界網羅は未実施。国連と領有権当事者を同一視しない。",
         "status": "confirmed_partial"
       }
     },
@@ -12573,8 +12574,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "politicalStatusNote": {
         "sourceName": "イスラエル外務省・アフリカ連合声明",
-        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283",
-        "note": "イスラエルの承認は検索結果確認(本文未取得)。AUの声明は本文確認(2026-12-16)。",
+        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283 ; https://www.gov.il/en/pages/israel-recognizes-the-republic-of-somaliland-as-an-independent-and-sovereign-state-26-dec-2025 ; https://au.int/en/pressreleases/20251226/auc-chairperson-rejects-any-recognition-somaliland ; https://digitallibrary.un.org/record/4100531/files/S_PV.10084-EN.pdf#page=2",
+        "note": "イスラエルの承認は検索結果確認(本文未取得)。AUの声明は本文確認(2026-12-16)。 2026-12-23：イスラエル政府2025-12-26発表の検索取得本文で承認日を照合（直接表示は本文なし）。AU委員長同日声明は直接本文確認。国連安保理会議録S/PV.10084の検索取得本文でソマリア政府の立場を照合。承認国の網羅は未実施。",
         "status": "confirmed_partial"
       },
       "historyNote": {
@@ -12591,8 +12592,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       },
       "sovereigntyClaimsNote": {
         "sourceName": "イスラエル外務省・アフリカ連合声明",
-        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283",
-        "note": "当事者・第三者の主張はいずれも検索結果確認",
+        "url": "https://www.gov.il/en/pages/fm-sa-ar-on-official-visit-to-somaliland-6-jan-2026 ; https://au.int/sw/node/46283 ; https://www.gov.il/en/pages/israel-recognizes-the-republic-of-somaliland-as-an-independent-and-sovereign-state-26-dec-2025 ; https://au.int/en/pressreleases/20251226/auc-chairperson-rejects-any-recognition-somaliland ; https://digitallibrary.un.org/record/4100531/files/S_PV.10084-EN.pdf#page=2",
+        "note": "当事者・第三者の主張はいずれも検索結果確認 2026-12-23：イスラエル政府2025-12-26発表の検索取得本文で承認日を照合（直接表示は本文なし）。AU委員長同日声明は直接本文確認。国連安保理会議録S/PV.10084の検索取得本文でソマリア政府の立場を照合。承認国の網羅は未実施。",
         "status": "confirmed_partial"
       }
     },
@@ -12622,9 +12623,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         "status": "confirmed"
       },
       "politicalStatusNote": {
-        "sourceName": "候補データ(v4)の自由記述。実効支配の状況を直接主題とした個別のv4出典は無い(BBC記事は未確認の参照候補として別管理)。",
-        "note": "原典未確認のため格上げしない",
-        "status": "confirmed_partial"
+        "sourceName": "インド政府・パキスタン上院資料（当事者資料）",
+        "note": "原典未確認のため格上げしない 2026-12-23：インド政府資料の検索取得本文で氷河の実効支配に関するインド側の説明、パキスタン上院資料で同地域への自国側の立場を照合。独立した現地境界の最新確認は未実施。氷河本体の実効支配と法的主権を区別し、地域全体への拡張はしない。",
+        "status": "confirmed_partial",
+        "url": "https://nationalwarmemorial.gov.in/murals/totem_details/5 ; https://www.senate.gov.pk/uploads/documents/questions/1317876307_112.pdf#page=11"
       },
       "historyNote": {
         "sourceName": "候補データ(v4)の自由記述。カシミール問題の経緯を直接主題とした個別のv4出典は無い(BBC記事は未確認の参照候補として別管理)。",
