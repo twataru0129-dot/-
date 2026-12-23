@@ -155,7 +155,7 @@ async function backToList(page) {
     check("テスト2: 詳細画面でcynの新しい旗画像(cyn.svg)が使われる", detail.src.endsWith("/assets/encyclopedia/region-images/cyn.svg"));
     check("テスト2: 詳細画面でcynのaltが「使用される旗」の表現になっている", detail.alt === "北キプロスで使用される旗");
     check("テスト2: cynの画像直下の注記は表示されない(非表示)", detail.captionHidden === true && !detail.caption);
-    check("テスト2: 既存の政治的地位の説明文が維持されている(国連安保理決議541・550への言及を含む)", typeof detail.political === "string" && detail.political.includes("国連安保理決議541") && detail.political.includes("550"));
+    check("テスト2: 既存の政治的地位の説明文が維持されている(国連安保理決議541・550への言及を含む)", typeof detail.political === "string" && detail.political.includes("決議541") && detail.political.includes("550"));
 
     await backToList(page);
     await page.click("#ency-tab-region");

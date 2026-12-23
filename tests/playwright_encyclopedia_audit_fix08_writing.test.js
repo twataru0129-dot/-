@@ -901,7 +901,7 @@ async function main() {
       const page = await newPage(browser, consoleErrors, { width, height: 1800 });
       await page.goto(base, { waitUntil: "load" });
       await page.evaluate(() => { try { EncyclopediaModule.open(); } catch (e) {} });
-      await page.waitForSelector("#screen-encyclopedia.active", { timeout: 5000 }).catch(() => {});
+      await page.waitForSelector("#screen-encyclopedia-list.active", { timeout: 5000 }).catch(() => {});
       await openDetail(page, id);
       const d = await readWritingDetail(page);
 
@@ -956,7 +956,7 @@ async function main() {
     const page = await newPage(browser, consoleErrors, { width, height: 1800 });
     await page.goto(base, { waitUntil: "load" });
     await page.evaluate(() => { try { EncyclopediaModule.open(); } catch (e) {} });
-    await page.waitForSelector("#screen-encyclopedia.active", { timeout: 5000 }).catch(() => {});
+    await page.waitForSelector("#screen-encyclopedia-list.active", { timeout: 5000 }).catch(() => {});
     await openDetail(page, id);
     const d = await readWritingDetail(page);
 
@@ -993,7 +993,7 @@ async function main() {
     const page = await newPage(browser, consoleErrors, { width: 390, height: 1800 });
     await page.goto(base, { waitUntil: "load" });
     await page.evaluate(() => { try { EncyclopediaModule.open(); } catch (e) {} });
-    await page.waitForSelector("#screen-encyclopedia.active", { timeout: 5000 }).catch(() => {});
+    await page.waitForSelector("#screen-encyclopedia-list.active", { timeout: 5000 }).catch(() => {});
 
     const sequence = ["mk", "jp", "sr", "gl", "lk", "za", "cn", "gq"];
     let prevIntro = null;
