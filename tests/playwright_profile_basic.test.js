@@ -48,6 +48,19 @@ async function newPage(browser, consoleErrors) {
   return page;
 }
 
+// マイプロフィール画面導入(PR#186)以降、ホームの#btn-profile-openは
+// まず#screen-profile-myprofileへ遷移するようになった(以前は
+// #screen-profile-selectへ直接遷移していた)。プロフィール選択画面を
+// 開きたい既存のテストはすべて、マイプロフィール画面の
+// 「プロフィール切替」(#btn-myprofile-switch)を経由する現行の導線に
+// 合わせる
+async function openProfileSelectScreen(page) {
+  await page.click("#btn-profile-open");
+  await page.waitForSelector("#screen-profile-myprofile.active");
+  await page.click("#btn-myprofile-switch");
+  await page.waitForSelector("#screen-profile-select.active");
+}
+
 (async () => {
   const server = await startServer();
   const port = server.address().port;
@@ -145,8 +158,7 @@ async function newPage(browser, consoleErrors) {
     check("プロフィールボタンと6国旗の行が重なっていない", overlap === false);
 
     // ---- 6. 2人目のプロフィールを追加・選択画面・最大人数未満では削除可 ----
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     let cardCount = await page.locator(".profile-select-card").count();
     check("選択画面にプロフィールが1件表示される", cardCount === 1);
 
@@ -162,8 +174,7 @@ async function newPage(browser, consoleErrors) {
     const activeAfterAdd = await page.textContent("#home-profile-name");
     check("新規プロフィール作成直後は、そのプロフィールがアクティブになる", activeAfterAdd === "かける");
 
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     cardCount = await page.locator(".profile-select-card").count();
     check("選択画面にプロフィールが2件表示される", cardCount === 2);
     const activeBadgeCount = await page.locator(".profile-select-card.is-active").count();
@@ -177,8 +188,7 @@ async function newPage(browser, consoleErrors) {
     check("カードタップでプロフィールが切り替わる", switchedName === "わたる");
 
     // ---- 7. 名前変更・国旗変更(管理画面) ----
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click("#btn-profile-manage-open");
     await page.waitForSelector("#screen-profile-manage.active");
 
@@ -206,8 +216,18 @@ async function newPage(browser, consoleErrors) {
     check("国旗変更が管理画面に反映される", flagChangedOk);
 
     // ---- 8. データリセット文言にプロフィール名が明記される ----
-    await page.click("[data-back='screen-profile-select']");
-    await page.click("[data-back='screen-top']");
+    // マイプロフィール画面導入後、プロフィール選択画面の戻るボタンの
+    // data-back属性は、この画面をどこから開いたかに応じて動的に書き換わる
+    // (js/profile.js openSelectScreen)。本テストでは常にマイプロフィール
+    // 経由(#btn-myprofile-switch)でこの画面を開いているため、戻るボタンは
+    // マイプロフィールへ戻る。そこからさらにホーム(screen-top)へ戻る
+    // 必要があるため、管理画面→選択画面→マイプロフィール→ホームの順に
+    // 1画面ずつ、現在のアクティブ画面に限定したセレクターで戻る
+    await page.click("#screen-profile-manage [data-back='screen-profile-select']");
+    await page.waitForSelector("#screen-profile-select.active");
+    await page.click("#screen-profile-select .profile-screen-back");
+    await page.waitForSelector("#screen-profile-myprofile.active");
+    await page.click("#screen-profile-myprofile [data-back='screen-top']");
     await page.waitForSelector("#screen-top.active");
     await page.click("#btn-reset-data");
     await page.waitForSelector("#reset-confirm-modal:not(.hidden)");
@@ -226,19 +246,16 @@ async function newPage(browser, consoleErrors) {
     await page.waitForSelector("#reset-confirm-modal.hidden", { state: "attached" });
 
     // ---- 9. 最後の1人は削除できない ----
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click('.profile-select-card:not(.is-active)');
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active");
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click('.profile-select-card:not(.is-active)');
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active");
     // 2プロフィールの状態で、片方を削除
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click("#btn-profile-manage-open");
     await page.waitForSelector("#screen-profile-manage.active");
     await page.click("#btn-profile-delete");
@@ -248,8 +265,7 @@ async function newPage(browser, consoleErrors) {
     await page.click("#reset-confirm-yes");
     await page.waitForLoadState("load").catch(() => {});
     await page.waitForSelector("#screen-top.active");
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     const cardCountAfterDelete = await page.locator(".profile-select-card").count();
     check("削除後、プロフィールが1件になる", cardCountAfterDelete === 1);
     await page.click("#btn-profile-manage-open");

@@ -11,7 +11,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
-  awardTrophyForTest, startServer,
+  awardTrophyForTest, startServer, computeIndependentMaxFontPx,
 } = require("./helpers/nameframes_test_helpers");
 const fs = require("fs");
 
@@ -40,15 +40,18 @@ const fs = require("fs");
       frame_214: { textArea: { left: 32, right: 32, top: 40.9, bottom: 27 }, variants: { short: { left: 29, right: 29, top: 40.9, bottom: 29.3 }, long: { left: 22.5, right: 22.5, top: 40.9, bottom: 42.2 } } },
       frame_216: { textArea: { left: 28, right: 28, top: 34.4, bottom: 28.8 }, variants: { short: { left: 24.5, right: 24.5, top: 34.8, bottom: 29.3 }, long: { left: 20.5, right: 20.5, top: 37.6, bottom: 42.2 } } },
     };
-    // 本ラウンド開始前(9067944、PR#149マージ直後)の真の本番挙動
-    // (getEffectiveTextArea、1/5/8/12文字、既存variantsも考慮済み)
-    const B9_OLD_FONT = {
-      frame_071: { c1: 15, c5: 15, c8: 13, c12: 10 }, frame_112: { c1: 15, c5: 15, c8: 12, c12: 10 },
-      frame_142: { c1: 12, c5: 12, c8: 12, c12: 9 }, frame_158: { c1: 20, c5: 20, c8: 14, c12: 11 },
-      frame_194: { c1: 21, c5: 18, c8: 11, c12: 10 }, frame_197: { c1: 19, c5: 19, c8: 14, c12: 9 },
-      frame_198: { c1: 16, c5: 16, c8: 11, c12: 10 }, frame_214: { c1: 19, c5: 18, c8: 11, c12: 10 },
-      frame_216: { c1: 22, c5: 21, c8: 14, c12: 11 },
-    };
+    // 【既知のテスト課題5件修正(2026-12)】以前は本ラウンド開始前
+    // (9067944、PR#149マージ直後)に実測記録した固定のフォントサイズ値を
+    // B9_OLD_FONTとしてハードコードしていたが(例: frame_214のc8=11px)、
+    // これはテキスト描画の実行環境に依存する実測値であり、環境によっては
+    // 12pxが正しい場合もある。この表自体が「本ラウンドで新規追加された
+    // short候補を除いた、固定のtextArea/textAreaVariants候補領域」に
+    // 対する最大フォントサイズそのものなので、固定値を書かず、
+    // computeIndependentMaxFontPxで変更前相当の候補集合(CHANGED_FRAMESは
+    // 新規追加のshortを除いた["long"]のみ、それ以外は現状のまま
+    // ["short","long"])を指定してその場で算出する。本番の
+    // measureTextWidthPxには依存しない独立したCanvas計測を使う点は
+    // 変わらない
     const CHANGED_FRAMES = new Set(["frame_071", "frame_112", "frame_194", "frame_198"]);
     const UNCHANGED_FRAMES = ["frame_142", "frame_158", "frame_197", "frame_214", "frame_216"];
     const B9_NAMES = { c1: "桜", c5: "さくら花子", c8: "あいうえおかきく", c12: "あいうえおかきくけこさし" };
@@ -88,12 +91,15 @@ const fs = require("fs");
         }
       }
 
+      const fontOpts = { fontWeight: 800, fontFamily: "sans-serif" };
+      const oldVariantKeys = CHANGED_FRAMES.has(frameId) ? ["long"] : ["short", "long"];
       const fonts = {};
+      const old = {};
       for (const [k, name] of Object.entries(B9_NAMES)) {
         const r = await page.evaluate(({ fid, name }) => NameFrameModule.getEffectiveTextArea(fid, name, 232, 70, { fontWeight: 800, fontFamily: "sans-serif" }), { fid: frameId, name });
         fonts[k] = r.fontPx;
+        old[k] = await computeIndependentMaxFontPx(page, frameId, name, 232, 70, fontOpts, oldVariantKeys);
       }
-      const old = B9_OLD_FONT[frameId];
       fontLog.push(`${frameId}: 1文字 ${old.c1}→${fonts.c1}px / 5文字 ${old.c5}→${fonts.c5}px / 8文字 ${old.c8}→${fonts.c8}px / 12文字 ${old.c12}→${fonts.c12}px`);
 
       let anyWorse = false, anyBetter = false;

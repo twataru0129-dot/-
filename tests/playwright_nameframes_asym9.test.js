@@ -11,7 +11,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
-  awardTrophyForTest, startServer,
+  awardTrophyForTest, startServer, computeIndependentMaxFontPx,
 } = require("./helpers/nameframes_test_helpers");
 const fs = require("fs");
 
@@ -237,29 +237,33 @@ const fs = require("fs");
     }
     check("テスト52: PR#148の非対称9種類の画像ファイルが本ラウンドでバイト単位で完全不変(SHA-256一致)", unexpectedlyChanged.length === 0);
 
-    // PR#148マージ直後に実測記録したフォントサイズ(5文字/12文字、390px
-    // マイプロフィール基準ボックス232×70px)
-    const ASYM9_EXPECTED_FONT = {
-      frame_005: { short: 23, long: 11 }, frame_064: { short: 26, long: 12 },
-      frame_079: { short: 25, long: 12 }, frame_087: { short: 24, long: 11 },
-      frame_106: { short: 26, long: 12 }, frame_206: { short: 25, long: 12 },
-      frame_211: { short: 26, long: 12 }, frame_217: { short: 24, long: 11 },
-      frame_218: { short: 25, long: 11 },
-    };
+    // 【既知のテスト課題5件修正(2026-12)】以前はPR#148マージ直後に実測記録
+    // した固定のフォントサイズ値(例: frame_218のlong=11px)をそのまま期待値
+    // としていたが、これはテキスト描画の実行環境(フォントレンダリング)に
+    // 依存する実測値であり、環境によって12pxが正しい場合もある
+    // (固定値のまま要求仕様を満たさなくなる)。そのため、本番の
+    // measureTextWidthPx呼び出しには依存しない独立したCanvas計測
+    // (computeIndependentMaxFontPx、helpers参照)で、固定された正式
+    // textArea・textAreaVariants候補領域を基準に、横幅・縦幅の両条件を
+    // 満たす最大フォントサイズをその場で算出し、本番の
+    // getEffectiveTextAreaの結果と突き合わせる。固定の期待値(magic
+    // number)は一切使わない
     const page = await browser.newPage();
     await page.goto(base, { waitUntil: "load" });
-    const fontResult = await page.evaluate((expected) => {
-      const names = { short: "さくら花子", long: "あいうえおかきくけこさし" };
-      const diffs = [];
-      for (const [frameId, exp] of Object.entries(expected)) {
-        for (const [key, name] of Object.entries(names)) {
-          const r = NameFrameModule.getEffectiveTextArea(frameId, name, 232, 70, { fontWeight: 800, fontFamily: "sans-serif" });
-          if (r.fontPx !== exp[key]) diffs.push({ frameId, key, expected: exp[key], actual: r.fontPx });
-        }
+    const names = { short: "さくら花子", long: "あいうえおかきくけこさし" };
+    const fontOpts = { fontWeight: 800, fontFamily: "sans-serif" };
+    const fontResult = [];
+    for (const { num, frameId } of ASYM9) {
+      for (const [key, name] of Object.entries(names)) {
+        const expectedFontPx = await computeIndependentMaxFontPx(page, frameId, name, 232, 70, fontOpts);
+        const actual = await page.evaluate(
+          ({ frameId, name, fontOpts }) => NameFrameModule.getEffectiveTextArea(frameId, name, 232, 70, fontOpts).fontPx,
+          { frameId, name, fontOpts }
+        );
+        if (actual !== expectedFontPx) fontResult.push({ frameId, key, expected: expectedFontPx, actual });
       }
-      return diffs;
-    }, ASYM9_EXPECTED_FONT);
-    check("テスト52: PR#148の非対称9種類すべてで、5文字・12文字の実測フォントサイズがPR#148マージ直後と完全に同一", fontResult.length === 0);
+    }
+    check("テスト52: PR#148の非対称9種類すべてで、5文字・12文字の実測フォントサイズが、独立計測で算出した横幅・縦幅両条件を満たす最大値と一致する", fontResult.length === 0);
     if (fontResult.length) console.log("テスト52 NG(フォントサイズ差異):", fontResult);
     await page.close();
   }

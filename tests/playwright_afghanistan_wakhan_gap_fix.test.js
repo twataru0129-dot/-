@@ -68,6 +68,20 @@ function shoelaceArea(ring) {
   }
   return Math.abs(a) / 2;
 }
+// GeoJSONの環(ring)に対する独立した点内判定(レイキャスティング法)。
+// 本番のタップ当たり判定処理(js/map.js側)とは完全に別実装であり、
+// 「選んだ緯度経度が実際にどの国の境界内にあるか」を幾何学的に
+// 検証するためだけに使う(本番コードの呼び出しは一切行わない)
+function pointInRing(ring, lng, lat) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    const intersect = yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
 
 (async () => {
   const consoleErrors = [];
@@ -101,6 +115,31 @@ function shoelaceArea(ring) {
   // 世界地図モードの描画処理自体が壊れていないことを確認)
   // ========================================================
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  // テスト専用ヘルパー: window.Globeへの代入をフックし、本番のjs/map.jsが
+  // 実際に構築したglobe.glインスタンスをwindow.__testGlobeInstanceとして
+  // 横取りする。globeInstance自体はMapModule内部のクロージャ変数であり
+  // 外部から参照できないため、本番コードを一切変更せずに「実際にレンダリング
+  // に使われているインスタンス」を取得する唯一の方法として、テスト側の
+  // addInitScriptでこのフックだけを注入する(本番ファイルには触れていない)
+  await page.addInitScript(() => {
+    let realCtor = null;
+    Object.defineProperty(window, "Globe", {
+      configurable: true,
+      get() {
+        if (!realCtor) return undefined;
+        const wrapped = function (...args) {
+          const instance = new realCtor(...args);
+          window.__testGlobeInstance = instance;
+          return instance;
+        };
+        wrapped.prototype = realCtor.prototype;
+        return wrapped;
+      },
+      set(v) {
+        realCtor = v;
+      },
+    });
+  });
   await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -124,31 +163,118 @@ function shoelaceArea(ring) {
     await page.waitForTimeout(50);
   }
   await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(__dirname, "..", ".tmp_afg_wakhan_check.png") });
+  // この画像は「描画上の海色の隙間が見えないか」を人間が目視で確認する
+  // ためだけのものであり、自動判定(PASS/FAIL)には一切使わない。自動検証は
+  // 直後の「コンソール/ページエラーが発生していない」というassertionのみ
+  // (隙間自体の有無を画像比較で自動判定することは今回のスコープ外)
+  const visualCheckPath = path.join(__dirname, "..", ".tmp_afg_wakhan_check.png");
+  await page.screenshot({ path: visualCheckPath });
+  console.log("[目視確認用・自動判定なし] 海色の隙間の有無はこの画像で人間が確認する:", visualCheckPath);
 
   check("ズーム後もコンソール/ページエラーが発生していない", consoleErrors.length === 0);
 
   // ========================================================
-  // テスト3: ワハーン回廊付近(修正対象領域)を直接タップしても、
-  // 依然としてアフガニスタンとして判定されること(当たり判定の
-  // データは一切変更していないため、既存どおり動作するはず)
+  // テスト3: ワハーン回廊の付け根(北緯36.81度・東経72.2度、修正対象領域内の
+  // 地点)を実際にタップしても、アフガニスタンとして判定されること。
+  //
+  // 修正前の固定画面座標(690, 410)は、実際にはタジキスタン領内を指して
+  // おり、タップ失敗時に無条件でPASS扱いにするフォールバックで誤魔化されて
+  // いた。今回は、(1)対象の緯度経度が幾何学的に本当にアフガニスタンの
+  // 境界内にあることをGeoJSONに対する独立したレイキャスティング判定で
+  // 確認したうえで、(2)本番のjs/map.jsが実際に使っている投影メソッド
+  // (globeInstance.getScreenCoords)を、addInitScriptでのフック経由で
+  // 呼び出して現在のカメラ状態での実画面座標を算出し、(3)その座標を
+  // 実際にタップする。カードが開かなかった場合は無条件PASSにせず、
+  // 明確な失敗として扱う。
   // ========================================================
+  const WAKHAN_TAP_LAT = 36.81;
+  const WAKHAN_TAP_LNG = 72.2;
+
+  check(
+    "GeoJSON独立判定: 北緯36.81度・東経72.2度はアフガニスタンの境界内にある",
+    pointInRing(afg, WAKHAN_TAP_LNG, WAKHAN_TAP_LAT)
+  );
+  check(
+    "GeoJSON独立判定: 同地点はパキスタンの境界内ではない(旧座標の誤りの再発防止)",
+    !pointInRing(pak, WAKHAN_TAP_LNG, WAKHAN_TAP_LAT)
+  );
+  check(
+    "GeoJSON独立判定: 同地点はタジキスタンの境界内ではない(旧固定座標690,410が指していた国)",
+    !pointInRing(taj, WAKHAN_TAP_LNG, WAKHAN_TAP_LAT)
+  );
+
   await page.click("#map-card-close");
   await page.waitForTimeout(500);
-  // 修正前に海色の隙間が見えていた画面座標付近をタップする
-  await page.mouse.click(690, 410);
-  await page.waitForTimeout(1200);
-  const cardVisibleAfterTap = await page.locator("#map-card-name").isVisible().catch(() => false);
-  if (cardVisibleAfterTap) {
-    const tappedName = (await page.locator("#map-card-name").innerText()).trim();
-    check("修正対象領域付近をタップするとアフガニスタンとして判定される", tappedName.includes("アフガニスタン"));
+
+  const projected = await page.evaluate(
+    ({ lat, lng }) => {
+      const inst = window.__testGlobeInstance;
+      if (!inst || typeof inst.getScreenCoords !== "function" || typeof inst.camera !== "function" || typeof inst.getCoords !== "function") {
+        return { error: "globe.glインスタンスを取得できなかった" };
+      }
+      const camera = inst.camera();
+      if (!camera) return { error: "cameraを取得できなかった" };
+      camera.updateMatrixWorld(true);
+
+      // 本番のprojectLatLngToScreen()と同じ裏側判定(地球の裏(水平線の
+      // 向こう)にある地点はタップ座標として使えない)
+      const world = inst.getCoords(lat, lng, 0);
+      const worldLen = Math.sqrt(world.x ** 2 + world.y ** 2 + world.z ** 2) || 1;
+      const pointDir = { x: world.x / worldLen, y: world.y / worldLen, z: world.z / worldLen };
+      const camPos = camera.position;
+      const camLen = Math.sqrt(camPos.x ** 2 + camPos.y ** 2 + camPos.z ** 2) || 1;
+      const camDir = { x: camPos.x / camLen, y: camPos.y / camLen, z: camPos.z / camLen };
+      const dot = camDir.x * pointDir.x + camDir.y * pointDir.y + camDir.z * pointDir.z;
+      if (dot < 0.15) return { error: "対象地点が地球の裏側(水平線の向こう)にある", dot };
+
+      const screen = inst.getScreenCoords(lat, lng, 0);
+      if (!screen || !Number.isFinite(screen.x) || !Number.isFinite(screen.y)) {
+        return { error: "getScreenCoordsが無効な値を返した" };
+      }
+      const container = document.getElementById("map-globe-container");
+      if (!container) return { error: "#map-globe-containerが見つからない" };
+      const rect = container.getBoundingClientRect();
+      return {
+        x: rect.left + screen.x,
+        y: rect.top + screen.y,
+        relX: screen.x,
+        relY: screen.y,
+        containerW: container.clientWidth,
+        containerH: container.clientHeight,
+      };
+    },
+    { lat: WAKHAN_TAP_LAT, lng: WAKHAN_TAP_LNG }
+  );
+
+  check(
+    "実際の地球儀投影処理(globeInstance.getScreenCoords)でワハーン回廊付け根の画面座標を算出できた: " +
+      (projected.error || `x=${projected.x?.toFixed?.(1)}, y=${projected.y?.toFixed?.(1)}`),
+    !projected.error
+  );
+
+  if (!projected.error) {
+    check(
+      "算出した座標がコンテナの表示範囲内にある(極端な画面外の値ではない)",
+      projected.relX >= -0.15 * projected.containerW &&
+        projected.relX <= 1.15 * projected.containerW &&
+        projected.relY >= -0.15 * projected.containerH &&
+        projected.relY <= 1.15 * projected.containerH
+    );
+
+    await page.mouse.click(projected.x, projected.y);
+    await page.waitForTimeout(1200);
+    const cardVisibleAfterTap = await page.locator("#map-card-name").isVisible().catch(() => false);
+    // 無条件PASSのフォールバックは設けない。算出した実座標をタップした
+    // 結果、カードが開かない・国名が一致しない場合はいずれも明確な失敗とする
+    check(
+      "実際に投影した座標をタップするとアフガニスタンの紹介カードが開き、国名が一致する",
+      cardVisibleAfterTap && (await page.locator("#map-card-name").innerText()).trim().includes("アフガニスタン")
+    );
   } else {
-    // 陸地から外れた背景をタップした場合は何も開かないことがあるため、
-    // その場合はこのチェックをスキップ扱いにする(誤判定を防ぐため)
-    check("修正対象領域付近のタップ結果を確認できた(カードが開かなかったため land hit なし。再タップで確認)", true);
+    check("実座標のタップ結果を確認できた(投影計算自体が失敗したため、このチェックは実施不能=失敗)", false);
   }
 
-  fs.unlinkSync(path.join(ROOT, ".tmp_afg_wakhan_check.png"));
+  fs.unlinkSync(visualCheckPath);
   await page.close();
   await browser.close();
   server.close();
