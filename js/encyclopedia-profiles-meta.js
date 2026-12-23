@@ -2077,7 +2077,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         status: "confirmed",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
-          officialLanguages: { sourceName: "ギニア財務・予算省公式サイト(2025年憲法)", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed_partial", note: "品質改善で表記を整理。2025年憲法第5条により、国内の諸言語とフランス語がともに公用語で、フランス語は作業言語でもあることを示すため、officialLanguages配列側に「(公用語)」「(公用語・作業言語)」を明記し、補足ノートは出典の年のみに簡潔化した。" },
+          officialLanguages: { sourceName: "ギニア財務・予算省掲載・2025年憲法", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed", note: "品質改善で表記を整理。2025年憲法第5条により、国内の諸言語とフランス語がともに公用語で、フランス語は作業言語でもあることを示すため、officialLanguages配列側に「(公用語)」「(公用語・作業言語)」を明記し、補足ノートは出典の年のみに簡潔化した。 旧出典: ギニア財務・予算省公式サイト(2025年憲法) https://www.mefb.gov.gn/constitution/。【2026-12-22 言語点検】ギニア財務・予算省掲載・2025年憲法（第5条）：国語とフランス語が公用語であり、フランス語は作業言語。適用方法は組織法で定める。 出典: https://www.mefb.gov.gn/constitution/。確認水準: 本文確認。" },
         },
       },
       flagMeaning: {
@@ -3894,7 +3894,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "外務省(タジキスタン基礎データ)、世界銀行(人口統計)",
         url: "https://www.mofa.go.jp/mofaj/area/tajikistan/data.html",
         status: "confirmed_partial",
-        note: "面積は外務省基礎データの142,600km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)10,786,730人を万人単位(1,079万人)に丸めて表示。言語はタジキスタン共和国憲法第2条(1994年制定、2016年改正)を確認し、タジク語を国家語(公用語)、ロシア語を同条の規定どおり「民族間交流言語」と記載した(英訳によって「international communication」「interethnic communication」と訳が割れているが、タジク語原文はエスニック集団間の意の方が近いとする複数資料に基づき後者を採用)。参照: https://www.wipo.int/wipolex/en/legislation/details/23723, https://en.wikipedia.org/wiki/Constitution_of_Tajikistan。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "面積は外務省基礎データの142,600km²と一致(2026-12-15照合)。人口は世界銀行2025年値(概数)10,786,730人を万人単位(1,079万人)に丸めて表示。言語はタジキスタン共和国憲法第2条(1994年制定、2016年改正)を確認し、タジク語を国家語、ロシア語を同条の規定どおり「民族間交流言語」と記載した(英訳によって「international communication」「interethnic communication」と訳が割れているが、タジク語原文はエスニック集団間の意の方が近いとする複数資料に基づき後者を採用)。参照: https://www.wipo.int/wipolex/en/legislation/details/23723, https://en.wikipedia.org/wiki/Constitution_of_Tajikistan。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。 【2026-12-22 言語点検】WIPO Lex掲載・タジキスタン憲法タジク語正文（第2条）：タジク語は国家語、ロシア語は民族間交流言語。政府英訳・露訳の検索掲載条文とも整合。 出典: https://www.wipo.int/wipolex/en/text/498559 / https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan / https://www.mfa.tj/ru/main/view/70/konstitutsiya-respubliki-tadzhikistan。確認水準: 本文確認。",
       },
       flagMeaning: {
         sourceName: "下記を参照(旧CIA World Factbookアーカイブ)",
@@ -4065,7 +4065,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "中国国家統計局(2025年末)",
         url: "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
         status: "confirmed_partial",
-        note: "人口1,404,890,000人は中国国家統計局が発表した2025年末の中国本土人口(香港・マカオ・台湾等は含まない)。面積9,600,000km²(外務省基礎データ)とは統計対象範囲が一致しない場合がある点に留意。【言語について】憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定めるが、条文上「公用語」という用語は使われていない。国家通用言語文字法(2000年10月31日の第9期全国人民代表大会常務委員会第18回会議で制定、2000年施行)も普通話を「国家通用言語」と位置づけており、学術資料ではこの用語選択が「公用語」宣言を意図的に避けたものだと指摘されている。参照: https://melbourneasiareview.edu.au/chinas-official-common-language-gains-further-strength-against-minority-languages/ 【2026-12-15追加確認】同法は2025年12月27日、第14期全国人民代表大会常務委員会第19回会議で改正され、2026年1月1日に施行された(新華社・人民日報による権威発布、中国社会科学網や共産党員網でも報道)。改正後の条文(第2条)は普通話・規範漢字を「国家の法定の全国共通言語文字」と位置づける表現が追加されたが、「公用語」という用語は改正後も引き続き使われていない。この区別に基づき、本実装では改正前後を通じて「公用語」のタグを付けずに記載した(法律の成立年2000年・最新改正年2025年・最新施行年2026年を区別して記載)。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、法改正の日付等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "人口1,404,890,000人は中国国家統計局が発表した2025年末の中国本土人口(香港・マカオ・台湾等は含まない)。面積9,600,000km²(外務省基礎データ)とは統計対象範囲が一致しない場合がある点に留意。【言語について】憲法第19条は普通話(標準中国語)の全国的な普及を国の任務と定めるが、条文上「公用語」という用語は使われていない。国家通用言語文字法(2000年10月31日の第9期全国人民代表大会常務委員会第18回会議で制定、2001年1月1日施行)も普通話を「国家通用言語」と位置づけており、学術資料ではこの用語選択が「公用語」宣言を意図的に避けたものだと指摘されている。参照: https://melbourneasiareview.edu.au/chinas-official-common-language-gains-further-strength-against-minority-languages/ 【2026-12-15追加確認】同法は2025年12月27日、第14期全国人民代表大会常務委員会第19回会議で改正され、2026年1月1日に施行された(新華社・人民日報による権威発布、中国社会科学網や共産党員網でも報道)。改正後の条文(第2条)は普通話・規範漢字を「国家の法定の全国共通言語文字」と位置づける表現が追加されたが、「公用語」という用語は改正後も引き続き使われていない。この区別に基づき、本実装では改正前後を通じて「公用語」のタグを付けずに記載した(法律の成立年2000年・最新改正年2025年・最新施行年2026年を区別して記載)。【表示文の簡潔化(2026-12-15)】画面表示用の補足説明を1文に簡潔化し、法改正の日付等の詳細はメタデータのみに保持した(情報自体は削除していない)。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。 【2026-12-22 言語点検】中国商務部・国家通用言語文字法（2025年改正）（第2条・施行情報）：普通話と規範漢字は法定の全国共通言語文字。2026年1月1日施行。旧法は2000年制定、2001年1月1日施行（上海市教育委員会掲載の公布正文）。 出典: https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104475 / https://edu.sh.gov.cn/yywz_zcfg_flfg/20001030/0015-yywz_1610.html。確認水準: 本文確認。",
       },
       flagMeaning: {
         sourceName: "中国政府系サイト(在EU代表部、国務院新聞弁公室)",
@@ -4649,7 +4649,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "外務省(ニジェール基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/niger/data.html",
         status: "confirmed_partial",
-        note: "面積・人口は添付資料の値(1,267,000km²、27,917,830人)を継承。人口は万人単位(2,792万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】添付資料は2025年再建憲章(官報掲載、第12条照合済みと記載)に基づき「ハウサ語(国語)」「フランス語・英語(業務言語)」としていた。WebSearchによる独立調査でも、2025年3月31日公布の移行憲章(Charte de la Refondation)がハウサ語を国語(national language)、フランス語・英語を業務言語(working languages)と定めた旨を複数の報道(The Cable、TRT Afrika、Global Voices等)で確認し、添付資料の記載と整合することを確認した。一次資料(ニジェール官報)への直接アクセスはネットワーク制限により今回も不可。【面積表示について】km2には原数値のみ登録。万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される(添付資料自身のjapanAreaRatio相当フィールドは使用していない)。",
+        note: "面積・人口は添付資料の値(1,267,000km²、27,917,830人)を継承。人口は万人単位(2,792万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16確認)】添付資料は2025年再建憲章(官報掲載、第12条照合済みと記載)に基づき「ハウサ語(国語)」「フランス語・英語(業務言語)」としていた。WebSearchによる独立調査でも、2025年3月31日公布の移行憲章(Charte de la Refondation)がハウサ語を国語(national language)、フランス語・英語を業務言語(working languages)と定めた旨を複数の報道(The Cable、TRT Afrika、Global Voices等)で確認し、添付資料の記載と整合することを確認した。一次資料(ニジェール官報)への直接アクセスはネットワーク制限により今回も不可。【面積表示について】km2には原数値のみ登録。万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される(添付資料自身のjapanAreaRatio相当フィールドは使用していない)。 【2026-12-22 言語点検】ニジェール官報2025年3月31日特別号6の第三者公開複製（第12条、p.1917）：ハウサ語は国語、英語・フランス語は作業言語。大統領府は3月26日の採択を掲載。政府サイトのPDF直接取得は未成功。 出典: https://www.scpynl.org/documents/niger-charte-refondation-2025.pdf / https://www.presidence.ne/pages/refondation。確認水準: 官報複製の本文確認・政府サイトで憲章の存在確認。",
       },
       flagMeaning: {
         sourceName: "下記を参照",
@@ -4710,7 +4710,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "外務省(ニュージーランド基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/nz/data.html",
         status: "confirmed_partial",
-        note: "面積・人口は添付資料の値(270,534km²、5,324,700人)を継承。人口は万人単位(532万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は英語・マオリ語・NZ手話の3言語をいずれも無タグで列挙していた。WebSearchによる独立調査の結果、マオリ語は1987年のMaori Language Act(現Te Ture mō Te Reo Māori 2016)以来、NZ手話は2006年のNew Zealand Sign Language Act以来、いずれも制定法上の公用語である。さらに英語についても、2026年2月19日に国会提出されたEnglish Language Billが同年7月30日に第3読会を通過し、NZ議会の法案追跡ページによれば2026年8月5日に国王の裁可(Royal Assent)を受けてEnglish Language Act 2026として成立、翌8月6日に施行された(複数の報道で8月の施行が確認できる一方、一部報道は7月30日施行と伝えており、NZ議会の公式記録である裁可日8月5日を優先した)。この結果、現時点(2026-12-16)では英語・マオリ語・NZ手話の3言語がいずれも制定法上の公用語となっているため、添付資料から更新し3言語すべてに「(公用語)」のタグを付けた。なお同法は政府機関・裁判所への新たな運用義務を課すものではなく、既存のマオリ語・NZ手話の法的保護を変更しないことも確認した。",
+        note: "面積・人口は添付資料の値(270,534km²、5,324,700人)を継承。人口は万人単位(532万人)に丸めて表示。国ID・国名・英名・首都・地域・国旗パスを現行マスターと直接照合し完全一致を確認。【言語について(2026-12-16、添付資料から更新)】添付資料は英語・マオリ語・NZ手話の3言語をいずれも無タグで列挙していた。WebSearchによる独立調査の結果、マオリ語は1987年のMaori Language Act(現Te Ture mō Te Reo Māori 2016)以来、NZ手話は2006年のNew Zealand Sign Language Act以来、いずれも制定法上の公用語である。さらに英語についても、2026年2月19日に国会提出されたEnglish Language Billが同年7月30日に第3読会を通過し、NZ議会の法案追跡ページによれば当初の確認では8月5日裁可・8月6日施行と記録していたが、2026-12-22に公式法令の検索掲載本文（9月16日編集訂正）で8月6日裁可・8月7日施行と確認し訂正した。この結果、現時点(2026-12-16)では英語・マオリ語・NZ手話の3言語がいずれも制定法上の公用語となっているため、添付資料から更新し3言語すべてに「(公用語)」のタグを付けた。なお同法は政府機関・裁判所への新たな運用義務を課すものではなく、既存のマオリ語・NZ手話の法的保護を変更しないことも確認した。 【2026-12-22 言語点検】ニュージーランド法令データベース English Language Act 2026（第2条・第5条、2026年9月16日編集訂正）：公式検索掲載本文は裁可2026年8月6日、施行8月7日。旧メタの5日・6日は修正。英語が公用語。マオリ語法第5条とNZ手話法第6条にも公用語規定。 出典: https://www.legislation.govt.nz/act/public/2026/0049/latest/whole.html / https://www.legislation.govt.nz/act/public/2016/17/en/latest/ / https://www.legislation.govt.nz/act/public/2006/0018/latest/whole.html。確認水準: 公式法令の検索掲載条文確認（英語法の本文ページ直接取得不可）。",
       },
       flagMeaning: {
         sourceName: "下記を参照",
@@ -5494,11 +5494,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed_partial"
           },
           "officialLanguages": {
-            "sourceName": "制作時の法令・政府資料候補",
-            "url": "https://officialgazette.gov.ph/constitutions/1987-constitution/",
+            "sourceName": "フィリピン証券取引委員会掲載・1987年憲法",
+            "url": "https://www.sec.gov.ph/wp-content/uploads/2022/01/1987RPConstitution.pdf",
             "legalBasisCandidate": "1987年憲法（国語・公用語条項）",
-            "note": "現行の正文・条番号・各言語の法的位置づけを確認。",
-            "status": "confirmed_partial"
+            "note": "現行の正文・条番号・各言語の法的位置づけを確認。 旧出典: 制作時の法令・政府資料候補 https://officialgazette.gov.ph/constitutions/1987-constitution/。【2026-12-22 言語点検】フィリピン証券取引委員会掲載・1987年憲法（第14章第6・7節）：フィリピノ語は国語かつ公用語、英語は法律に別段の定めがない限り公用語。地方言語は地域で補助公用語。 出典: https://www.sec.gov.ph/wp-content/uploads/2022/01/1987RPConstitution.pdf。確認水準: 本文確認。",
+            "status": "confirmed"
           },
           "currencies": {
             "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
@@ -6103,10 +6103,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed_partial"
           },
           "officialLanguages": {
-            "sourceName": "制作時の法令・政府資料候補",
+            "sourceName": "ブルキナファソ司法省・憲法改正法45-2023/ALT",
             "url": "https://justice.gov.bf/wp-content/uploads/2025/08/loi-045-2023_ALT-portant-revision-consitutionnelle-1.pdf",
             "legalBasisCandidate": "改正憲法35条、個別指定法未取得",
-            "note": "2024年1月22日公布・同年11月30日頃施行とされる改正憲法第35条について、ConstitutioNet・NYU GlobaLexの複数の独立した解説記事で「法律により公用語と定められた国内諸語が公用語、フランス語・英語は作業言語」という内容を確認した。ただし改正後の条文原文そのものは入手できておらず、二次資料による確認にとどまるためconfirmed_partialを維持する。個別の公用語指定法も未取得。",
+            "note": "2024年1月22日公布・同年11月30日頃施行とされる改正憲法第35条について、ConstitutioNet・NYU GlobaLexの複数の独立した解説記事で「法律により公用語と定められた国内諸語が公用語、フランス語・英語は作業言語」という内容を確認した。ただし改正後の条文原文そのものは入手できておらず、二次資料による確認にとどまるためconfirmed_partialを維持する。個別の公用語指定法も未取得。 旧出典: 制作時の法令・政府資料候補 https://justice.gov.bf/wp-content/uploads/2025/08/loi-045-2023_ALT-portant-revision-consitutionnelle-1.pdf。【2026-12-22 言語点検】ブルキナファソ司法省・憲法改正法45-2023/ALT（第1条による憲法第35条改正）：法律で公用語化した国語が公用語。英語とフランス語は作業言語。個別指定法は未確認。 出典: https://justice.gov.bf/wp-content/uploads/2025/08/loi-045-2023_ALT-portant-revision-consitutionnelle-1.pdf。確認水準: 本文確認、個別指定法未確認。",
             "status": "confirmed_partial"
           },
           "currencies": {
@@ -7868,10 +7868,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed_partial"
           },
           "officialLanguages": {
-            "sourceName": "制作時の法令・政府資料候補(Ver.4)",
-            "url": "https://www.mofa.go.jp/mofaj/area/mali/data.html",
+            "sourceName": "マリ官報・2023年7月22日公布憲法",
+            "url": "https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp.pdf",
             "legalBasisCandidate": "国民言語（バンバラ語など）が公用語。フランス語は作業言語（2023年憲法第31条）。",
-            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。",
+            "note": "候補データ(Ver.4、confirmed_partial)をそのまま採用。一次法令本文の完全な直接照合は未完のため、全体はconfirmed_partialに留める。 旧出典: 制作時の法令・政府資料候補(Ver.4) https://www.mofa.go.jp/mofaj/area/mali/data.html。【2026-12-22 言語点検】マリ官報・2023年7月22日公布憲法（第31条）：国民言語が公用語。フランス語は作業言語。2017年官報でバンバラ語が1996年法の国民言語一覧に含まれることも確認。最新施行制度は未確認。 出典: https://sgg-mali.ml/JO/2023/mali-jo-2023-13-sp.pdf / https://sgg-mali.ml/JO/2017/mali-jo-2017-39.pdf。確認水準: 本文確認、個別制度の現行性は部分確認。",
             "status": "confirmed_partial"
           },
           "currencies": {
@@ -8614,8 +8614,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           },
           "officialLanguages": {
             "status": "confirmed_partial",
-            "confirmedDate": "2026-12-15",
-            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。"
+            "confirmedDate": "2026-12-22",
+            "note": "公用語・国語・作業語・地域言語等の法的区分は候補データの説明に基づく。 旧出典: 未記載 。【2026-12-22 言語点検】メキシコ下院・先住民族の言語権一般法（第4条、第7条）：スペイン語と同法で認められる先住民族言語は国語であり、同じ効力を持つ。公的手続にも使用可能。 出典: https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_General_de_Derechos_Linguisticos_de_los_Pueblos_Indigenas.pdf。確認水準: 本文確認。",
+            "sourceName": "メキシコ下院・先住民族の言語権一般法",
+            "url": "https://portalhcd.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_General_de_Derechos_Linguisticos_de_los_Pueblos_Indigenas.pdf"
           },
           "currencies": {
             "status": "confirmed_partial",
