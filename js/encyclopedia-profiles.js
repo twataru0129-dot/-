@@ -3474,7 +3474,7 @@ const ENCYCLOPEDIA_PROFILES = {
     introduction:
       "東アジアに位置し、高山、砂漠、大河、沿岸部の都市など多様な地形を持つ。長い歴史の中で文字、思想、工芸、食文化が発展した。",
     basicInfo: {
-      population: { display: "約14億489万人", statYear: 2025 },
+      population: { display: "約14億489万人", statYear: 2025, note: "中国本土の2025年末人口。香港・マカオ・台湾などを含まない。" },
       area: { km2: 9600000 },
       officialLanguages: ["中国語(標準中国語・普通話)"],
       officialLanguagesNote: "2026年施行の改正法では、普通話は法定の全国共通言語と位置づけられています。",
@@ -4146,7 +4146,7 @@ const ENCYCLOPEDIA_PROFILES = {
       "スカンディナビア半島の西側に位置し、海が深く入り込んだフィヨルドが有名。北極圏にまたがり、夏の白夜や冬のオーロラが見られる地域がある。",
     basicInfo: {
       population: { display: "約561万人", statYear: 2025 },
-      area: { km2: 386000 },
+      area: { km2: 386000, note: "本土とスヴァールバル諸島などを含む概数。" },
       officialLanguages: ["ノルウェー語(書き言葉はブークモールとニーノシュクの2つ)", "サーミ語(行政地域で公的地位)"],
       currencies: [{ name: "ノルウェー・クローネ", code: "NOK" }],
     },
@@ -5049,7 +5049,8 @@ const ENCYCLOPEDIA_PROFILES = {
         "statYear": 2026
       },
       "area": {
-        "km2": 549134
+        "km2": 549134,
+        "note": "フランス本土のみ（海外県を含まない）。"
       },
       "officialLanguages": [
         "フランス語（公用語）"
@@ -6065,7 +6066,7 @@ const ENCYCLOPEDIA_PROFILES = {
     "introduction": "イベリア半島西部の国。大西洋のアゾレス諸島とマデイラ諸島も領土に含む。海洋探検の歴史やポルトガル語文化で知られる。",
     "basicInfo": {
       "population": {
-        "display": "約1,080万人",
+        "display": "約1,141万人",
         "statYear": 2025
       },
       "area": {
@@ -7229,10 +7230,12 @@ const ENCYCLOPEDIA_PROFILES = {
     "basicInfo": {
       "population": {
         "display": "約237万人",
-        "statYear": 2026
+        "statYear": 2026,
+        "note": "ドニエストル川左岸・ベンデル市など一部地域を除く。"
       },
       "area": {
-        "km2": 33843
+        "km2": 33843,
+        "note": "国全体の面積。人口とは集計範囲が異なる。"
       },
       "officialLanguages": [
         "ルーマニア語"
@@ -7286,10 +7289,12 @@ const ENCYCLOPEDIA_PROFILES = {
     "basicInfo": {
       "population": {
         "display": "約3,843万人",
-        "statYear": 2025
+        "statYear": 2025,
+        "note": "世界銀行の推計。西サハラを含まない。"
       },
       "area": {
-        "km2": 446000
+        "km2": 446000,
+        "note": "西サハラを含まない。"
       },
       "officialLanguages": [
         "アラビア語",
@@ -8264,10 +8269,12 @@ const ENCYCLOPEDIA_PROFILES = {
     "basicInfo": {
       "population": {
         "display": "約1億4,351万人",
-        "statYear": 2025
+        "statYear": 2025,
+        "note": "世界銀行の推計。クリミアを含まない。"
       },
       "area": {
-        "km2": 17098246
+        "km2": 17098246,
+        "note": "国連統計（2023年）。人口とは別の統計。"
       },
       "officialLanguages": [
         "ロシア語（連邦の公用語）"
