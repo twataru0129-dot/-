@@ -99,5 +99,5 @@ lr(リベリア)は、親が既に部分確認・子がすべてconfirmedとい�
 
 - PRタイトル: `fix: world encyclopedia audit stage-4 confirmed fixes batch 9 (confirmation-level / strict warnings / ledger consolidation)`
 - ブランチ: `claude/world-encyclopedia-audit-fix09`
-- 最新コミット: 本報告書と同一コミット(末尾に記載)
+- 最新コミット: `393a025`(本報告書を含む同一コミット)
 - マージは行っていない。ユーザーの明確な許可を待つ。
