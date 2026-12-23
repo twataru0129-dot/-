@@ -50,6 +50,17 @@ const TIMEOUT_OVERRIDES_SEC = {
   // バッチ別分割が望ましいが、今回は必要最小限の修正としてタイムアウト
   // 調整のみ行う(分割は別課題として引き継ぐ)
   "playwright_encyclopedia_profile_pilot.test.js": 150,
+  // 総合品質点検 修正第10弾(追加修正): 当初、存在しない
+  // "#screen-encyclopedia.active" を待つセレクタ不具合を修正した版では
+  // 単体実測513秒だったが、実際には EncyclopediaModule.open() の
+  // evaluate呼び出し自体が画面遷移(showScreen)を行わず、waitForSelectorが
+  // 毎回5秒タイムアウトし続けていたことが追加修正で判明(.catch(() => {})
+  // により握り潰され失敗には見えていなかった)。実際の画面遷移ボタン
+  // (#btn-mode-encyclopedia)のクリックに置き換えた結果、単体・無競合実測は
+  // 61.6秒まで短縮。88基本ケース+代表6ケース+画面遷移検証で95回の
+  // ページ読み込みを伴う大規模テストであり、並列実行時の負荷も考慮して
+  // 実測値の約2倍の余裕を見て120秒とする。
+  "playwright_encyclopedia_audit_fix08_writing.test.js": 120,
 };
 const DEFAULT_TIMEOUT_SEC = 90;
 
