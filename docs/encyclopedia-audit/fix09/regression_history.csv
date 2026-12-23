@@ -1,0 +1,17 @@
+﻿file,過去判定,過去結果,過去根拠,今回
+tests/playwright_afghanistan_wakhan_gap_fix.test.js,既存テストの想定が現行仕様と異なる,"固定点は北緯37.6384°・東経71.7160°でタジキスタン。対照は画面(705.95,448.41)、クリック実測36.7877°・72.1002°でアフガニスタン。",独立した点内外判定と画面の選択国が両点で一致。前回の既知失敗をテスト座標の問題に再分類。前回クリックの座標変換結果自体は不明。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_map_uk_constituents.test.js,フレークの可能性,"初回(176.70,291.35)→再検索(164.89,291.20)。元の点は北緯56.9287°、西経3.4294°。英国カードと4ラベルが表示。",再検索だけでxが11.81px移動。前回の失敗点は記録なし。今回の旧座標は英国領内。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_map_uk_constituents_ux_v2.test.js,フレークの可能性,0.271、0.304、0.307px。解除後さらに2.2秒で0.308px。全て3px未満。selectedの移動と解除も一致。,選択関数は選択UIとポリゴン表示を更新。今回カメラ大移動の兆候なし。前回の変位値や負荷との因果は不明。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_map_uk_labels_visibility.test.js,フレークの可能性,テスト6・8・9の計12件成功。,前回は拡大後0件。今回の390px追加操作では1.2秒後と4.2秒後にスコットランド・北アイルランドの2件。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_findcountry_gameplay_integration.test.js,追加確認で正常,"上級10,000点でもNo.190は未獲得。初級5,000点でNo.159・160獲得、176未獲得。5検査成功。",第3段階のズームなし上級では190を獲得。今回はzoomUsedが5問目だけtrue。前回のcanvas待機失敗の原因は未確定。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_findcountry_nomiss_record_logic.test.js,追加確認で正常,"1.86、0.79、0.46、0.52、0.51秒。各1,000点、計5,000点。ミス0、noMistakes・perfectClearともtrue。",前回は全問満点の前提が崩れた。3秒以内という条件を満たす試行では保存判定が成立。前回の秒数は不明。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_findcountry_mistake_events.test.js,追加確認で正常,wrong→pass→timeout。最後のミス、開始時リセットと中断時の古い結果消去を含む10検査成功。,前回は第2テストまで通過。今回の未完4ブロックの合計95.223秒、ファイル全体の上限120秒。実時間31秒の待機を含む。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_findcountry_hidden61_end_of_play_notify.test.js,追加確認で正常,37検査成功。No.235をゲームオーバー後に通知。途中中断の通知なし条件とNo.159の保留処理を確認。2幅とも横溢れ0px。,B以降だけで129.56秒。前回のファイル上限は130秒。個別ケースの成否と区別。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_hidden61_integration.test.js,追加確認で正常,"1.63、0.34、0.41秒で各1,000点。3問目にtrophy_229が新規一覧に追加。中断後isEarnedと保存済みearnedAtの存在を確認。",前回の別試行は190/1000/1000で未獲得、満点3連続後は再読み込みでも保持。失敗した元試行の得点は不明。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_nameframes_asym9.test.js,原因未確定,旧期待11px、全8条件で12px。実幅144px、許容幅146.16px。13pxでは156pxで超過。,PR #148と現行で対象領域2行と計算関数6本は同一。旧環境のフォントと計測条件は不明。今回の12pxは計算上妥当。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_nameframes_b9.test.js,原因未確定,旧期待11px、全8条件で12px。実幅96px、許容幅97.44px。13pxでは104pxで超過。,PR #150と現行で対象領域2行と計算関数6本は同一。旧環境のフォントと計測条件は不明。今回の12pxは計算上妥当。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_nameframes_batch5.test.js,フレークの可能性,前回ReferenceError。今回は呼出から169msで測定、readyState=loading、モジュール定義済み。遷移33ms、DOMContentLoaded 212ms、load 226ms。p2未解放、p1復帰時は装備保持。,切替はページ再読込を伴う。固定待機は定義完了の保証にならない。今回は例外未再現のため前回の例外発生瞬間は未確定。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_profile_basic.test.js,既存テストの想定が現行仕様と異なる,screen-top → screen-profile-myprofile → screen-profile-select（2件）→ screen-profile-create。,旧テストは最初のクリック直後にselectを待つ。現行仕様はMyProfileModule.open()が先。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_profile_migration_isolation.test.js,既存テストの想定が現行仕様と異なる,screen-top → screen-profile-myprofile → screen-profile-select（2件）→ screen-profile-create。,旧テストは最初のクリック直後にselectを待つ。現行仕様はMyProfileModule.open()が先。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_trophy_notify_pause_resume_final_check.test.js,フレークの可能性,1/10、19.686秒で結果表示、19.998秒で獲得通知へ。プレイ中の割込みなし。,補足文ありの19か国では表示4–5秒。ボタン無効時も30回の試行枠を消費。時間モデル上は10問に届かない組合せあり。前回の出題順は不明。,未実測・最終回帰でファイル名と失敗理由を照合。
+tests/playwright_encyclopedia_profile_pilot.test.js,実行環境に起因する問題,337検査成功、15.176秒。第20弾7か国、既存国、日本の比較、特別編の切替と非表示を確認。,固定起動先がない。前回の代替起動では480秒時点で57終了。今回は同一セッションでの全通しではない。,未実測・最終回帰でファイル名と失敗理由を照合。

@@ -1327,8 +1327,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(エルサルバドル基礎データ、本文を再照合)",
         url: "https://www.mofa.go.jp/mofaj/area/elsalvador/data.html",
-        status: "confirmed",
-        note: "通貨について、米ドルが主要流通通貨であることは確認済みだが、IMF 2025年報告はビットコイン法改正による受入任意化を示しており、現行法上の地位(SVCを含む)は法令原本未照合のため断定していない。",
+        status: "confirmed_partial",
+        note: "通貨について、米ドルが主要流通通貨であることは確認済みだが、IMF 2025年報告はビットコイン法改正による受入任意化を示しており、現行法上の地位(SVCを含む)は法令原本未照合のため断定していない。 総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
         subfields: {
           currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
         },
@@ -1410,8 +1410,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(オーストリア基礎データ)、オーストリア統計局(確定値)",
         url: "https://www.mofa.go.jp/mofaj/area/austria/data.html",
-        status: "confirmed",
-        note: "人口は2026年1月1日時点のオーストリア統計局確定値(外務省掲載)。",
+        status: "confirmed_partial",
+        note: "人口は2026年1月1日時点のオーストリア統計局確定値(外務省掲載)。 総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
         subfields: {
           currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
         },
@@ -1453,10 +1453,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(オマーン基礎データ)、オマーン国立情報統計センター",
         url: "https://www.mofa.go.jp/mofaj/area/oman/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "外務省本文、オマーン外務省・情報省",
@@ -1495,10 +1496,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(オランダ基礎データ)、オランダ中央統計局",
         url: "https://www.mofa.go.jp/mofaj/area/netherlands/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "オーストリア政府EDM(ISO 4217準拠表)の該当行。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "オランダ王室公式サイト",
@@ -1729,8 +1731,8 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(カナダ基礎データ)、カナダ統計局",
         url: "https://www.mofa.go.jp/mofaj/area/canada/data.html",
-        status: "confirmed",
-        note: "人口はカナダ統計局の2026年7月1日時点推計(2026年9月公表)。推計時点と公表時点が異なる点に注意。",
+        status: "confirmed_partial",
+        note: "人口はカナダ統計局の2026年7月1日時点推計(2026年9月公表)。推計時点と公表時点が異なる点に注意。 総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
@@ -1774,10 +1776,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(ガボン基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/gabon/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "The World Factbook(検索抜粋)",
@@ -1817,10 +1820,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(カメルーン基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/cameroon/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "The World Factbook(検索抜粋)",
@@ -1861,10 +1865,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(韓国基礎データ)、韓国データ統計省・2025年人口住宅総調査(政府広報Korea.net、2026年7月公表)",
         url: "https://www.mofa.go.jp/mofaj/area/korea/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "大韓民国行政安全部公式サイト",
@@ -1904,10 +1909,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(ガンビア基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/gambia/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "Flag Institute(検索抜粋)",
@@ -1947,10 +1953,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(カンボジア基礎データ)、国連人口基金",
         url: "https://www.mofa.go.jp/mofaj/area/cambodia/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "カンボジア王国大使館公式サイト(検索抜粋)",
@@ -1992,10 +1999,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(北朝鮮基礎データ)、国連人口部推計",
         url: "https://www.mofa.go.jp/mofaj/area/n_korea/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "The World Factbook(検索抜粋)",
@@ -2035,11 +2043,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(北マケドニア基礎データ)、北マケドニア国家統計局・2025年12月31日推計",
         url: "https://www.mofa.go.jp/mofaj/area/macedonia/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
           officialLanguages: { sourceName: "北マケドニア公用語委員会公式サイト(検索抜粋)", url: "https://apj.gov.mk/posts/nevertheless-the-albanian-language-is-also-official", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial、subfields.officialLanguages=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "学術誌(MDPI)掲載論文(検索抜粋)",
@@ -2079,11 +2088,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(ギニア基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/guinea/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
           officialLanguages: { sourceName: "ギニア財務・予算省掲載・2025年憲法", url: "https://www.mefb.gov.gn/constitution/", status: "confirmed", note: "品質改善で表記を整理。2025年憲法第5条により、国内の諸言語とフランス語がともに公用語で、フランス語は作業言語でもあることを示すため、officialLanguages配列側に「(公用語)」「(公用語・作業言語)」を明記し、補足ノートは出典の年のみに簡潔化した。 旧出典: ギニア財務・予算省公式サイト(2025年憲法) https://www.mefb.gov.gn/constitution/。【2026-12-22 言語点検】ギニア財務・予算省掲載・2025年憲法（第5条）：国語とフランス語が公用語であり、フランス語は作業言語。適用方法は組織法で定める。 出典: https://www.mefb.gov.gn/constitution/。確認水準: 本文確認。" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "The World Factbook(検索抜粋)",
@@ -2121,10 +2131,11 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
       basicInfo: {
         sourceName: "外務省(ギニアビサウ基礎データ)、世界銀行(外務省2026年公表資料)",
         url: "https://www.mofa.go.jp/mofaj/area/guinea_b/data.html",
-        status: "confirmed",
+        status: "confirmed_partial",
         subfields: {
           currencies: { sourceName: "デンマーク統計局ISO 4217一覧。SIX List One原本は未取得", status: "confirmed_partial" },
         },
+        note: "総合品質点検第9弾：親項目のみ確認水準を個別記録に合わせて部分確認へ変更（subfields.currencies=confirmed_partial）。従来の出典・確認日・個別の確認済み範囲は維持。この変更は掲載情報の誤りの確定や新規の原典確認を意味しない。",
       },
       flagMeaning: {
         sourceName: "The World Factbook(検索抜粋)",
