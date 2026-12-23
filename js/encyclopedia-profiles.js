@@ -922,7 +922,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約124万人", statYear: 2024 },
       area: { km2: 17000, display: "約1.7万km²" },
       officialLanguages: ["スワティ語", "英語(公用語)"],
-      currencies: [{ name: "リランゲニ", code: "SZL" }],
+      currencies: [{ name: "リランゲニ", code: "SZL" }, { name: "南アフリカ・ランド", code: "ZAR" }],
     },
     flagMeaning: {
       items: [
@@ -3947,7 +3947,7 @@ const ENCYCLOPEDIA_PROFILES = {
       population: { display: "約309万人", statYear: 2025 },
       area: { km2: 824000 },
       officialLanguages: ["英語(公用語)"],
-      currencies: [{ name: "ナミビア・ドル", code: "NAD" }],
+      currencies: [{ name: "ナミビア・ドル", code: "NAD" }, { name: "南アフリカ・ランド", code: "ZAR" }],
     },
     flagMeaning: {
       items: [
@@ -4882,7 +4882,8 @@ const ENCYCLOPEDIA_PROFILES = {
           "name": "ニュルタム",
           "code": "BTN"
         }
-      ]
+      ],
+      "currenciesNote": "国内決済は原則ニュルタム。インド・ルピー（INR）も受け入れられる場合がある。"
     },
     "flagMeaning": {
       "items": [

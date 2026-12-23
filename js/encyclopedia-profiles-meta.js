@@ -1208,7 +1208,12 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
           population: { sourceName: "添付資料(v3)継承", statYear: 2024, status: "confirmed_partial" },
           area: { sourceName: "添付資料(v3)", rawValueKm2: 17000, comparisonBasisKm2: 377973.68, status: "confirmed_partial" },
           officialLanguages: { sourceName: "添付資料(v3)", status: "confirmed_partial" },
-          currencies: { sourceName: "SIX ISO 4217(前回確認記録を継承)", note: "原本未照合(最終総点検に引き継ぐ)。", status: "confirmed_partial" },
+          currencies: {
+            sourceName: "エスワティニ中央銀行 Currency／中央銀行50周年資料／SIX List One（第2段階取得版）",
+            note: "原本未照合(最終総点検に引き継ぐ)。 2026-12-23：Currency本文でSZLとランドの等価連動、50周年資料67頁の本文で2003年のランド法定通貨資格回復と併用を確認。SZL/ZARコードの存在は第2段階SIX原表を継承。最新の法令全文・改正履歴は未照合のため部分確認を維持。",
+            status: "confirmed_partial",
+            url: "https://www.centralbank.org.sz/currency1/ ; https://www.centralbank.org.sz/wp-content/uploads/2024/05/Untitled-150-min.pdf#page=67 ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+          },
         },
       },
       flagMeaning: { sourceName: "添付資料(v3)継承", status: "confirmed_partial", note: "青・赤・黄の意味、盾(黒・白)と2本の槍・羽飾りの杖の象徴性はv3の出典を継承。" },
@@ -4581,7 +4586,7 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
         sourceName: "外務省(ナミビア基礎データ)",
         url: "https://www.mofa.go.jp/mofaj/area/namibia/data.html",
         status: "confirmed_partial",
-        note: "面積・人口ともに添付資料の値(824,000km²、3,090,000人)を継承。人口は万人単位(309万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について】ナミビア憲法第3条(1)が英語を公用語と明記する(広く知られた事実)。【通貨について(2026-12-16確認)】ナミビア中央銀行(Bank of Namibia)および南アフリカの1933年通貨・為替法(Currency and Exchanges Act)により、ナミビア・ドルは南アフリカ・ランドと1対1で固定され、ランドもナミビア国内で法定通貨として通用することを確認した。既存スキーマに専用の通貨補足(currencyNote)表示欄がなく、共通JS/CSSの変更も今回の範囲外のため、この事実は豆知識(trivia)の3件目として記載した(通貨カード自体のsub表示は変更していない)。参照: https://en.wikipedia.org/wiki/Namibian_dollar, https://en.wikipedia.org/wiki/Common_Monetary_Area。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。",
+        note: "面積・人口ともに添付資料の値(824,000km²、3,090,000人)を継承。人口は万人単位(309万人)に丸めて表示。国名・英名・首都・地域・国旗パスを現行マスターと照合し完全一致を確認。【言語について】ナミビア憲法第3条(1)が英語を公用語と明記する(広く知られた事実)。【通貨について(2026-12-16確認)】ナミビア中央銀行(Bank of Namibia)および南アフリカの1933年通貨・為替法(Currency and Exchanges Act)により、ナミビア・ドルは南アフリカ・ランドと1対1で固定され、ランドもナミビア国内で法定通貨として通用することを確認した。既存スキーマに専用の通貨補足(currencyNote)表示欄がなく、共通JS/CSSの変更も今回の範囲外のため、この事実は豆知識(trivia)の3件目として記載した(通貨カード自体のsub表示は変更していない)。参照: https://en.wikipedia.org/wiki/Namibian_dollar, https://en.wikipedia.org/wiki/Common_Monetary_Area。【面積表示について】km2には原数値のみ登録しており、万km²表記・日本との比較倍率はPR #171の共通処理で自動生成される。 【2026-12-23の通貨点検】ナミビア中央銀行2025-11-17公表資料第3項（https://www.bon.com.na/CMSTemplates/Bon/Files/bon.com.na/54/54cc1a4e-46d1-4d0a-9279-e59c151b3e68.pdf#page=1）の本文でナミビア・ドルおよび南アフリカ・ランドが法定通貨として併用されることと1対1の固定を確認。以前は豆知識に記載したが、今回ZARを通貨欄にも反映。既存の豆知識は等価関係の説明として残す。NAD/ZARは第2段階SIX原表照合を継承（https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml）。他項目の確認水準は変更しない。",
       },
       flagMeaning: {
         sourceName: "駐ドイツ・ナミビア大使館 国の象徴",
@@ -5686,10 +5691,10 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed"
           },
           "currencies": {
-            "sourceName": "ISO 4217準拠転載一覧 / SIX公式情報",
-            "url": "https://www.iban.com/currency-codes",
+            "sourceName": "ブータン王立通貨庁2025年外国為替規則第13条／カナダ政府渡航案内／SIX List One（第2段階取得版）",
+            "url": "https://www.iban.com/currency-codes ; https://www.rma.org.bt/media/Laws_By_Laws/Foreign%20Exchange%20Rules%20and%20Regulations%202025.pdf#page=10 ; https://travel.gc.ca/destinations/bhutan ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
             "additionalUrl": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。",
+            "note": "2026-09-17版ISO 4217準拠と記載のIBAN.com（2026-11-18更新）で国・地域とコードの一致を確認。SIX原本XML取得不可。 2026-12-23：第13(a)本文で国内決済はニュルタム、第13(b)で対インド貿易の決済は原則INRと確認。カナダ政府のMoney欄本文はルピーの実用上の受入れも記載。法定通貨として同格とは断定しない。BTN/INRは第2段階の2026-09-17版SIX原表で照合済み。今回の最新XML再取得は不可。従来の部分確認を維持。",
             "status": "confirmed_partial"
           }
         }
@@ -11517,9 +11522,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed_partial"
           },
           "currencies": {
-            "sourceName": "EU TED公式コード一覧 / OpenPeppol 2026-Q4版（USDコードの代替照合）",
-            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/",
-            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。",
+            "sourceName": "米国法典31 USC §5103／SIX List One（第2段階取得版）",
+            "url": "https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/rules/ubl-tc434/BR-CL-04/ ; https://uscode.house.gov/us/usc/t31/s5103/ ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+            "note": "本文確認：コードの掲載を確認。法定通貨・地域適用の根拠は別資料。SIX原表未確認。 2026-12-23：米国法典§5103本文で米国の硬貨・紙幣の法定通貨性を確認。ハワイは米国の州のためUSDを維持。独自のSIX地域行がないことはコード不正ではない。USDコード存在は第2段階SIX原表を継承。",
             "status": "confirmed_partial"
           }
         }
@@ -11702,9 +11707,9 @@ const ENCYCLOPEDIA_PROFILE_SOURCES = {
             "status": "confirmed_partial"
           },
           "currencies": {
-            "sourceName": "キュラソー・シントマールテン中央銀行(カリブ・ギルダーFAQ)＋ISO 4217管理機関によるXCG新設告知(改正176)",
-            "url": "https://www.centralbank.cw/functions/banknotes-coins/caribbean-guilder/frequently-asked-questions ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-176.pdf",
-            "note": "中央銀行の説明は検索取得情報の照合にとどまる。ISO 4217管理機関のXCG新設告知は検索結果確認（PDF本文・画像未確認）。",
+            "sourceName": "キュラソー・シントマールテン中央銀行2025-03-31公表資料／ISO 4217改正176／SIX List One（第2段階取得版）",
+            "url": "https://www.centralbank.cw/functions/banknotes-coins/caribbean-guilder/frequently-asked-questions ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-176.pdf ; https://cdn.centralbank.cw/media/press_releases_2025/20250330_pb2025_008_caribbean_guilder_legal_tender_en.pdf#page=1 ; https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+            "note": "中央銀行の説明は検索取得情報の照合にとどまる。ISO 4217管理機関のXCG新設告知は検索結果確認（PDF本文・画像未確認）。 2026-12-23：中央銀行のPB2025-008本文を直接確認。2025-03-31法定通貨導入、旧ギルダーは2025-07-01法定通貨でなくなる、決済コードANGからXCGへの変更を確認。第2段階SIX原表のXCG照合を継承。SIX改正176のPDF全文は未確認。既存表示を維持。",
             "status": "confirmed_partial"
           }
         }
