@@ -112,6 +112,62 @@ async function computeIndependentMaxFontPx(page, frameId, name, boxWidthPx, boxH
   );
 }
 
+// 既知のテスト課題5件修正(追加ラウンド)で新設。computeIndependentMaxFontPx
+// は候補領域(textArea/textAreaVariants)自体を本番のNameFrameModule.
+// getDefinition/getTextArea/isValidTextAreaCandidate経由で取得していた
+// ため、production側の領域選択処理そのものに何らかの不具合があっても、
+// 同じ(誤った)データを参照する独立計測側も道連れで誤り、検証が機能しない
+// 余地が残っていた。この関数は候補領域を呼び出し側(各テストファイルの
+// *_EXPECTEDテーブルなど)から配列でそのまま受け取り、production側の
+// 領域取得処理を一切呼び出さない。計測(ctx.measureText)自体はブラウザの
+// 実レンダリングに依存せざるを得ないため、独立計測の対象から計測処理まで
+// 完全に切り離すことはできないが、「どの領域を候補とするか」という
+// production側のデータ取得・選択ロジックへの依存は、この関数を使う限り
+// 完全に排除される
+async function computeIndependentMaxFontPxFromAreas(page, areas, name, boxWidthPx, boxHeightPx, opts) {
+  return page.evaluate(
+    ({ areas, name, boxWidthPx, boxHeightPx, opts }) => {
+      const o = opts || {};
+      const minFontPx = o.minFontPx || 7;
+      const fontWeight = o.fontWeight || 800;
+      const fontFamily = o.fontFamily || "sans-serif";
+      const lineHeightFactor = o.lineHeightFactor || 1.15;
+      const FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      function measureWidth(text, fontPx) {
+        ctx.font = `${fontWeight} ${fontPx}px ${fontFamily}`;
+        return ctx.measureText(text || "").width;
+      }
+      function requiredBoxWidth(area, fontPx) {
+        const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
+        const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
+        const textW = measureWidth(name, fontPx);
+        const neededByWidth = textW / horizFrac;
+        const lineH = fontPx * lineHeightFactor;
+        const neededByHeight = lineH / vertFrac / FRAME_ASPECT_HEIGHT_RATIO;
+        return Math.max(neededByWidth, neededByHeight);
+      }
+      function maxFontPxForArea(area) {
+        let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
+        if (fontPx < 1) fontPx = 1;
+        while (fontPx > minFontPx && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        while (fontPx > 1 && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        return fontPx;
+      }
+
+      let best = 0;
+      for (const area of areas) {
+        const fp = maxFontPxForArea(area);
+        if (fp > best) best = fp;
+      }
+      return best;
+    },
+    { areas, name, boxWidthPx, boxHeightPx, opts }
+  );
+}
+
 async function waitForHomeReady(page) {
   for (let i = 0; i < 5; i++) {
     const award = await page.$(".screen.active#screen-trophy-award");
@@ -195,5 +251,5 @@ module.exports = {
   ROOT, MIME, startServer, check, getSummary,
   waitForHomeReady, newPageWithProfiles, baseProfile,
   REFERENCE_TITLE_AWARD, awardTrophyForTest, ensureOriginMainRef,
-  computeIndependentMaxFontPx,
+  computeIndependentMaxFontPx, computeIndependentMaxFontPxFromAreas,
 };

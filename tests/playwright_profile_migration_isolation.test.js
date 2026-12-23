@@ -157,13 +157,20 @@ async function openAddProfile(page) {
     await openAddProfile(page);
     const noticeForSecond = await page.locator("#profile-create-migration-notice").evaluate((el) => el.classList.contains("hidden"));
     check("2人目以降のプロフィール作成では移行案内が表示されない", noticeForSecond === true);
-    await page.goBack().catch(() => {});
+    // 作成画面のキャンセルは#profile-create-backを使う(js/profile.jsの
+    // 現行仕様: create modeの戻るボタンはopenSelectScreen()を呼ぶだけで、
+    // openAddProfile()がプロフィール選択画面から開いているため、戻り先は
+    // 必ず#screen-profile-selectになる)。以前使っていたpage.goBack()
+    // (ブラウザ履歴操作であり、SPA内のUI状態とは無関係)や、複数画面に
+    // 存在し得る[data-back='screen-profile-select']への直接クリックは、
+    // いずれもUI操作としての意味が本番の実際の導線と一致しないため廃止した
+    await page.click("#profile-create-back");
+    await page.waitForSelector("#screen-profile-select.active");
 
     // ==================================================================
     // シナリオ3: プロフィール間のデータ分離(3プロフィール)
     // ==================================================================
     // プロフィールB・Cを作成(いずれも空の状態)
-    await page.click("[data-back='screen-profile-select']").catch(() => {});
     await page.goto(base);
     await page.waitForSelector("#screen-top.active");
     await openAddProfile(page);

@@ -11,7 +11,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
-  awardTrophyForTest, startServer, computeIndependentMaxFontPx,
+  awardTrophyForTest, startServer, computeIndependentMaxFontPxFromAreas,
 } = require("./helpers/nameframes_test_helpers");
 const fs = require("fs");
 
@@ -44,20 +44,37 @@ const fs = require("fs");
     // (9067944、PR#149マージ直後)に実測記録した固定のフォントサイズ値を
     // B9_OLD_FONTとしてハードコードしていたが(例: frame_214のc8=11px)、
     // これはテキスト描画の実行環境に依存する実測値であり、環境によっては
-    // 12pxが正しい場合もある。この表自体が「本ラウンドで新規追加された
-    // short候補を除いた、固定のtextArea/textAreaVariants候補領域」に
-    // 対する最大フォントサイズそのものなので、固定値を書かず、
-    // computeIndependentMaxFontPxで変更前相当の候補集合(CHANGED_FRAMESは
-    // 新規追加のshortを除いた["long"]のみ、それ以外は現状のまま
-    // ["short","long"])を指定してその場で算出する。本番の
-    // measureTextWidthPxには依存しない独立したCanvas計測を使う点は
-    // 変わらない
+    // 12pxが正しい場合もある。固定値を書かず、computeIndependentMaxFontPx
+    // FromAreasで変更前相当の候補集合(CHANGED_FRAMESは新規追加のshortを
+    // 除いた[textArea本体,long]のみ、それ以外は現状のまま[textArea本体,
+    // short,long])を渡してその場で算出する。
+    //
+    // 【追加ラウンドでの強化】以前はこの「改修前相当の値」との比較
+    // (非劣化・厳密な改善)しか検証しておらず、本番のgetEffectiveTextArea
+    // が返す実際のフォントサイズ自体が「改修後の正しい最大値」と一致する
+    // ことまでは確認していなかった。そのため、production側の値を
+    // (テスト用の)不正な値に差し替えても、非劣化・改善の方向性さえ
+    // 保たれていれば検知できないという抜け穴があった(実際にCodexの仮
+    // 検証で確認された)。これを塞ぐため、改修後の候補集合(現在の
+    // textArea本体+textAreaVariants.short/long、B9_EXPECTEDの値を直接
+    // 使用)についても独立算出した最大適正値を求め、本番の実測値と
+    // 全9種×4文字数(36パターン)すべてで完全一致することを検証する。
+    //
+    // いずれの独立計算も、候補領域はB9_EXPECTED(このテストファイル内の
+    // 定数)をそのまま使い、NameFrameModule.getDefinition/getTextArea/
+    // isValidTextAreaCandidateなど本番の領域選択処理は一切呼び出さない
+    // (computeIndependentMaxFontPxFromAreasは呼び出し元が渡した候補領域の
+    // 配列だけを使う)。計測(ctx.measureText)自体はブラウザの実際の
+    // フォントレンダリングに依存せざるを得ないが、「どの領域を候補とするか」
+    // というproduction側のデータ取得ロジックへの依存はこれで排除される
     const CHANGED_FRAMES = new Set(["frame_071", "frame_112", "frame_194", "frame_198"]);
     const UNCHANGED_FRAMES = ["frame_142", "frame_158", "frame_197", "frame_214", "frame_216"];
     const B9_NAMES = { c1: "桜", c5: "さくら花子", c8: "あいうえおかきく", c12: "あいうえおかきくけこさし" };
 
     const assetDir = path.join(ROOT, "assets", "nameframes");
     let allMatch = true, allSafe = true, allNoRegressionAnyLength = true, allStrictImprovement = true, allUnchangedIdentical = true;
+    let allMatchesIndependentComputation = true;
+    const independentMismatchFindings = [];
     const preExistingOverlapFindings = [];
     const fontLog = [];
     const page = await browser.newPage();
@@ -92,15 +109,30 @@ const fs = require("fs");
       }
 
       const fontOpts = { fontWeight: 800, fontFamily: "sans-serif" };
-      const oldVariantKeys = CHANGED_FRAMES.has(frameId) ? ["long"] : ["short", "long"];
+      // 候補領域はすべてB9_EXPECTED(このテストファイル内の定数)から直接
+      // 組み立てる。NameFrameModule.getDefinition/getTextArea等は一切
+      // 呼び出さない
+      const newAreas = [expected.textArea];
+      if (expected.variants.short) newAreas.push(expected.variants.short);
+      if (expected.variants.long) newAreas.push(expected.variants.long);
+      const oldAreas = [expected.textArea];
+      if (!CHANGED_FRAMES.has(frameId) && expected.variants.short) oldAreas.push(expected.variants.short);
+      if (expected.variants.long) oldAreas.push(expected.variants.long);
+
       const fonts = {};
       const old = {};
+      const newExpected = {};
       for (const [k, name] of Object.entries(B9_NAMES)) {
         const r = await page.evaluate(({ fid, name }) => NameFrameModule.getEffectiveTextArea(fid, name, 232, 70, { fontWeight: 800, fontFamily: "sans-serif" }), { fid: frameId, name });
         fonts[k] = r.fontPx;
-        old[k] = await computeIndependentMaxFontPx(page, frameId, name, 232, 70, fontOpts, oldVariantKeys);
+        old[k] = await computeIndependentMaxFontPxFromAreas(page, oldAreas, name, 232, 70, fontOpts);
+        newExpected[k] = await computeIndependentMaxFontPxFromAreas(page, newAreas, name, 232, 70, fontOpts);
+        if (fonts[k] !== newExpected[k]) {
+          allMatchesIndependentComputation = false;
+          independentMismatchFindings.push({ frameId, length: k, actual: fonts[k], independentlyComputed: newExpected[k] });
+        }
       }
-      fontLog.push(`${frameId}: 1文字 ${old.c1}→${fonts.c1}px / 5文字 ${old.c5}→${fonts.c5}px / 8文字 ${old.c8}→${fonts.c8}px / 12文字 ${old.c12}→${fonts.c12}px`);
+      fontLog.push(`${frameId}: 1文字 ${old.c1}→${fonts.c1}px(独立算出${newExpected.c1}px) / 5文字 ${old.c5}→${fonts.c5}px(独立算出${newExpected.c5}px) / 8文字 ${old.c8}→${fonts.c8}px(独立算出${newExpected.c8}px) / 12文字 ${old.c12}→${fonts.c12}px(独立算出${newExpected.c12}px)`);
 
       let anyWorse = false, anyBetter = false;
       for (const k of Object.keys(B9_NAMES)) {
@@ -120,11 +152,18 @@ const fs = require("fs");
       console.log("【正直な報告・本ラウンドとは無関係の既存問題の発見】以下の値は本ラウンドで一切変更していない既存(出荷済み)のtextArea/textAreaVariantsですが、alpha>12の装飾とごく僅かに重なっていることを本ラウンドのテストで偶然発見しました。本ラウンドの変更が原因ではなく、該当フレームの元々の算出値自体の問題です(詳細は実装報告書を参照):");
       for (const f of preExistingOverlapFindings) console.log(`  ${f.frameId} ${f.label}:`, JSON.stringify(f.area));
     }
+    if (independentMismatchFindings.length) {
+      console.log("テスト57b NG(本番実測値と独立算出値が不一致):", JSON.stringify(independentMismatchFindings, null, 2));
+    }
     check("テスト55: B判定9種のtextArea/textAreaVariantsが本ラウンドの最終値と完全一致(改善4種は新候補、現状維持5種は旧値のまま)", allMatch);
     check("テスト56: 本ラウンドで新規追加した候補(071/112/194/198のshort)が装飾(alpha>12)と重ならない(既存base/long値の既存問題は別途報告のみで非ブロッキング)", allSafe);
     check("テスト57: B判定9種すべてで、1/5/8/12文字のいずれでも改修前の実測フォントサイズを下回らない", allNoRegressionAnyLength);
     check("テスト57: 改善対象4種(071/112/194/198)はいずれか1文字数以上で厳密に改善している", allStrictImprovement);
     check("テスト57: 現状維持5種(142/158/197/214/216)は1/5/8/12文字すべて改修前と完全に同一(変更なし)", allUnchangedIdentical);
+    check(
+      "テスト57b: B判定9種×1/5/8/12文字(36パターン)すべてで、本番getEffectiveTextAreaの実測フォントサイズが、本番の領域選択処理を経由しない独立算出(B9_EXPECTEDの候補領域+独立canvas計測)の最大適正値と完全一致する",
+      allMatchesIndependentComputation
+    );
   }
 
 

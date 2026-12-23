@@ -205,6 +205,14 @@ function pointInRing(ring, lng, lat) {
 
   await page.click("#map-card-close");
   await page.waitForTimeout(500);
+  // closeInfoCard()は#map-info-cardから.openクラスを外すだけで、
+  // #map-card-nameのtextContent自体は書き換えない(次に別の国を選ぶまで
+  // 直前の国名が残ったまま)。そのため#map-card-nameのisVisible()だけでは
+  // 「カードが実際に開いているか」を判定できない(display:none等になって
+  // いない限りtrueのまま)。カード自体の開閉状態は必ず#map-info-cardの
+  // .openクラスで判定する
+  const cardClosedProperly = await page.locator("#map-info-card").evaluate((el) => !el.classList.contains("open"));
+  check("閉じる操作後、#map-info-cardのopenクラスが外れている(カードが実際に閉じている)", cardClosedProperly);
 
   const projected = await page.evaluate(
     ({ lat, lng }) => {
@@ -253,22 +261,35 @@ function pointInRing(ring, lng, lat) {
   );
 
   if (!projected.error) {
+    // production側のprojectLatLngToScreen()が使うマージン(-0.15w〜1.15w)は
+    // 「画面端近くでもピンラベルを出し続けるか」の緩い表示用判定であり、
+    // 実際にタップ可能な範囲そのものではない。ここでのタップ座標は必ず
+    // コンテナの実表示範囲(0〜幅、0〜高さ)の内側にあることを厳密に確認する
     check(
-      "算出した座標がコンテナの表示範囲内にある(極端な画面外の値ではない)",
-      projected.relX >= -0.15 * projected.containerW &&
-        projected.relX <= 1.15 * projected.containerW &&
-        projected.relY >= -0.15 * projected.containerH &&
-        projected.relY <= 1.15 * projected.containerH
+      "算出した座標がコンテナの実表示範囲(0〜幅・0〜高さ)の内側に厳密に収まっている",
+      projected.relX >= 0 &&
+        projected.relX <= projected.containerW &&
+        projected.relY >= 0 &&
+        projected.relY <= projected.containerH
     );
 
+    const consoleErrorsBeforeTap = consoleErrors.length;
     await page.mouse.click(projected.x, projected.y);
     await page.waitForTimeout(1200);
-    const cardVisibleAfterTap = await page.locator("#map-card-name").isVisible().catch(() => false);
-    // 無条件PASSのフォールバックは設けない。算出した実座標をタップした
-    // 結果、カードが開かない・国名が一致しない場合はいずれも明確な失敗とする
+    // 無条件PASSのフォールバックは設けない。カードの開閉状態は必ず
+    // #map-info-cardの.openクラスで判定し(closeInfoCard()が国名の
+    // textContentを書き換えないため、#map-card-nameのisVisible()だけでは
+    // 閉じたままでもtrueになり得る)、カードが開いていることと国名の
+    // 一致の両方を要求する
+    const cardOpenAfterTap = await page.locator("#map-info-card").evaluate((el) => el.classList.contains("open"));
+    const tappedName = cardOpenAfterTap ? (await page.locator("#map-card-name").innerText()).trim() : "";
     check(
-      "実際に投影した座標をタップするとアフガニスタンの紹介カードが開き、国名が一致する",
-      cardVisibleAfterTap && (await page.locator("#map-card-name").innerText()).trim().includes("アフガニスタン")
+      "実際に投影した座標をタップすると#map-info-cardが開き(openクラス付与)、国名がアフガニスタンと一致する",
+      cardOpenAfterTap && tappedName.includes("アフガニスタン")
+    );
+    check(
+      "タップ後も新たなコンソール/ページエラーが発生していない",
+      consoleErrors.length === consoleErrorsBeforeTap
     );
   } else {
     check("実座標のタップ結果を確認できた(投影計算自体が失敗したため、このチェックは実施不能=失敗)", false);
