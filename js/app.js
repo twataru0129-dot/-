@@ -94,6 +94,28 @@ function recordCommonMapUsedAndEvaluate() {
   } catch (e) { /* noop */ }
 }
 
+// 2026-12 総合品質点検第5段階(PROFILE-01)修正: 他のタブでプロフィールが
+// 切り替わった/削除された後、このタブ(保存先はStorage.OWN_PROFILE_ID_AT_LOAD
+// に固定されたまま)でデータリセット・新規プレイ開始など「保存先に書き込む
+// 操作」を続行すると、確認文・ランキング登録先(常にレジストリを都度
+// 読み直す動的な値)と、実際に読み書きされる個人データ(このタブ起動時に
+// 固定された保存先)が食い違う。安全のため、このような操作の直前に必ず
+// 呼び、trueが返った場合は操作を中止して再読み込みを案内する
+// (呼び出し側は既に開始した処理を続行しないこと)
+function warnAndAbortIfStaleProfileTab() {
+  try {
+    if (typeof Storage === "undefined" || typeof Storage.isActiveProfileStale !== "function") return false;
+    if (!Storage.isActiveProfileStale()) return false;
+  } catch (e) {
+    return false;
+  }
+  alert(
+    "別のタブでプロフィールが切り替わったか削除されたため、このタブでの操作を安全のため中止しました。\n" +
+    "ページを再読み込みしてから、もう一度お試しください。"
+  );
+  return true;
+}
+
 function modeEmoji(mode) {
   return mode === "capital" ? "🏙️" : "🌍";
 }
@@ -3616,6 +3638,12 @@ async function handleResetDataClick() {
   if (resetConfirmBusy) return;
   resetConfirmBusy = true;
   try {
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 確認を始める前に、まず
+    // このタブが別タブでのプロフィール切替・削除によって既に古くなって
+    // いないかを確認する。古い場合は確認文を表示する意味自体がないため
+    // ここで中止する
+    if (warnAndAbortIfStaleProfileTab()) return;
+
     const activeProfile = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
     const profileLabel = activeProfile ? `「${activeProfile.name}」の` : "";
     // プロフィール機能 第2段階(セクション11)確定仕様: これまでは
@@ -3638,6 +3666,10 @@ async function handleResetDataClick() {
     );
     if (!step1) return; // キャンセル: 何も削除しない
 
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 1段階目の確認を表示して
+    // いる間に、別タブでの切替・削除が起きた可能性があるため再チェックする
+    if (warnAndAbortIfStaleProfileTab()) return;
+
     const step2 = await showResetConfirmStep(
       "本当にリセットしますか？",
       "削除したデータは元に戻せません。",
@@ -3645,6 +3677,13 @@ async function handleResetDataClick() {
       "いいえ"
     );
     if (!step2) return; // いいえ: 何も削除しない
+
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 実際の削除処理を実行する
+    // 直前にもう一度だけ確認する(2段階目の確認を表示している間に切替・
+    // 削除が起きた場合への対処。これが実質的に最後の砦であり、ここを
+    // 通過した場合のみStorage.resetAll()(=このタブに固定された保存先への
+    // 削除)を実行する)
+    if (warnAndAbortIfStaleProfileTab()) return;
 
     // 第2段階の「はい」を押した場合だけ、ここで初めて全削除処理を実行する。
     // 既存のStorage.resetAll()をそのまま再利用し、削除対象を独自に増減

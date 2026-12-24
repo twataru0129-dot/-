@@ -46,6 +46,11 @@ const PER_PROFILE_KEY_SUFFIXES = [
   "encyclopedia_region_visited", "encyclopedia_search_opened",
   "seven_wonders_lock",
   "trophy_earned", "trophy_stats", "common_progress",
+  // 2026-12 総合品質点検第5段階(PROFILE-02)修正: js/trophy.jsの
+  // TROPHY_PENDING_NOTIFY_KEY(STORAGE_PREFIX + "trophy_pending_notify")が
+  // ここに漏れていたため、プロフィール削除時にこのキーだけ残存していた。
+  // 他のプロフィール固有キーと同じ扱いに揃える
+  "trophy_pending_notify",
 ];
 
 function profileSafeGet(key) {

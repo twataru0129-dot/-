@@ -25,7 +25,15 @@
 //   一度だけ評価されるため、プロフィール切り替え時は必ずページを
 //   再読み込みして正しい接頭辞で再評価させる(js/profile.js参照)
 const SHARED_STORAGE_PREFIX = PROFILE_BASE_PREFIX;
-const STORAGE_PREFIX = SHARED_STORAGE_PREFIX + ProfileModule.getActiveProfileIdForStorage() + "_";
+// 2026-12 総合品質点検第5段階(PROFILE-01)修正: STORAGE_PREFIXが指す
+// プロフィールIDを、このタブのスクリプト読み込み時点の値として確定・保持
+// しておく。ProfileModule.getActiveProfileIdForStorage()は常にレジストリ
+// (全タブで共有)を都度読み直す「動的」な値を返すため、他のタブで
+// プロフィールが切り替わった後にこの値だけを呼び直すと、このタブの
+// STORAGE_PREFIX(=このタブの実際の保存先)とは異なるプロフィールIDに
+// なり得る。isActiveProfileStale()はこの差分を検知するために使う
+const OWN_PROFILE_ID_AT_LOAD = ProfileModule.getActiveProfileIdForStorage();
+const STORAGE_PREFIX = SHARED_STORAGE_PREFIX + OWN_PROFILE_ID_AT_LOAD + "_";
 
 // 国旗クイズ(既存)のキーは今までどおり据え置き、既存ユーザーのデータを壊さない。
 // 首都クイズは "wfq_v1_capital_xxx" という別キーで完全に分けて保存する。
@@ -560,6 +568,27 @@ const sevenWondersLockStore = {
 };
 
 const Storage = {
+  // 2026-12 総合品質点検第5段階(PROFILE-01): このタブのSTORAGE_PREFIX
+  // (=個人データの実際の保存先)が確定した時点のプロフィールIDを公開する。
+  // 他プロフィールへの操作対象を誤って一致させてしまわないための照合用
+  OWN_PROFILE_ID_AT_LOAD,
+  // このタブを開いた(= STORAGE_PREFIXを確定した)後、他のタブでの
+  // プロフィール切替・削除・新規作成などにより、現在アクティブな
+  // プロフィールがこのタブの保存先と食い違っている場合にtrueを返す。
+  // リセット・新規プレイ開始など、保存先に書き込む操作の直前に必ず
+  // 呼び、trueの場合は操作を中止して再読み込みを案内すること
+  // (このタブのSTORAGE_PREFIXを実行時に書き換えることはしない)
+  isActiveProfileStale() {
+    try {
+      if (typeof ProfileModule === "undefined" || typeof ProfileModule.getActiveProfileIdForStorage !== "function") {
+        return false;
+      }
+      return ProfileModule.getActiveProfileIdForStorage() !== OWN_PROFILE_ID_AT_LOAD;
+    } catch (e) {
+      return false;
+    }
+  },
+
   // ---- 効果音設定 ----
   isSoundEnabled() {
     const v = safeGet(StorageKeys.SOUND);
