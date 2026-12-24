@@ -71,6 +71,29 @@ const state = {
   puzzleReturnContext: null,
 };
 
+// 共通トロフィー(四つの扉・#403)用: 世界地図モードの画面を実際に表示した
+// 時点で「世界地図を使用する」事実を記録する(recordCommonModeUsed自体は
+// 事実を保存するだけで判定は行わない)。販売前総合品質点検 第4段階(TR-02)
+// 修正: この利用記録が「四つの扉」の最後の1条件になった場合、他の
+// クイズ完走・図鑑閲覧等の別の判定が走るまで獲得が遅延していた。地図を
+// 使った「その時点」で共通トロフィーの連鎖判定を1回だけ呼び、新規獲得が
+// あれば既存の通知保留キューに積む(地図を開いた直後に通知演出で遮らない
+// ため、表示自体はトップ画面へ戻った際の既存の安全策(showScreen側)に委ねる)。
+// クイズを中断した場合の共通トロフィー判定(evaluate()の他の呼び出し経路)
+// には一切触れない
+function recordCommonMapUsedAndEvaluate() {
+  try {
+    if (typeof TrophyModule === "undefined" || typeof TrophyModule.recordCommonModeUsed !== "function") return;
+    TrophyModule.recordCommonModeUsed("map");
+    if (typeof TrophyModule.evaluateCommonTrophiesChain === "function" && typeof TrophyModule.queuePendingTrophyNotification === "function") {
+      const newlyAwarded = TrophyModule.evaluateCommonTrophiesChain();
+      if (Array.isArray(newlyAwarded) && newlyAwarded.length) {
+        TrophyModule.queuePendingTrophyNotification(newlyAwarded);
+      }
+    }
+  } catch (e) { /* noop */ }
+}
+
 function modeEmoji(mode) {
   return mode === "capital" ? "🏙️" : "🌍";
 }
@@ -122,11 +145,7 @@ function initTopScreen() {
         MapModule.open();
         // 共通トロフィー(四つの扉): 世界地図モードの画面を実際に表示した
         // 時点で「世界地図を使用する」条件を満たす
-        try {
-          if (typeof TrophyModule !== "undefined" && typeof TrophyModule.recordCommonModeUsed === "function") {
-            TrophyModule.recordCommonModeUsed("map");
-          }
-        } catch (e) { /* noop */ }
+        recordCommonMapUsedAndEvaluate();
         return;
       }
       if (mode === "encyclopedia") {
@@ -3798,11 +3817,7 @@ function initMapEncyclopediaLink() {
     // 共通トロフィー(四つの扉): 世界図鑑の詳細画面からの地図連携でも、
     // ホーム画面の「世界地図」カードから開いた場合と同じく、地図画面を
     // 実際に表示した時点で「世界地図を使用する」条件を満たす
-    try {
-      if (typeof TrophyModule !== "undefined" && typeof TrophyModule.recordCommonModeUsed === "function") {
-        TrophyModule.recordCommonModeUsed("map");
-      }
-    } catch (e) { /* noop */ }
+    recordCommonMapUsedAndEvaluate();
   });
 
   // 世界図鑑トロフィー(No.154・155「地図連携」)用: 図鑑の詳細画面から

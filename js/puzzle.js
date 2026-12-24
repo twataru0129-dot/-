@@ -322,6 +322,18 @@ const PuzzleModule = (() => {
       ? `trophy_${TrophyModule.MYSTERY_HUNTER_NUMBER}` : null;
     const unlockedSevenWondersAfter = !!mysteryHunterId && ids.includes(mysteryHunterId);
     const awardedId = ids.find((id) => id !== mysteryHunterId);
+    // 販売前総合品質点検 第4段階(TR-03)修正: この画面の専用演出は常に
+    // 最大1件(+ミステリーハンター解放演出)しか表示できない前提だが、
+    // 共通トロフィーの連鎖解放等により、同じ瞬間にawardedId・
+    // mysteryHunterId以外のidがさらに含まれることがある(両方とも
+    // 既にawardIfNew()で保存済み)。これらを黙って捨てず、既存の通知保留
+    // キュー(TrophyModule.queuePendingTrophyNotification、結果画面を
+    // 経由しない経路向けに既にある仕組み)に積んで、取りこぼしなく
+    // 後で(トップ画面到達時に)通知する
+    const remainingIds = ids.filter((id) => id !== awardedId && id !== mysteryHunterId);
+    if (remainingIds.length && typeof TrophyModule.queuePendingTrophyNotification === "function") {
+      TrophyModule.queuePendingTrophyNotification(remainingIds);
+    }
     if (!awardedId) return;
     const def = TrophyModule.getDefinition(awardedId);
     if (def && typeof showPuzzleTrophyAward === "function") {
@@ -342,6 +354,13 @@ const PuzzleModule = (() => {
       ? `trophy_${TrophyModule.OMNISCIENT_GOD_NUMBER}` : null;
     const omniscientAfter = !!omniscientId && ids.includes(omniscientId);
     const awardedId = ids.find((id) => id !== omniscientId);
+    // 販売前総合品質点検 第4段階(TR-03)修正: awardTrophyIfNew()と同じ理由で、
+    // 共通トロフィーの連鎖解放(#422「全知の探究者」→#425「世界の真理」等)で
+    // 同時に発生したその他のidを取りこぼさず通知保留キューに積む
+    const remainingIds = ids.filter((id) => id !== awardedId && id !== omniscientId);
+    if (remainingIds.length && typeof TrophyModule.queuePendingTrophyNotification === "function") {
+      TrophyModule.queuePendingTrophyNotification(remainingIds);
+    }
     if (!awardedId) return;
     const def = TrophyModule.getDefinition(awardedId);
     if (def && typeof showPuzzleTrophyAward === "function") {
