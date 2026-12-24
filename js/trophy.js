@@ -4319,8 +4319,21 @@ const TrophyModule = (() => {
   function evaluatePuzzleAnswer(context) {
     const normal = evaluate(Object.assign({ source: "puzzle" }, context));
     const special = evaluate(Object.assign({ source: "puzzle" }, context), { onlyStage: "sevenWondersSpecial" });
+    // 販売前総合品質点検 第4段階(TR-01)修正: normal側のevaluate()は
+    // (onlyStage省略のため)自身の呼び出し内で共通トロフィーの連鎖判定
+    // (evaluateCommonTrophiesChain)まで済ませているが、special側
+    // (onlyStage:"sevenWondersSpecial")は意図的にこの連鎖判定をスキップ
+    // する(evaluate()のコメント参照)。そのため、通常謎解き126問全問正解の
+    // 「その瞬間」にミステリーハンター(#393)がspecial側で新規獲得されても、
+    // それによって新たに条件を満たす共通トロフィー(例: 全知の探究者→
+    // 世界の真理の連鎖)がこの呼び出しの中では一切再評価されず、次に何か
+    // 別の判定が走るまで獲得が遅延していた。specialで新規獲得があった
+    // 場合に限り、連鎖判定をもう一度だけ呼んで取りこぼしを防ぐ(通常の
+    // 大多数の呼び出し(special側が何も獲得しない)では一切追加の判定を
+    // 行わないため、既存の性能特性は変えない)
+    const chainAwarded = special.awardedIds.length ? evaluateCommonTrophiesChain() : [];
     return {
-      awardedIds: normal.awardedIds.concat(special.awardedIds),
+      awardedIds: normal.awardedIds.concat(special.awardedIds, chainAwarded),
       hiddenAwardedIds: normal.hiddenAwardedIds.concat(special.hiddenAwardedIds),
     };
   }
@@ -4340,8 +4353,14 @@ const TrophyModule = (() => {
   function evaluateSevenWonderAnswer(context) {
     const normal = evaluate(Object.assign({ source: "sevenWonder" }, context));
     const special = evaluate(Object.assign({ source: "sevenWonder" }, context), { onlyStage: "sevenWondersSpecial" });
+    // 販売前総合品質点検 第4段階(TR-01)修正: evaluatePuzzleAnswer()と同じ
+    // 理由で、世界7不思議7問目に正解し全知全能の神(#394)がspecial側で
+    // 新規獲得された「その瞬間」に、連鎖的に解放される共通トロフィー
+    // (#422「全知の探究者」→#425「世界の真理」等)を取りこぼさないよう、
+    // 連鎖判定をもう一度だけ呼ぶ
+    const chainAwarded = special.awardedIds.length ? evaluateCommonTrophiesChain() : [];
     return {
-      awardedIds: normal.awardedIds.concat(special.awardedIds),
+      awardedIds: normal.awardedIds.concat(special.awardedIds, chainAwarded),
       hiddenAwardedIds: normal.hiddenAwardedIds.concat(special.hiddenAwardedIds),
     };
   }
@@ -4486,6 +4505,7 @@ const TrophyModule = (() => {
     COMMON_TROPHY_NUMBERS,
     recordCommonTally,
     recordCommonModeUsed,
+    evaluateCommonTrophiesChain,
     evaluateCommonTrophiesCatchUp,
     getCommonTrophyProgress,
     truncatedPercent,
