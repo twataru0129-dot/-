@@ -261,9 +261,24 @@ const ShareCore = (() => {
       if (el) el.textContent = text || "";
     }
 
+    // 2026-12 総合品質点検第5段階(PROFILE-01E)修正: プロフィールシェア・
+    // ゲーム結果シェア・ランキングシェアのすべてが、このopenPreview()経由で
+    // 新しい共有画像の生成を開始する。各データ収集処理(gatherShareData()
+    // 等)は、見た目(名前・国旗・ネームフレーム)をProfileModule.
+    // getActiveProfile()(常に最新のレジストリを動的に読み直す)から取得する
+    // 一方、トロフィー獲得数等の実績はこのタブ自身の固定保存先から読む。
+    // 別タブでプロフィールが切替・削除された後にこのタブで新しく共有画像を
+    // 生成すると、「今ライブでアクティブな別人の見た目」と「このタブ自身の
+    // 実績」が混在したカードが生成されてしまう。この3つの個別入口それぞれに
+    // 同じチェックを実装するのではなく、共有画像の生成が必ず経由するこの
+    // 1箇所で、新規生成の開始自体を安全に中止する
     async function openPreview() {
       const modal = $(ids.modal);
       if (!modal) return;
+      if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+        alert("別のタブでプロフィールが切り替わったか削除されたため、共有画像を作成できませんでした。ページを再読み込みしてから、もう一度お試しください。");
+        return;
+      }
       modal.classList.remove("hidden");
       setStatus("");
       setModalView("loading");

@@ -21,6 +21,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { seedSandboxProfileRegistry } = require("./_trophy_logic_vm_fixture");
 
 const ROOT = path.join(__dirname, "..");
 const FILES = [
@@ -47,6 +48,7 @@ function freshSandbox() {
     log() {},
   };
   sandbox.document = { addEventListener() {}, dispatchEvent() {}, getElementById() { return null; }, querySelector() { return null; } };
+  seedSandboxProfileRegistry(sandbox);
   vm.createContext(sandbox);
   let code = "";
   FILES.forEach((f) => { code += fs.readFileSync(path.join(ROOT, f), "utf8") + "\n"; });

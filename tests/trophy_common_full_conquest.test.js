@@ -26,6 +26,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { seedSandboxProfileRegistry } = require("./_trophy_logic_vm_fixture");
 
 const ROOT = path.join(__dirname, "..");
 const FILES = [
@@ -47,6 +48,7 @@ function freshSandbox() {
   const assertFailures = [];
   sandbox.console = { assert(cond, msg) { if (!cond) assertFailures.push(msg); }, warn() {}, log() {} };
   sandbox.document = { addEventListener() {}, dispatchEvent() {}, getElementById() { return null; }, querySelector() { return null; } };
+  seedSandboxProfileRegistry(sandbox);
   vm.createContext(sandbox);
   let code = "";
   FILES.forEach((f) => { code += fs.readFileSync(path.join(ROOT, f), "utf8") + "\n"; });
@@ -144,8 +146,17 @@ rawLocalStorage.setItem(COMMON_PROGRESS_KEY, JSON.stringify(commonProgress));
 // 同じ呼び出し(TrophyModule.awardIfNew)を直接行う。これは判定のバイパス
 // ではなく、本番でも唯一正当な獲得経路をそのまま再現しているだけである
 const earnedAnyId = Trophy.getAllDefinitions().find((d) => d.category !== "common" && Trophy.isEarnedAnySide(d.id)).id;
-const profileResult = Profile.createProfile({ name: "全制覇テスト", flagId: "jp" });
-check("全制覇用プロフィールの作成に成功した", profileResult.ok === true);
+// 2026-12 総合品質点検第5段階 PR #203第3回独立確認(TEST-01)修正: 第2の
+// プロフィールをここで新規作成すると、このVMサンドボックス自身の保存先
+// (STORAGE_PREFIX、_trophy_logic_vm_fixture.jsでseedした既存p1のまま)と、
+// 新しく作成されて即座にアクティブになる側が食い違い、本番の多重タブ対策
+// (Storage.isActiveProfileStale())によってこの後のchangeProfileTitle等が
+// 正当に拒否されてしまう(本番で言う「別タブでプロフィールが切り替わった」
+// のと同じ状態になるため)。No.56・57の前提は「有効な称号・お気に入りを
+// 正規APIで設定できること」であって「新規プロフィールの作成」そのものでは
+// ないため、既にアクティブな(seed済みの)プロフィールをそのまま利用する
+const profileResult = { ok: !!Profile.getActiveProfile(), profile: Profile.getActiveProfile() };
+check("全制覇用プロフィール(seed済みのアクティブなプロフィール)を利用できる", profileResult.ok === true);
 const profileId = profileResult.profile.id;
 const titleResult = Profile.changeProfileTitle(profileId, earnedAnyId);
 check("No.56用の称号設定(正規API経由)に成功した", titleResult.ok === true);

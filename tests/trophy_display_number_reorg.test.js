@@ -15,6 +15,7 @@
 // 実行方法: node tests/trophy_display_number_reorg.test.js
 // ==========================================================
 const vm = require("vm");
+const { seedSandboxProfileRegistry } = require("./_trophy_logic_vm_fixture");
 const fs = require("fs");
 const path = require("path");
 
@@ -40,6 +41,7 @@ function freshSandbox() {
   };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
+  seedSandboxProfileRegistry(sandbox);
   vm.createContext(sandbox);
   let code = FILES.map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n");
   code += "\nvar __exports__ = { TrophyModule: TrophyModule, Storage: Storage, STORAGE_PREFIX: STORAGE_PREFIX };";
