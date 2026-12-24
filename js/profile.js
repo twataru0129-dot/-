@@ -362,6 +362,17 @@ const ProfileModule = {
   refreshActiveProfileTrophyCache() {
     try {
       if (typeof TrophyModule === "undefined" || typeof TrophyModule.getProgressSummary !== "function") return;
+      // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01A): この関数は
+      // 「このタブ(=STORAGE_PREFIXが固定された保存先)のトロフィー集計を、
+      // 現在ライブなアクティブプロフィールの登録簿エントリへ書き込む」
+      // 設計のため、他タブでの切替により当該タブがstaleになっている間は、
+      // 無関係な別プロフィール(ライブなアクティブ側)の集計を、このタブ
+      // 自身の実績で誤って上書きしてしまう。staleな間は何も更新しない
+      // (このタブ自身の集計は、このタブが再びアクティブになった時・
+      // 再読み込み後に、別の正常な経路で正しく更新される)
+      if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+        return;
+      }
       const reg = loadProfileRegistry();
       const active = reg.profiles.find((p) => p.id === reg.activeProfileId);
       if (!active) return;

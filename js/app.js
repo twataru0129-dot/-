@@ -84,6 +84,16 @@ const state = {
 function recordCommonMapUsedAndEvaluate() {
   try {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.recordCommonModeUsed !== "function") return;
+    // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01B関連): 世界地図
+    // (自由探索)は閲覧のみでスコア・ランキングを伴わないため、別タブでの
+    // 切替・削除中(stale)でも画面自体は従来どおり開ける。ただし
+    // recordCommonModeUsed("map")はこのタブに固定された保存先
+    // (common_progress)へ書き込むため、staleな間(特に自分自身が
+    // 削除済みの間)はこの記録だけを静かに省略し、削除済みプロフィールの
+    // キーが書き込みで復活しないようにする(画面の中断・警告表示は行わない)
+    if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+      return;
+    }
     TrophyModule.recordCommonModeUsed("map");
     if (typeof TrophyModule.evaluateCommonTrophiesChain === "function" && typeof TrophyModule.queuePendingTrophyNotification === "function") {
       const newlyAwarded = TrophyModule.evaluateCommonTrophiesChain();
@@ -281,6 +291,13 @@ function renderSelectScreen() {
 // クイズ画面
 // ==========================================================
 function startQuiz(count) {
+  // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01B): 別タブでの
+  // プロフィール切替・削除によりこのタブがstaleな間は、新規の国旗/首都
+  // クイズの開始自体を中止する(第1弾のfindcountry.js側の修正と同じ
+  // パターンを、同じ理由で未対応だったこちらの入口にも適用する)。
+  // 既に開始済みのプレイの完了・リトライ自体を妨げる仕様変更ではない
+  // (このチェックは「新しく開始する」呼び出しの冒頭でのみ働く)
+  if (warnAndAbortIfStaleProfileTab()) return;
   state.questions = QuizEngine.buildQuestionSet(count);
   state.currentQuestionIndex = 0;
   state.score = 0;
