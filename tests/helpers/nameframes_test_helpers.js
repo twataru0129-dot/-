@@ -37,6 +37,137 @@ function check(name, cond) {
 }
 function getSummary() { return { pass, fail }; }
 
+// 独立フォントサイズ算出ヘルパー(既知のテスト課題5件修正の一環)。
+// js/nameframes.jsのmeasureTextWidthPx/fitSingleLineFontPxForAreaを
+// そのまま呼び出すのではなく、ここで別途canvasを生成しctx.measureTextを
+// 直接呼ぶことで、本番の計測処理自体に実行環境依存のバグがあっても
+// 機械的に自己正当化(循環)しないようにする。アルゴリズム自体
+// (横幅制約・縦幅制約の両方を満たす最大フォントサイズを線形探索で
+// 求める)はjs/nameframes.jsのコメントに明記された仕様どおりであり、
+// 固定の正式textArea・textAreaVariants(候補領域、production定義)を
+// NameFrameModule.getDefinition/getTextArea/isValidTextAreaCandidateで
+// 取得する点は本番と共通(これらは計測を伴わない純粋なデータアクセサ・
+// 検証関数であり、実行環境に依存しない)。
+// 「11px」「12px」のような固定の期待値を書かず、実行時の実測文字幅から
+// 都度正しい値を算出することで、フォントレンダリング環境が変わっても
+// 正しく追従する
+// variantKeys: どのtextAreaVariants候補(既定["short","long"])を既存
+// textAreaに加えて考慮するか。B9テストで「このラウンドで新規追加された
+// short候補を除いた、ラウンド開始前の挙動」を再現する際に["long"]を
+// 渡すなど、過去の挙動を固定の数値を使わずその場で再計算するために使う
+async function computeIndependentMaxFontPx(page, frameId, name, boxWidthPx, boxHeightPx, opts, variantKeys) {
+  return page.evaluate(
+    ({ frameId, name, boxWidthPx, boxHeightPx, opts, variantKeys }) => {
+      const o = opts || {};
+      const minFontPx = o.minFontPx || 7;
+      const fontWeight = o.fontWeight || 800;
+      const fontFamily = o.fontFamily || "sans-serif";
+      const lineHeightFactor = o.lineHeightFactor || 1.15;
+      const FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+
+      // 本番のmeasureTextWidthPxとは別に、このテスト専用のcanvasを作り
+      // 直接ctx.measureTextを呼ぶ(本番の計測関数を経由しない独立計測)
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      function measureWidth(text, fontPx) {
+        ctx.font = `${fontWeight} ${fontPx}px ${fontFamily}`;
+        return ctx.measureText(text || "").width;
+      }
+      function requiredBoxWidth(area, fontPx) {
+        const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
+        const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
+        const textW = measureWidth(name, fontPx);
+        const neededByWidth = textW / horizFrac;
+        const lineH = fontPx * lineHeightFactor;
+        const neededByHeight = lineH / vertFrac / FRAME_ASPECT_HEIGHT_RATIO;
+        return Math.max(neededByWidth, neededByHeight);
+      }
+      function maxFontPxForArea(area) {
+        let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
+        if (fontPx < 1) fontPx = 1;
+        while (fontPx > minFontPx && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        while (fontPx > 1 && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        return fontPx;
+      }
+
+      // 候補領域(固定の正式textArea本体+textAreaVariants.short/long)は
+      // 本番の定義データをそのまま使う(これは計測ではなく、production
+      // コード側で確定している仕様値の参照)
+      const existingArea = NameFrameModule.getTextArea(frameId);
+      const candidates = [existingArea];
+      const def = NameFrameModule.getDefinition(frameId);
+      const variants = (def && def.textAreaVariants) || {};
+      for (const key of variantKeys || ["short", "long"]) {
+        const c = variants[key];
+        if (c && NameFrameModule.isValidTextAreaCandidate(c)) candidates.push(c);
+      }
+      let best = 0;
+      for (const area of candidates) {
+        const fp = maxFontPxForArea(area);
+        if (fp > best) best = fp;
+      }
+      return best;
+    },
+    { frameId, name, boxWidthPx, boxHeightPx, opts, variantKeys }
+  );
+}
+
+// 既知のテスト課題5件修正(追加ラウンド)で新設。computeIndependentMaxFontPx
+// は候補領域(textArea/textAreaVariants)自体を本番のNameFrameModule.
+// getDefinition/getTextArea/isValidTextAreaCandidate経由で取得していた
+// ため、production側の領域選択処理そのものに何らかの不具合があっても、
+// 同じ(誤った)データを参照する独立計測側も道連れで誤り、検証が機能しない
+// 余地が残っていた。この関数は候補領域を呼び出し側(各テストファイルの
+// *_EXPECTEDテーブルなど)から配列でそのまま受け取り、production側の
+// 領域取得処理を一切呼び出さない。計測(ctx.measureText)自体はブラウザの
+// 実レンダリングに依存せざるを得ないため、独立計測の対象から計測処理まで
+// 完全に切り離すことはできないが、「どの領域を候補とするか」という
+// production側のデータ取得・選択ロジックへの依存は、この関数を使う限り
+// 完全に排除される
+async function computeIndependentMaxFontPxFromAreas(page, areas, name, boxWidthPx, boxHeightPx, opts) {
+  return page.evaluate(
+    ({ areas, name, boxWidthPx, boxHeightPx, opts }) => {
+      const o = opts || {};
+      const minFontPx = o.minFontPx || 7;
+      const fontWeight = o.fontWeight || 800;
+      const fontFamily = o.fontFamily || "sans-serif";
+      const lineHeightFactor = o.lineHeightFactor || 1.15;
+      const FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      function measureWidth(text, fontPx) {
+        ctx.font = `${fontWeight} ${fontPx}px ${fontFamily}`;
+        return ctx.measureText(text || "").width;
+      }
+      function requiredBoxWidth(area, fontPx) {
+        const horizFrac = Math.max(0.05, 1 - (area.left + area.right) / 100);
+        const vertFrac = Math.max(0.05, 1 - (area.top + area.bottom) / 100);
+        const textW = measureWidth(name, fontPx);
+        const neededByWidth = textW / horizFrac;
+        const lineH = fontPx * lineHeightFactor;
+        const neededByHeight = lineH / vertFrac / FRAME_ASPECT_HEIGHT_RATIO;
+        return Math.max(neededByWidth, neededByHeight);
+      }
+      function maxFontPxForArea(area) {
+        let fontPx = o.maxFontPx || Math.floor(boxHeightPx);
+        if (fontPx < 1) fontPx = 1;
+        while (fontPx > minFontPx && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        while (fontPx > 1 && requiredBoxWidth(area, fontPx) > boxWidthPx) fontPx -= 1;
+        return fontPx;
+      }
+
+      let best = 0;
+      for (const area of areas) {
+        const fp = maxFontPxForArea(area);
+        if (fp > best) best = fp;
+      }
+      return best;
+    },
+    { areas, name, boxWidthPx, boxHeightPx, opts }
+  );
+}
+
 async function waitForHomeReady(page) {
   for (let i = 0; i < 5; i++) {
     const award = await page.$(".screen.active#screen-trophy-award");
@@ -120,4 +251,5 @@ module.exports = {
   ROOT, MIME, startServer, check, getSummary,
   waitForHomeReady, newPageWithProfiles, baseProfile,
   REFERENCE_TITLE_AWARD, awardTrophyForTest, ensureOriginMainRef,
+  computeIndependentMaxFontPx, computeIndependentMaxFontPxFromAreas,
 };

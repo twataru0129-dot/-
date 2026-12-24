@@ -55,9 +55,21 @@ async function createProfile(page, name, flagId) {
   await page.waitForSelector("#screen-top.active");
 }
 
-async function openAddProfile(page) {
+// マイプロフィール画面導入(PR#186)以降、ホームの#btn-profile-openは
+// まず#screen-profile-myprofileへ遷移するようになった(以前は
+// #screen-profile-selectへ直接遷移していた)。プロフィール選択画面を
+// 開きたい既存のテストはすべて、マイプロフィール画面の
+// 「プロフィール切替」(#btn-myprofile-switch)を経由する現行の導線に
+// 合わせる
+async function openProfileSelectScreen(page) {
   await page.click("#btn-profile-open");
+  await page.waitForSelector("#screen-profile-myprofile.active");
+  await page.click("#btn-myprofile-switch");
   await page.waitForSelector("#screen-profile-select.active");
+}
+
+async function openAddProfile(page) {
+  await openProfileSelectScreen(page);
   await page.click("#btn-profile-add");
 }
 
@@ -145,13 +157,20 @@ async function openAddProfile(page) {
     await openAddProfile(page);
     const noticeForSecond = await page.locator("#profile-create-migration-notice").evaluate((el) => el.classList.contains("hidden"));
     check("2人目以降のプロフィール作成では移行案内が表示されない", noticeForSecond === true);
-    await page.goBack().catch(() => {});
+    // 作成画面のキャンセルは#profile-create-backを使う(js/profile.jsの
+    // 現行仕様: create modeの戻るボタンはopenSelectScreen()を呼ぶだけで、
+    // openAddProfile()がプロフィール選択画面から開いているため、戻り先は
+    // 必ず#screen-profile-selectになる)。以前使っていたpage.goBack()
+    // (ブラウザ履歴操作であり、SPA内のUI状態とは無関係)や、複数画面に
+    // 存在し得る[data-back='screen-profile-select']への直接クリックは、
+    // いずれもUI操作としての意味が本番の実際の導線と一致しないため廃止した
+    await page.click("#profile-create-back");
+    await page.waitForSelector("#screen-profile-select.active");
 
     // ==================================================================
     // シナリオ3: プロフィール間のデータ分離(3プロフィール)
     // ==================================================================
     // プロフィールB・Cを作成(いずれも空の状態)
-    await page.click("[data-back='screen-profile-select']").catch(() => {});
     await page.goto(base);
     await page.waitForSelector("#screen-top.active");
     await openAddProfile(page);
@@ -167,8 +186,7 @@ async function openAddProfile(page) {
     });
 
     // Bへ切り替え、Bの記録がCと混ざっていないことを確認
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click('.profile-select-card:has-text("プロフィールB")');
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active");
@@ -187,8 +205,7 @@ async function openAddProfile(page) {
     });
 
     // Cへ戻り、Cの記録(0.5)がBの記録(0.3)で上書きされていないことを確認
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click('.profile-select-card:has-text("プロフィールC")');
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active");
@@ -221,8 +238,7 @@ async function openAddProfile(page) {
     check("リセット後も共有ランキングは消えない", rankingAfterReset === 1);
 
     // Bは影響を受けていないことを確認
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click('.profile-select-card:has-text("プロフィールB")');
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active");
@@ -242,8 +258,7 @@ async function openAddProfile(page) {
       return { deletedId: active.id, keptId: other.id };
     });
 
-    await page.click("#btn-profile-open");
-    await page.waitForSelector("#screen-profile-select.active");
+    await openProfileSelectScreen(page);
     await page.click("#btn-profile-manage-open");
     await page.waitForSelector("#screen-profile-manage.active");
     await page.click("#btn-profile-delete");
