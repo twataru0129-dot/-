@@ -84,6 +84,16 @@ const state = {
 function recordCommonMapUsedAndEvaluate() {
   try {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.recordCommonModeUsed !== "function") return;
+    // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01B関連): 世界地図
+    // (自由探索)は閲覧のみでスコア・ランキングを伴わないため、別タブでの
+    // 切替・削除中(stale)でも画面自体は従来どおり開ける。ただし
+    // recordCommonModeUsed("map")はこのタブに固定された保存先
+    // (common_progress)へ書き込むため、staleな間(特に自分自身が
+    // 削除済みの間)はこの記録だけを静かに省略し、削除済みプロフィールの
+    // キーが書き込みで復活しないようにする(画面の中断・警告表示は行わない)
+    if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+      return;
+    }
     TrophyModule.recordCommonModeUsed("map");
     if (typeof TrophyModule.evaluateCommonTrophiesChain === "function" && typeof TrophyModule.queuePendingTrophyNotification === "function") {
       const newlyAwarded = TrophyModule.evaluateCommonTrophiesChain();
@@ -92,6 +102,28 @@ function recordCommonMapUsedAndEvaluate() {
       }
     }
   } catch (e) { /* noop */ }
+}
+
+// 2026-12 総合品質点検第5段階(PROFILE-01)修正: 他のタブでプロフィールが
+// 切り替わった/削除された後、このタブ(保存先はStorage.OWN_PROFILE_ID_AT_LOAD
+// に固定されたまま)でデータリセット・新規プレイ開始など「保存先に書き込む
+// 操作」を続行すると、確認文・ランキング登録先(常にレジストリを都度
+// 読み直す動的な値)と、実際に読み書きされる個人データ(このタブ起動時に
+// 固定された保存先)が食い違う。安全のため、このような操作の直前に必ず
+// 呼び、trueが返った場合は操作を中止して再読み込みを案内する
+// (呼び出し側は既に開始した処理を続行しないこと)
+function warnAndAbortIfStaleProfileTab() {
+  try {
+    if (typeof Storage === "undefined" || typeof Storage.isActiveProfileStale !== "function") return false;
+    if (!Storage.isActiveProfileStale()) return false;
+  } catch (e) {
+    return false;
+  }
+  alert(
+    "別のタブでプロフィールが切り替わったか削除されたため、このタブでの操作を安全のため中止しました。\n" +
+    "ページを再読み込みしてから、もう一度お試しください。"
+  );
+  return true;
 }
 
 function modeEmoji(mode) {
@@ -259,6 +291,13 @@ function renderSelectScreen() {
 // クイズ画面
 // ==========================================================
 function startQuiz(count) {
+  // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01B): 別タブでの
+  // プロフィール切替・削除によりこのタブがstaleな間は、新規の国旗/首都
+  // クイズの開始自体を中止する(第1弾のfindcountry.js側の修正と同じ
+  // パターンを、同じ理由で未対応だったこちらの入口にも適用する)。
+  // 既に開始済みのプレイの完了・リトライ自体を妨げる仕様変更ではない
+  // (このチェックは「新しく開始する」呼び出しの冒頭でのみ働く)
+  if (warnAndAbortIfStaleProfileTab()) return;
   state.questions = QuizEngine.buildQuestionSet(count);
   state.currentQuestionIndex = 0;
   state.score = 0;
@@ -3616,6 +3655,12 @@ async function handleResetDataClick() {
   if (resetConfirmBusy) return;
   resetConfirmBusy = true;
   try {
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 確認を始める前に、まず
+    // このタブが別タブでのプロフィール切替・削除によって既に古くなって
+    // いないかを確認する。古い場合は確認文を表示する意味自体がないため
+    // ここで中止する
+    if (warnAndAbortIfStaleProfileTab()) return;
+
     const activeProfile = (typeof ProfileModule !== "undefined") ? ProfileModule.getActiveProfile() : null;
     const profileLabel = activeProfile ? `「${activeProfile.name}」の` : "";
     // プロフィール機能 第2段階(セクション11)確定仕様: これまでは
@@ -3638,6 +3683,10 @@ async function handleResetDataClick() {
     );
     if (!step1) return; // キャンセル: 何も削除しない
 
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 1段階目の確認を表示して
+    // いる間に、別タブでの切替・削除が起きた可能性があるため再チェックする
+    if (warnAndAbortIfStaleProfileTab()) return;
+
     const step2 = await showResetConfirmStep(
       "本当にリセットしますか？",
       "削除したデータは元に戻せません。",
@@ -3645,6 +3694,13 @@ async function handleResetDataClick() {
       "いいえ"
     );
     if (!step2) return; // いいえ: 何も削除しない
+
+    // 2026-12 総合品質点検第5段階(PROFILE-01): 実際の削除処理を実行する
+    // 直前にもう一度だけ確認する(2段階目の確認を表示している間に切替・
+    // 削除が起きた場合への対処。これが実質的に最後の砦であり、ここを
+    // 通過した場合のみStorage.resetAll()(=このタブに固定された保存先への
+    // 削除)を実行する)
+    if (warnAndAbortIfStaleProfileTab()) return;
 
     // 第2段階の「はい」を押した場合だけ、ここで初めて全削除処理を実行する。
     // 既存のStorage.resetAll()をそのまま再利用し、削除対象を独自に増減

@@ -1009,6 +1009,14 @@ const EncyclopediaModule = (() => {
   // 消えてしまう)
   function recordEncyclopediaVisitFacts(id) {
     if (typeof Storage === "undefined") return;
+    // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01B関連): 世界図鑑の
+    // 詳細閲覧も世界地図の自由探索と同様、閲覧のみでスコア・ランキングを
+    // 伴わないため、別タブでの切替・削除中(stale)でも詳細画面自体は
+    // 従来どおり開ける。ただしここでの記録(encyclopedia_visited等)は
+    // このタブに固定された保存先へ書き込むため、staleな間(特に自分自身が
+    // 削除済みの間)は記録だけを静かに省略し、削除済みプロフィールの
+    // キーが書き込みで復活しないようにする(画面の中断・警告表示は行わない)
+    if (typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) return;
     let changed = false;
     try {
       if (Storage.recordEncyclopediaVisit(id)) changed = true;

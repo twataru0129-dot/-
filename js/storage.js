@@ -25,7 +25,31 @@
 //   一度だけ評価されるため、プロフィール切り替え時は必ずページを
 //   再読み込みして正しい接頭辞で再評価させる(js/profile.js参照)
 const SHARED_STORAGE_PREFIX = PROFILE_BASE_PREFIX;
-const STORAGE_PREFIX = SHARED_STORAGE_PREFIX + ProfileModule.getActiveProfileIdForStorage() + "_";
+// 2026-12 総合品質点検第5段階(PROFILE-01)修正: STORAGE_PREFIXが指す
+// プロフィールIDを、このタブのスクリプト読み込み時点の値として確定・保持
+// しておく。ProfileModule.getActiveProfileIdForStorage()は常にレジストリ
+// (全タブで共有)を都度読み直す「動的」な値を返すため、他のタブで
+// プロフィールが切り替わった後にこの値だけを呼び直すと、このタブの
+// STORAGE_PREFIX(=このタブの実際の保存先)とは異なるプロフィールIDに
+// なり得る。isActiveProfileStale()はこの差分を検知するために使う
+const OWN_PROFILE_ID_AT_LOAD = ProfileModule.getActiveProfileIdForStorage();
+const STORAGE_PREFIX = SHARED_STORAGE_PREFIX + OWN_PROFILE_ID_AT_LOAD + "_";
+
+// 2026-12 総合品質点検第5段階(PROFILE-01D)修正: このタブのOWN_PROFILE_ID_AT_LOAD
+// (= STORAGE_PREFIXの実際の持ち主)が、別タブでの削除操作により、プロフィール
+// 登録簿から既に消えているかどうか。isActiveProfileStale()(「現在アクティブな
+// プロフィールと食い違っているか」)とは異なり、こちらは「切替えられただけで
+// まだ存在するか」と「削除されて跡形も無いか」を区別する。開始済みのプレイの
+// 完了保存は、切替えられただけなら(所有者は固定のまま)そのまま許可し、
+// 削除済みの場合だけ安全に書き込みを拒否するために使う(safeSet()参照)
+function isOwnProfileDeleted() {
+  try {
+    if (typeof ProfileModule === "undefined" || typeof ProfileModule.getProfileById !== "function") return false;
+    return !ProfileModule.getProfileById(OWN_PROFILE_ID_AT_LOAD);
+  } catch (e) {
+    return false;
+  }
+}
 
 // 国旗クイズ(既存)のキーは今までどおり据え置き、既存ユーザーのデータを壊さない。
 // 首都クイズは "wfq_v1_capital_xxx" という別キーで完全に分けて保存する。
@@ -133,7 +157,21 @@ function safeGet(key) {
 // この戻り値を使わず今までどおり「呼びっぱなし」のままで問題ないが、
 // submitFindCountryRecord()のように保存の成否そのものを呼び出し元の
 // 判断に使いたい箇所のために、例外を飲み込むだけでなく結果を返すようにする
+//
+// 2026-12 総合品質点検第5段階(PROFILE-01D)修正: 個人データ(STORAGE_PREFIX
+// 配下のキー。クイズ・トロフィー・謎解き・通知保留等、js/storage.js・
+// js/trophy.jsの両方がここを経由してすべて保存する)の書込み境界として、
+// このタブ自身の持ち主プロフィールが既に削除されている場合は、実際の
+// localStorageへの書き込みを行わず拒否する。個別の呼び出し元ごとに同じ
+// チェックを繰り返し実装するのではなく、ここ1箇所に共通の安全策を置くことで、
+// 将来追加される個人データの保存経路も含めて同じ保護を受けられるようにする。
+// SHARED_STORAGE_PREFIX配下の端末共有キー(効果音設定・ランキング等)や、
+// 旧データ移行で使う一時的な書き込みはSTORAGE_PREFIXで始まらないため、
+// この制限の対象外のまま今までどおり動作する
 function safeSet(key, value) {
+  if (typeof key === "string" && key.indexOf(STORAGE_PREFIX) === 0 && isOwnProfileDeleted()) {
+    return false;
+  }
   try {
     localStorage.setItem(key, value);
     return true;
@@ -560,6 +598,32 @@ const sevenWondersLockStore = {
 };
 
 const Storage = {
+  // 2026-12 総合品質点検第5段階(PROFILE-01): このタブのSTORAGE_PREFIX
+  // (=個人データの実際の保存先)が確定した時点のプロフィールIDを公開する。
+  // 他プロフィールへの操作対象を誤って一致させてしまわないための照合用
+  OWN_PROFILE_ID_AT_LOAD,
+  // このタブを開いた(= STORAGE_PREFIXを確定した)後、他のタブでの
+  // プロフィール切替・削除・新規作成などにより、現在アクティブな
+  // プロフィールがこのタブの保存先と食い違っている場合にtrueを返す。
+  // リセット・新規プレイ開始など、保存先に書き込む操作の直前に必ず
+  // 呼び、trueの場合は操作を中止して再読み込みを案内すること
+  // (このタブのSTORAGE_PREFIXを実行時に書き換えることはしない)
+  isActiveProfileStale() {
+    try {
+      if (typeof ProfileModule === "undefined" || typeof ProfileModule.getActiveProfileIdForStorage !== "function") {
+        return false;
+      }
+      return ProfileModule.getActiveProfileIdForStorage() !== OWN_PROFILE_ID_AT_LOAD;
+    } catch (e) {
+      return false;
+    }
+  },
+  // 2026-12 総合品質点検第5段階(PROFILE-01D)の公開用。safeSet()が内部で
+  // 既に同じ判定を行っているため、ほとんどの呼び出し元は意識する必要が
+  // ないが、テストや「保存できないので画面上の表示自体を変える」ような
+  // 呼び出し元のために公開しておく
+  isOwnProfileDeleted,
+
   // ---- 効果音設定 ----
   isSoundEnabled() {
     const v = safeGet(StorageKeys.SOUND);
@@ -579,13 +643,16 @@ const Storage = {
       return {};
     }
   },
-  // 称号獲得条件を確認し、未獲得なら記録する。戻り値: 初取得ならtrue
+  // 称号獲得条件を確認し、未獲得なら記録する。戻り値: 初取得ならtrue。
+  // 2026-12 総合品質点検第5段階(PROFILE-01D)修正: 以前はsafeSet()の
+  // 成否を見ずに無条件でtrueを返していたため、削除済みプロフィールの
+  // タブ等で保存が拒否された場合でも「新規獲得」の演出(NEWバッジ)が
+  // 誤って表示されてしまっていた。実際に保存できた場合だけtrueを返す
   awardTitleIfNew(titleId, mode = "flag") {
     const titles = this.getEarnedTitles(mode);
     if (titles[titleId]) return false;
     titles[titleId] = { earnedAt: new Date().toISOString() };
-    safeSet(keysForMode(mode).TITLES, JSON.stringify(titles));
-    return true;
+    return safeSet(keysForMode(mode).TITLES, JSON.stringify(titles));
   },
   hasTitle(titleId, mode = "flag") {
     const titles = this.getEarnedTitles(mode);
@@ -627,13 +694,20 @@ const Storage = {
       return {};
     }
   },
+  // 2026-12 総合品質点検第5段階(PROFILE-01D)修正: 以前はsafeSet()の
+  // 成否を見ずに常に新しい記録を返していたため、削除済みプロフィールの
+  // タブ等で保存が拒否された場合でも、結果画面に実際には保存されていない
+  // 「最高記録」が表示されてしまっていた。実際に保存できた場合だけ新しい
+  // 記録を返し、拒否された場合は従来の記録(無ければnull)を返す
   updateBestRecord(questionCount, correct, total, mode = "flag") {
     const records = this.getBestRecords(mode);
     const key = String(questionCount);
     const existing = records[key];
     if (!existing || correct > existing.correct) {
       records[key] = { correct, total };
-      safeSet(keysForMode(mode).BEST_RECORDS, JSON.stringify(records));
+      if (!safeSet(keysForMode(mode).BEST_RECORDS, JSON.stringify(records))) {
+        return existing || null;
+      }
       return records[key];
     }
     return existing;

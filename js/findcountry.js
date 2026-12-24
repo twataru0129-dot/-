@@ -495,6 +495,23 @@ const FindCountryModule = (() => {
 
   // ---------- クイズ画面(既存の#screen-map/3D地球儀を再利用) ----------
   function startQuiz(difficultyId, questionCount) {
+    // 2026-12 総合品質点検第5段階(PROFILE-01)修正: 別のタブでプロフィール
+    // が切り替わった/削除された後のこのタブ(STORAGE_PREFIXは固定済み)で
+    // 新しいプレイを開始すると、quizState.ownerProfileId(下で設定、
+    // ProfileModule.getActiveProfile()を都度読み直す「動的」な値)は
+    // 切替後の現在のプロフィールを指すが、個人の進捗データ(このタブに
+    // 固定された保存先)は切替前のまま。その結果、このタブで実際に
+    // プレイした記録(ランキング含む)の帰属先が実際のプレイヤーと食い違う。
+    // 新規プレイの開始そのものを安全に中止し、再読み込みを案内する
+    // (既に開始済みのプレイの所有者を書き換える仕様変更ではない)
+    if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+      console.warn("世界の国どこかな？: 別のタブでプロフィールが切り替わったため、新しいプレイの開始を中止しました");
+      alert(
+        "別のタブでプロフィールが切り替わったか削除されたため、このタブでの操作を安全のため中止しました。\n" +
+        "ページを再読み込みしてから、もう一度お試しください。"
+      );
+      return;
+    }
     // 画面上の無効化(renderDifficultyScreenのロック表示)だけでなく、
     // この開始処理そのものでも未解放のPROを拒否する(内部関数の直接呼び出しや
     // 画面遷移の抜け道からPROが始まらないようにするための第6段階確定仕様)

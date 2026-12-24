@@ -46,6 +46,11 @@ const PER_PROFILE_KEY_SUFFIXES = [
   "encyclopedia_region_visited", "encyclopedia_search_opened",
   "seven_wonders_lock",
   "trophy_earned", "trophy_stats", "common_progress",
+  // 2026-12 総合品質点検第5段階(PROFILE-02)修正: js/trophy.jsの
+  // TROPHY_PENDING_NOTIFY_KEY(STORAGE_PREFIX + "trophy_pending_notify")が
+  // ここに漏れていたため、プロフィール削除時にこのキーだけ残存していた。
+  // 他のプロフィール固有キーと同じ扱いに揃える
+  "trophy_pending_notify",
 ];
 
 function profileSafeGet(key) {
@@ -112,6 +117,27 @@ function saveProfileRegistryWithCAS(reg, expectedRev) {
   return { ok: saved, conflict: false };
 }
 const PROFILE_CONFLICT_ERROR = "別のタブでプロフィール情報が更新されました。このページを再読み込みしてから、もう一度お試しください。";
+// 2026-12 総合品質点検第5段階(PROFILE-01C)修正: 称号・お気に入り・
+// ネームフレーム・国旗・名前の変更は、いずれも「このタブが実際に
+// 操作しているプロフィール」と「このタブ自身の実績・設定データの参照先
+// (js/storage.jsのSTORAGE_PREFIX、スクリプト読み込み時点で固定)」が
+// 一致していることを前提にしている。呼び出し元は毎回
+// ProfileModule.getActiveProfile()(常に最新のレジストリを動的に読み直す)
+// を使って保存対象のプロフィールidを決めるため、別タブでの切替・削除後に
+// このタブで変更を確定すると、「このタブの実績で検証したのに、保存先は
+// 別タブで今アクティブになっている別のプロフィール」という不一致が生じる
+// (例: 称号設定で、自分が持っているトロフィーを他人の称号として保存して
+// しまう)。個々の呼び出し元ごとに同じ検証を繰り返すのではなく、保存を
+// 行う関数側でStorage.isActiveProfileStale()を確認する1箇所の共通の安全策
+// として実装し、該当する場合は保存を拒否する
+const PROFILE_STALE_TAB_ERROR = "別のタブでプロフィールが切り替わったか削除されたため、保存できませんでした。ページを再読み込みしてから、もう一度お試しください。";
+function isCallingTabStale() {
+  try {
+    return typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale();
+  } catch (e) {
+    return false;
+  }
+}
 
 // ---------- 国旗(プロフィールアイコン)の確定idリスト ----------
 let profileFlagListCache = null;
@@ -357,6 +383,17 @@ const ProfileModule = {
   refreshActiveProfileTrophyCache() {
     try {
       if (typeof TrophyModule === "undefined" || typeof TrophyModule.getProgressSummary !== "function") return;
+      // 2026-12 総合品質点検第5段階 追加修正(PROFILE-01A): この関数は
+      // 「このタブ(=STORAGE_PREFIXが固定された保存先)のトロフィー集計を、
+      // 現在ライブなアクティブプロフィールの登録簿エントリへ書き込む」
+      // 設計のため、他タブでの切替により当該タブがstaleになっている間は、
+      // 無関係な別プロフィール(ライブなアクティブ側)の集計を、このタブ
+      // 自身の実績で誤って上書きしてしまう。staleな間は何も更新しない
+      // (このタブ自身の集計は、このタブが再びアクティブになった時・
+      // 再読み込み後に、別の正常な経路で正しく更新される)
+      if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+        return;
+      }
       const reg = loadProfileRegistry();
       const active = reg.profiles.find((p) => p.id === reg.activeProfileId);
       if (!active) return;
@@ -446,6 +483,7 @@ const ProfileModule = {
   },
 
   renameProfile(profileId, newName) {
+    if (isCallingTabStale()) return { ok: false, error: PROFILE_STALE_TAB_ERROR };
     const validated = validateProfileName(newName);
     if (!validated.ok) return { ok: false, error: validated.error };
     const reg = loadProfileRegistry();
@@ -459,6 +497,7 @@ const ProfileModule = {
   },
 
   changeProfileFlag(profileId, flagId) {
+    if (isCallingTabStale()) return { ok: false, error: PROFILE_STALE_TAB_ERROR };
     if (!isValidProfileFlagId(flagId)) return { ok: false, error: "国旗を選択してください" };
     const reg = loadProfileRegistry();
     const target = reg.profiles.find((p) => p.id === profileId);
@@ -476,6 +515,7 @@ const ProfileModule = {
   // 両方からこのメソッド自身が防御する。呼び出し元のUI側でも未解放フレーム
   // を選択不可にしているが、ここでも二重に検証する)
   changeProfileNameFrame(profileId, frameId) {
+    if (isCallingTabStale()) return { ok: false, error: PROFILE_STALE_TAB_ERROR };
     if (frameId !== null) {
       if (typeof NameFrameModule === "undefined" || !NameFrameModule.isUnlocked(frameId)) {
         return { ok: false, error: "このネームフレームはまだ解放されていません" };
@@ -500,6 +540,7 @@ const ProfileModule = {
   // 開いた時点の情報を信用しない。改ざん・多重タブでの状態変化の両方に対応)。
   // 同じトロフィーを他の枠と重複して設定することも、ここで最終防御する
   changeProfileFavorite(profileId, slotIndex, trophyId) {
+    if (isCallingTabStale()) return { ok: false, error: PROFILE_STALE_TAB_ERROR };
     if (![0, 1, 2].includes(slotIndex)) return { ok: false, error: "不正な枠番号です" };
     if (trophyId !== null) {
       if (typeof trophyId !== "string" || !trophyId) return { ok: false, error: "不正なトロフィーIDです" };
@@ -530,6 +571,7 @@ const ProfileModule = {
   // 重複チェックは行わない(同じトロフィーを称号とお気に入りの両方に
   // 設定できる、既存の仕様どおり)
   changeProfileTitle(profileId, trophyId) {
+    if (isCallingTabStale()) return { ok: false, error: PROFILE_STALE_TAB_ERROR };
     if (trophyId !== null) {
       if (typeof trophyId !== "string" || !trophyId) return { ok: false, error: "不正なトロフィーIDです" };
       if (typeof TrophyModule === "undefined" || !TrophyModule.isEarnedAnySide(trophyId)) {
