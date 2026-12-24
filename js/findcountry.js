@@ -370,6 +370,13 @@ const FindCountryModule = (() => {
   // 真であればタイマーは止めたままにする(applyTimerPauseState参照)
   let retryFeedbackActive = false;
 
+  // 2026-12 総合品質点検第3段階(MAP-02)追加: 終了確認モーダル
+  // (handleQuizBackClick)を表示している間かどうか。一時停止オーバーレイ・
+  // 再挑戦待ちとは別の「一時停止したい理由」として扱い、いずれか1つでも
+  // 真であればapplyTimerPauseStateがタイマーを止める(国旗・首都クイズの
+  // 終了確認(js/app.js initQuizExit)と同じ考え方)。連打防止も兼ねる
+  let quizBackConfirmOpen = false;
+
   // テスト専用(本番コードからは一切呼ばれない): showResult()が最後に計算した
   // ノーミス/ノーミスクリア/満点クリア等の判定結果のスナップショット
   let lastPlayRecordForTest = null;
@@ -384,7 +391,7 @@ const FindCountryModule = (() => {
   function applyTimerPauseState() {
     if (!timer) return;
     const overlayOpen = !$("findcountry-pause-overlay").classList.contains("hidden");
-    if (overlayOpen || retryFeedbackActive) {
+    if (overlayOpen || retryFeedbackActive || quizBackConfirmOpen) {
       timer.pause();
     } else {
       timer.resume();
@@ -589,8 +596,22 @@ const FindCountryModule = (() => {
     // (leaveFindCountryMapModeで必ずfalseに戻す、このモードだけの一時状態)
     MapModule.setPinsForcedVisible(true);
     // 既存の世界地図モードと全く同じ初期化・再開ロジック(ensureReady/
-    // resumeAnimation等)を呼ぶだけで、別の地球儀は一切作らない
-    MapModule.open();
+    // resumeAnimation等)を呼ぶだけで、別の地球儀は一切作らない。
+    // 2026-12 総合品質点検第3段階(MAP-03): WebGL非対応端末では、通常の
+    // クイズ用戻るボタン(findcountry-quiz-back、handleQuizBackClick)の
+    // 代わりに#map-unsupportedパネル自身の「トップへ戻る」(js/map.jsの
+    // 既存handleBackClick、mapOnBackコールバック経由)が押される。
+    // onBack未指定だとhandleBackClickの既定動作(close()後にそのまま
+    // screen-topへ遷移するだけ)になり、クイズ側のタイマー待機token・
+    // ピン強制表示・タップコールバック・ハイライト・findcountry-modeクラス・
+    // 専用ヘッダーが後始末されないまま残る。既存のbackToHome(内部で
+    // leaveFindCountryMapMode()を呼ぶ)をそのままonBackに渡すことで、
+    // 通常のクイズ退出と同じ経路を必ず通す(leaveFindCountryMapMode()が
+    // 呼ぶMapModule.close()と、handleBackClick側が先に呼ぶclose()が
+    // 二重になるが、close()は多重呼び出しに対して安全な作り(既に閉じた
+    // 状態をもう一度設定し直すだけ)であることをjs/map.js側のclose()の
+    // 実装で確認済み)
+    MapModule.open({ onBack: backToHome });
   }
 
   // 既存の世界地図モードへ戻った際、通常の地図操作が完全に復元されるよう、
@@ -1396,8 +1417,24 @@ const FindCountryModule = (() => {
 
   // ---------- 終了・戻る ----------
   async function handleQuizBackClick() {
+    // 2026-12 総合品質点検第3段階(MAP-02): 終了を迷っている間(確認モーダル
+    // 表示中)はタイマーを止める。地球儀(globe.gl)の初回読み込み待ちで
+    // timer がまだnull(beginTimerWhenGlobeReady参照)の場合、
+    // applyTimerPauseStateはここでは何もしない(nullガード)が、読み込み
+    // 完了時にbeginTimerWhenGlobeReady自身がtimer.start()の直後に
+    // applyTimerPauseState()を呼ぶため、その時点でquizBackConfirmOpenが
+    // 真であれば直ちに一時停止される(一時停止オーバーレイと同じ既存の仕組み)
+    if (quizBackConfirmOpen) return; // 連打防止
+    quizBackConfirmOpen = true;
+    applyTimerPauseState();
     const ok = await showConfirm("「世界の国どこかな？」を終了しますか？");
-    if (!ok) return;
+    quizBackConfirmOpen = false;
+    if (!ok) {
+      // 手動一時停止・再挑戦待ちが別途継続中であればそちらを優先し、
+      // どちらも解消していれば残り時間から再開する
+      applyTimerPauseState();
+      return;
+    }
     backToCourseSelect();
   }
 
@@ -2322,9 +2359,16 @@ const FindCountryModule = (() => {
       openRankingScreen(rankingSelection.difficultyId, rankingSelection.questionCount);
     });
     $("btn-findcountry-result-ranking").addEventListener("click", () => {
+      // 2026-12 総合品質点検第3段階(MAP-01)修正: quizState.sequence.length
+      // (実際に出題した回数。パス・時間切れのたびに追加出題するため、
+      // 目標の問題数と一致するとは限らない)ではなく、コース登録・保存
+      // (Storage.findCountryCourseKey呼び出し箇所と同じ)quizState.
+      // targetCorrectCount(選んだコースの目標正解数)を渡す。これにより
+      // 早期終了・パス後の完走でも、結果画面を保存したコースと同じ
+      // タブ・ラベルのランキング画面が開く
       openRankingScreen(
         quizState.difficultyId,
-        quizState.difficultyId === PRO_DIFFICULTY_ID ? null : quizState.sequence.length
+        quizState.difficultyId === PRO_DIFFICULTY_ID ? null : quizState.targetCorrectCount
       );
     });
 
