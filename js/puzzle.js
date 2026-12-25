@@ -264,9 +264,14 @@ const PuzzleModule = (() => {
         chip.type = "button";
         chip.className = "puzzle-answer-chip";
         chip.setAttribute("aria-label", `${index + 1}番目に選んだ${country.name}を削除`);
+        // PUZZLE-03: buildFlagCard()と同じくisFlagImage===falseの場合だけ
+        // alt文言を変える(南極大陸・北キプロス・ソマリランド・シアチェン
+        // 氷河の4件は国旗画像ではないため、選択チップ側だけ「国旗」の
+        // まま取り残されないようにする)
+        const chipAlt = country.isFlagImage === false ? `${country.name}のアイコン` : `${country.name}の国旗`;
         chip.innerHTML = `
           <span class="puzzle-answer-chip-num">${index + 1}</span>
-          <img class="puzzle-answer-chip-flag" src="${country.flag}" alt="${country.name}の国旗">
+          <img class="puzzle-answer-chip-flag" src="${country.flag}" alt="${chipAlt}">
         `;
         chip.addEventListener("click", () => removeSelectionAt(index));
         frag.appendChild(chip);
@@ -579,7 +584,12 @@ const PuzzleModule = (() => {
       btn.textContent = `No.${String(q.number).padStart(2, "0")} ${q.title}`;
       btn.addEventListener("click", () => {
         container.classList.add("hidden");
-        open({ questionId: q.id, questionText: q.questionText });
+        // PUZZLE-02: open()がfalseを返した場合(別タブでのプロフィール
+        // 切替・削除、または世界7不思議のロック中)は、古い問題文・選択
+        // 状態が残ったままscreen-puzzle-flag-selectへ遷移してしまわない
+        // よう、画面遷移自体を行わない
+        const opened = open({ questionId: q.id, questionText: q.questionText });
+        if (!opened) return;
         if (typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
       });
       container.appendChild(btn);
@@ -591,8 +601,30 @@ const PuzzleModule = (() => {
   // 開く想定(今回は未連動なので、呼び出し側は省略してよい)。
   // 開くたびに選択状態・検索・地域フィルターを初期状態にリセットする
   // (1回の挑戦ごとに新しい回答をゼロから作るのが自然な挙動のため)
+  //
+  // 戻り値: 実際に新しい挑戦を開いた場合はtrue、何らかの理由で拒否した
+  // 場合はfalse。呼び出し側(js/app.jsの各カード・詳細モーダル・開発用
+  // 入口)は、この戻り値がtrueの場合に限ってshowScreen()で画面遷移すること。
+  // falseの場合にshowScreen()してしまうと、拒否前の古い問題文・選択状態
+  // (前回挑戦分の残骸)がscreen-puzzle-flag-select上に見えてしまう
+  // (2026-12 総合品質点検第6段階 PUZZLE-02での既知の不具合)
   function open(options) {
     const opts = options || {};
+    // 2026-12 総合品質点検第6段階(PUZZLE-01)修正: 別のタブでプロフィール
+    // が切り替わった/削除された後のこのタブ(保存先は固定済み)で新しい
+    // 挑戦を開始すると、正解時の獲得先(TrophyModuleの書き込み先=このタブに
+    // 固定された保存先)と、実際に操作しているプレイヤー(別タブで切替後の
+    // プロフィール)が食い違う。既存のjs/findcountry.js(startQuiz)と同じ
+    // パターンで、新規の挑戦開始そのものを安全に中止する(既に開始済みの
+    // 挑戦の続行・正誤判定には一切影響しない)
+    if (typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale()) {
+      console.warn("謎解き: 別のタブでプロフィールが切り替わったため、新しい挑戦の開始を中止しました");
+      alert(
+        "別のタブでプロフィールが切り替わったか削除されたため、このタブでの操作を安全のため中止しました。\n" +
+        "ページを再読み込みしてから、もう一度お試しください。"
+      );
+      return false;
+    }
     // 世界7不思議: 直接アクセス(開発用問題選択・ブックマーク等)によって
     // ロック中/解放前/クールダウン中の問題へ入室してしまうことを防ぐ、
     // 最終防衛線。一覧カード側(js/app.js)が既にボタンを出さないように
@@ -601,7 +633,7 @@ const PuzzleModule = (() => {
       const state = (typeof TrophyModule !== "undefined" && typeof TrophyModule.getSevenWonderState === "function")
         ? TrophyModule.getSevenWonderState(opts.questionId)
         : "locked";
-      if (state !== "available") return;
+      if (state !== "available") return false;
     }
     currentQuestionId = opts.questionId || null;
     currentQuestionText = opts.questionText || DEFAULT_QUESTION_TEXT;
@@ -617,6 +649,7 @@ const PuzzleModule = (() => {
     renderRegionTabs();
     renderGrid();
     renderAnswerBar();
+    return true;
   }
 
   return { initEvents, open, MAX_SELECTIONS };

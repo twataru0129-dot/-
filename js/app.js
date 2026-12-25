@@ -2455,7 +2455,16 @@ function buildPuzzleTrophyCardElement(def, earnedEntry) {
       // 【PR #89 第4回】トロフィー一覧のカードから挑戦したので、「戻る」で
       // この一覧(絞り込み・スクロール位置込み)へ戻れるよう記録しておく
       state.puzzleReturnContext = { trophyId: def.id, scrollY: window.scrollY };
-      PuzzleModule.open({ questionId: def.puzzleQuestionId, questionText });
+      // 2026-12 総合品質点検第6段階(PUZZLE-01/02)修正: open()が別タブでの
+      // プロフィール切替・削除を理由にfalseを返した場合、古い問題文・選択
+      // 状態が残ったままscreen-puzzle-flag-selectへ遷移しない。戻り先情報も
+      // 使われないため破棄し、一覧はそのまま(このカード自体の表示は
+      // 挑戦可否と無関係に変化しないため再描画不要)
+      const opened = PuzzleModule.open({ questionId: def.puzzleQuestionId, questionText });
+      if (!opened) {
+        state.puzzleReturnContext = null;
+        return;
+      }
       showScreen("screen-puzzle-flag-select");
     });
   }
@@ -2559,7 +2568,19 @@ function buildSevenWonderPuzzleCard(card, def, st) {
   if (state === "available") {
     card.querySelector(".btn-sevenwonder-challenge").addEventListener("click", (e) => {
       e.stopPropagation();
-      PuzzleModule.open({ questionId: def.puzzleQuestionId, questionText });
+      // 2026-12 総合品質点検第6段階(PUZZLE-01/02)修正: このカードは
+      // クリック時点では「挑戦可能」として描画されていても、実際の
+      // 7日間ロック状態はopen()内部で都度読み直すTrophyModule側の値が
+      // 正である。別タブでの不正解によって、このカードを描画した後に
+      // ロックされた場合や、別タブでのプロフィール切替・削除によって
+      // 新規開始が拒否された場合、open()はfalseを返す。その場合は古い
+      // 問題文・選択状態のまま画面遷移せず、このトロフィー一覧を再描画
+      // して現在の状態(ロック中・クールダウン残り時間等)を反映する
+      const opened = PuzzleModule.open({ questionId: def.puzzleQuestionId, questionText });
+      if (!opened) {
+        renderTrophyListScreen();
+        return;
+      }
       showScreen("screen-puzzle-flag-select");
     });
   }
@@ -3359,7 +3380,16 @@ function openTrophyDetailModal(card) {
       // この一覧(絞り込み・スクロール位置込み)へ戻れるよう記録しておく
       state.puzzleReturnContext = { trophyId: card.dataset.trophyId, scrollY: window.scrollY };
       closeTrophyDetailModal();
-      PuzzleModule.open({ questionId, questionText });
+      // 2026-12 総合品質点検第6段階(PUZZLE-01/02)修正: open()がfalseを
+      // 返した場合(別タブでのプロフィール切替・削除、または世界7不思議の
+      // ロック中)は、古い問題文・選択状態のまま画面遷移しない。モーダルは
+      // 既に閉じているため、背後のトロフィー一覧を最新状態に再描画する
+      const opened = PuzzleModule.open({ questionId, questionText });
+      if (!opened) {
+        state.puzzleReturnContext = null;
+        renderTrophyListScreen();
+        return;
+      }
       showScreen("screen-puzzle-flag-select");
     });
   }
