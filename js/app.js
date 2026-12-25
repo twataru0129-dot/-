@@ -174,6 +174,24 @@ function $(id) { return document.getElementById(id); }
 // ==========================================================
 const MODAL_A11Y_STATE = new WeakMap();
 
+// 追加修正: MutationObserverのコールバックは非同期(マイクロタスク)で
+// 実行されるため、名前変更モーダルのように「hiddenを外す」直後に
+// 同期的に自前でinput.focus()するモーダルでは、本処理が動く時点で
+// document.activeElementが既にモーダル内の入力欄に変わってしまい、
+// 開く直前にフォーカスされていたトリガーボタンを記録できなかった
+// (キャンセル後にフォーカスがBODYへ抜けてしまう不具合の原因)。
+// 対策として、モーダルの外側で発生したfocusinだけを継続的に記録する
+// トラッカーを設け、各モーダルを開いた瞬間はこの記録値を使う。
+let lastExternalFocus = null;
+function isInsideOpenModal(el) {
+  if (!(el instanceof Element)) return false;
+  const modal = el.closest(".modal");
+  return !!(modal && !modal.classList.contains("hidden"));
+}
+document.addEventListener("focusin", (e) => {
+  if (!isInsideOpenModal(e.target)) lastExternalFocus = e.target;
+}, true);
+
 function getModalFocusableElements(modal) {
   const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
   return Array.from(modal.querySelectorAll(selector)).filter((el) => el.offsetParent !== null);
@@ -213,7 +231,7 @@ function openModalA11y(modal) {
     }
   }
 
-  const lastFocused = document.activeElement;
+  const lastFocused = lastExternalFocus;
   const inertedSiblings = [];
   Array.from(document.body.children).forEach((el) => {
     if (el === modal) return;

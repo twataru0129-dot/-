@@ -11,12 +11,21 @@
 //   焦点復元を行うようにした。各モーダル固有の開閉処理(classList呼び出し)
 //   自体は一切変更していない。
 //
-// UI-02(推奨): お気に入りトロフィー画面(#screen-favorite-select)の
+// UI-01追加修正: 名前変更モーダルをキャンセルすると、フォーカスが開く前の
+//   トリガーボタンではなくBODYへ抜けていた。原因はMutationObserverの
+//   コールバックが非同期(マイクロタスク)実行のため、既存コードが
+//   同期的にinput.focus()した「後」のdocument.activeElementを誤って
+//   「開く前の焦点」として記録してしまっていたこと。モーダルの外側で
+//   発生したfocusinだけを継続的に記録するトラッカー(lastExternalFocus)
+//   を追加し、これを使うよう修正した。
+//
+// UI-02(推奨)+追加修正: お気に入りトロフィー画面(#screen-favorite-select)の
 //   見出し「お気に入りトロフィー」が、戻るボタンの文言が他画面より長い
-//   「キャンセル」であることと組み合わさり、361〜430px幅でのみ中途半端に
-//   省略されていた。この画面に限定したメディアクエリ(.favorite-select-
+//   「キャンセル」であることと組み合わさり、361px以上で中途半端に省略
+//   されていた。この画面に限定したメディアクエリ(.favorite-select-
 //   screen)で、360px以下と同じ縮小(戻るボタンのラベル非表示・スペーサー
-//   縮小)を361〜430pxにも適用し、全文表示されるようにした。
+//   縮小)を適用して全文表示されるようにした。当初の上限(430px)では
+//   431〜447pxで省略が再発することが判明したため、上限を460pxへ広げた。
 //
 // 実行方法: node tests/playwright_stage7_ui_fix.test.js
 // ==========================================================
@@ -289,6 +298,50 @@ async function activeElementInfo(page) {
     }
 
     // ======================================================
+    // シナリオ4b(UI-01追加修正): 名前変更モーダルをキャンセルした際、
+    //   MutationObserverのコールバックが非同期(マイクロタスク)で実行
+    //   されるため、既存コードが同期的にinput.focus()した後の
+    //   document.activeElementを「開く前の焦点」として誤って記録して
+    //   しまい、キャンセル後にフォーカスがBODYへ抜けていた不具合の修正
+    //   確認。320/390/820/1280pxおよび844x390(横向き相当)で検証する
+    // ======================================================
+    {
+      const viewports = [
+        { w: 320, h: 844 },
+        { w: 390, h: 844 },
+        { w: 820, h: 1180 },
+        { w: 1280, h: 900 },
+        { w: 844, h: 390 },
+      ];
+      for (const vp of viewports) {
+        const page = await browser.newPage({ viewport: { width: vp.w, height: vp.h } });
+        const errors = [];
+        await attachWatchers(page, errors);
+        await page.goto(base);
+        await createProfile(page, "検証U4b", "jp");
+        await page.click("#btn-profile-open");
+        await page.waitForSelector("#screen-profile-myprofile.active");
+        await page.click("#btn-myprofile-switch");
+        await page.waitForSelector("#screen-profile-select.active");
+        await page.click("#btn-profile-manage-open");
+        await page.waitForSelector("#screen-profile-manage.active");
+        await page.click("#btn-profile-rename");
+        await page.waitForSelector("#profile-rename-modal:not(.hidden)");
+        await page.waitForTimeout(100);
+        await page.click("#profile-rename-cancel");
+        await page.waitForTimeout(150);
+        const afterCancel = await page.evaluate(() => ({
+          modalHidden: document.getElementById("profile-rename-modal").classList.contains("hidden"),
+          focusId: document.activeElement ? document.activeElement.id : null,
+        }));
+        check(`UI-01追加修正: ${vp.w}x${vp.h}でキャンセル後、モーダルは正常に閉じる`, afterCancel.modalHidden === true);
+        check(`UI-01追加修正: ${vp.w}x${vp.h}でキャンセル後、フォーカスはBODYではなく開く前のトリガーボタン(#btn-profile-rename)へ復元される`, afterCancel.focusId === "btn-profile-rename");
+        check(`console/pageerrorが一切発生していない(シナリオ4b-${vp.w}x${vp.h})`, errors.length === 0);
+        await page.close();
+      }
+    }
+
+    // ======================================================
     // シナリオ5(UI-01必須): トロフィー詳細モーダル。既存のrole/aria-modal
     //   指定(.modal-box側)を壊さず、Tab閉じ込め・閉じるボタンでの復元も
     //   機能すること
@@ -329,24 +382,26 @@ async function activeElementInfo(page) {
     }
 
     // ======================================================
-    // シナリオ6(UI-02推奨): お気に入りトロフィー画面の見出しが
-    //   320/360/361/375/390/430/500/820/1280pxすべてで省略されないこと。
-    //   代表として他のプロフィール画面(プロフィール選択)も390pxで
-    //   回帰確認する
+    // シナリオ6(UI-02推奨・追加修正): お気に入りトロフィー画面の見出しが
+    //   320〜500pxの全幅(1px刻み、機械検証)で省略されないこと。
+    //   当初のメディアクエリ上限(430px)では431〜447pxで省略が再発して
+    //   いたことが判明したため、上限を460pxへ広げて修正した。
+    //   既存の820・1280pxでの表示も維持されていることを確認する
     // ======================================================
     {
-      const widths = [320, 360, 361, 375, 390, 430, 500, 820, 1280];
-      for (const w of widths) {
-        const page = await browser.newPage({ viewport: { width: w, height: 844 } });
-        const errors = [];
-        await attachWatchers(page, errors);
-        await page.goto(base);
-        await createProfile(page, "検証U6", "jp");
-        await page.click("#btn-profile-open");
-        await page.waitForSelector("#screen-profile-myprofile.active");
-        await page.click(".myprofile-favorite-slot");
-        await page.waitForSelector("#screen-favorite-select.active");
-        await page.waitForTimeout(80);
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const errors = [];
+      await attachWatchers(page, errors);
+      await page.goto(base);
+      await createProfile(page, "検証U6", "jp");
+      await page.click("#btn-profile-open");
+      await page.waitForSelector("#screen-profile-myprofile.active");
+      await page.click(".myprofile-favorite-slot");
+      await page.waitForSelector("#screen-favorite-select.active");
+
+      const sweep = [];
+      for (let w = 320; w <= 500; w += 1) {
+        await page.setViewportSize({ width: w, height: 844 });
         const info = await page.evaluate(() => {
           const title = document.querySelector("#screen-favorite-select .profile-screen-title");
           const docOverflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
@@ -360,12 +415,28 @@ async function activeElementInfo(page) {
             overlap: backRect.right > titleRect.left + 1,
           };
         });
-        check(`UI-02推奨: ${w}px幅でお気に入りトロフィー見出しが全文表示される(省略されない)`, !info.truncated && info.text === "お気に入りトロフィー");
-        check(`UI-02必須条件: ${w}px幅で戻るボタンと見出しが重ならない`, !info.overlap);
-        check(`UI-02必須条件: ${w}px幅で文書全体の横溢れが発生しない`, !info.docOverflow);
-        check(`console/pageerrorが一切発生していない(${w}px)`, errors.length === 0);
-        await page.close();
+        sweep.push({ w, ...info });
       }
+      const truncatedAt = sweep.filter((r) => r.truncated).map((r) => r.w);
+      const overlapAt = sweep.filter((r) => r.overlap).map((r) => r.w);
+      const overflowAt = sweep.filter((r) => r.docOverflow).map((r) => r.w);
+      const wrongTextAt = sweep.filter((r) => r.text !== "お気に入りトロフィー").map((r) => r.w);
+      check(`UI-02必須条件: 320〜500pxの全181幅で見出し省略が発生しない(機械検証。発生幅: ${truncatedAt.join(",") || "なし"})`, truncatedAt.length === 0);
+      check(`UI-02必須条件: 320〜500pxの全181幅で戻るボタンと見出しが重ならない(発生幅: ${overlapAt.join(",") || "なし"})`, overlapAt.length === 0);
+      check(`UI-02必須条件: 320〜500pxの全181幅で文書全体の横溢れが発生しない(発生幅: ${overflowAt.join(",") || "なし"})`, overflowAt.length === 0);
+      check(`UI-02必須条件: 320〜500pxの全181幅で見出し文言が変化しない(異常幅: ${wrongTextAt.join(",") || "なし"})`, wrongTextAt.length === 0);
+
+      for (const w of [820, 1280]) {
+        await page.setViewportSize({ width: w, height: 844 });
+        const info = await page.evaluate(() => {
+          const title = document.querySelector("#screen-favorite-select .profile-screen-title");
+          return { text: title.textContent.trim(), truncated: title.scrollWidth > title.clientWidth + 1 };
+        });
+        check(`UI-02回帰確認: ${w}px幅でも見出しは全文表示されたまま(省略されない)`, !info.truncated && info.text === "お気に入りトロフィー");
+      }
+
+      check("console/pageerrorが一切発生していない(シナリオ6)", errors.length === 0);
+      await page.close();
     }
 
     // ======================================================
