@@ -756,6 +756,23 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   .profile-screen-header-spacer { width: 40px; }
   .profile-screen-title { font-size: 1.04rem; }
 }
+
+/* 販売前総合点検 第7段階(UI-02推奨): お気に入りトロフィー画面は、
+   見出し「お気に入りトロフィー」と、この画面だけ戻るボタンの文言が
+   「戻る」ではなく「キャンセル」(他のプロフィール画面より長い)である
+   組み合わせにより、361px幅以上で見出しが中途半端に省略される
+   (390px実測: clientWidth=138px, scrollWidth=190px)。
+   追加修正: 320〜500pxを1px刻みで機械検証した結果、省略が実際に
+   解消されるのは448px以降であることが判明したため、上限を430pxから
+   460pxへ広げた(447pxまでの実測truncated境界に対し十分な余白を確保)。
+   この画面(.favorite-select-screen)に限定し、360px以下と同じ縮小
+   (戻るボタンのラベル非表示・スペーサー縮小)を適用して全文表示する。
+   他のプロフィール画面・320/360/500/820/1280px幅の表示・既存の
+   トロフィー名や条件文の省略仕様には変更を加えない */
+@media (min-width: 361px) and (max-width: 460px) {
+  .favorite-select-screen .profile-screen-back-label { display: none; }
+  .favorite-select-screen .profile-screen-header-spacer { width: 40px; }
+}
 .profile-screen-lead {
   text-align: center;
   color: #aab4d6;
