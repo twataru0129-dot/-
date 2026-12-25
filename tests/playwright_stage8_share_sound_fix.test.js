@@ -984,8 +984,13 @@ async function profileShareState(page) {
       // 「disabledが解除されなかった」という結果として扱い、テスト自体が
       // ハングしたり異常終了したりしないようにする
       try {
-        await page.waitForFunction(() => !document.getElementById("btn-profile-share-send").disabled, { timeout: 3000 });
-      } catch (e) { /* タイムアウト = disabledが解除されなかった(修正前の不具合の場合はここに来る) */ }
+        // page.waitForFunction(pageFunction, arg, options)の第2引数はpageFunctionへ
+        // 渡す引数であり、オプションではない。{ timeout: 3000 }をそのまま第2引数に
+        // 渡すとpageFunction(引数を取らない)に無視して渡されるだけでタイムアウトが
+        // 有効にならず、既定の30秒が使われてしまう。第2引数にundefinedを明示し、
+        // 第3引数にオプションを渡す
+        await page.waitForFunction(() => !document.getElementById("btn-profile-share-send").disabled, undefined, { timeout: 3000 });
+      } catch (e) { /* タイムアウト(3秒) = disabledが解除されなかった(修正前の不具合の場合はここに来る) */ }
       const sharesAfterAResolved = await page.evaluate(() => window.__shares.length);
       const sendDisabledAfterAResolved = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
       const stateAfterAResolved = await profileShareState(page);
