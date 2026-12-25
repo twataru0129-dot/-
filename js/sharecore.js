@@ -210,15 +210,22 @@ const ShareCore = (() => {
       }
     }
     // 非対応環境(navigator.share自体が無い、画像ファイル共有に非対応等)は
-    // 画像保存にフォールバックする
-    notifyStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
+    // 画像保存にフォールバックする。
+    // 同段階 独立検証の追加指摘(必須5): 修正前はsaveCanvasAsPNG()の完了を
+    // 待つ前に、この時点で既に過去形の「画像を保存しました」を表示して
+    // いたため、実際の保存が失敗しても画面上は成功したように見えていた。
+    // 保存を試みている最中であることが分かる文言に変え、完了後に実際の
+    // 結果に応じた文言へ必ず上書きするようにする
+    notifyStatus("この端末では直接のシェアに対応していないため、画像を保存します…");
     try {
       const result = (typeof saveCanvasAsPNG === "function") ? await saveCanvasAsPNG(canvas, options.filename) : { status: "error" };
       if (result.status === "ios") {
+        notifyStatus("この端末では直接のシェアに対応していないため、画像を長押しして保存してください");
         notifySuccess("save");
         return { status: "saved-ios", dataUrl: result.dataUrl };
       }
       if (result.status === "download") {
+        notifyStatus("この端末では直接のシェアに対応していないため、画像を保存しました");
         notifySuccess("save");
         return { status: "saved-download" };
       }
@@ -250,6 +257,28 @@ const ShareCore = (() => {
     // 排他制御し(保存中に共有を、共有中に保存を始めることも防ぐ)、
     // 処理中は両ボタンをdisabledにして連打自体を受け付けないようにする
     let busy = false;
+    // 同段階 独立検証の追加指摘(必須3): busyはモーダルを閉じる・再表示する
+    // 際に必ずfalseへリセットされるため、共有/保存中にモーダルを閉じて
+    // 再度開き直すと、古い(取り消されたはずの)非同期処理が後から完了した
+    // 時に、新しいモーダル(新しいcanvas・新しい表示内容)のステータス表示を
+    // 上書きしたり、新しい世代の処理が始まっていないのにonShareSuccess
+    // (トロフィー付与等)を誤って呼んでしまう恐れがある。
+    // openPreview()が新しい共有サイクルを開始するたび、またclosePreview()で
+    // 現在のサイクルを打ち切るたびに世代カウンタを進め、doShare/doSave
+    // には呼び出された時点の世代番号とcanvasを明示的に固定して渡す。
+    // ブラウザのネイティブ処理(navigator.share()・toBlob())自体は途中で
+    // 中断できないため最後まで実行させるが、その結果を画面に反映する直前に
+    // 世代が古くなっていないかを必ず確認し、古ければ黙って何もしない
+    // (= 新しい画面の状態・ボタン・通知・トロフィー付与に影響させない)
+    let generation = 0;
+    function isStaleGeneration(myGen) { return myGen !== generation; }
+    // 新しい処理の成功通知を出す直前にも、別タブでのプロフィール切替・
+    // 削除が起きていないか再確認する(所有者の整合性確認。openPreview()
+    // 開始時点のチェックだけでは、処理が長時間かかる間に別タブで
+    // プロフィールが切り替わるケースを防げないため)
+    function isOwnerStale() {
+      return !!(typeof Storage !== "undefined" && typeof Storage.isActiveProfileStale === "function" && Storage.isActiveProfileStale());
+    }
 
     function $(id) { return id ? document.getElementById(id) : null; }
 
@@ -298,10 +327,18 @@ const ShareCore = (() => {
       setModalView("loading");
       setBusy(false); // 前回の共有/保存処理の状態が万一残っていても、新規生成時に必ずリセットする
 
-      if (generating) return; // 二重生成防止(連続タップ対策)
+      if (generating) return; // 二重生成防止(連続タップ対策)。
+      // 世代カウンタは、実際にopts.generate()を開始するこの1回の呼び出しに
+      // 対してのみ進める。もしgenerating===trueで早期returnする呼び出しの
+      // 側でも世代を進めてしまうと、既に進行中の唯一の正当な生成処理
+      // (下のtry節)が完了した時点で「古い世代」とみなされて結果を捨てて
+      // しまい、連打のたびにモーダルがloading状態のまま進まなくなる
       generating = true;
+      generation += 1; // 新しい共有サイクルの開始。これより前の非同期処理の結果は以後すべて無効(古い世代)として扱う
+      const myGen = generation;
       try {
         const canvas = await opts.generate();
+        if (isStaleGeneration(myGen)) return; // この生成処理が始まった後にモーダルが閉じられ/再度開かれていたら、結果を反映しない
         currentCanvas = canvas;
         const img = $(ids.img);
         if (img) img.src = canvas.toDataURL("image/png");
@@ -309,6 +346,7 @@ const ShareCore = (() => {
         if (iosHint) iosHint.classList.toggle("hidden", !(typeof isIOSDevice === "function" && isIOSDevice()));
         setModalView("ready");
       } catch (e) {
+        if (isStaleGeneration(myGen)) return;
         console.error("シェア画像の生成に失敗しました", e);
         const errText = $(ids.errorText);
         if (errText) errText.textContent = "シェア画像の生成に失敗しました。もう一度お試しください。";
@@ -322,22 +360,31 @@ const ShareCore = (() => {
       const modal = $(ids.modal);
       if (modal) modal.classList.add("hidden");
       currentCanvas = null;
+      generation += 1; // 進行中だった共有/保存処理の結果が、後から戻ってきても画面に反映されないよう無効化する
       setBusy(false); // モーダルを閉じた時点で処理中状態を必ず解除する(次に開いた時に引きずらない)
     }
 
     // 実際の共有処理本体。handleShareClick()からのみ、busyガードを
-    // 通過した後に呼ばれる(ここ自身はガードを持たない)
-    async function doShare() {
+    // 通過した後に呼ばれる(ここ自身はガードを持たない)。
+    // myGen/canvasはhandleShareClick()が呼ばれた時点のスナップショットで、
+    // 以後currentCanvas/generationがどう変化しても、この呼び出し自身が
+    // どのcanvas・どの世代に属する処理かは変わらない
+    async function doShare(myGen, canvas) {
       const canShareFiles = (typeof navigator.share === "function" && typeof navigator.canShare === "function");
       if (canShareFiles) {
         try {
-          const file = await canvasToFile(currentCanvas, opts.filename);
+          const file = await canvasToFile(canvas, opts.filename);
           if (file && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
               title: opts.shareTitle || "世界の国旗クイズ",
               text: opts.buildShareText ? opts.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`,
             });
+            // 同段階 独立検証の追加指摘(必須3): ここまでの処理中にモーダルが
+            // 閉じられて/再度開かれていた(＝世代が進んだ)場合や、別タブで
+            // プロフィールが切り替わっていた場合は、既に無効な処理として
+            // 画面への反映・トロフィー付与の通知を行わない
+            if (isStaleGeneration(myGen) || isOwnerStale()) return;
             setStatus("シェアしました");
             // navigator.share()が例外を投げずに解決したことは、OSの共有
             // シートが呼び出されエラー・キャンセルが起きなかったことのみを
@@ -355,25 +402,32 @@ const ShareCore = (() => {
             // ユーザーによるキャンセルは正常な操作。エラー表示しない
             return;
           }
+          if (isStaleGeneration(myGen)) return; // 古い世代のエラーで新しいモーダルの表示を上書きしない
           console.error("シェアに失敗しました", e);
           setStatus("シェアに失敗しました。「画像を保存」をお試しください。");
           return;
         }
       }
+      if (isStaleGeneration(myGen)) return;
       // 非対応環境(navigator.share自体がない、画像ファイル共有に非対応等)は
-      // 画像保存にフォールバックする
-      setStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
-      await doSave();
+      // 画像保存にフォールバックする。
+      // 同段階 独立検証の追加指摘(必須5): shareOrSaveCanvas()と同じ理由で、
+      // doSave()の完了前に過去形の成功文言を出さないようにする
+      // (実際の成否の表示はdoSave()自身が行う)
+      setStatus("この端末では直接のシェアに対応していないため、画像を保存します…");
+      await doSave(myGen, canvas);
     }
 
     // 実際の保存処理本体。handleSaveClick()、またはdoShare()の非対応
     // フォールバックからのみ呼ばれる(ここ自身はガードを持たない)
-    async function doSave() {
+    async function doSave(myGen, canvas) {
       try {
         const result = (typeof saveCanvasAsPNG === "function")
-          ? await saveCanvasAsPNG(currentCanvas, opts.filename)
+          ? await saveCanvasAsPNG(canvas, opts.filename)
           : { status: "error" };
+        if (isStaleGeneration(myGen)) return; // 古い世代の結果は画面に一切反映しない(ボタン・通知・トロフィー付与を含む)
         if (result.status === "ios") {
+          if (isOwnerStale()) return;
           const iosHint = $(ids.iosHint);
           if (iosHint) iosHint.classList.remove("hidden");
           setStatus("画像を長押しして保存してください");
@@ -385,6 +439,7 @@ const ShareCore = (() => {
             try { opts.onShareSuccess("save"); } catch (e) { console.warn("onShareSuccessコールバックでエラーが発生しました", e); }
           }
         } else if (result.status === "download") {
+          if (isOwnerStale()) return;
           setStatus("画像を保存しました");
           // PC等のダウンロード方式は、実際のファイル書き込み完了まではブラウザ
           // から検知できないため、「有効な画像が生成され、既存のダウンロード
@@ -396,6 +451,7 @@ const ShareCore = (() => {
           setStatus("画像の保存に失敗しました。もう一度お試しください。");
         }
       } catch (e) {
+        if (isStaleGeneration(myGen)) return;
         console.error("画像の保存に失敗しました", e);
         setStatus("画像の保存に失敗しました。もう一度お試しください。");
       }
@@ -404,24 +460,33 @@ const ShareCore = (() => {
     // 販売前総合点検 第8段階(SHARE-03必須修正): busyによる処理中ガード。
     // 連打で複数回navigator.share()が呼ばれていた不具合を修正する。
     // 共有・保存は同じcurrentCanvasを対象にした排他的な操作のため、
-    // 片方の処理中はもう片方も開始できないようにする(busyを共有)
+    // 片方の処理中はもう片方も開始できないようにする(busyを共有)。
+    // 同段階 独立検証の追加指摘(必須3): クリック時点の世代番号・canvasを
+    // 固定してdoShare/doSaveへ渡し、finallyでのbusy解除も「今なお同じ
+    // 世代のままかどうか」を見てから行う(既にモーダルが閉じられ/再度
+    // 開かれていた場合、busyは既にclosePreview/openPreview側で正しい
+    // 状態に戻っているため、ここで上書きしない)
     async function handleShareClick() {
       if (!currentCanvas || busy) return;
+      const myGen = generation;
+      const targetCanvas = currentCanvas;
       setBusy(true);
       try {
-        await doShare();
+        await doShare(myGen, targetCanvas);
       } finally {
-        setBusy(false);
+        if (!isStaleGeneration(myGen)) setBusy(false);
       }
     }
 
     async function handleSaveClick() {
       if (!currentCanvas || busy) return;
+      const myGen = generation;
+      const targetCanvas = currentCanvas;
       setBusy(true);
       try {
-        await doSave();
+        await doSave(myGen, targetCanvas);
       } finally {
-        setBusy(false);
+        if (!isStaleGeneration(myGen)) setBusy(false);
       }
     }
 
@@ -448,9 +513,15 @@ const ShareCore = (() => {
         }
         throw new Error("Clipboard API unavailable");
       } catch (e) {
-        // Clipboard APIが使えない環境向けのフォールバック
+        // Clipboard APIが使えない環境向けのフォールバック。
+        // 同段階 独立検証の追加指摘(推奨6): 修正前はdocument.execCommand()
+        // 自体が例外を投げた場合(一部の制限された環境ではfalseを返さず
+        // 例外になることがある)、一時textareaのremoveChild()もフォーカス
+        // 復帰も実行されずに終わっていた。生成から除去・フォーカス復帰
+        // までをtry/finallyで確実に対にする
+        let textarea = null;
         try {
-          const textarea = document.createElement("textarea");
+          textarea = document.createElement("textarea");
           textarea.value = url;
           textarea.style.position = "fixed";
           textarea.style.opacity = "0";
@@ -458,13 +529,13 @@ const ShareCore = (() => {
           textarea.focus();
           textarea.select();
           const ok = document.execCommand("copy");
-          document.body.removeChild(textarea);
-          restoreFocus();
           setStatus(ok ? "URLをコピーしました" : "URLのコピーに失敗しました");
         } catch (e2) {
           console.error("URLのコピーに失敗しました", e2);
-          restoreFocus();
           setStatus("URLのコピーに失敗しました");
+        } finally {
+          if (textarea && textarea.parentNode) { try { textarea.parentNode.removeChild(textarea); } catch (e3) { /* noop */ } }
+          restoreFocus();
         }
       }
     }

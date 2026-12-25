@@ -3681,6 +3681,22 @@ function buildMemorialCanvas(type) {
   return { canvas, filename: `${appPrefix}_certificate_${titleObj.id}.png` };
 }
 
+// 販売前総合点検 第8段階 追加修正(必須2/必須4): メダル・認定証それぞれの
+// 「保存」「シェア」は同じcanvas・同じ出力先(ファイルダウンロード/
+// OS共有シート)を対象にした排他的な操作のため、種別ごとに1個の処理中
+// フラグで両方のボタンを一括排他制御する。メダルと認定証は別の画像なので
+// 互いをブロックしない(「画面は閉じず、続けてもう片方の画像も保存
+// できる」という既存仕様は維持する)
+const memorialBusy = { medal: false, certificate: false };
+
+function setMemorialBusy(type, value) {
+  memorialBusy[type] = value;
+  const saveBtn = $(type === "medal" ? "btn-save-medal" : "btn-save-certificate");
+  const shareBtn = $(type === "medal" ? "btn-share-medal" : "btn-share-certificate");
+  if (saveBtn) saveBtn.disabled = value;
+  if (shareBtn) shareBtn.disabled = value;
+}
+
 // 保存ボタン共通処理。iOSでは新しいタブを開かず、アプリ内モーダルに
 // 画像を表示する(window.open()がブロックされた場合にアプリ画面が
 // 丸ごと画像に置き換わり、戻れなくなる不具合を避けるため)。
@@ -3689,13 +3705,15 @@ function buildMemorialCanvas(type) {
 // 販売前総合点検 第8段階(SHARE-02/03修正): saveCanvasAsPNG()がPNG Blobの
 // 非同期生成完了を待つPromiseを返すよう修正されたためawaitする(修正前は
 // 戻り値を同期的に扱っており、PNG生成失敗時も常に"ios"判定以外は無視される
-// だけで、呼び出し元は何も検知できなかった)。あわせて、shareMemorialImage()
-// と同じ「連打防止のためtriggerBtnを一時的にdisabledにし、完了後に必ず
-// 元に戻す」仕組みをここにも揃え、保存中の連打で複数回ダウンロードが
-// 始まらないようにする
+// だけで、呼び出し元は何も検知できなかった)。
+//
+// 同段階 追加修正(必須2): 保存失敗時に何も表示されず、利用者が失敗した
+// ことに気づけなかった。共有側と同じ#memorial-share-statusへ失敗文言を
+// 表示し、busyが解除されるため同じボタンを押せばそのまま再試行できる
 async function saveMemorialImage(type, triggerBtn) {
-  if (triggerBtn && triggerBtn.disabled) return;
-  if (triggerBtn) triggerBtn.disabled = true;
+  if (memorialBusy[type]) return;
+  const statusEl = $("memorial-share-status");
+  setMemorialBusy(type, true);
   try {
     const { canvas, filename } = buildMemorialCanvas(type);
     const result = await saveCanvasAsPNG(canvas, filename);
@@ -3703,9 +3721,17 @@ async function saveMemorialImage(type, triggerBtn) {
       $("image-preview-img").src = result.dataUrl;
       $("image-preview-modal").classList.remove("hidden");
       $("ios-save-hint").classList.remove("hidden");
+      if (statusEl) statusEl.textContent = "";
+    } else if (result.status === "download") {
+      if (statusEl) statusEl.textContent = "";
+    } else {
+      if (statusEl) statusEl.textContent = "画像の保存に失敗しました。もう一度お試しください。";
     }
+  } catch (e) {
+    console.error("記念画像の保存に失敗しました", e);
+    if (statusEl) statusEl.textContent = "画像の保存に失敗しました。もう一度お試しください。";
   } finally {
-    if (triggerBtn) triggerBtn.disabled = false;
+    setMemorialBusy(type, false);
   }
 }
 
@@ -3722,13 +3748,15 @@ async function saveMemorialImage(type, triggerBtn) {
 // 実装ともに対象をそれぞれのシェア機能に限定しており、記念画像のシェア/
 // 保存はどちらの条件にも含まれない。この関数からTrophyModuleを一切
 // 呼ばないことで、意図しない獲得や重複カウントを確実に防いでいる
+// 同段階 追加修正(必須4): saveMemorialImage()と同じmemorialBusyガードを
+// 使い、同じ種別の保存・シェアが同時に実行されないようにする
 function shareMemorialImage(type, triggerBtn) {
-  if (triggerBtn && triggerBtn.disabled) return; // 連打防止
+  if (memorialBusy[type]) return;
   const { canvas, filename } = buildMemorialCanvas(type);
   const { mode } = currentMemorialData();
   const shareTitle = mode === "capital" ? "世界の首都クイズ" : "世界の国旗クイズ";
   const statusEl = $("memorial-share-status");
-  if (triggerBtn) triggerBtn.disabled = true;
+  setMemorialBusy(type, true);
   Promise.resolve(ShareCore.shareOrSaveCanvas(canvas, {
     filename,
     shareTitle,
@@ -3743,7 +3771,7 @@ function shareMemorialImage(type, triggerBtn) {
     console.error("記念画像のシェアに失敗しました", e);
     if (statusEl) statusEl.textContent = "画像の保存に失敗しました。もう一度お試しください。";
   }).finally(() => {
-    if (triggerBtn) triggerBtn.disabled = false;
+    setMemorialBusy(type, false);
   });
 }
 

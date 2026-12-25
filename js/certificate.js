@@ -227,36 +227,68 @@ function buildCertificateBodyLines(titleObj, questionCount, name, mode = "flag")
 // 生成され、ダウンロード(アンカー要素のクリック)が例外なく開始されたことを
 // 確認してから初めて成功として解決するようにする。iOS側の仕様
 // (toDataURLは同期APIのため挙動は変わらない)・戻り値の形は変更していない
+//
+// 同段階 独立検証の追加指摘(必須1): 上記の修正ではtoBlob(null)しか
+// 弾いておらず、サイズ0のBlob・PNG以外のMIME型のBlob・iOS側の無効な
+// data URL(例: 汚染されたcanvasやブラウザのバグでtoDataURL()が
+// "data:,"のような空文字列を返す場合)は依然として成功として扱われて
+// いた。ダウンロード/iOSのどちらの経路も、実際に中身のあるPNGデータが
+// 得られたことを明示的に確認してから初めて成功を返すようにする
+function isUsablePngBlob(blob) {
+  return !!(blob && typeof blob.size === "number" && blob.size > 0
+    && typeof blob.type === "string" && blob.type.indexOf("image/png") === 0);
+}
+
+function isUsablePngDataUrl(dataUrl) {
+  if (typeof dataUrl !== "string") return false;
+  const m = /^data:image\/png;base64,([A-Za-z0-9+/]+=*)$/.exec(dataUrl);
+  return !!(m && m[1].length > 0);
+}
+
 function saveCanvasAsPNG(canvas, filename) {
   return new Promise((resolve) => {
     try {
       if (isIOSDevice()) {
         const dataUrl = canvas.toDataURL("image/png");
+        if (!isUsablePngDataUrl(dataUrl)) {
+          // toBlob(null)のような明確な失敗シグナルと異なり、無効なdata URLは
+          // 異常系というより「想定内の失敗結果」として扱い、console.error
+          // (ページエラー検知対象)ではなくconsole.warnで記録するにとどめる
+          console.warn("画像の保存に失敗しました: toDataURL()が有効なPNGを返しませんでした");
+          resolve({ status: "error" });
+          return;
+        }
         resolve({ status: "ios", dataUrl, filename });
         return;
       }
       // data:URLだとブラウザによってファイル名(download属性)が無視されるため
       // Blob + ObjectURLを使ってファイル名を確実に反映させる
       canvas.toBlob((blob) => {
-        if (!blob) {
+        if (!isUsablePngBlob(blob)) {
+          console.warn("画像の保存に失敗しました: toBlob()が有効なPNG Blobを返しませんでした", blob);
           resolve({ status: "error" });
           return;
         }
         let url;
+        let a;
         try {
           url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
+          a = document.createElement("a");
           a.href = url;
           a.download = filename;
           document.body.appendChild(a);
           a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
           resolve({ status: "download" });
         } catch (e) {
           console.error("画像の保存に失敗しました", e);
-          if (url) { try { URL.revokeObjectURL(url); } catch (e2) { /* noop */ } }
           resolve({ status: "error" });
+        } finally {
+          // 同段階 独立検証の追加指摘(推奨2): アンカー要素のクリック等で
+          // 例外が発生した場合でも、一時要素とObjectURLは必ず解放する
+          // (成功時は即時removeChild、ObjectURLは従来どおり遅延revokeで、
+          // ダウンロード開始前にURLが無効化されるのを避ける)
+          if (a && a.parentNode) { try { a.parentNode.removeChild(a); } catch (e3) { /* noop */ } }
+          if (url) { setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e2) { /* noop */ } }, 4000); }
         }
       }, "image/png");
     } catch (e) {

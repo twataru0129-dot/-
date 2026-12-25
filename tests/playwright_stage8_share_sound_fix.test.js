@@ -341,7 +341,19 @@ async function profileShareState(page) {
     // ======================================================
     // シナリオ5(SHARE-03必須・回帰確認): 共有処理中に保存ボタンを押しても
     // 保存処理が割り込んで開始されないこと(busyフラグが共有・保存の両方を
-    // 排他制御していることの確認)、処理完了後は通常どおり操作できること
+    // 排他制御していることの確認)、処理完了後は通常どおり操作できること。
+    //
+    // 同段階 独立検証の追加指摘: 旧版はtoBlobのカウント開始が共有クリック後
+    // (50ms待機・600ms待機を挟んだ後)だったため、割り込み試行そのものを
+    // 計測できておらず、また実際に保存ボタンへ割り込みクリックを試みる
+    // コードも存在しなかった(disabledであることの確認のみ)。
+    // 共有自体もcanvasToFile()内部でtoBlob()を使ってWeb Share API用の
+    // Fileを生成するため、toBlobの呼び出し回数だけでは「共有によるtoBlob」
+    // と「割り込んだ保存によるtoBlob」を区別できない。そこで、保存処理の
+    // 本体であるwindow.saveCanvasAsPNG()の呼び出し回数を共有クリックより
+    // 前から監視し、disabled状態の保存ボタンへ実際にclick()を発火させる
+    // 割り込み試行を行い、それでもsaveCanvasAsPNG()が一切起動しないことを
+    // 時系列で確認する
     // ======================================================
     {
       const page = await newPage(browser);
@@ -352,27 +364,64 @@ async function profileShareState(page) {
       await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
       await setShareMode(page, "delay");
 
-      const saveBtnDisabledDuringShare = await page.evaluate(async () => {
-        document.getElementById("btn-profile-share-send").click();
-        await new Promise((r) => setTimeout(r, 50));
-        return document.getElementById("btn-profile-share-save").disabled;
-      });
-      await page.waitForTimeout(600);
-      const toBlobCallsDuringShare = await page.evaluate(() => {
-        let n = 0;
-        const orig = HTMLCanvasElement.prototype.toBlob;
-        HTMLCanvasElement.prototype.toBlob = function (...args) { n += 1; return orig.apply(this, args); };
-        return n;
-      });
+      const timeline = await page.evaluate(async () => {
+        // 共有ボタンをクリックする"前"からsaveCanvasAsPNG()の呼び出し回数を監視する
+        window.__saveCalls = 0;
+        const origSave = window.saveCanvasAsPNG;
+        window.saveCanvasAsPNG = function (...args) { window.__saveCalls += 1; return origSave.apply(this, args); };
 
-      check("SHARE-03必須: 共有処理中は保存ボタンがdisabledになっている(保存の割り込みを防ぐ)", saveBtnDisabledDuringShare === true);
-      check("SHARE-03必須: 共有処理中にsaveCanvasAsPNGのtoBlob呼び出しが発生していない(保存処理が誤って開始されていない)", toBlobCallsDuringShare === 0);
+        const sendBtn = document.getElementById("btn-profile-share-send");
+        const saveBtn = document.getElementById("btn-profile-share-save");
+        const statusEl = document.getElementById("profile-share-status");
+
+        sendBtn.click(); // 共有開始(setShareMode("delay")により約400ms busy状態が続く)
+        await new Promise((r) => setTimeout(r, 50));
+        const disabledEarly = saveBtn.disabled;
+        const saveCallsBeforeInterrupt = window.__saveCalls;
+        const statusBeforeInterrupt = statusEl ? statusEl.textContent : "";
+
+        // 実際に保存ボタンへ割り込みクリックを試みる(ネイティブ<button disabled>は
+        // クリックイベント自体を発火させないが、念のためbusyガード自体が
+        // 正しく機能していることまで確認するため、disabledを一時的に外して
+        // ハンドラへ直接到達させる形でも試す)
+        saveBtn.click();
+        saveBtn.disabled = false; // 仮にdisabled属性を迂回されても、busyフラグ自体で止まることを確認する
+        saveBtn.click();
+        saveBtn.disabled = true;
+        await new Promise((r) => setTimeout(r, 50));
+        const saveCallsAfterInterrupt = window.__saveCalls;
+        const statusAfterInterrupt = statusEl ? statusEl.textContent : "";
+
+        await new Promise((r) => setTimeout(r, 700)); // 共有(delay)完了を待つ
+        const saveCallsAfterShareDone = window.__saveCalls;
+        const statusAfterShareDone = statusEl ? statusEl.textContent : "";
+        const disabledAfterShareDone = saveBtn.disabled;
+
+        return {
+          disabledEarly, saveCallsBeforeInterrupt, statusBeforeInterrupt,
+          saveCallsAfterInterrupt, statusAfterInterrupt,
+          saveCallsAfterShareDone, statusAfterShareDone, disabledAfterShareDone,
+        };
+      });
+      const shareCallsAfterInterrupt = await page.evaluate(() => window.__shares.length);
+      const earnedAfterShare = await profileShareState(page);
+
+      check("SHARE-03必須: 共有処理中は保存ボタンがdisabledになっている(保存の割り込みを防ぐ)", timeline.disabledEarly === true);
+      check("SHARE-03必須: 共有処理中は割り込み前からsaveCanvasAsPNG()が起動していない", timeline.saveCallsBeforeInterrupt === 0);
+      check("SHARE-03必須: 保存ボタンへ実際に割り込みクリックしてもsaveCanvasAsPNG()(保存処理)が起動しない", timeline.saveCallsAfterInterrupt === 0);
+      check("SHARE-03必須: 割り込みクリック後も共有処理中のステータス表示が保存成功文言に書き換わらない", !timeline.statusAfterInterrupt.includes("保存しました"));
+      check("SHARE-03必須: 共有(delay)完了まで一度もsaveCanvasAsPNG()が呼ばれていない(共有成功時は保存にフォールバックしない)", timeline.saveCallsAfterShareDone === 0);
+      check("SHARE-03必須: 割り込み試行があってもnavigator.share()は1回しか呼ばれない", shareCallsAfterInterrupt === 1);
+      check("SHARE-03必須: 割り込み試行後も共有は正常に1回分だけ成功している", earnedAfterShare.status === "シェアしました" && earnedAfterShare.earned === true);
+      check("SHARE-03回帰確認: 共有完了後は保存ボタンのdisabledが解除される(正当な操作を阻害しない)", timeline.disabledAfterShareDone === false);
 
       // 処理完了後は通常どおり保存できることを確認する(正当な操作を阻害しない)
       const dlPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
       await page.click("#btn-profile-share-save");
       const dl = await dlPromise;
+      const saveCallsAfterRealSave = await page.evaluate(() => window.__saveCalls);
       check("SHARE-03回帰確認: 共有処理完了後は保存ボタンが再び正常に機能する", !!dl);
+      check("SHARE-03回帰確認: 実際の保存操作では1回だけsaveCanvasAsPNG()が呼ばれる", saveCallsAfterRealSave === 1);
 
       check("console/pageerrorが一切発生していない(シナリオ5)", page.errors.length === 0);
       await page.close();
@@ -529,6 +578,237 @@ async function profileShareState(page) {
       check("SHARE-04推奨: コピー失敗時もフォーカスがBODYへ抜けない", focusInfo.tag !== "BODY" && focusInfo.insideOpenModal === true);
 
       check("console/pageerrorが一切発生していない(シナリオ10)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ11(PR#206独立検証の追加指摘・必須1): js/certificate.js
+    // saveCanvasAsPNG()が、toBlob(null)だけでなく、サイズ0のBlob・
+    // PNG以外のMIME型のBlob・iOS側の無効なdata URL("data:,"のような
+    // 空文字列)も、それぞれ単独で成功として扱わないことを確認する
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S11", "jp");
+      await page.click("#btn-profile-open");
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+
+      // (a) サイズ0のBlob
+      await page.evaluate(() => {
+        window.__nativeToBlob = HTMLCanvasElement.prototype.toBlob;
+        HTMLCanvasElement.prototype.toBlob = function (cb) { setTimeout(() => cb(new Blob([], { type: "image/png" })), 10); };
+      });
+      let dlPromise = page.waitForEvent("download", { timeout: 1500 }).catch(() => null);
+      await page.click("#btn-profile-share-save");
+      await page.waitForTimeout(300);
+      let dl = await dlPromise;
+      let state = await profileShareState(page);
+      check("追加必須1: サイズ0のBlobは実際のダウンロードを発生させない", dl === null);
+      check("追加必須1: サイズ0のBlobでは「保存しました」が表示されない", !state.status.includes("保存しました"));
+      check("追加必須1: サイズ0のBlobでは失敗/再試行を促す文言が表示される", state.status.includes("失敗") || state.status.includes("もう一度"));
+      check("追加必須1: サイズ0のBlobではトロフィー(428)が付与されない", state.earned === false);
+
+      // (b) PNG以外のMIME型のBlob
+      await page.evaluate(() => {
+        HTMLCanvasElement.prototype.toBlob = function (cb) { setTimeout(() => cb(new Blob(["not a png"], { type: "text/plain" })), 10); };
+      });
+      dlPromise = page.waitForEvent("download", { timeout: 1500 }).catch(() => null);
+      await page.click("#btn-profile-share-save");
+      await page.waitForTimeout(300);
+      dl = await dlPromise;
+      state = await profileShareState(page);
+      check("追加必須1: PNG以外のMIME型のBlobは実際のダウンロードを発生させない", dl === null);
+      check("追加必須1: PNG以外のMIME型のBlobでは「保存しました」が表示されない", !state.status.includes("保存しました"));
+      check("追加必須1: PNG以外のMIME型のBlobではトロフィー(428)が付与されない", state.earned === false);
+
+      // (c) iOS側の無効なdata URL(ブラウザが"data:,"のような空文字列を返す場合)
+      await page.evaluate(() => {
+        HTMLCanvasElement.prototype.toBlob = window.__nativeToBlob;
+        Object.defineProperty(navigator, "userAgent", { value: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", configurable: true });
+        HTMLCanvasElement.prototype.toDataURL = function () { return "data:,"; };
+      });
+      await page.click("#btn-profile-share-save");
+      await page.waitForTimeout(300);
+      state = await profileShareState(page);
+      const iosHintHidden = await page.evaluate(() => document.getElementById("profile-share-ios-hint").classList.contains("hidden"));
+      check("追加必須1: iOSの無効なdata URL(\"data:,\")では「長押しして保存」の成功案内が出ない", !state.status.includes("長押し"));
+      check("追加必須1: iOSの無効なdata URLではiOS用の長押しヒントも表示されたままにならない", iosHintHidden === true);
+      check("追加必須1: iOSの無効なdata URLでは失敗/再試行を促す文言が表示される", state.status.includes("失敗") || state.status.includes("もう一度"));
+      check("追加必須1: iOSの無効なdata URLではトロフィー(428)が付与されない", state.earned === false);
+
+      check("console/pageerrorが一切発生していない(シナリオ11)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ12(PR#206独立検証の追加指摘・必須3): 共有処理中にモーダルを
+    // 閉じて再度開き直した場合、古い(取り消されたはずの)処理が後から
+    // 完了しても、新しいモーダル(新しい世代)の表示・ボタン・トロフィー
+    // 付与に一切影響しないことを確認する
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S12", "jp");
+      await page.click("#btn-profile-open");
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+      await setShareMode(page, "delay"); // navigator.share()が約400ms待ってから解決する
+
+      // 1回目の共有サイクル: 共有ボタンを押した直後(処理中)にモーダルを
+      // 閉じて、古い世代のcanvasのまま裏で共有処理が進行する状態を作る
+      await page.click("#btn-profile-share-send");
+      await page.waitForTimeout(30); // busyになったことを確実にしてから閉じる
+      await page.click("#profile-share-close-x");
+      await page.waitForSelector("#profile-share-modal.hidden", { state: "attached", timeout: 5000 });
+
+      // 2回目の共有サイクル: 新しいモーダルを開き直す(新しい世代・新しいcanvas)。
+      // 1回目のnavigator.share()はこの間も裏で進行中(400ms delay)
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+      const statusRightAfterReopen = await page.evaluate(() => document.getElementById("profile-share-status").textContent);
+      const earnedRightAfterReopen = await page.evaluate(() => TrophyModule.isEarned("trophy_428"));
+
+      // 1回目のnavigator.share()が裏で解決し終わるまで待つ(400ms + 余裕)。
+      // ここでold世代側のdoShare()がsetStatus/onShareSuccessを呼んでいないか確認する
+      await page.waitForTimeout(600);
+      const stateAfterStaleResolution = await profileShareState(page);
+      const shareCallsTotal = await page.evaluate(() => window.__shares.length);
+      const sendBtnDisabledAfterStale = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
+
+      check("追加必須3: 旧世代のモーダルを閉じた直後は新しいモーダルの表示に成功の文言が出ていない", statusRightAfterReopen === "" || !statusRightAfterReopen.includes("シェアしました"));
+      check("追加必須3: 旧世代のモーダルを閉じた直後はトロフィー(428)がまだ付与されていない", earnedRightAfterReopen === false);
+      check("追加必須3: 旧世代のnavigator.share()が裏で解決しても、新しいモーダルの表示に反映されない(未操作のまま)", stateAfterStaleResolution.status === "" || !stateAfterStaleResolution.status.includes("シェアしました"));
+      check("追加必須3: 旧世代の共有が裏で解決してもトロフィー(428)が誤って付与されない", stateAfterStaleResolution.earned === false);
+      check("追加必須3: 旧世代の結果が反映されても新しいモーダルの送信ボタンがdisabledのまま固着しない", sendBtnDisabledAfterStale === false);
+      check("追加必須3: navigator.share()自体は1回目の分として実際に1回呼ばれている(旧世代の処理自体は最後まで実行される)", shareCallsTotal === 1);
+
+      // 新しいモーダル(新しい世代)で改めて共有すると、正しく成功として反映されることを確認する(正当な操作を阻害しない)
+      await setShareMode(page, "ok");
+      await page.click("#btn-profile-share-send");
+      await page.waitForTimeout(200);
+      const stateAfterFreshShare = await profileShareState(page);
+      check("追加必須3回帰確認: 新しい世代で改めて共有すると正常に成功として反映される", stateAfterFreshShare.status === "シェアしました" && stateAfterFreshShare.earned === true);
+
+      check("console/pageerrorが一切発生していない(シナリオ12)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ13(PR#206独立検証の追加指摘・必須2/必須4): 記念画像の保存が
+    // 失敗した場合に失敗通知が表示され、busyが解除されて再試行できること。
+    // また、同じ種別(メダル)の保存中は、その種別の共有ボタンも
+    // 共通のbusyガードでdisabledになり、同時実行が防止されることを確認する
+    // (メダルと認定証は別の画像のため、互いをブロックしないことも確認する)
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S13", "jp");
+      await page.evaluate(() => {
+        state.mode = "flag"; state.selectedCount = 10;
+        state.lastResult = { mode: "flag", total: 10, correct: 10, rate: 100, titleObj: getTitlesForMode("flag").find((x) => x.count === 10) || getTitlesForMode("flag")[0], wrongIds: [], newTrophyIds: [] };
+        openMemorialScreen();
+      });
+      await page.fill("#memorial-name", "検証S13テスト");
+
+      // (1) toBlob(null)注入でメダル保存を失敗させ、失敗通知と再試行可否を確認する
+      await page.evaluate(() => {
+        window.__nativeToBlob = HTMLCanvasElement.prototype.toBlob;
+        HTMLCanvasElement.prototype.toBlob = function (cb) { setTimeout(() => cb(null), 20); };
+      });
+      const dlFailPromise = page.waitForEvent("download", { timeout: 1500 }).catch(() => null);
+      const disabledDuringSave = await page.evaluate(async () => {
+        document.getElementById("btn-save-medal").click();
+        await new Promise((r) => setTimeout(r, 5));
+        return {
+          save: document.getElementById("btn-save-medal").disabled,
+          share: document.getElementById("btn-share-medal").disabled,
+          certShare: document.getElementById("btn-share-certificate").disabled,
+        };
+      });
+      const dlFail = await dlFailPromise;
+      await page.waitForTimeout(200);
+      const statusAfterFail = await page.evaluate(() => document.getElementById("memorial-share-status").textContent);
+      const disabledAfterFail = await page.evaluate(() => document.getElementById("btn-save-medal").disabled);
+
+      check("追加必須4: メダル保存中は同じ種別のシェアボタンもdisabledになる(共通busyガード)", disabledDuringSave.save === true && disabledDuringSave.share === true);
+      check("追加必須4: メダル保存中でも別種別(認定証)のシェアボタンはブロックされない", disabledDuringSave.certShare === false);
+      check("追加必須2: メダル保存が失敗(toBlob null)した場合、実際のダウンロードは発生しない", dlFail === null);
+      check("追加必須2: メダル保存失敗時に失敗通知が表示される", statusAfterFail.includes("失敗") || statusAfterFail.includes("もう一度"));
+      check("追加必須2: メダル保存失敗後はbusyが解除され、ボタンが再度有効になる(再試行できる)", disabledAfterFail === false);
+
+      // (2) 正常なtoBlob()に戻し、失敗後そのまま再試行すると成功することを確認する
+      await page.evaluate(() => { HTMLCanvasElement.prototype.toBlob = window.__nativeToBlob; });
+      const dlOkPromise = page.waitForEvent("download", { timeout: 3000 }).catch(() => null);
+      await page.click("#btn-save-medal");
+      const dlOk = await dlOkPromise;
+      await page.waitForTimeout(100);
+      const statusAfterRetry = await page.evaluate(() => document.getElementById("memorial-share-status").textContent);
+      check("追加必須2回帰確認: 失敗後の再試行では実際にダウンロードが成功する", !!dlOk);
+      check("追加必須2回帰確認: 再試行成功後は失敗文言が残っていない", !statusAfterRetry.includes("失敗"));
+
+      check("console/pageerrorが一切発生していない(シナリオ13)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ14(PR#206独立検証の追加指摘・推奨6/推奨7の例外経路確認):
+    // URLコピーのexecCommandが例外を投げた場合でも一時textareaが残らず
+    // フォーカスが正しく復帰すること、ダウンロード用アンカーのクリックで
+    // 例外が発生してもDOMに一時要素が残らないことを確認する
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S14", "jp");
+      await page.click("#btn-profile-open");
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+
+      // (a) execCommandが例外を投げる環境を注入する
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+        document.execCommand = function () { throw new Error("injected execCommand failure"); };
+      });
+      await page.click("#btn-profile-share-copy");
+      await page.waitForTimeout(150);
+      const afterThrowCopy = await page.evaluate(() => ({
+        // id="map-tap-debug-log"は地図モードのデバッグ用に元々マークアップに
+        // 存在する既存textareaのため、一時コピー用textareaの残留検知からは除外する
+        leakedTextarea: document.querySelectorAll("textarea:not(#map-tap-debug-log)").length,
+        tag: document.activeElement ? document.activeElement.tagName : null,
+        insideOpenModal: !!(document.activeElement && document.activeElement.closest(".modal:not(.hidden)")),
+        status: document.getElementById("profile-share-status").textContent,
+      }));
+      check("推奨6: execCommandが例外を投げても一時textareaがDOMに残らない", afterThrowCopy.leakedTextarea === 0);
+      check("推奨6: execCommandが例外を投げてもフォーカスがBODYへ抜けない", afterThrowCopy.tag !== "BODY" && afterThrowCopy.insideOpenModal === true);
+      check("推奨6: execCommandが例外を投げた場合は失敗文言が表示される", afterThrowCopy.status.includes("失敗"));
+
+      // (b) ダウンロード用アンカーのクリックで例外が発生する環境を注入する
+      await page.evaluate(() => {
+        window.__origAnchorClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () { throw new Error("injected anchor click failure"); };
+      });
+      await page.click("#btn-profile-share-save");
+      await page.waitForTimeout(300);
+      const afterThrowSave = await page.evaluate(() => ({
+        leakedAnchor: Array.from(document.querySelectorAll("a")).filter((a) => a.download).length,
+        status: document.getElementById("profile-share-status").textContent,
+      }));
+      await page.evaluate(() => { HTMLAnchorElement.prototype.click = window.__origAnchorClick; });
+      check("推奨7: アンカーのクリックで例外が発生しても一時アンカー要素がDOMに残らない", afterThrowSave.leakedAnchor === 0);
+      check("推奨7: アンカーのクリックで例外が発生した場合は保存失敗として扱われる", afterThrowSave.status.includes("失敗") || afterThrowSave.status.includes("もう一度"));
+
+      // このシナリオでは意図的に例外を注入しており、既存のcatch(e)ブロックが
+      // それをconsole.errorへ記録すること自体が正しい挙動のため、他シナリオ
+      // と異なり「console/pageerrorが一切発生していない」ことは検証しない。
+      // 代わりに、注入した2件の例外に由来するconsole.error以外の
+      // 予期しないpageerror(JS例外の握り潰し漏れ等)が発生していないことを確認する
+      const unexpectedErrors = page.errors.filter((e) => !e.includes("injected execCommand failure") && !e.includes("injected anchor click failure") && !e.includes("URLのコピーに失敗しました") && !e.includes("画像の保存に失敗しました"));
+      check("推奨6/推奨7: 注入した2件の例外以外に予期しないpageerror/console.errorが発生していない(シナリオ14)", unexpectedErrors.length === 0);
       await page.close();
     }
   } finally {
