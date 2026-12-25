@@ -136,6 +136,136 @@ function prefersReducedMotion() {
 
 function $(id) { return document.getElementById(id); }
 
+// ==========================================================
+// 販売前総合点検 第7段階(UI-01必須): 全モーダル共通のアクセシビリティ
+// 保護(背後の画面がキーボードで操作できてしまう不具合の修正)。
+//
+// 問題: index.htmlの各.modal(#profile-rename-modal、#trophy-detail-modal、
+// #confirm-modal、#reset-confirm-modal等10件)は、表示中もbody直下に
+// 他の画面と並んで存在し続け、CSSで覆っているだけだった。各モーダルの
+// 開閉処理(classList.remove/add("hidden"))自体には、Tab/Shift+Tabを
+// モーダル内に閉じ込める処理も、背後の要素への入力を抑止する処理も
+// 実装されていなかったため、モーダルを開いた状態のままTabキーだけで
+// 背後の画面のボタンまで到達でき、Enterキーでその場所の操作(国旗クイズ
+// への遷移等)が実行されてしまっていた。
+//
+// 修正方針: 個々のモーダルの開閉処理(10箇所以上に散らばる既存の
+// classList呼び出し)には一切手を入れず、MutationObserverで各.modal
+// 要素自身のclass属性(hiddenの付け外し)だけを監視し、この1箇所の
+// 共通処理だけで全モーダルに同じ保護を適用する。
+//   - 表示時: 背後(このモーダル以外のbody直下の要素)をinert化して
+//     キーボード・マウス操作の両方を無効にする/role=dialog・
+//     aria-modal=trueと見出しの関連付けを補う(未設定の場合のみ)/
+//     Tab・Shift+Tabをモーダル内の要素だけで循環させる/
+//     初期焦点を安全側に設定する(既に何らかの要素へフォーカス済みなら
+//     それを優先し、上書きしない)
+//   - 閉鎖時: 背後のinertを解除する/直前にフォーカスされていた要素へ
+//     安全に復元する(消えていれば無理に戻さない)
+//
+// 危険な操作(削除確定等)では、キャンセル側のボタンへ初期焦点を置く。
+// 既存のDOM順(#reset-confirm-modal・#seven-wonder-confirm-modal)は
+// 既にキャンセル側が先頭にあるため追加対応は不要だが、#confirm-modal
+// (クイズ終了確認)だけは「終了する」(危険)が先頭にあるため、安全側の
+// 「続ける」ボタンにdata-modal-initial-focus属性を付与し、この属性が
+// あればDOM順より優先するようにする。
+//
+// 各モーダル固有の確認/キャンセル・二段階削除・クイズタイマー・
+// プロフィール分離・7日間ロック・シェア処理は一切変更しない。
+// ==========================================================
+const MODAL_A11Y_STATE = new WeakMap();
+
+function getModalFocusableElements(modal) {
+  const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return Array.from(modal.querySelectorAll(selector)).filter((el) => el.offsetParent !== null);
+}
+
+function onModalA11yKeydown(e) {
+  if (e.key !== "Tab") return;
+  const modal = e.currentTarget;
+  const focusable = getModalFocusableElements(modal);
+  if (!focusable.length) { e.preventDefault(); return; }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const activeInside = modal.contains(document.activeElement);
+  if (e.shiftKey) {
+    if (!activeInside || document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (!activeInside || document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function openModalA11y(modal) {
+  if (MODAL_A11Y_STATE.has(modal)) return;
+  // 他のモーダルの背後抑止によって、たまたまこのモーダル自身が
+  // inert化されたまま残っていないことを念のため保証する
+  if ("inert" in modal) modal.inert = false;
+  if (!modal.hasAttribute("role")) modal.setAttribute("role", "dialog");
+  if (!modal.getAttribute("aria-modal")) modal.setAttribute("aria-modal", "true");
+  if (!modal.hasAttribute("aria-label") && !modal.hasAttribute("aria-labelledby")) {
+    const heading = modal.querySelector(".modal-text");
+    if (heading) {
+      if (!heading.id) heading.id = `${modal.id}-heading`;
+      modal.setAttribute("aria-labelledby", heading.id);
+    }
+  }
+
+  const lastFocused = document.activeElement;
+  const inertedSiblings = [];
+  Array.from(document.body.children).forEach((el) => {
+    if (el === modal) return;
+    if (!("inert" in el) || el.inert) return;
+    el.inert = true;
+    inertedSiblings.push(el);
+  });
+  modal.addEventListener("keydown", onModalA11yKeydown);
+  MODAL_A11Y_STATE.set(modal, { lastFocused, inertedSiblings });
+
+  // 初期焦点: 開いた時点で既にモーダル内の要素へフォーカスが移っている
+  // 場合(例: 名前変更モーダルの入力欄)はそれを優先し、上書きしない
+  requestAnimationFrame(() => {
+    if (modal.classList.contains("hidden")) return; // 既に閉じていたら何もしない
+    if (modal.contains(document.activeElement)) return;
+    const preferred = modal.querySelector("[data-modal-initial-focus]");
+    const focusable = getModalFocusableElements(modal);
+    if (preferred && focusable.includes(preferred)) {
+      preferred.focus();
+    } else if (focusable.length) {
+      focusable[0].focus();
+    }
+  });
+}
+
+function closeModalA11y(modal) {
+  const state = MODAL_A11Y_STATE.get(modal);
+  if (!state) return;
+  modal.removeEventListener("keydown", onModalA11yKeydown);
+  state.inertedSiblings.forEach((el) => { el.inert = false; });
+  MODAL_A11Y_STATE.delete(modal);
+  const toRestore = state.lastFocused;
+  if (toRestore && document.contains(toRestore) && typeof toRestore.focus === "function" && !toRestore.disabled) {
+    try { toRestore.focus(); } catch (e) { /* noop */ }
+  }
+}
+
+function initModalA11y() {
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((m) => {
+      const target = m.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (target.classList.contains("hidden")) closeModalA11y(target);
+      else openModalA11y(target);
+    });
+  });
+  document.querySelectorAll(".modal").forEach((modal) => {
+    observer.observe(modal, { attributes: true, attributeFilter: ["class"] });
+    if (!modal.classList.contains("hidden")) openModalA11y(modal);
+  });
+}
+
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
   const target = $(id);
@@ -3960,6 +4090,10 @@ function initMapEncyclopediaLink() {
 // 初期化
 // ==========================================================
 function initApp() {
+  // 販売前総合点検 第7段階(UI-01): 全モーダル共通のフォーカス保護。
+  // プロフィール作成前の強制画面でも既存の.modal要素自体はDOMに存在する
+  // ため、プロフィール有無の分岐より前に必ず呼ぶ
+  initModalA11y();
   initTrophyImageFallback();
   initTopScreen();
   renderSelectScreen();
