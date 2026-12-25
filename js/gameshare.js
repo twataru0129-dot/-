@@ -519,8 +519,19 @@ const GameShareModule = (() => {
     };
   }
 
+  // 販売前総合点検 第8段階(SHARE-01必須修正): どちらのボタンから
+  // 共有が開始されたかをpendingGameResultSourceに明示的に記録し、
+  // generateGameResultCanvas()はその値だけで収集関数を選ぶ(||による
+  // 「片方がnullなら他方」のフォールバックは行わない)。修正前は
+  // gatherFindcountryResultData() || gatherFlagCapitalResultData()という
+  // 順序優先のフォールバックだったため、過去に地図モードをプレイした
+  // 直後に国旗/首都クイズをプレイして結果画面から共有すると、地図の
+  // 古い記録(FindCountryModule側に残り続ける)が優先されてしまい、
+  // 今回の国旗/首都クイズの結果とすり替わった画像が生成されていた。
+  let pendingGameResultSource = null;
+
   async function generateGameResultCanvas() {
-    const data = gatherFindcountryResultData() || gatherFlagCapitalResultData();
+    const data = pendingGameResultSource === "findcountry" ? gatherFindcountryResultData() : gatherFlagCapitalResultData();
     if (!data) throw new Error("共有できるプレイ結果が見つかりません");
     return renderGameResultCanvas(data);
   }
@@ -634,7 +645,11 @@ const GameShareModule = (() => {
     }
   }
 
-  function openGameResultShare() {
+  // sourceは"flagCapital"または"findcountry"。共有開始ボタンを押した
+  // まさにその瞬間(非同期のgenerate()が実行される前)に確定させることで、
+  // 生成中に他の操作で状況が変わっても取り違えが起きないようにする
+  function openGameResultShare(source) {
+    pendingGameResultSource = source;
     gameResultController.openPreview();
   }
 
@@ -648,9 +663,9 @@ const GameShareModule = (() => {
 
   function initUI() {
     const flagCapitalBtn = document.getElementById("btn-result-share");
-    if (flagCapitalBtn) flagCapitalBtn.addEventListener("click", openGameResultShare);
+    if (flagCapitalBtn) flagCapitalBtn.addEventListener("click", () => openGameResultShare("flagCapital"));
     const findcountryBtn = document.getElementById("btn-findcountry-result-share");
-    if (findcountryBtn) findcountryBtn.addEventListener("click", openGameResultShare);
+    if (findcountryBtn) findcountryBtn.addEventListener("click", () => openGameResultShare("findcountry"));
 
     gameResultController.initUI();
     rankingController.initUI();
