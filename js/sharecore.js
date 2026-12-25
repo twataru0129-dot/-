@@ -213,7 +213,7 @@ const ShareCore = (() => {
     // 画像保存にフォールバックする
     notifyStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
     try {
-      const result = (typeof saveCanvasAsPNG === "function") ? saveCanvasAsPNG(canvas, options.filename) : { status: "error" };
+      const result = (typeof saveCanvasAsPNG === "function") ? await saveCanvasAsPNG(canvas, options.filename) : { status: "error" };
       if (result.status === "ios") {
         notifySuccess("save");
         return { status: "saved-ios", dataUrl: result.dataUrl };
@@ -244,8 +244,22 @@ const ShareCore = (() => {
     const ids = opts.ids;
     let generating = false;
     let currentCanvas = null;
+    // 販売前総合点検 第8段階(SHARE-03必須修正): 共有・保存ボタンの
+    // どちらにも処理中ガードが一切なく、連打するとnavigator.share()が
+    // 複数回呼ばれてしまっていた。sendBtn/saveBtnを共通の1個のフラグで
+    // 排他制御し(保存中に共有を、共有中に保存を始めることも防ぐ)、
+    // 処理中は両ボタンをdisabledにして連打自体を受け付けないようにする
+    let busy = false;
 
     function $(id) { return id ? document.getElementById(id) : null; }
+
+    function setBusy(value) {
+      busy = value;
+      const sendBtn = $(ids.sendBtn);
+      if (sendBtn) sendBtn.disabled = value;
+      const saveBtn = $(ids.saveBtn);
+      if (saveBtn) saveBtn.disabled = value;
+    }
 
     function setModalView(view) {
       const loading = $(ids.loading);
@@ -282,6 +296,7 @@ const ShareCore = (() => {
       modal.classList.remove("hidden");
       setStatus("");
       setModalView("loading");
+      setBusy(false); // 前回の共有/保存処理の状態が万一残っていても、新規生成時に必ずリセットする
 
       if (generating) return; // 二重生成防止(連続タップ対策)
       generating = true;
@@ -307,10 +322,12 @@ const ShareCore = (() => {
       const modal = $(ids.modal);
       if (modal) modal.classList.add("hidden");
       currentCanvas = null;
+      setBusy(false); // モーダルを閉じた時点で処理中状態を必ず解除する(次に開いた時に引きずらない)
     }
 
-    async function handleShareClick() {
-      if (!currentCanvas) return;
+    // 実際の共有処理本体。handleShareClick()からのみ、busyガードを
+    // 通過した後に呼ばれる(ここ自身はガードを持たない)
+    async function doShare() {
       const canShareFiles = (typeof navigator.share === "function" && typeof navigator.canShare === "function");
       if (canShareFiles) {
         try {
@@ -346,14 +363,15 @@ const ShareCore = (() => {
       // 非対応環境(navigator.share自体がない、画像ファイル共有に非対応等)は
       // 画像保存にフォールバックする
       setStatus("この端末では直接のシェアに対応していないため、画像を保存しました。");
-      handleSaveClick();
+      await doSave();
     }
 
-    function handleSaveClick() {
-      if (!currentCanvas) return;
+    // 実際の保存処理本体。handleSaveClick()、またはdoShare()の非対応
+    // フォールバックからのみ呼ばれる(ここ自身はガードを持たない)
+    async function doSave() {
       try {
         const result = (typeof saveCanvasAsPNG === "function")
-          ? saveCanvasAsPNG(currentCanvas, opts.filename)
+          ? await saveCanvasAsPNG(currentCanvas, opts.filename)
           : { status: "error" };
         if (result.status === "ios") {
           const iosHint = $(ids.iosHint);
@@ -383,8 +401,45 @@ const ShareCore = (() => {
       }
     }
 
+    // 販売前総合点検 第8段階(SHARE-03必須修正): busyによる処理中ガード。
+    // 連打で複数回navigator.share()が呼ばれていた不具合を修正する。
+    // 共有・保存は同じcurrentCanvasを対象にした排他的な操作のため、
+    // 片方の処理中はもう片方も開始できないようにする(busyを共有)
+    async function handleShareClick() {
+      if (!currentCanvas || busy) return;
+      setBusy(true);
+      try {
+        await doShare();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function handleSaveClick() {
+      if (!currentCanvas || busy) return;
+      setBusy(true);
+      try {
+        await doSave();
+      } finally {
+        setBusy(false);
+      }
+    }
+
     async function handleCopyUrlClick() {
       const url = getGameShareUrl();
+      // 販売前総合点検 第8段階(SHARE-04推奨修正): 実行前にフォーカスを
+      // 記録しておき、フォールバック用の一時textareaを除去した後、
+      // モーダル外(BODY)へフォーカスが抜けないよう安全な位置へ復帰させる
+      const previousFocus = document.activeElement;
+      const restoreFocus = () => {
+        const copyBtn = $(ids.copyBtn);
+        const target = (previousFocus && document.contains(previousFocus) && typeof previousFocus.focus === "function" && !previousFocus.disabled)
+          ? previousFocus
+          : copyBtn;
+        if (target && typeof target.focus === "function") {
+          try { target.focus(); } catch (e) { /* noop */ }
+        }
+      };
       try {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           await navigator.clipboard.writeText(url);
@@ -404,9 +459,11 @@ const ShareCore = (() => {
           textarea.select();
           const ok = document.execCommand("copy");
           document.body.removeChild(textarea);
+          restoreFocus();
           setStatus(ok ? "URLをコピーしました" : "URLのコピーに失敗しました");
         } catch (e2) {
           console.error("URLのコピーに失敗しました", e2);
+          restoreFocus();
           setStatus("URLのコピーに失敗しました");
         }
       }

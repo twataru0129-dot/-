@@ -1499,6 +1499,16 @@ function renderLegendAwardScreen(number) {
   const confettiWrap = $("trophy-legend-confetti-wrap");
   confettiWrap.innerHTML = "";
   try {
+    // 販売前総合点検 第8段階(SOUND-01必須修正): この達成演出画面は
+    // 図鑑経由(#158「世界の叡智」)・地図/「世界の国どこかな？」経由等、
+    // 既存のSoundManager.unlock()呼び出し箇所(国旗/首都クイズ開始時・
+    // 謎解き挑戦開始時の2箇所のみ)を一切経由しないルートからも到達できる。
+    // そのため効果音ONでもAudioContextが未初期化のままでファンファーレが
+    // 無音になっていた。renderLegendAwardScreen()自体が実ユーザー操作
+    // (「続ける」ボタンのクリックハンドラ)から同期的に呼ばれているため、
+    // ここでunlock()しても自動再生制限には抵触しない。OFF・初期化失敗時は
+    // 既存のとおり無音のまま進行する(新しい音素材・演出は追加しない)
+    SoundManager.unlock();
     SoundManager.playFanfare();
     runConfetti(confettiWrap);
   } catch (e) {
@@ -3675,13 +3685,27 @@ function buildMemorialCanvas(type) {
 // 画像を表示する(window.open()がブロックされた場合にアプリ画面が
 // 丸ごと画像に置き換わり、戻れなくなる不具合を避けるため)。
 // これにより画面は閉じず、続けてもう片方の画像も保存できる。
-function saveMemorialImage(type) {
-  const { canvas, filename } = buildMemorialCanvas(type);
-  const result = saveCanvasAsPNG(canvas, filename);
-  if (result.status === "ios") {
-    $("image-preview-img").src = result.dataUrl;
-    $("image-preview-modal").classList.remove("hidden");
-    $("ios-save-hint").classList.remove("hidden");
+//
+// 販売前総合点検 第8段階(SHARE-02/03修正): saveCanvasAsPNG()がPNG Blobの
+// 非同期生成完了を待つPromiseを返すよう修正されたためawaitする(修正前は
+// 戻り値を同期的に扱っており、PNG生成失敗時も常に"ios"判定以外は無視される
+// だけで、呼び出し元は何も検知できなかった)。あわせて、shareMemorialImage()
+// と同じ「連打防止のためtriggerBtnを一時的にdisabledにし、完了後に必ず
+// 元に戻す」仕組みをここにも揃え、保存中の連打で複数回ダウンロードが
+// 始まらないようにする
+async function saveMemorialImage(type, triggerBtn) {
+  if (triggerBtn && triggerBtn.disabled) return;
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    const { canvas, filename } = buildMemorialCanvas(type);
+    const result = await saveCanvasAsPNG(canvas, filename);
+    if (result.status === "ios") {
+      $("image-preview-img").src = result.dataUrl;
+      $("image-preview-modal").classList.remove("hidden");
+      $("ios-save-hint").classList.remove("hidden");
+    }
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
   }
 }
 
@@ -3737,8 +3761,8 @@ function initMemorialScreen() {
   });
 
   // メダル・認定証はそれぞれ専用ボタンで、プレビュータブの選択状態に関わらず保存できる
-  $("btn-save-medal").addEventListener("click", () => saveMemorialImage("medal"));
-  $("btn-save-certificate").addEventListener("click", () => saveMemorialImage("certificate"));
+  $("btn-save-medal").addEventListener("click", (e) => saveMemorialImage("medal", e.currentTarget));
+  $("btn-save-certificate").addEventListener("click", (e) => saveMemorialImage("certificate", e.currentTarget));
   $("btn-share-medal").addEventListener("click", (e) => shareMemorialImage("medal", e.currentTarget));
   $("btn-share-certificate").addEventListener("click", (e) => shareMemorialImage("certificate", e.currentTarget));
 

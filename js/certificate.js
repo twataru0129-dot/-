@@ -216,29 +216,52 @@ function buildCertificateBodyLines(titleObj, questionCount, name, mode = "flag")
 // ブロックされた場合に window.location.href で画面全体を画像に置き換えてしまい、
 // アプリ(SPA)に戻れなくなる不具合があったため、新しいタブは開かず、
 // アプリ内に画像を表示して長押し保存してもらう方式にする。
-// 戻り値は { status: "ios"|"download"|"error", dataUrl?, filename? }
+// 戻り値はPromise<{ status: "ios"|"download"|"error", dataUrl?, filename? }>。
+//
+// 販売前総合点検 第8段階(SHARE-02必須修正): 修正前はcanvas.toBlob()の
+// コールバック(非同期)が終わるのを待たず、呼び出し直後に同期的に
+// { status: "download" }を返していたため、toBlob()がnullを返した場合
+// (環境によるcanvas汚染・メモリ不足等)でも呼び出し元は常に成功扱いになり、
+// 実際のダウンロードが始まっていないのに「画像を保存しました」という
+// 成功通知・共有トロフィーの付与が行われていた。非空のPNG Blobが実際に
+// 生成され、ダウンロード(アンカー要素のクリック)が例外なく開始されたことを
+// 確認してから初めて成功として解決するようにする。iOS側の仕様
+// (toDataURLは同期APIのため挙動は変わらない)・戻り値の形は変更していない
 function saveCanvasAsPNG(canvas, filename) {
-  try {
-    if (isIOSDevice()) {
-      const dataUrl = canvas.toDataURL("image/png");
-      return { status: "ios", dataUrl, filename };
+  return new Promise((resolve) => {
+    try {
+      if (isIOSDevice()) {
+        const dataUrl = canvas.toDataURL("image/png");
+        resolve({ status: "ios", dataUrl, filename });
+        return;
+      }
+      // data:URLだとブラウザによってファイル名(download属性)が無視されるため
+      // Blob + ObjectURLを使ってファイル名を確実に反映させる
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          resolve({ status: "error" });
+          return;
+        }
+        let url;
+        try {
+          url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          resolve({ status: "download" });
+        } catch (e) {
+          console.error("画像の保存に失敗しました", e);
+          if (url) { try { URL.revokeObjectURL(url); } catch (e2) { /* noop */ } }
+          resolve({ status: "error" });
+        }
+      }, "image/png");
+    } catch (e) {
+      console.error("画像の保存に失敗しました", e);
+      resolve({ status: "error" });
     }
-    // data:URLだとブラウザによってファイル名(download属性)が無視されるため
-    // Blob + ObjectURLを使ってファイル名を確実に反映させる
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }, "image/png");
-    return { status: "download" };
-  } catch (e) {
-    console.error("画像の保存に失敗しました", e);
-    return { status: "error" };
-  }
+  });
 }
