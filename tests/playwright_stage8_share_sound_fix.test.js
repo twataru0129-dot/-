@@ -936,19 +936,39 @@ async function profileShareState(page) {
       await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
 
       // --- (a) 旧共有処理が未完了のまま、閉じて再表示しても新しい共有を開始できない ---
-      await setShareMode(page, "delay"); // navigator.share()が約400ms待ってから解決する
-      await page.click("#btn-profile-share-send"); // 共有A開始(busy=true)
-      await page.waitForTimeout(50); // 共有Aがまだ未解決の状態を確実にする
+      // 販売前独立最終回帰検証での再指摘: setShareMode(page, "delay")の固定
+      // 約400ms待機では、テスト実行環境の速度によって「再表示→ready到達
+      // (canvas再生成を伴う)」自体に400ms以上かかる場合があり、その間に
+      // 共有A自身が先に解決してしまい、以降の「共有Aが未解決のうちは」を
+      // 前提にした検査が本来の状況を検証できなくなることを実測で確認した
+      // (添付の独立検証ログでも、再表示完了より前に共有Aが解決した実行例が
+      // あった)。navigator.share()を「呼ばれた時点で保留し、テストが明示的に
+      // resolve()するまで絶対に解決しない」Promiseに差し替え、経過時間では
+      // なく処理の保留・解決そのものを直接制御するようにした
+      await page.evaluate(() => {
+        window.__shares = [];
+        window.__shareResolvers = [];
+        Object.defineProperty(navigator, "canShare", { value: () => true, configurable: true });
+        Object.defineProperty(navigator, "share", {
+          value: (data) => new Promise((resolve) => {
+            window.__shares.push({ file: data.files[0].name, size: data.files[0].size, type: data.files[0].type, text: data.text });
+            window.__shareResolvers.push(resolve);
+          }),
+          configurable: true,
+        });
+      });
+      await page.click("#btn-profile-share-send"); // 共有A開始(busy=true)。navigator.share()はテストが明示的に解決するまで保留される
+      await page.waitForFunction(() => window.__shares.length === 1); // 共有Aが実際に呼ばれた(かつ保留中である)ことを時間に頼らず確認する
       const sendDisabledBeforeClose = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
-      await page.click("#profile-share-close-x"); // モーダルを閉じる(共有Aは裏で進行中のまま)
+      await page.click("#profile-share-close-x"); // モーダルを閉じる(共有Aは保留されたまま)
       const sendDisabledAfterClose = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
 
-      await page.click("#btn-myprofile-share"); // 再表示(新世代の生成はこの時点では速いはず)
+      await page.click("#btn-myprofile-share"); // 再表示(新世代の生成が走る。どれだけ時間がかかっても共有Aは保留されたままなので解決し得ない)
       await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
       const sendDisabledAfterReopen = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
-      // setShareMode()のモックは、navigator.share()が呼ばれた"時点"で同期的に
-      // __sharesへ記録する(実際の解決を待たない)ため、この時点で既に
-      // 共有A自身の1件が記録されているのが正しい状態。
+      // navigator.share()が呼ばれた"時点"で同期的に__sharesへ記録する
+      // (実際の解決を待たない)ため、この時点で既に共有A自身の1件が
+      // 記録されているのが正しい状態。
       // 修正前はここでbusyがfalseへリセットされてしまい、共有Aが未解決のまま
       // 共有Bを開始できてしまっていた
       const sharesBeforeInterrupt = await page.evaluate(() => window.__shares.length);
@@ -956,7 +976,21 @@ async function profileShareState(page) {
       await page.waitForTimeout(50);
       const sharesAfterInterruptAttempt = await page.evaluate(() => window.__shares.length);
 
-      await page.waitForTimeout(500); // 共有A(delay約400ms)が裏で解決するのを待つ
+      await page.evaluate(() => window.__shareResolvers[0]()); // ここで初めて共有Aを明示的に解決する(それまで一切解決させていない)
+      // busyの解除を固定時間待機ではなく実際の状態変化で待つ。
+      // ただし、割り込み(共有B)が誤って通ってしまっていた場合、Bの
+      // navigator.share()はテストが明示的に解決しない限り永久に保留された
+      // ままとなり、disabledも永久に解除されない。その場合はタイムアウトを
+      // 「disabledが解除されなかった」という結果として扱い、テスト自体が
+      // ハングしたり異常終了したりしないようにする
+      try {
+        // page.waitForFunction(pageFunction, arg, options)の第2引数はpageFunctionへ
+        // 渡す引数であり、オプションではない。{ timeout: 3000 }をそのまま第2引数に
+        // 渡すとpageFunction(引数を取らない)に無視して渡されるだけでタイムアウトが
+        // 有効にならず、既定の30秒が使われてしまう。第2引数にundefinedを明示し、
+        // 第3引数にオプションを渡す
+        await page.waitForFunction(() => !document.getElementById("btn-profile-share-send").disabled, undefined, { timeout: 3000 });
+      } catch (e) { /* タイムアウト(3秒) = disabledが解除されなかった(修正前の不具合の場合はここに来る) */ }
       const sharesAfterAResolved = await page.evaluate(() => window.__shares.length);
       const sendDisabledAfterAResolved = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
       const stateAfterAResolved = await profileShareState(page);
