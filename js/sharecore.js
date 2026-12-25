@@ -325,7 +325,12 @@ const ShareCore = (() => {
       modal.classList.remove("hidden");
       setStatus("");
       setModalView("loading");
-      setBusy(false); // 前回の共有/保存処理の状態が万一残っていても、新規生成時に必ずリセットする
+      // 独立検証の再指摘(必須2): ここでbusyを無条件にfalseへリセットすると、
+      // 共有/保存処理が実際にはまだ完了していないのに、再表示後の画面から
+      // 新しい共有/保存を開始できてしまい、navigator.share()等の実行中の
+      // 処理と新しい処理が同時に走ってしまう(排他制御が崩れる)。busyは
+      // 画面の開閉に連動させず、進行中の処理自身(handleShareClick/
+      // handleSaveClickのfinally)が完了した時にのみ解除する
 
       if (generating) return; // 二重生成防止(連続タップ対策)。
       // 世代カウンタは、実際にopts.generate()を開始するこの1回の呼び出しに
@@ -361,7 +366,19 @@ const ShareCore = (() => {
       if (modal) modal.classList.add("hidden");
       currentCanvas = null;
       generation += 1; // 進行中だった共有/保存処理の結果が、後から戻ってきても画面に反映されないよう無効化する
-      setBusy(false); // モーダルを閉じた時点で処理中状態を必ず解除する(次に開いた時に引きずらない)
+      // 独立検証の再指摘(必須1): generatingはopts.generate()の呼び出し自体を
+      // 排他制御するためのフラグであり、「同じ世代の中での連続タップ防止」が
+      // 目的。モーダルを閉じた時点で、進行中だった生成処理(今の世代では
+      // なくなったもの)は結果を捨てる対象になる(上のgeneration += 1と
+      // isStaleGeneration()で保証済み)ため、generatingフラグ自体はここで
+      // falseに戻し、次に開いた時に新しい世代の生成を即座に開始できるように
+      // する。これを行わないと、古い生成がまだ終わっていない間は
+      // if (generating) return; に阻まれて新しい生成が一切始まらず、
+      // かつ古い生成が終わった時には世代が古いため結果が捨てられ、モーダルが
+      // loading状態のまま永久に進まなくなってしまう。
+      // 一方、busyは意図的にここでは解除しない(共有/保存の排他制御は
+      // handleShareClick/handleSaveClick側で管理する。コメント参照)
+      generating = false;
     }
 
     // 実際の共有処理本体。handleShareClick()からのみ、busyガードを
@@ -374,6 +391,14 @@ const ShareCore = (() => {
       if (canShareFiles) {
         try {
           const file = await canvasToFile(canvas, opts.filename);
+          // 独立検証の再指摘(必須2): 修正前はcanvasToFile()(画像変換。
+          // toBlob()を含むため時間がかかることがある)の完了を待っている
+          // 間にモーダルが閉じられても、そのままnavigator.share()自体を
+          // 呼び出してしまっていた(OSの共有シートを古い世代のために
+          // 開始してしまう)。navigator.share()を実際に呼び出す直前に
+          // 世代が古くなっていないかを確認し、古い場合はここで処理自体を
+          // 開始せずに中止する
+          if (isStaleGeneration(myGen)) return;
           if (file && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
@@ -419,8 +444,12 @@ const ShareCore = (() => {
     }
 
     // 実際の保存処理本体。handleSaveClick()、またはdoShare()の非対応
-    // フォールバックからのみ呼ばれる(ここ自身はガードを持たない)
+    // フォールバックからのみ呼ばれる(ここ自身はガードを持たない)。
+    // doShare()と同様、実際の保存処理(saveCanvasAsPNG)を開始する直前にも
+    // 世代が古くなっていないかを確認する(呼び出し元で既に確認済みの
+    // 経路がほとんどだが、将来の呼び出し元追加に備えた防御的なチェック)
     async function doSave(myGen, canvas) {
+      if (isStaleGeneration(myGen)) return;
       try {
         const result = (typeof saveCanvasAsPNG === "function")
           ? await saveCanvasAsPNG(canvas, opts.filename)
@@ -461,11 +490,16 @@ const ShareCore = (() => {
     // 連打で複数回navigator.share()が呼ばれていた不具合を修正する。
     // 共有・保存は同じcurrentCanvasを対象にした排他的な操作のため、
     // 片方の処理中はもう片方も開始できないようにする(busyを共有)。
-    // 同段階 独立検証の追加指摘(必須3): クリック時点の世代番号・canvasを
-    // 固定してdoShare/doSaveへ渡し、finallyでのbusy解除も「今なお同じ
-    // 世代のままかどうか」を見てから行う(既にモーダルが閉じられ/再度
-    // 開かれていた場合、busyは既にclosePreview/openPreview側で正しい
-    // 状態に戻っているため、ここで上書きしない)
+    //
+    // 独立検証の再指摘(必須2): busyは「本物のnavigator.share()/
+    // saveCanvasAsPNG()呼び出しが実際に完了するまで」だけを表すように
+    // し、モーダルの開閉(世代の新旧)とは独立に管理する。openPreview()/
+    // closePreview()側でbusyを早期に書き換えることはもう無いため、
+    // ここでのbusy解除はdoShare/doSaveの完了を待った後、常に行ってよい
+    // (世代が古くなっていても、実処理自体は完了しているのでbusyを
+    // 解除して構わない。世代チェックはdoShare/doSave自身の内部で、
+    // 画面への反映・navigator.share()の呼び出し自体の実行可否を
+    // 判断するために使う)
     async function handleShareClick() {
       if (!currentCanvas || busy) return;
       const myGen = generation;
@@ -474,7 +508,7 @@ const ShareCore = (() => {
       try {
         await doShare(myGen, targetCanvas);
       } finally {
-        if (!isStaleGeneration(myGen)) setBusy(false);
+        setBusy(false);
       }
     }
 
@@ -486,7 +520,7 @@ const ShareCore = (() => {
       try {
         await doSave(myGen, targetCanvas);
       } finally {
-        if (!isStaleGeneration(myGen)) setBusy(false);
+        setBusy(false);
       }
     }
 

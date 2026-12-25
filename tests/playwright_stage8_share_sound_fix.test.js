@@ -32,6 +32,28 @@
 //   いた。実行前のフォーカスを記録し、モーダル内の安全な要素へ復帰する
 //   よう修正。
 //
+// 上記修正後の独立検証で追加指摘された2件(シナリオ15・16で検証):
+//
+// 追加必須1(再指摘): 画像生成中(opts.generate())にモーダルを閉じ、生成
+//   完了前に再表示すると、generatingフラグ(opts.generate()自体の
+//   二重起動防止用)が旧世代の生成処理が終わるまでtrueのままだったため、
+//   再表示後のopenPreview()がif (generating) return;に阻まれて何も
+//   開始できず、かつ旧世代の生成が完了した時には既に世代が古いため結果が
+//   捨てられ、モーダルがloading状態のまま永久に進まなくなっていた。
+//   closePreview()でgeneratingをfalseに戻すよう修正し、再表示後に新しい
+//   世代の生成を即座に開始できるようにした。
+//
+// 追加必須2(再指摘): モーダルを閉じて再表示すると、busyがopenPreview/
+//   closePreview側で無条件にfalseへリセットされていたため、旧共有処理
+//   (navigator.share())が未完了でも新しいnavigator.share()を呼び出せて
+//   しまっていた。また、doShare()内のcanvasToFile()(画像変換。toBlob()を
+//   含み時間がかかることがある)の完了を待っている間にモーダルが閉じられて
+//   も、変換完了後にそのままnavigator.share()自体を呼び出してしまって
+//   いた(古い世代のためにOSの共有シートを開始してしまう)。busyの解除を
+//   handleShareClick/handleSaveClick自身の完了時のみに限定し(openPreview/
+//   closePreviewでは解除しない)、かつnavigator.share()を実際に呼び出す
+//   直前にも世代の古さを確認して古ければ処理自体を開始しないよう修正した。
+//
 // 実行方法: node tests/playwright_stage8_share_sound_fix.test.js
 // ==========================================================
 const { chromium } = require("playwright");
@@ -809,6 +831,204 @@ async function profileShareState(page) {
       // 予期しないpageerror(JS例外の握り潰し漏れ等)が発生していないことを確認する
       const unexpectedErrors = page.errors.filter((e) => !e.includes("injected execCommand failure") && !e.includes("injected anchor click failure") && !e.includes("URLのコピーに失敗しました") && !e.includes("画像の保存に失敗しました"));
       check("推奨6/推奨7: 注入した2件の例外以外に予期しないpageerror/console.errorが発生していない(シナリオ14)", unexpectedErrors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ15(PR#206独立検証の再指摘・追加必須1): 画像生成(opts.generate())
+    // の途中でモーダルを閉じ、生成完了前に再表示した場合、再表示後の生成が
+    // loading状態で固着せず正常にready状態まで完了することを確認する。
+    //
+    // HTMLImageElement.prototype.decode()にフラグ制御の遅延を注入し、
+    // 1回目の生成(旧世代)をわざと遅くした状態でモーダルを閉じる。
+    // 2回目の生成(新世代)は遅延を解除して速く完了させ、短いタイムアウトで
+    // ready状態に到達することを確認する(修正前はgeneratingフラグが
+    // trueのまま残り、2回目の生成自体が開始されず、1回目の生成が
+    // 完了した時点でも世代が古いため結果が捨てられ、無限にloadingのまま
+    // 固着していた)。名前を変更してから2回目を開くことで、実際に新しい
+    // 世代のcanvasが反映されていることも描画文字列から確認する
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S15A", "jp");
+      await page.evaluate(() => {
+        window.__slowImageLoad = false;
+        const origDecode = HTMLImageElement.prototype.decode;
+        HTMLImageElement.prototype.decode = function (...args) {
+          if (window.__slowImageLoad) {
+            return new Promise((resolve, reject) => {
+              origDecode.apply(this, args).then(() => setTimeout(resolve, 600)).catch(reject);
+            });
+          }
+          return origDecode.apply(this, args);
+        };
+        window.__texts15 = [];
+        const origFillText = CanvasRenderingContext2D.prototype.fillText;
+        CanvasRenderingContext2D.prototype.fillText = function (t, ...args) {
+          if (this.canvas.width === 1080 && this.canvas.height === 1350) window.__texts15.push(String(t));
+          return origFillText.call(this, t, ...args);
+        };
+      });
+
+      await page.click("#btn-profile-open");
+      await page.evaluate(() => { window.__slowImageLoad = true; });
+      await page.click("#btn-myprofile-share"); // 1回目(旧世代)の生成開始。約600ms+かかる
+      await page.waitForTimeout(80); // まだloading状態のはず
+      const stillLoading = await page.evaluate(() => !document.getElementById("profile-share-loading").classList.contains("hidden"));
+      await page.click("#profile-share-close-x"); // 完了前にモーダルを閉じる
+
+      await page.evaluate(() => { window.__slowImageLoad = false; });
+      await page.evaluate(() => {
+        const active = ProfileModule.getActiveProfile();
+        ProfileModule.renameProfile(active.id, "検証S15B");
+      });
+      await page.click("#btn-myprofile-share"); // 2回目(新世代)の生成開始。速く完了するはず
+      // 修正前はgeneratingフラグに阻まれて2回目の生成が一切始まらず、
+      // 1回目の生成が後から完了しても世代が古いため結果が捨てられ、
+      // ここで必ずタイムアウトしてしまう
+      let reachedReady = true;
+      try {
+        await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 1500 });
+      } catch (e) {
+        reachedReady = false;
+      }
+      const textsAfterReopen = reachedReady ? await page.evaluate(() => window.__texts15.slice()) : [];
+      // 独立検証の再々指摘を受けた自己点検: opts.generate()自体はcanvas描画を
+      // 伴う純粋な処理であり、呼び出し自体はgeneration判定より前に行われる
+      // ため、旧世代(A)のfillText呼び出し自体は(画面に表示されなくても)
+      // 裏で実行され得る。そのため「検証S15Aという文字列が一切描画されない
+      // こと」ではなく、「実際に画面へ反映される画像(img.src)がAによって
+      // 上書きされないこと」を検証対象とする
+      const srcAfterReady = reachedReady ? await page.evaluate(() => document.getElementById("profile-share-img").src) : null;
+
+      check("追加必須1: 1回目の生成中はloading状態になっている(セットアップ確認)", stillLoading === true);
+      check("追加必須1: 再表示後の生成が旧世代に阻まれず、短時間でready状態まで完了する(loading固着の修正確認)", reachedReady === true);
+      check("追加必須1: ready到達時点で表示されているのは新世代(検証S15B)の内容である", textsAfterReopen.some((t) => t.includes("検証S15B")));
+
+      // 1回目(旧世代)の生成が後から裏で完了しても、新世代の表示を上書きしないことも確認する
+      await page.waitForTimeout(700);
+      const stateAfterOldResolves = await page.evaluate(() => ({
+        stillReady: !document.getElementById("profile-share-ready").classList.contains("hidden"),
+        src: document.getElementById("profile-share-img").src,
+      }));
+      check("追加必須1回帰確認: 旧世代の生成が後から完了しても画面はready状態のまま崩れない", stateAfterOldResolves.stillReady === true);
+      check("追加必須1回帰確認: 旧世代の生成結果が後から画面の表示画像(img.src)を上書きしていない", stateAfterOldResolves.src === srcAfterReady);
+
+      check("console/pageerrorが一切発生していない(シナリオ15)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // ======================================================
+    // シナリオ16(PR#206独立検証の再指摘・追加必須2): モーダルを閉じて
+    // 再表示しても、旧世代の共有処理(navigator.share())が未完了のうちは
+    // 新しい共有を開始できないこと(busyによる真の排他制御)、および
+    // 画像変換(canvasToFile内のtoBlob())が完了する前にモーダルが閉じられた
+    // 場合、変換完了後も古い世代のためにnavigator.share()自体が
+    // 呼び出されないことを確認する
+    // ======================================================
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S16", "jp");
+      await page.click("#btn-profile-open");
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+
+      // --- (a) 旧共有処理が未完了のまま、閉じて再表示しても新しい共有を開始できない ---
+      await setShareMode(page, "delay"); // navigator.share()が約400ms待ってから解決する
+      await page.click("#btn-profile-share-send"); // 共有A開始(busy=true)
+      await page.waitForTimeout(50); // 共有Aがまだ未解決の状態を確実にする
+      const sendDisabledBeforeClose = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
+      await page.click("#profile-share-close-x"); // モーダルを閉じる(共有Aは裏で進行中のまま)
+      const sendDisabledAfterClose = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
+
+      await page.click("#btn-myprofile-share"); // 再表示(新世代の生成はこの時点では速いはず)
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+      const sendDisabledAfterReopen = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
+      // setShareMode()のモックは、navigator.share()が呼ばれた"時点"で同期的に
+      // __sharesへ記録する(実際の解決を待たない)ため、この時点で既に
+      // 共有A自身の1件が記録されているのが正しい状態。
+      // 修正前はここでbusyがfalseへリセットされてしまい、共有Aが未解決のまま
+      // 共有Bを開始できてしまっていた
+      const sharesBeforeInterrupt = await page.evaluate(() => window.__shares.length);
+      await page.evaluate(() => { document.getElementById("btn-profile-share-send").click(); }); // 共有Bを試みる(disabledのため本来は無視されるはず)
+      await page.waitForTimeout(50);
+      const sharesAfterInterruptAttempt = await page.evaluate(() => window.__shares.length);
+
+      await page.waitForTimeout(500); // 共有A(delay約400ms)が裏で解決するのを待つ
+      const sharesAfterAResolved = await page.evaluate(() => window.__shares.length);
+      const sendDisabledAfterAResolved = await page.evaluate(() => document.getElementById("btn-profile-share-send").disabled);
+      const stateAfterAResolved = await profileShareState(page);
+
+      check("追加必須2: 共有処理中は送信ボタンがdisabledになっている(セットアップ確認)", sendDisabledBeforeClose === true);
+      check("追加必須2: 共有A自身は呼び出し時点で正しく1件記録されている(セットアップ確認)", sharesBeforeInterrupt === 1);
+      check("追加必須2: モーダルを閉じても、共有Aが未解決のうちは送信ボタンのdisabledが解除されない", sendDisabledAfterClose === true);
+      check("追加必須2: 再表示後も、共有Aが未解決のうちは送信ボタンのdisabledが解除されない(busyがモーダル開閉で勝手にリセットされない)", sendDisabledAfterReopen === true);
+      check("追加必須2: 共有Aが未解決のうちに共有Bを試みてもnavigator.share()は呼ばれない(呼び出し総数が増えない)", sharesAfterInterruptAttempt === sharesBeforeInterrupt);
+      check("追加必須2: 共有Aが裏で解決した後も、割り込みが一切通らなかったためnavigator.share()の呼び出し総数は1件のままである", sharesAfterAResolved === 1);
+      // 共有Aは閉じる前に開始した旧世代の処理であり、解決した時点では
+      // 再表示によって既に世代が進んでいる(追加必須3と同じ仕様)。
+      // そのためOSの共有シート自体は正常に呼び出されたが(sharesAfterAResolved
+      // で確認済み)、古い世代の処理として画面への反映・トロフィー付与は
+      // 行われないのが正しい挙動である
+      check("追加必須2: 共有Aは閉じた後の旧世代の処理のため、再表示後の画面にトロフィー付与や成功文言を反映しない(古い処理の影響排除)", stateAfterAResolved.status !== "シェアしました" && stateAfterAResolved.earned === false);
+      check("追加必須2回帰確認: 共有Aの解決後は送信ボタンのdisabledが解除される(排他制御の一時的な効果であることを確認)", sendDisabledAfterAResolved === false);
+
+      // 解除後、改めて共有すると正常に成功することを確認する(正当な操作を阻害しない)
+      await setShareMode(page, "ok");
+      await page.click("#btn-profile-share-send");
+      await page.waitForTimeout(200);
+      const stateAfterFreshShare = await profileShareState(page);
+      check("追加必須2回帰確認: busy解除後に改めて共有すると正常に成功として反映される", stateAfterFreshShare.status === "シェアしました" && stateAfterFreshShare.earned === true);
+
+      check("console/pageerrorが一切発生していない(シナリオ16a)", page.errors.length === 0);
+      await page.close();
+    }
+
+    // --- (b) 画像変換(toBlob)が完了する前にモーダルを閉じた場合、変換完了後もnavigator.share()自体を呼び出さない ---
+    {
+      const page = await newPage(browser);
+      await page.goto(base);
+      await createProfile(page, "検証S16B", "jp");
+      await page.click("#btn-profile-open");
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+      await setShareMode(page, "ok"); // 共有自体は即座に成功する設定(toBlobの遅延だけを検証したいため)
+
+      await page.evaluate(() => {
+        window.__slowToBlob = false;
+        const origToBlob = HTMLCanvasElement.prototype.toBlob;
+        HTMLCanvasElement.prototype.toBlob = function (cb, ...rest) {
+          if (window.__slowToBlob) {
+            setTimeout(() => origToBlob.call(this, cb, ...rest), 500);
+          } else {
+            origToBlob.call(this, cb, ...rest);
+          }
+        };
+      });
+      await page.evaluate(() => { window.__slowToBlob = true; });
+      await page.click("#btn-profile-share-send"); // 共有開始。canvasToFile()内のtoBlob()が約500ms遅延する
+      await page.waitForTimeout(80); // まだtoBlob()の変換待ちのはず(navigator.share()はまだ呼ばれていない)
+      const sharesWhileConverting = await page.evaluate(() => window.__shares.length);
+      await page.click("#profile-share-close-x"); // 変換完了前にモーダルを閉じる(世代が古くなる)
+      await page.evaluate(() => { window.__slowToBlob = false; }); // 次回以降の操作に影響させないため戻す(進行中の変換自体はこれより前に遅延が確定済み)
+
+      await page.waitForTimeout(700); // toBlob()の遅延(500ms)が解決するのに十分な時間待つ
+      const sharesAfterStaleConversionResolved = await page.evaluate(() => window.__shares.length);
+
+      check("追加必須2: toBlob()変換中はまだnavigator.share()が呼ばれていない(セットアップ確認)", sharesWhileConverting === 0);
+      check("追加必須2: 変換完了前にモーダルを閉じた場合、変換完了後も古い世代のためnavigator.share()自体が呼び出されない", sharesAfterStaleConversionResolved === 0);
+
+      // busyも正しく解除され、正常な操作が引き続き行えることを確認する(正当な操作を阻害しない)
+      await page.click("#btn-myprofile-share");
+      await page.waitForSelector("#profile-share-ready:not(.hidden)", { timeout: 10000 });
+      await page.click("#btn-profile-share-send");
+      await page.waitForTimeout(200);
+      const stateAfterFreshShare = await profileShareState(page);
+      check("追加必須2回帰確認: 変換中断後もbusyが解除され、改めて共有すると正常に成功として反映される", stateAfterFreshShare.status === "シェアしました" && stateAfterFreshShare.earned === true);
+
+      check("console/pageerrorが一切発生していない(シナリオ16)", page.errors.length === 0);
       await page.close();
     }
   } finally {
