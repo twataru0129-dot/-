@@ -42,8 +42,34 @@ function check(name, cond) {
   else { fail += 1; console.log("FAIL:", name); }
 }
 
+// テスト7(スコットランド直接タップ)専用: window.Globeへの代入をフックし、
+// 本番のjs/map.jsが内部で保持しているglobeInstanceそのもの
+// (getScreenCoords等、本番のタップ処理と同じ投影メソッドを持つ)を
+// window.__testGlobeInstanceとして取得できるようにする。本番コードは
+// 一切変更しない(playwright_afghanistan_wakhan_gap_fix.test.jsと同じ手法)
+async function installGlobeHook(page) {
+  await page.addInitScript(() => {
+    let realCtor = null;
+    Object.defineProperty(window, "Globe", {
+      configurable: true,
+      get() {
+        if (!realCtor) return undefined;
+        const wrapped = function (...args) {
+          const instance = new realCtor(...args);
+          window.__testGlobeInstance = instance;
+          return instance;
+        };
+        wrapped.prototype = realCtor.prototype;
+        return wrapped;
+      },
+      set(v) { realCtor = v; },
+    });
+  });
+}
+
 async function newPage(browser, consoleErrors, viewport) {
   const page = await browser.newPage({ viewport: viewport || { width: 390, height: 844 } });
+  await installGlobeHook(page);
   await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -58,6 +84,41 @@ async function openMapAndSelectUk(page) {
   await page.waitForTimeout(300);
   await page.click("#map-search-results li, #map-search-results button");
   await page.waitForTimeout(1800);
+}
+
+// 販売前追加調査(PR #208フォローアップ)での指摘: 固定待機時間だけでは
+// カメラ(およびそれに追従するラベル・指示線)の移動が実際に収束したことを
+// 保証できない。指定した値(getValuesが返す数値配列)を一定間隔で読み、
+// 連続して十分小さい変化量に収まった時点で「収束した」とみなす。
+// タイムアウトまでに収束しなかった場合も、その時点の最新値をそのまま
+// 返す(固定待機の単純な延長ではなく、実測で判定を打ち切る)
+async function waitForStableValues(page, getValues, options) {
+  const timeoutMs = (options && options.timeoutMs) || 4000;
+  const intervalMs = (options && options.intervalMs) || 80;
+  const stableChecks = (options && options.stableChecks) || 3;
+  const epsilon = (options && options.epsilon) || 0.05;
+  const label = (options && options.label) || "waitForStableValues";
+  let prev = await page.evaluate(getValues);
+  let stableCount = 0;
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await page.waitForTimeout(intervalMs);
+    const cur = await page.evaluate(getValues);
+    const maxDelta = Math.max(...prev.map((v, i) => Math.abs(v - cur[i])));
+    if (Number.isFinite(maxDelta) && maxDelta < epsilon) {
+      stableCount += 1;
+      if (stableCount >= stableChecks) return cur;
+    } else {
+      stableCount = 0;
+    }
+    prev = cur;
+  }
+  // 販売前追加調査フォローアップでの指摘: タイムアウト時に収束前の値を
+  // そのまま返すと、非表示・欠落(NaN)・古い座標のまま「収束済み」として
+  // 扱われてしまい、呼び出し元が誤った座標でクリック・比較してしまう。
+  // 明確な失敗として検知できるよう、ここで必ず例外を投げる(固定待機への
+  // 単純な置き換えや、タイムアウトの単純延長では解決しない)
+  throw new Error(`${label}: ${timeoutMs}ms以内に収束しませんでした(最後の値: ${JSON.stringify(prev)})`);
 }
 
 (async () => {
@@ -321,26 +382,83 @@ async function openMapAndSelectUk(page) {
     await page.goto(base, { waitUntil: "load" });
     await openMapAndSelectUk(page);
 
-    const anchorLine = await page.$eval(
-      '#map-uk-region-lines .map-uk-region-line[data-uk-constituent-key="scotland"]',
-      (el) => ({ x1: el.getAttribute("x1"), y1: el.getAttribute("y1") })
-    );
     await page.click("#map-card-close");
     await page.waitForTimeout(400);
     // 再度選択し直して(閉じると選択解除されるため)、スコットランドの
-    // 実アンカー位置を直接タップする
+    // 実アンカー位置を直接タップする。
+    // 販売前追加調査(PR #208フォローアップ)での指摘: 以前はここで最初の
+    // 検索時に読んだ指示線の始点座標(閉じる前)を使い回していたが、検索の
+    // たびにカメラの着地位置が(自動回転の残留分により)わずかに変わり得る
+    // ため、座標が古くなって実際のタップ対象とずれることがあった。
     await page.fill("#map-search-input", "イギリス");
     await page.waitForTimeout(300);
     await page.click("#map-search-results li, #map-search-results button");
-    await page.waitForTimeout(1800);
+    // 2回目の追加指摘: 以前はここでカードを閉じる"前"に指示線(DOM)の座標を
+    // 読み、閉じた後にその古い値を使い回していた(closeInfoCard()が
+    // stopUkRegionLabelTracking()を呼んで指示線レイヤー自体を空にするため、
+    // 閉じた後にDOM座標を直接読むことはできない)。収束待ちそのものを、
+    // DOM要素ではなく本番のタップ処理と同じ投影メソッド
+    // (globeInstance.getScreenCoords、window.__testGlobeInstance経由)の
+    // 実測値で行うことで、カードの開閉状態に依存しなくする
+    const SCOTLAND_LAT = 56.919214;
+    const SCOTLAND_LNG = -3.977422;
+    const PIN_OBJECT_ALTITUDE = 0.006;
+    // waitForStableValuesはgetValuesをpage.evaluate(getValues)として引数なしで
+    // 呼ぶため、ここでは外側の変数をクロージャで参照せず、定数を直接埋め込む
+    await waitForStableValues(
+      page,
+      () => {
+        const inst = window.__testGlobeInstance;
+        if (!inst || typeof inst.getScreenCoords !== "function") return [NaN, NaN];
+        const p = inst.getScreenCoords(56.919214, -3.977422, 0.006);
+        if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return [NaN, NaN];
+        return [p.x, p.y];
+      },
+      { label: "テスト7: スコットランドの実投影座標の収束待ち", timeoutMs: 6000 }
+    );
     await page.click("#map-card-close");
     await page.waitForTimeout(400);
 
-    const wrapRect = await page.$eval(".map-wrap", (el) => {
-      const r = el.getBoundingClientRect();
-      return { left: r.left, top: r.top };
-    });
-    await page.mouse.click(wrapRect.left + parseFloat(anchorLine.x1), wrapRect.top + parseFloat(anchorLine.y1));
+    // 販売前追加調査フォローアップでの指摘: カード閉鎖後、実際のクリック
+    // 直前に改めて再投影する(閉鎖前に読んだ古いDOM座標を使い回さない)。
+    // 画面内に収まっていること、かつその座標の最前面要素が実際に地球儀の
+    // canvas(操作対象)であることも確認してから初めてクリックする
+    const projected = await page.evaluate(
+      ({ lat, lng, altitude }) => {
+        const inst = window.__testGlobeInstance;
+        if (!inst || typeof inst.getScreenCoords !== "function") return { error: "globe.glインスタンスを取得できなかった" };
+        const screen = inst.getScreenCoords(lat, lng, altitude);
+        if (!screen || !Number.isFinite(screen.x) || !Number.isFinite(screen.y)) {
+          return { error: "getScreenCoordsが無効な値を返した" };
+        }
+        const container = document.getElementById("map-globe-container");
+        if (!container) return { error: "#map-globe-containerが見つからない" };
+        const rect = container.getBoundingClientRect();
+        const x = rect.left + screen.x;
+        const y = rect.top + screen.y;
+        const inBounds = screen.x >= 0 && screen.x <= container.clientWidth && screen.y >= 0 && screen.y <= container.clientHeight;
+        const topEl = document.elementFromPoint(x, y);
+        const canvas = container.querySelector("canvas");
+        const canvasIsTarget = !!topEl && !!canvas && (topEl === canvas || canvas.contains(topEl) || topEl.contains(canvas));
+        return { x, y, relX: screen.x, relY: screen.y, inBounds, canvasIsTarget, topElTag: topEl ? topEl.tagName : null };
+      },
+      { lat: SCOTLAND_LAT, lng: SCOTLAND_LNG, altitude: PIN_OBJECT_ALTITUDE }
+    );
+    check(
+      "テスト7: クリック直前に再投影したスコットランドの座標を取得できた: " + (projected.error || `x=${projected.x?.toFixed?.(1)}, y=${projected.y?.toFixed?.(1)}`),
+      !projected.error
+    );
+    if (!projected.error) {
+      check("テスト7: 再投影した座標が地球儀コンテナの実表示範囲の内側にある", projected.inBounds);
+      check(
+        "テスト7: 再投影した座標の最前面要素が実際に地球儀のcanvas(操作対象)である(要素: " + projected.topElTag + ")",
+        projected.canvasIsTarget
+      );
+      await page.mouse.click(projected.x, projected.y);
+    } else {
+      // 座標が取得できなければクリック自体を行わない(無条件PASSで誤魔化さない)
+      await page.mouse.click(1, 1);
+    }
     await page.waitForTimeout(1000);
 
     const cardOpen = await page.$eval("#map-info-card", (el) => el.classList.contains("open"));

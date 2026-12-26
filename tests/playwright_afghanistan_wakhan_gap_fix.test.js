@@ -189,6 +189,15 @@ function pointInRing(ring, lng, lat) {
   // ========================================================
   const WAKHAN_TAP_LAT = 36.81;
   const WAKHAN_TAP_LNG = 72.2;
+  // 販売前追加調査(PR #208フォローアップ)での指摘: js/map.js側のタップ
+  // 判定(逆投影)は、地表そのもの(高度0)ではなく、ピンオブジェクトと
+  // 同じ高度(PIN_OBJECT_ALTITUDE=0.006、js/map.js参照)だけ外側に
+  // 押し出した球面との交点を使っている。この投影高度の不一致により、
+  // 同一フレームでも画面座標が最大約9px(経度の実測残差を除いた理論値)
+  // ずれることを実測で確認した。forward projection(ここでの座標算出)も
+  // 本番のbackward projection(実際のタップ処理)と同じ高度を使い、
+  // 両者を整合させる
+  const PIN_OBJECT_ALTITUDE = 0.006;
 
   check(
     "GeoJSON独立判定: 北緯36.81度・東経72.2度はアフガニスタンの境界内にある",
@@ -215,7 +224,7 @@ function pointInRing(ring, lng, lat) {
   check("閉じる操作後、#map-info-cardのopenクラスが外れている(カードが実際に閉じている)", cardClosedProperly);
 
   const projected = await page.evaluate(
-    ({ lat, lng }) => {
+    ({ lat, lng, altitude }) => {
       const inst = window.__testGlobeInstance;
       if (!inst || typeof inst.getScreenCoords !== "function" || typeof inst.camera !== "function" || typeof inst.getCoords !== "function") {
         return { error: "globe.glインスタンスを取得できなかった" };
@@ -225,8 +234,10 @@ function pointInRing(ring, lng, lat) {
       camera.updateMatrixWorld(true);
 
       // 本番のprojectLatLngToScreen()と同じ裏側判定(地球の裏(水平線の
-      // 向こう)にある地点はタップ座標として使えない)
-      const world = inst.getCoords(lat, lng, 0);
+      // 向こう)にある地点はタップ座標として使えない)。本番の逆投影
+      // (タップ処理)がPIN_OBJECT_ALTITUDEだけ外側の球面との交点を使う
+      // ことに合わせ、ここでの順投影(座標算出)も同じ高度を使う
+      const world = inst.getCoords(lat, lng, altitude);
       const worldLen = Math.sqrt(world.x ** 2 + world.y ** 2 + world.z ** 2) || 1;
       const pointDir = { x: world.x / worldLen, y: world.y / worldLen, z: world.z / worldLen };
       const camPos = camera.position;
@@ -235,7 +246,7 @@ function pointInRing(ring, lng, lat) {
       const dot = camDir.x * pointDir.x + camDir.y * pointDir.y + camDir.z * pointDir.z;
       if (dot < 0.15) return { error: "対象地点が地球の裏側(水平線の向こう)にある", dot };
 
-      const screen = inst.getScreenCoords(lat, lng, 0);
+      const screen = inst.getScreenCoords(lat, lng, altitude);
       if (!screen || !Number.isFinite(screen.x) || !Number.isFinite(screen.y)) {
         return { error: "getScreenCoordsが無効な値を返した" };
       }
@@ -251,7 +262,7 @@ function pointInRing(ring, lng, lat) {
         containerH: container.clientHeight,
       };
     },
-    { lat: WAKHAN_TAP_LAT, lng: WAKHAN_TAP_LNG }
+    { lat: WAKHAN_TAP_LAT, lng: WAKHAN_TAP_LNG, altitude: PIN_OBJECT_ALTITUDE }
   );
 
   check(

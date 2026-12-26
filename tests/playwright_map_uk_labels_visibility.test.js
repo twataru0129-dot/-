@@ -279,22 +279,41 @@ async function labelLineState(page) {
     let stuckAboveCard = false;
     for (const dy of [60, 100, 140, 180]) {
       await dragRotate(page, canvas, 0, dy, { steps: 40, stepDelay: 20, yOffset: -250 });
+      // 販売前追加調査(PR #208フォローアップ)での指摘: 以前はラベルの
+      // el.style.top(position: absoluteの.map-uk-region-labelsは
+      // .map-wrap基準で配置されるため、.map-wrap相対の値になる)と、
+      // card.getBoundingClientRect().top(ビューポート相対)を直接
+      // 比較しており、.map-wrapがビューポート上端と一致しない限り
+      // (実際には上部ツールバーの分だけずれる)座標系が食い違っていた。
+      // 両方をgetBoundingClientRect()で揃え、「ラベルの文字矩形がカードの
+      // 矩形と実際に重なっているか」と「アンカー座標(指示線のx1/y1、
+      // こちらも.map-wrap相対のためビューポート相対に変換する)がカードの
+      // 裏側に入っているか」を、それぞれ独立した検査として行う
       const state = await page.evaluate(() => {
-        const card = document.getElementById("map-info-card");
-        const cardRect = card.getBoundingClientRect();
-        const labels = Array.from(document.querySelectorAll("#map-uk-region-labels .map-uk-region-label:not(.hidden)"));
-        const lines = Array.from(document.querySelectorAll("#map-uk-region-lines .map-uk-region-line:not(.hidden)"));
+        const wrapRect = document.querySelector(".map-wrap").getBoundingClientRect();
+        const cardRect = document.getElementById("map-info-card").getBoundingClientRect();
+        const labelEls = Array.from(document.querySelectorAll("#map-uk-region-labels .map-uk-region-label:not(.hidden)"));
+        const lineEls = Array.from(document.querySelectorAll("#map-uk-region-lines .map-uk-region-line:not(.hidden)"));
+        const overlapsCard = (r) => !(r.right <= cardRect.left || r.left >= cardRect.right || r.bottom <= cardRect.top || r.top >= cardRect.bottom);
+        const labelTextOverlapsCard = labelEls.some((el) => overlapsCard(el.getBoundingClientRect()));
+        const anchorCoveredByCard = lineEls.some((el) => {
+          const x1 = parseFloat(el.getAttribute("x1"));
+          const y1 = parseFloat(el.getAttribute("y1"));
+          const vx = wrapRect.left + x1;
+          const vy = wrapRect.top + y1;
+          return vx >= cardRect.left && vx <= cardRect.right && vy >= cardRect.top && vy <= cardRect.bottom;
+        });
         return {
-          visibleLabelCount: labels.length,
-          visibleLineCount: lines.length,
-          cardTop: cardRect.top,
-          labelTops: labels.map((el) => parseFloat(el.style.top || "NaN")),
+          visibleLabelCount: labelEls.length,
+          visibleLineCount: lineEls.length,
+          labelTextOverlapsCard,
+          anchorCoveredByCard,
         };
       });
-      // カード上端ぎりぎり(15px以内)に張り付いたまま表示されているラベルが
-      // あれば、それは陸地が実際には見えていないのに残っている疑いが強い
-      const nearCardTop = state.labelTops.some((t) => Number.isFinite(t) && Math.abs(t - state.cardTop) < 15);
-      if (state.visibleLabelCount > 0 && nearCardTop) stuckAboveCard = true;
+      // ラベルの文字矩形がカードと実際に重なっている、またはアンカー座標が
+      // カードの裏側に入っているのに、ラベル・指示線が非表示になっていない
+      // 場合は、陸地が実際には見えていないのに残っている疑いが強い
+      if (state.visibleLabelCount > 0 && (state.labelTextOverlapsCard || state.anchorCoveredByCard)) stuckAboveCard = true;
     }
     check("テスト8: ドラッグでイギリスをカードの裏側へ動かしても、ラベルがカード上端に張り付いたまま残らない", !stuckAboveCard);
 
