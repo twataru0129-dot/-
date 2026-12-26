@@ -438,6 +438,51 @@ async function readClearProgress(page) {
     await page.close();
   }
 
+  // ========================================================
+  // テスト10(PR #209残課題対応): 約4秒経過後に正解した場合、ノーミスでは
+  // あるが満点クリアではないこと(noMistakes/noMissClearとperfectClearの
+  // 区別)を確認する。
+  //
+  // Playwrightのclock機能(page.clock)は、install()を実際のコース開始前に
+  // 行えば計算上はcomputeScore()と整合する値を返すことを別途確認したが、
+  // install()から各設問のタイマー起動までに生じる実時間のオーバーヘッドが
+  // 環境によって変動するため、「厳密にX.XX秒」を再現性高く狙い撃ちする
+  // 手段としては不向きであり(ページ読込前にinstallしないと
+  // performance.now()のエポックがタイマー起動時点のものとずれて
+  // elapsedSecondsが0扱いになる、という別の罠もある)、かつ本プロジェクトは
+  // 既にテスト4で「clockのfastForwardはglobe.glのrAF駆動レンダリングと
+  // 衝突しテスト環境固有の副作用が出る」ことを確認済みである。
+  // そのため、ここでは本番のFindCountryTimer(performance.now()駆動)を
+  // 一切介さず、実時間を約4秒待ってから正解タップするという、テスト4
+  // (実時間21秒待ち)と同じ考え方の最小構成を採用する。これにより
+  // 「3.00秒以内のみ1,000点」という確定仕様(本番computeScore)を実際に
+  // 経由した、嘘のないelapsedSeconds/pointsが得られる
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await startCourse(page, base, 0, 5);
+    await warmUpGlobe(page);
+
+    await page.waitForTimeout(4000); // 本物の時間経過(クロック偽装なし)
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await proceedPastNameEntryIfShown(page);
+    await drainTrophyAwardScreens(page);
+    for (let i = 0; i < 4; i++) await answerCorrectAndAdvance(page); // Q2〜Q5は即タップ
+
+    const record = await readLastPlayRecord(page);
+    const q1 = record && record.results[0];
+    check("テスト10(前提): Q1の実測elapsedSecondsが3.00秒を超えている(約4秒待った結果)", q1 && q1.elapsedSeconds > 3.0);
+    check("テスト10(前提): Q1の得点が1,000点未満になっている(確定仕様どおり3秒超過分が減点された)", q1 && q1.points < 1000 && q1.points > 0);
+    check("テスト10: ライフは一度も失っていないためnoMistakes===true", record && record.noMistakes === true);
+    check("テスト10: ノーミスクリアとしても成立する(noMissClear===true)", record && record.noMissClear === true);
+    check("テスト10: しかし全問1,000点ではないため満点クリアではない(perfectClear===false)", record && record.perfectClear === false);
+
+    await page.close();
+  }
+
   check("全テストでコンソール/ページエラーが発生していない", consoleErrors.length === 0);
   if (consoleErrors.length) console.log("consoleErrors:", consoleErrors);
 
