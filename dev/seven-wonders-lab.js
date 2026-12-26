@@ -84,7 +84,12 @@
     clearLock(questionId);
     const q = (typeof SEVEN_WONDERS_QUESTIONS_BY_ID !== "undefined") ? SEVEN_WONDERS_QUESTIONS_BY_ID[questionId] : null;
     if (!q) return;
-    PuzzleModule.open({ questionId, questionText: q.questionText });
+    // 本番(js/app.js)と同じく、PuzzleModule.open()が別タブでのプロフィール
+    // 切替・削除を理由にfalseを返した場合は画面遷移しない
+    // (2026-12 販売前総合品質点検で発覚: このラボだけopen()の戻り値を
+    // 無視しており、本番側で既に修正済みのPUZZLE-02を再現できていなかった)
+    const opened = PuzzleModule.open({ questionId, questionText: q.questionText });
+    if (!opened) return;
     showScreen("screen-puzzle-flag-select");
   }
 

@@ -3,38 +3,25 @@
 //
 // dev/seven-wonders-lab-boot.jsと全く同じ仕組み(index.htmlの<body>を
 // そのまま取得して#wfq-lab-app-rootへ注入し、本番と同じ<script>群を同じ
-// 順序で読み込む)。本番のfile一覧が変わった場合は、7不思議ラボ側の
-// PRODUCTION_SCRIPTSと合わせてこちらも更新すること。
+// 順序で読み込む)。
+//
+// 本番のスクリプト一覧は、以前はここに手書きで複製した配列
+// (PRODUCTION_SCRIPTS)を保持していたが、index.html側にスクリプトが
+// 追加・削除された際にこちらの更新を忘れると、本番と異なる構成の
+// ページでラボが動いてしまい、不具合の原因になっていた
+// (2026-12 販売前総合品質点検で発覚: nameframes.js・myprofile.js・
+// favoriteselect.js・titleselect.js・encyclopedia-profiles.js・
+// encyclopedia-regions.js・sharecore.js・profileshare.js・gameshare.js
+// の9ファイルが不足していた)。
+// 今後同じ食い違いが再発しないよう、fetchしたindex.html自身が持つ
+// <script src="...">の並びをそのまま読み取って使う(手書きの複製を
+// 廃止し、常にindex.htmlと完全に一致することを構造的に保証する)
 //
 // fetch("index.html")を使うため、file://で直接このファイルを開いても
 // 動作しない。ローカルのHTTPサーバー経由で開くこと。
 // ==========================================================
 (function () {
   "use strict";
-
-  const PRODUCTION_SCRIPTS = [
-    "js/countries.js",
-    "js/profile.js",
-    "js/puzzle-questions.js",
-    "js/seven-wonders-questions.js",
-    "js/map-regions.js",
-    "js/map-colors.js",
-    "js/map-uk-regions.js",
-    "js/capital-display.js",
-    "js/encyclopedia-data.js",
-    "js/storage.js",
-    "js/trophy.js",
-    "js/sound.js",
-    "js/quiz.js",
-    "js/certificate.js",
-    "js/map.js",
-    "js/encyclopedia.js",
-    "js/review.js",
-    "js/findcountry.js",
-    "js/puzzle-judge.js",
-    "js/puzzle.js",
-    "js/app.js",
-  ];
 
   function loadScriptsSequentially(srcs, index, onDone, onError) {
     if (index >= srcs.length) { onDone(); return; }
@@ -68,10 +55,24 @@
     }
 
     const parsed = new DOMParser().parseFromString(html, "text/html");
-    parsed.querySelectorAll("script").forEach((el) => el.remove());
+    // index.html自身が読み込んでいる<script src="...">の並びを、本番と
+    // 完全に同じ順序でそのまま使う。相対パス("./js/xxx.js")の先頭の
+    // "./"は、このページ自体の<base href="../">により解決基準が
+    // index.htmlと同じ(リポジトリルート)になるため、素直に取り除くだけでよい
+    const scriptEls = Array.from(parsed.querySelectorAll("script"));
+    const PRODUCTION_SCRIPTS = scriptEls
+      .map((el) => el.getAttribute("src"))
+      .filter((src) => !!src)
+      .map((src) => src.replace(/^\.\//, ""));
+    scriptEls.forEach((el) => el.remove());
 
     const root = document.getElementById("wfq-lab-app-root");
     root.innerHTML = parsed.body.innerHTML;
+
+    if (PRODUCTION_SCRIPTS.length === 0) {
+      showFatalError("index.htmlから読み込むべき本番スクリプトが1件も見つかりませんでした。index.htmlの構造が変わっていないか確認してください。");
+      return;
+    }
 
     loadScriptsSequentially(
       PRODUCTION_SCRIPTS,
@@ -84,9 +85,27 @@
         // 1件だけ用意する。js/storage.js・js/trophy.jsの保存キー接頭辞は
         // スクリプト読み込み時に一度だけ確定するため、本番のプロフィール
         // 作成・切り替えと全く同じ考え方で、作成直後にページを再読み込み
-        // して正しい接頭辞で再初期化させる(initApp()は呼ばない)
-        if (typeof window.ProfileModule !== "undefined" && !window.ProfileModule.hasAnyProfile()) {
-          window.ProfileModule.createProfile({ name: "ラボ", flagId: "jp" });
+        // して正しい接頭辞で再初期化させる(initApp()は呼ばない)。
+        //
+        // js/profile.jsはProfileModuleを`const ProfileModule = {...}`で
+        // 宣言しており(トップレベルのconst/letはwindowのプロパティには
+        // ならない)、`window.ProfileModule`は常にundefinedになる。
+        // このファイル自身も含め、動的に挿入した<script>は同じグローバル
+        // スコープ(レキシカル環境)を共有するため、window.を介さずに
+        // 素のProfileModuleとして参照する必要がある
+        // (2026-12 販売前総合品質点検で発覚: この参照ミスにより、ラボ専用
+        // プロフィールが一度も作成されず、保存先の接頭辞が
+        // "wfq_v1_lab__pending_"のままとなり、PROFILE-01Dの保護機能に
+        // よってラボでのすべての保存操作が拒否されていた)
+        if (typeof ProfileModule !== "undefined" && !ProfileModule.hasAnyProfile()) {
+          const result = ProfileModule.createProfile({ name: "ラボ", flagId: "jp" });
+          if (!result || !result.ok) {
+            // 作成に失敗したまま再読み込みすると、再読み込み後も
+            // hasAnyProfile()がfalseのままでこの分岐に戻り、無限リロードに
+            // 陥ってしまう。失敗時は再読み込みせず、エラーとして表示する
+            showFatalError(`ラボ専用プロフィールの作成に失敗しました: ${result && result.error ? result.error : "不明なエラー"}`);
+            return;
+          }
           window.location.reload();
           return;
         }
