@@ -68,6 +68,52 @@ async function openMapAndSelectUk(page, base) {
   await page.waitForTimeout(1500);
 }
 
+// 販売前追加調査(PR #208フォローアップ)での指摘: 固定待機時間(以前は
+// 6000ms等)だけでは、OrbitControlsのdamping(慣性)によるカメラの
+// 自然な収束が本当に終わっているかを保証できない環境がある(調査では、
+// 固定待機相当の時点から無操作でも経度が約0.7度動き続けた例を確認)。
+// 収束前に基準値(before)を取ってしまうと、その後の自然な残留ドリフトを
+// 「ボタン操作によるカメラ移動」と誤認識しかねない。指定した値
+// (getValuesが返す数値配列)を一定間隔で読み、連続して十分小さい変化量に
+// 収まった時点で「収束した」とみなす。タイムアウトまでに収束しなかった
+// 場合も、その時点の最新値をそのまま返す
+async function waitForStableValues(page, getValues, options) {
+  const timeoutMs = (options && options.timeoutMs) || 8000;
+  const intervalMs = (options && options.intervalMs) || 100;
+  const stableChecks = (options && options.stableChecks) || 3;
+  const epsilon = (options && options.epsilon) || 0.1;
+  let prev = await page.evaluate(getValues);
+  let stableCount = 0;
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await page.waitForTimeout(intervalMs);
+    const cur = await page.evaluate(getValues);
+    const maxDelta = Math.max(...prev.map((v, i) => Math.abs(v - cur[i])));
+    if (Number.isFinite(maxDelta) && maxDelta < epsilon) {
+      stableCount += 1;
+      if (stableCount >= stableChecks) return cur;
+    } else {
+      stableCount = 0;
+    }
+    prev = cur;
+  }
+  return prev;
+}
+// #map-uk-region-labelsの各ラベルのstyle.left/topを、キー順に並べた
+// 数値配列として取り出す(waitForStableValuesにそのまま渡せる形)。
+// 非表示(hidden)のラベルはstyle値が更新されなくなるため除外する
+// (このテストでは4構成国すべてが常に表示されている前提のため、通常は
+// 全件そのまま対象になる)
+function labelPositionsFlatForStability() {
+  const els = Array.from(document.querySelectorAll("#map-uk-region-labels .map-uk-region-label")).filter(
+    (e) => !e.classList.contains("hidden")
+  );
+  els.sort((a, b) => (a.dataset.ukConstituentKey > b.dataset.ukConstituentKey ? 1 : -1));
+  const out = [];
+  els.forEach((e) => { out.push(parseFloat(e.style.left), parseFloat(e.style.top)); });
+  return out;
+}
+
 (async () => {
   const browser = await chromium.launch();
   const server = await startServer();
@@ -89,8 +135,9 @@ async function openMapAndSelectUk(page, base) {
     // OrbitControlsのdamping(慣性)により、検索選択時のpointOfViewアニメーション
     // (1200ms)の後もラベル位置がごくわずかに数秒かけて収束し続ける(本改修とは
     // 無関係の既存の挙動)。カード選択によるカメラ非移動を厳密に検証するため、
-    // この減衰が十分収まってから基準値を取る
-    await page.waitForTimeout(6000);
+    // 固定待機ではなく実際の収束(カメラ姿勢に追従するラベル座標の安定)を
+    // 確認してから基準値を取る
+    await waitForStableValues(page, labelPositionsFlatForStability);
 
     async function labelPositions() {
       return page.$$eval("#map-uk-region-labels .map-uk-region-label", (els) =>
@@ -119,19 +166,21 @@ async function openMapAndSelectUk(page, base) {
     const before = await labelPositions();
     const walesCard = await page.$('.map-uk-constituent-card[data-uk-constituent-key="wales"]');
     await walesCard.click();
-    await page.waitForTimeout(1200); // 以前の実装ではここでpointOfViewのアニメーションが走っていた
+    // 以前の実装ではここでpointOfViewのアニメーションが走っていた。固定待機
+    // ではなく、カメラ姿勢に追従するラベル座標が実際に収束したことを確認する
+    await waitForStableValues(page, labelPositionsFlatForStability);
     const afterWales = await labelPositions();
     check("テスト1: ウェールズのカード選択でラベル座標がほぼ変化しない(カメラが動いていない)", maxDelta(before, afterWales) < DRIFT_TOLERANCE_PX);
 
     const niCard = await page.$('.map-uk-constituent-card[data-uk-constituent-key="northern_ireland"]');
     await niCard.click();
-    await page.waitForTimeout(1200);
+    await waitForStableValues(page, labelPositionsFlatForStability);
     const afterNi = await labelPositions();
     check("テスト1: 北アイルランドのカード選択でラベル座標がほぼ変化しない(カメラが動いていない)", maxDelta(before, afterNi) < DRIFT_TOLERANCE_PX);
 
     // 再タップして解除してもカメラは動かない
     await niCard.click();
-    await page.waitForTimeout(800);
+    await waitForStableValues(page, labelPositionsFlatForStability);
     const afterDeselect = await labelPositions();
     check("テスト1: 個別選択の解除でもラベル座標がほぼ変化しない(カメラが動いていない)", maxDelta(before, afterDeselect) < DRIFT_TOLERANCE_PX);
 
@@ -147,7 +196,9 @@ async function openMapAndSelectUk(page, base) {
     consoleErrors.length = 0;
     const page = await newPage(browser, consoleErrors, { width: 1200, height: 900 });
     await openMapAndSelectUk(page, base);
-    await page.waitForTimeout(6000); // 検索選択時のpointOfViewアニメーション・damping減衰を待つ(テスト1と同じ理由)
+    // 検索選択時のpointOfViewアニメーション・damping減衰(テスト1と同じ理由)を
+    // 固定待機ではなく実際の収束で確認する
+    await waitForStableValues(page, labelPositionsFlatForStability);
 
     const canvas = await page.$("#map-globe-container canvas");
     const box = await canvas.boundingBox();
@@ -158,8 +209,9 @@ async function openMapAndSelectUk(page, base) {
     await page.mouse.wheel(0, -300);
     await page.waitForTimeout(500);
     await page.mouse.wheel(0, -300);
-    // ホイール操作によるOrbitControls自体のdamping(慣性)が収まるまで待ってから基準値を取る
-    await page.waitForTimeout(3000);
+    // ホイール操作によるOrbitControls自体のdamping(慣性)が収まるまで、
+    // 固定待機ではなく実際の収束を確認してから基準値を取る
+    await waitForStableValues(page, labelPositionsFlatForStability);
 
     async function labelPositions() {
       return page.$$eval("#map-uk-region-labels .map-uk-region-label", (els) =>
@@ -182,7 +234,7 @@ async function openMapAndSelectUk(page, base) {
 
     const englandCard = await page.$('.map-uk-constituent-card[data-uk-constituent-key="england"]');
     await englandCard.click();
-    await page.waitForTimeout(1200);
+    await waitForStableValues(page, labelPositionsFlatForStability);
     const afterCardTap = await labelPositions();
     check("テスト2: 手動ズーム後にカードを選択してもラベル座標がほぼ変化しない(ズーム倍率が変化しない)", maxDelta(afterManualZoom, afterCardTap) < DRIFT_TOLERANCE_PX);
 

@@ -60,6 +60,35 @@ async function openMapAndSelectUk(page) {
   await page.waitForTimeout(1800);
 }
 
+// 販売前追加調査(PR #208フォローアップ)での指摘: 固定待機時間だけでは
+// カメラ(およびそれに追従するラベル・指示線)の移動が実際に収束したことを
+// 保証できない。指定した値(getValuesが返す数値配列)を一定間隔で読み、
+// 連続して十分小さい変化量に収まった時点で「収束した」とみなす。
+// タイムアウトまでに収束しなかった場合も、その時点の最新値をそのまま
+// 返す(固定待機の単純な延長ではなく、実測で判定を打ち切る)
+async function waitForStableValues(page, getValues, options) {
+  const timeoutMs = (options && options.timeoutMs) || 4000;
+  const intervalMs = (options && options.intervalMs) || 80;
+  const stableChecks = (options && options.stableChecks) || 3;
+  const epsilon = (options && options.epsilon) || 0.05;
+  let prev = await page.evaluate(getValues);
+  let stableCount = 0;
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await page.waitForTimeout(intervalMs);
+    const cur = await page.evaluate(getValues);
+    const maxDelta = Math.max(...prev.map((v, i) => Math.abs(v - cur[i])));
+    if (Number.isFinite(maxDelta) && maxDelta < epsilon) {
+      stableCount += 1;
+      if (stableCount >= stableChecks) return cur;
+    } else {
+      stableCount = 0;
+    }
+    prev = cur;
+  }
+  return prev;
+}
+
 (async () => {
   const consoleErrors = [];
   const browser = await chromium.launch();
@@ -321,18 +350,29 @@ async function openMapAndSelectUk(page) {
     await page.goto(base, { waitUntil: "load" });
     await openMapAndSelectUk(page);
 
+    await page.click("#map-card-close");
+    await page.waitForTimeout(400);
+    // 再度選択し直して(閉じると選択解除されるため)、スコットランドの
+    // 実アンカー位置を直接タップする。
+    // 販売前追加調査(PR #208フォローアップ)での指摘: 以前はここで最初の
+    // 検索時に読んだ指示線の始点座標(閉じる前)を使い回していたが、検索の
+    // たびにカメラの着地位置が(自動回転の残留分により)わずかに変わり得る
+    // ため、座標が古くなって実際のタップ対象とずれることがあった。
+    // 再検索のたびに、カメラ(とそれに追従する指示線)の移動が実際に収束
+    // するのを待ってから、クリック直前に改めて現在の指示線座標を読み直す
+    await page.fill("#map-search-input", "イギリス");
+    await page.waitForTimeout(300);
+    await page.click("#map-search-results li, #map-search-results button");
+    await waitForStableValues(page, () => {
+      const el = document.querySelector('#map-uk-region-lines .map-uk-region-line[data-uk-constituent-key="scotland"]');
+      return el ? [parseFloat(el.getAttribute("x1")), parseFloat(el.getAttribute("y1"))] : [NaN, NaN];
+    });
+    // カードを閉じる(= 指示線レイヤーが消える)直前の、収束済みの座標を
+    // 読む。この値がそのままクリック対象になる
     const anchorLine = await page.$eval(
       '#map-uk-region-lines .map-uk-region-line[data-uk-constituent-key="scotland"]',
       (el) => ({ x1: el.getAttribute("x1"), y1: el.getAttribute("y1") })
     );
-    await page.click("#map-card-close");
-    await page.waitForTimeout(400);
-    // 再度選択し直して(閉じると選択解除されるため)、スコットランドの
-    // 実アンカー位置を直接タップする
-    await page.fill("#map-search-input", "イギリス");
-    await page.waitForTimeout(300);
-    await page.click("#map-search-results li, #map-search-results button");
-    await page.waitForTimeout(1800);
     await page.click("#map-card-close");
     await page.waitForTimeout(400);
 

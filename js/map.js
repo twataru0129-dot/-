@@ -1156,9 +1156,11 @@ const MapModule = (() => {
   function dotVec(a, b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
   }
-  // 緯度経度(+高度)をスクリーン上のピクセル座標に変換する。
-  // 地球の裏側にある場合や画面外に大きく外れる場合はnullを返す。
-  function projectLatLngToScreen(lat, lng, altitude) {
+  // 背面除外(地球の裏側)・投影不能(無限大/NaN)の判定だけを行い、画面外
+  // クリップ(±15%マージン)は行わない内部共通処理。戻り値はコンテナ座標系の
+  // 生のピクセル値で、コンテナの範囲を大きく超える値を取り得る
+  // (呼び出し側がさらに画面外クリップを行うかどうかを選べるようにするため)
+  function projectLatLngRaw(lat, lng, altitude) {
     if (!globeInstance) return null;
     const camera = globeInstance.camera();
     if (!camera || typeof globeInstance.getScreenCoords !== "function") return null;
@@ -1178,13 +1180,35 @@ const MapModule = (() => {
     const screen = globeInstance.getScreenCoords(lat, lng, altitude);
     if (!screen || !Number.isFinite(screen.x) || !Number.isFinite(screen.y)) return null;
 
+    return { x: screen.x, y: screen.y };
+  }
+  // 緯度経度(+高度)をスクリーン上のピクセル座標に変換する。
+  // 地球の裏側にある場合や画面外に大きく外れる場合はnullを返す。
+  function projectLatLngToScreen(lat, lng, altitude) {
+    const screen = projectLatLngRaw(lat, lng, altitude);
+    if (!screen) return null;
+
     const container = $("map-globe-container");
     const w = container.clientWidth;
     const h = container.clientHeight;
     // 画面から大きく外れた位置(以前のNDC±1.15相当のマージン)は非表示にする
     if (screen.x < -0.15 * w || screen.x > 1.15 * w || screen.y < -0.15 * h || screen.y > 1.15 * h) return null;
 
-    return { x: screen.x, y: screen.y };
+    return screen;
+  }
+  // 販売前追加調査(PR #208フォローアップ)での指摘: イギリス4構成国の
+  // 見かけの大きさ(縮尺)を推定するwholeSpanPx計算に、画面外クリップ済みの
+  // projectLatLngToScreen()を使うと、スコットランド・イングランドの
+  // いずれか一方だけが画面外クリップでnullになった場合に点間距離を0と
+  // みなしてしまい、70px未満の省略閾値により、実際には画面内に見えている
+  // もう一方の構成国のラベルまで誤って消えてしまっていた(投影不能(背面)
+  // による非表示と、画面外クリップによる非表示を区別できていなかったのが
+  // 原因)。縮尺の算出だけは、背面除外(地球の裏側)は維持しつつ、画面外
+  // クリップ前の有限な投影座標を使うことで、この2つを区別する。個別の
+  // 可視性判定(safeRect・衝突回避)は従来どおりprojectLatLngToScreen()を
+  // 使い続けるため、この関数は縮尺推定専用とする
+  function projectLatLngToScreenForScale(lat, lng, altitude) {
+    return projectLatLngRaw(lat, lng, altitude);
   }
   // ワールド座標(three.jsのXYZ)の1点を、現在のカメラでスクリーンのピクセル座標に
   // 投影する。globeInstance.getScreenCoords()は緯度経度+高度しか受け付けないため、
@@ -1987,6 +2011,40 @@ const MapModule = (() => {
     globeInstance.controls().autoRotate = false;
   }
 
+  // 販売前追加調査(PR #208フォローアップ)で特定された、検索・ランダム選択時の
+  // 着地位置ずれの修正。globe.glが構築するOrbitControlsはenableDamping=true・
+  // dampingFactor=0.1(ベンダーファイル内のデフォルト)で動作しており、
+  // autoRotate=falseにした直後も、回転中に蓄積した内部の回転デルタが
+  // ダンピングにより何フレームにもわたって緩やかに減衰し続ける。この残留分が、
+  // 直後に開始するpointOfView()のアニメーションと同じフレームでcontrols.update()
+  // により適用され続けるため、検索の着地位置が目標の緯度経度から数十px単位で
+  // ずれていた(添付調査報告書で実測: 初回検索で最大13度以上の経度ずれ)。
+  // OrbitControlsの非公開変数(_sphericalDelta等)を直接書き換えるのではなく、
+  // 標準公開APIのenableDampingフラグを一時的にfalseへ切り替えてupdate()を
+  // 1回呼ぶことで、ライブラリ自身の通常の減衰ロジック自体に残留分を即座に
+  // 一括消費させる(enableDamping=falseのときのOrbitControls.update()は、
+  // 残留デルタを1回で適用してから0にリセットする)。この消費自体はカメラの
+  // 位置・向き・注視点を変化させてしまうため、消費前の姿勢を保存しておき、
+  // 消費直後に書き戻すことで、呼び出し元から見てカメラが一切動いていない
+  // ように見せる。enableDampingは必ず元の値に戻し(恒久的な無効化はしない)、
+  // 以後のユーザーの手動ドラッグ操作には一切影響しない
+  function drainResidualOrbitMomentum() {
+    if (!globeInstance) return;
+    const controls = globeInstance.controls();
+    const camera = globeInstance.camera();
+    if (!controls || !camera || !camera.position || !camera.quaternion || !controls.target) return;
+    const savedPosition = camera.position.clone();
+    const savedQuaternion = camera.quaternion.clone();
+    const savedTarget = controls.target.clone();
+    const wasDamping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = wasDamping;
+    camera.position.copy(savedPosition);
+    camera.quaternion.copy(savedQuaternion);
+    controls.target.copy(savedTarget);
+  }
+
   // ---------- ズーム操作の検出(No.190「迷いなき一撃」用) ----------
   function markZoomUsed() {
     zoomUsedSinceReset = true;
@@ -2166,6 +2224,11 @@ const MapModule = (() => {
         stopLabelTracking();
       }
       if (moveCamera) {
+        // 自動回転停止直後に残っている可能性のある慣性回転を、新しい移動を
+        // 開始する前に消し切っておく(drainResidualOrbitMomentum参照)。
+        // これを行わないと、直前まで回転していた場合(初回検索時など)に
+        // 着地位置が目標からずれる
+        drainResidualOrbitMomentum();
         // 現在の視点を大きく失わない程度に、対象の国へゆっくり移動する。
         // 実ポリゴンに基づく代表点(anchorForCountry)へ、国・地域の実際の
         // 大きさに応じたズーム(computeAutoZoom)で移動し、情報カードに隠れない
@@ -2409,8 +2472,8 @@ const MapModule = (() => {
     const englandDef = defs.find((d) => d.key === "england");
     let wholeSpanPx = Infinity;
     if (scotlandDef && englandDef) {
-      const p1 = projectLatLngToScreen(scotlandDef.anchorLat, scotlandDef.anchorLng, PIN_OBJECT_ALTITUDE);
-      const p2 = projectLatLngToScreen(englandDef.anchorLat, englandDef.anchorLng, PIN_OBJECT_ALTITUDE);
+      const p1 = projectLatLngToScreenForScale(scotlandDef.anchorLat, scotlandDef.anchorLng, PIN_OBJECT_ALTITUDE);
+      const p2 = projectLatLngToScreenForScale(englandDef.anchorLat, englandDef.anchorLng, PIN_OBJECT_ALTITUDE);
       wholeSpanPx = p1 && p2 ? Math.hypot(p1.x - p2.x, p1.y - p2.y) : 0;
     }
     const tooSmallToLabel = wholeSpanPx < 70;
