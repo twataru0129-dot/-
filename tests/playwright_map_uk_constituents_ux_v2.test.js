@@ -75,13 +75,18 @@ async function openMapAndSelectUk(page, base) {
 // 収束前に基準値(before)を取ってしまうと、その後の自然な残留ドリフトを
 // 「ボタン操作によるカメラ移動」と誤認識しかねない。指定した値
 // (getValuesが返す数値配列)を一定間隔で読み、連続して十分小さい変化量に
-// 収まった時点で「収束した」とみなす。タイムアウトまでに収束しなかった
-// 場合も、その時点の最新値をそのまま返す
+// 収まった時点で「収束した」とみなす。
+// 2回目の追加指摘(販売前追加調査フォローアップ): タイムアウトまでに
+// 収束しなかった場合に収束前の値をそのまま返すと、非表示・欠落・古い
+// 座標のまま「収束済み」として扱われてしまう。明確な失敗として検知
+// できるよう、ここで必ず例外を投げる(固定待機への単純な置き換えや、
+// タイムアウトの単純延長では解決しない)
 async function waitForStableValues(page, getValues, options) {
   const timeoutMs = (options && options.timeoutMs) || 8000;
   const intervalMs = (options && options.intervalMs) || 100;
   const stableChecks = (options && options.stableChecks) || 3;
   const epsilon = (options && options.epsilon) || 0.1;
+  const label = (options && options.label) || "waitForStableValues";
   let prev = await page.evaluate(getValues);
   let stableCount = 0;
   const start = Date.now();
@@ -97,20 +102,31 @@ async function waitForStableValues(page, getValues, options) {
     }
     prev = cur;
   }
-  return prev;
+  throw new Error(`${label}: ${timeoutMs}ms以内に収束しませんでした(最後の値: ${JSON.stringify(prev)})`);
 }
-// #map-uk-region-labelsの各ラベルのstyle.left/topを、キー順に並べた
-// 数値配列として取り出す(waitForStableValuesにそのまま渡せる形)。
-// 非表示(hidden)のラベルはstyle値が更新されなくなるため除外する
-// (このテストでは4構成国すべてが常に表示されている前提のため、通常は
-// 全件そのまま対象になる)
+// #map-uk-region-labelsの各ラベルのstyle.left/topを、常に固定の4構成国
+// キー順(england, northern_ireland, scotland, wales)で取り出す
+// (waitForStableValuesにそのまま渡せる形)。
+// 2回目の追加指摘: 以前は非表示(hidden)のラベルを配列からフィルタで
+// 除外していたため、ポーリングの途中で表示/非表示が切り替わると配列の
+// 長さや要素の対応関係がずれ、別のラベル同士を比較してしまう恐れが
+// あった(このテストでは4構成国が常に表示されている前提のため普段は
+// 問題にならないが、前提が崩れた場合に誤って「収束した」と判定しない
+// よう、非表示・要素欠落は必ずNaNとして明示し、キーごとの位置を固定する
 function labelPositionsFlatForStability() {
-  const els = Array.from(document.querySelectorAll("#map-uk-region-labels .map-uk-region-label")).filter(
-    (e) => !e.classList.contains("hidden")
-  );
-  els.sort((a, b) => (a.dataset.ukConstituentKey > b.dataset.ukConstituentKey ? 1 : -1));
+  // page.evaluate(fn)はfnをtoString()で直列化してブラウザ側で評価するため、
+  // 外側(Node.js側)のconstをクロージャ経由で参照できない。関数本体の
+  // 内側に定数を置く
+  const keys = ["england", "northern_ireland", "scotland", "wales"];
   const out = [];
-  els.forEach((e) => { out.push(parseFloat(e.style.left), parseFloat(e.style.top)); });
+  keys.forEach((key) => {
+    const el = document.querySelector(`#map-uk-region-labels .map-uk-region-label[data-uk-constituent-key="${key}"]`);
+    if (!el || el.classList.contains("hidden")) {
+      out.push(NaN, NaN);
+    } else {
+      out.push(parseFloat(el.style.left), parseFloat(el.style.top));
+    }
+  });
   return out;
 }
 
