@@ -81,6 +81,74 @@ async function tapWrong(page) {
   });
 }
 
+// PR #209残課題対応(項目A): 再挑戦ボタンの表示待ちが万一タイムアウトした
+// 場合に、原因究明に使える診断情報(現在の問題ID・ミス履歴・画面/ボタン状態・
+// タイマー表示・コンソールエラー・各操作の時刻)を必ず残す。診断なしの
+// 素のタイムアウト例外でテスト全体を落とすのではなく、呼び出し元が
+// check()で明示的にFAILとして記録し、後続のテストブロックへ進めるようにする
+async function captureDiagnostics(page, consoleErrors) {
+  const state = await page.evaluate(() => {
+    const retryBtn = document.getElementById("findcountry-quiz-retry");
+    const activeScreen = document.querySelector(".screen.active");
+    return {
+      currentCountryId: (typeof FindCountryModule !== "undefined" && FindCountryModule.getCurrentCountryId)
+        ? FindCountryModule.getCurrentCountryId() : "N/A",
+      mistakeEvents: (typeof FindCountryModule !== "undefined" && FindCountryModule.getMistakeEvents)
+        ? FindCountryModule.getMistakeEvents() : [],
+      activeScreenId: activeScreen ? activeScreen.id : null,
+      retryHidden: retryBtn ? retryBtn.classList.contains("hidden") : null,
+      retryDisabled: retryBtn ? retryBtn.disabled : null,
+      resultText: document.getElementById("findcountry-quiz-result-text")
+        ? document.getElementById("findcountry-quiz-result-text").textContent : null,
+      livesText: document.getElementById("findcountry-quiz-lives")
+        ? document.getElementById("findcountry-quiz-lives").textContent : null,
+      timerText: document.getElementById("findcountry-quiz-timer")
+        ? document.getElementById("findcountry-quiz-timer").textContent : null,
+    };
+  }).catch((e) => ({ evaluateError: String(e) }));
+  return { capturedAtMs: Date.now(), ...state, consoleErrorsSoFar: consoleErrors.slice() };
+}
+
+// 不正解タップ1回がwrongイベントとしてちょうど1件・正しいkind/order/livesで
+// 記録されること、かつ「もう一度さがす」ボタンが実際に現れることを確認する。
+// タイムアウト時は診断情報を残したうえで{ok:false}を返し、呼び出し元が
+// check()でFAILを記録できるようにする(無条件PASS・例外の握り潰しはしない)
+async function tapWrongAndExpectRetry(page, consoleErrors, label) {
+  const before = await page.evaluate(() => ({
+    currentCountryId: FindCountryModule.getCurrentCountryId(),
+    eventCount: FindCountryModule.getMistakeEvents().length,
+  }));
+  const tStart = Date.now();
+  const wrongId = await tapWrong(page);
+  let ok = true;
+  let diagnostics = null;
+  try {
+    await page.waitForSelector("#findcountry-quiz-retry:not(.hidden)", { timeout: 5000 });
+  } catch (e) {
+    ok = false;
+    diagnostics = await captureDiagnostics(page, consoleErrors);
+    diagnostics.waitErrorMessage = String(e && e.message || e);
+    diagnostics.waitStartedAtMs = tStart;
+    diagnostics.waitFailedAfterMs = Date.now() - tStart;
+    diagnostics.beforeTapState = before;
+    diagnostics.wrongIdTapped = wrongId;
+    console.log(`[診断:${label}] 再挑戦ボタンの表示待ちがタイムアウトしました:`, JSON.stringify(diagnostics, null, 2));
+    return { ok, before, wrongId, diagnostics };
+  }
+  const events = await getMistakeEvents(page);
+  const newEvent = events[events.length - 1];
+  const exactlyOneNewWrong = events.length === before.eventCount + 1 && newEvent && newEvent.kind === "wrong";
+  const correctOrder = newEvent && newEvent.order === before.eventCount + 1;
+  if (!exactlyOneNewWrong || !correctOrder) {
+    diagnostics = await captureDiagnostics(page, consoleErrors);
+    diagnostics.beforeTapState = before;
+    diagnostics.wrongIdTapped = wrongId;
+    diagnostics.eventsAfterTap = events;
+    console.log(`[診断:${label}] wrongイベントの記録内容が期待と異なります:`, JSON.stringify(diagnostics, null, 2));
+  }
+  return { ok, before, wrongId, newEvent, exactlyOneNewWrong, correctOrder, events };
+}
+
 async function clickRetry(page) {
   await page.waitForSelector("#findcountry-quiz-retry:not(.hidden)", { timeout: 5000 });
   await page.click("#findcountry-quiz-retry");
@@ -141,16 +209,39 @@ async function readLastPlayRecord(page) {
 
   // ========================================================
   // テスト1: 同じ問題で2回誤答した場合、wrongイベントが2件記録される
+  // (PR #209残課題対応: 1回の誤答タップがちょうど1件・正しいkind/orderで
+  // 記録されること、かつ「もう一度さがす」後に同じ問題がタップ可能な
+  // 状態へ正しく戻ることを、各ステップごとに明示的に確認する)
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5); // 初級5問
+    const q1Id = await page.evaluate(() => FindCountryModule.getCurrentCountryId());
 
-    await tapWrong(page);
-    await clickRetry(page);
-    await tapWrong(page);
-    await clickRetry(page);
-    await tapCorrect(page); // 3回目でようやく正解、Q1を確定させる
+    const r1 = await tapWrongAndExpectRetry(page, consoleErrors, "テスト1-1回目");
+    check("テスト1: 1回目の誤答タップ直後に再挑戦ボタンが表示される", r1.ok === true);
+    check("テスト1: 1回目の誤答がwrongイベントとしてちょうど1件・正しいorderで記録される", r1.ok && r1.exactlyOneNewWrong && r1.correctOrder);
+    check("テスト1: 1回目の誤答でライフが4に正しく減っている", r1.ok && r1.newEvent && r1.newEvent.livesAfter === 4);
+    if (r1.ok) {
+      await page.click("#findcountry-quiz-retry");
+      await page.waitForTimeout(100);
+      const sameQuestionAfterRetry = await page.evaluate(() => FindCountryModule.getCurrentCountryId());
+      check("テスト1: 「もう一度さがす」後も同じ問題のままである", sameQuestionAfterRetry === q1Id);
+      // 同じ問題が再びタップ可能(answered===trueのまま固着していない)状態に
+      // 戻っていることを、実際に正解をタップして確認する(受理されなければ
+      // handleTapの先頭にあるquizState.answeredガードで無視され続け、
+      // 結果が一切変化しないため、ここでは「別の不正解」を試して確実に
+      // 2件目のwrongイベントが積まれることをもって再受理を確認する)
+      const r2 = await tapWrongAndExpectRetry(page, consoleErrors, "テスト1-2回目(再挑戦直後の再受理確認)");
+      check("テスト1: 「もう一度さがす」後、同じ問題への再タップが正しく受理される(固着していない)", r2.ok === true);
+      check("テスト1: 2回目の誤答もwrongイベントとしてちょうど1件追加・正しいorderで記録される", r2.ok && r2.exactlyOneNewWrong && r2.correctOrder);
+      check("テスト1: 2回目の誤答でライフが3に正しく減っている", r2.ok && r2.newEvent && r2.newEvent.livesAfter === 3);
+      if (r2.ok) {
+        await page.click("#findcountry-quiz-retry");
+        await page.waitForTimeout(100);
+        await tapCorrect(page); // 3回目でようやく正解、Q1を確定させる
+      }
+    }
 
     const events = await getMistakeEvents(page);
     const wrongEventsQ1 = events.filter((e) => e.kind === "wrong" && e.questionNumber === 1);
@@ -159,12 +250,14 @@ async function readLastPlayRecord(page) {
     check("テスト1: ライフが4→3と正しく減っている", wrongEventsQ1[0] && wrongEventsQ1[0].livesAfter === 4 && wrongEventsQ1[1].livesAfter === 3);
 
     await page.close();
+  } catch (e) {
+    check(`テスト1: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   // ========================================================
   // テスト2: 誤答後に正解しても、wrongイベントが残る
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5);
 
@@ -186,12 +279,14 @@ async function readLastPlayRecord(page) {
     check("テスト2: ノーミス判定は引き続き正しくfalseになる(results[]が全件correctでも誤判定しない)", record.noMistakes === false);
 
     await page.close();
+  } catch (e) {
+    check(`テスト2: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   // ========================================================
   // テスト3: 誤答→パス→時間切れの順序が正しく記録される
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5);
 
@@ -227,18 +322,24 @@ async function readLastPlayRecord(page) {
     check("テスト3: orderも1,2,3の順になっている", events[0].order === 1 && events[1].order === 2 && events[2].order === 3);
 
     await page.close();
+  } catch (e) {
+    check(`テスト3: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   // ========================================================
   // テスト4: ライフ0になった最後のミスも記録される(beginner_5、5回連続誤答)
+  // (PR #209残課題対応: ゲームオーバーに至った最後の誤答では
+  // showWrongRetryFeedback()自体が呼ばれない=「もう一度さがす」ボタンが
+  // 一度も表示されないことを明示的に確認する)
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5);
 
     for (let i = 0; i < 4; i++) {
-      await tapWrong(page);
-      await clickRetry(page);
+      const r = await tapWrongAndExpectRetry(page, consoleErrors, `テスト4-${i + 1}回目`);
+      check(`テスト4: ${i + 1}回目の誤答後、ライフが残っている間は再挑戦ボタンが表示される`, r.ok === true);
+      if (r.ok) await clickRetry(page);
     }
     // 5回目(最後のライフ)の誤答。再挑戦ボタンは出ずゲームオーバーになる
     await tapWrong(page);
@@ -249,13 +350,25 @@ async function readLastPlayRecord(page) {
     const last = events[events.length - 1];
     check("テスト4: 最後のミスのlivesAfterが0になっている", last && last.livesAfter === 0 && last.kind === "wrong");
 
+    const gameOverState = await page.evaluate(() => {
+      const retryBtn = document.getElementById("findcountry-quiz-retry");
+      return {
+        retryHidden: retryBtn.classList.contains("hidden"),
+        livesText: document.getElementById("findcountry-quiz-lives").textContent,
+      };
+    });
+    check("テスト4: ゲームオーバーの最後の誤答では「もう一度さがす」ボタンが表示されない", gameOverState.retryHidden === true);
+    check("テスト4: ゲームオーバー時のライフ表示が0個になっている", gameOverState.livesText === "🤍🤍🤍🤍🤍");
+
     await page.close();
+  } catch (e) {
+    check(`テスト4: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   // ========================================================
   // テスト5: 新しいゲーム開始時に記録が初期化される
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5);
     await tapWrong(page);
@@ -283,6 +396,8 @@ async function readLastPlayRecord(page) {
     check("テスト5: lastPlayRecordForTestも新しいプレイ開始時にnullへ初期化される", recordAfterRestart === null);
 
     await page.close();
+  } catch (e) {
+    check(`テスト5: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   // ========================================================
@@ -293,7 +408,7 @@ async function readLastPlayRecord(page) {
   // 古い値を保持し続けるのではなく、2プレイ目の開始時点でnullにリセット
   // されていることを確認する)
   // ========================================================
-  {
+  try {
     const page = await newPage(browser, consoleErrors);
     await startCourse(page, base, 0, 5);
     for (let i = 0; i < 5; i++) await answerCorrectAndAdvance(page);
@@ -321,6 +436,8 @@ async function readLastPlayRecord(page) {
     check("テスト6: 中断後も(showResultが呼ばれないため)lastPlayRecordForTestはnullのまま、1プレイ目の古い結果と誤認しない", recordAfterAbandon === null);
 
     await page.close();
+  } catch (e) {
+    check(`テスト6: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
   }
 
   check("全テストでコンソール/ページエラーが発生していない", consoleErrors.length === 0);

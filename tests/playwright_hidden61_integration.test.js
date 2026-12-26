@@ -99,6 +99,10 @@ async function getHiddenAwardedIdsThisPlay(page) {
   return page.evaluate(() => FindCountryModule.getHiddenAwardedIdsThisPlay());
 }
 
+async function readLastPlayRecord(page) {
+  return page.evaluate(() => FindCountryModule.getLastPlayRecordForTest());
+}
+
 async function proceedPastNameEntryIfShown(page) {
   const nameEntryActive = await page.$(".screen.active#screen-findcountry-rankin");
   if (nameEntryActive) {
@@ -252,6 +256,30 @@ async function warmUpGlobe(page) {
     ).then((handle) => handle.jsonValue()).catch(() => getHiddenAwardedIdsThisPlay(page));
     check("テストA: getHiddenAwardedIdsThisPlay()で#229の新規獲得を取得できる", Array.isArray(hiddenIds) && hiddenIds.includes("trophy_229"));
 
+    // PR #209残課題対応(項目C): #229「エンペラータイム」は「1プレイ中に
+    // 3問連続で1,000点」が条件(js/trophy.js)であり、「3問連続正解」では
+    // ない。上の3回のタップは即タップのため通常は3問とも1,000点になるが、
+    // 万一ヘッドレス環境の負荷等で1問でも1,000点未満になっていた場合、
+    // #229の獲得自体は(本番仕様どおり)不成立になり得るのに、上の
+    // isEarned()チェックだけでは「本当に根拠どおり3問連続1,000点だったから
+    // 獲得された」のか「たまたま環境依存で獲得されただけ」なのかを
+    // 区別できない。tests/playwright_findcountry_nomiss_record_logic.
+    // test.jsのテスト5(前提確認)と同じ考え方で、実際に記録された得点を
+    // 読み出して前提を明示的に確認する。この確認のため、残り2問を
+    // 消化してコースを終え、lastPlayRecordForTestで実測値を取得する
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await proceedPastNameEntryIfShown(page);
+    await drainTrophyAwardScreens(page);
+    for (let i = 0; i < 2; i++) await answerCorrectAndAdvance(page);
+
+    const recordA = await readLastPlayRecord(page);
+    const first3Points = recordA && recordA.results.slice(0, 3).map((r) => r.points);
+    check(
+      "テストA(前提): #229判定の根拠となった1〜3問目が実際に記録上も3問連続1,000点だった",
+      Array.isArray(first3Points) && first3Points.length === 3 && first3Points.every((p) => p === 1000)
+    );
+
     await page.close();
   }
 
@@ -329,6 +357,68 @@ async function warmUpGlobe(page) {
       return null;
     });
     check("テストC: 途中中断では最終得点系(#195〜228)が1件も獲得されない", anyFinalScoreEarned === null);
+
+    await page.close();
+  }
+
+  // ========================================================
+  // テストD(PR #209残課題対応): 3問連続1,000点の記録を、本物の時間経過
+  // (約4秒、tests/playwright_findcountry_nomiss_record_logic.test.jsの
+  // テスト10と同じ考え方の実時間待ち。クロック偽装は使わない)による
+  // 970点前後の正解(不正解ではない)で意図的に途切れさせた場合、#229が
+  // 誤って早期獲得されないこと、その後にあらためて正真正銘の3問連続
+  // 1,000点を成立させた場合は正しく獲得されることを確認する
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors);
+    await startCourse(page, base, 0, 10); // 初級10問(6問分の余裕を確保)
+    await warmUpGlobe(page);
+
+    // 1,2問目: 即タップで1,000点
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+
+    // 3問目: 約4秒の実時間待ちの後に正解(1,000点未満、ただし不正解ではない)
+    await page.waitForTimeout(4000);
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+
+    check("テストD: 3問連続1,000点がストリーク破壊(3問目が1,000点未満)により未成立のため#229は未獲得", (await isEarned(page, "trophy_229")) === false);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+
+    // 4,5,6問目: あらためて即タップの3問連続1,000点を成立させる
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await tapCorrect(page);
+    await page.waitForTimeout(150);
+    check("テストD: あらためて3問連続1,000点を成立させると#229が正しく獲得される", (await isEarned(page, "trophy_229")) === true);
+
+    // 残りの問題を消化してコースを終え、実測値(3問目が1,000点未満の正解
+    // だったこと、4〜6問目が3問連続1,000点だったこと)を記録上も確認する
+    await drainTrophyAwardScreens(page);
+    await clickNext(page);
+    await proceedPastNameEntryIfShown(page);
+    await drainTrophyAwardScreens(page);
+    for (let i = 0; i < 4; i++) await answerCorrectAndAdvance(page);
+
+    const recordD = await readLastPlayRecord(page);
+    const q3 = recordD && recordD.results[2];
+    const q456 = recordD && recordD.results.slice(3, 6).map((r) => r.points);
+    check("テストD(実測確認): 3問目は不正解ではなく正解で、かつ1,000点未満だった(ストリーク破壊の根拠)", q3 && q3.result === "correct" && q3.points < 1000 && q3.points > 0);
+    check("テストD(実測確認): 4〜6問目は記録上も3問連続1,000点だった(#229獲得の根拠)", Array.isArray(q456) && q456.length === 3 && q456.every((p) => p === 1000));
 
     await page.close();
   }
