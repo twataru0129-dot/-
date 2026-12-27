@@ -227,11 +227,36 @@ const fs = require("fs");
     const afterReload = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
     check("テスト62: trophy_231獲得でframe_231が解放される", before === true);
     check("テスト62: frame_231の装備に成功し、リロード後も維持される", equipRes.ok === true && afterReload === "frame_231");
-    await page.evaluate(() => { ProfileModule.switchProfile("p2"); });
-    await page.waitForTimeout(100);
+    // ProfileModule.switchProfile()は切替情報を保存した直後にwindow.location.reload()
+    // する(js/profile.js参照)。固定のwaitForTimeout(100)だけでは、実行コンテキスト
+    // 破棄(evaluate自体が「Execution context was destroyed」で失敗する)や、
+    // 再読み込み完了前にNameFrameModule/ProfileModuleが未定義の状態で次のevaluateを
+    // 呼んでしまう競合が生じ得る(既存の他バッチ、batch6〜10が使っている
+    // page.waitForEvent("load")との組み合わせを踏襲し、確実にload完了・
+    // アプリ初期化完了後に読む)
+    await Promise.all([page.waitForEvent("load"), page.evaluate(() => { ProfileModule.switchProfile("p2"); })]);
+    await waitForHomeReady(page);
+    // PR #210追加修正: 以下の解放・装備状態の確認が、実際にp2への切替が
+    // 完了した状態で行われていることを明示的に検証する(アクティブ
+    // プロフィールIDが本当にp2になっていることを確認せずに判定すると、
+    // 万一切替自体が失敗してp1のままだった場合でも「p2には波及して
+    // いない」という結果だけを見れば偶然一致してしまい、切替の失敗を
+    // 見逃しかねない)
+    const activeIdAfterSwitchToP2 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト62: switchProfile(\"p2\")後、アクティブプロフィールIDが実際にp2になっている", activeIdAfterSwitchToP2 === "p2");
     const p2Unlocked = await page.evaluate(() => NameFrameModule.isUnlocked("frame_231"));
     const p2FrameId = await page.evaluate(() => ProfileModule.getActiveProfile().nameFrameId);
     check("テスト62: 別プロフィール(p2)にはframe_231の解放状態・装備状態が波及していない", p2Unlocked === false && p2FrameId !== "frame_231");
+    // p1に再切替すると、元の解放・装備状態がそのまま維持されていることを確認する
+    await Promise.all([page.waitForEvent("load"), page.evaluate(() => { ProfileModule.switchProfile("p1"); })]);
+    await waitForHomeReady(page);
+    const activeIdAfterSwitchBackToP1 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト62: switchProfile(\"p1\")で戻した後、アクティブプロフィールIDが実際にp1になっている", activeIdAfterSwitchBackToP1 === "p1");
+    const p1Back = await page.evaluate(() => ({
+      unlocked: NameFrameModule.isUnlocked("frame_231"),
+      frameId: ProfileModule.getActiveProfile().nameFrameId,
+    }));
+    check("テスト62: p1に戻ると、frame_231の解放・装備状態がそのまま維持されている", p1Back.unlocked === true && p1Back.frameId === "frame_231");
     await page.close();
   }
 
