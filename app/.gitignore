@@ -1,0 +1,6 @@
+# node_modules、および assemble_www.sh が組み立てる www/ (本体リポジトリの
+# index.html・css/・js/・assets/ 等からの複製出力、再生成可能)はコミットしない。
+# Android/iOSそれぞれのビルド成果物・SDKパス等は android/.gitignore・ios/.gitignore
+# (Capacitor生成)で既に除外されている。
+node_modules/
+www/
