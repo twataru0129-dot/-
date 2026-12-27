@@ -439,33 +439,49 @@ async function readClearProgress(page) {
   }
 
   // ========================================================
-  // テスト10(PR #209残課題対応): 約4秒経過後に正解した場合、ノーミスでは
-  // あるが満点クリアではないこと(noMistakes/noMissClearとperfectClearの
-  // 区別)を確認する。
+  // テスト10(PR #210追加調査結果の反映): 約4秒経過後に正解した場合、
+  // ノーミスではあるが満点クリアではないこと(noMistakes/noMissClearと
+  // perfectClearの区別)を確認する。
   //
-  // Playwrightのclock機能(page.clock)は、install()を実際のコース開始前に
-  // 行えば計算上はcomputeScore()と整合する値を返すことを別途確認したが、
-  // install()から各設問のタイマー起動までに生じる実時間のオーバーヘッドが
-  // 環境によって変動するため、「厳密にX.XX秒」を再現性高く狙い撃ちする
-  // 手段としては不向きであり(ページ読込前にinstallしないと
-  // performance.now()のエポックがタイマー起動時点のものとずれて
-  // elapsedSecondsが0扱いになる、という別の罠もある)、かつ本プロジェクトは
-  // 既にテスト4で「clockのfastForwardはglobe.glのrAF駆動レンダリングと
-  // 衝突しテスト環境固有の副作用が出る」ことを確認済みである。
-  // そのため、ここでは本番のFindCountryTimer(performance.now()駆動)を
-  // 一切介さず、実時間を約4秒待ってから正解タップするという、テスト4
-  // (実時間21秒待ち)と同じ考え方の最小構成を採用する。これにより
+  // 今回、ご指示に基づきPlaywrightのpauseAt()/runFor()を追加調査した。
+  // 「install()をページ読込前に行い、コース開始・地球儀canvas準備完了の
+  // 直後に余計な待機を挟まずrunFor(4000)を呼ぶ」手順では、単発の実行では
+  // 要求どおりの高精度な経過時間(実測4.02秒、誤差0.5%未満)が得られ、
+  // 地球儀・次へボタンのレンダリングも壊れなかった(verification_logs/
+  // clock_investigation/probe_clock6〜8)。
+  // しかし、同じ手順をこのテストの実構成(コース完走まで進める)で複数回
+  // 再現しようとしたところ、2回に1回程度の頻度で、runFor()の呼び出し
+  // そのものがページのクラッシュ・強制終了(page.evaluateが
+  // "Target page, context or browser has been closed"で失敗)を引き起こす
+  // ことを確認した(probe_clock9・probe_clock9b。WebGLレンダリング中の
+  // GPUスタール警告と同時に発生しており、再現性が不安定)。これは本
+  // プロジェクトが既にテスト4で記録していた「clockの時間操作はglobe.glの
+  // rAF駆動レンダリングと衝突する」という既知の懸念を、単なる見た目の
+  // 不具合(ボタンの0x0化)ではなく実際のページクラッシュという、より
+  // 深刻な形で裏付ける結果となった。
+  // 「無理に実装せず調査結果と代替案を報告する」というご指示に基づき、
+  // 精度は一歩譲るが安定して動作することが既に確認済みの実時間待ち
+  // (テスト4の実時間21秒待ちと同じ考え方)を今回も採用する。これにより
   // 「3.00秒以内のみ1,000点」という確定仕様(本番computeScore)を実際に
-  // 経由した、嘘のないelapsedSeconds/pointsが得られる
+  // 経由した、嘘のないelapsedSeconds/pointsが安定して得られる。
+  // 一方、ご指示にあった「回答直後にgetResults()で実得点を確認する」点は
+  // クロック操作の有無によらず有効な改善のため、こちらは採用する
+  // (FindCountryModule.getResultsは本番から既に公開されているアクセサで
+  // あり、新たな本番コード変更ではない)
   // ========================================================
-  {
-    const page = await newPage(browser, consoleErrors);
+  let page10;
+  try {
+    const page = (page10 = await newPage(browser, consoleErrors));
     await startCourse(page, base, 0, 5);
     await warmUpGlobe(page);
 
     await page.waitForTimeout(4000); // 本物の時間経過(クロック偽装なし)
     await tapCorrect(page);
-    await page.waitForTimeout(150);
+    const resultsAfterQ1 = await page.evaluate(() => FindCountryModule.getResults());
+    const q1Immediate = resultsAfterQ1[0];
+    check("テスト10(前提・回答直後にgetResults()で確認): Q1の実測elapsedSecondsが3.00秒を超えている(約4秒待った結果)", q1Immediate && q1Immediate.elapsedSeconds > 3.0);
+    check("テスト10(前提・回答直後にgetResults()で確認): Q1の得点が1,000点未満になっている(確定仕様どおり3秒超過分が減点された)", q1Immediate && q1Immediate.points < 1000 && q1Immediate.points > 0);
+
     await drainTrophyAwardScreens(page);
     await clickNext(page);
     await proceedPastNameEntryIfShown(page);
@@ -473,14 +489,15 @@ async function readClearProgress(page) {
     for (let i = 0; i < 4; i++) await answerCorrectAndAdvance(page); // Q2〜Q5は即タップ
 
     const record = await readLastPlayRecord(page);
-    const q1 = record && record.results[0];
-    check("テスト10(前提): Q1の実測elapsedSecondsが3.00秒を超えている(約4秒待った結果)", q1 && q1.elapsedSeconds > 3.0);
-    check("テスト10(前提): Q1の得点が1,000点未満になっている(確定仕様どおり3秒超過分が減点された)", q1 && q1.points < 1000 && q1.points > 0);
+    const q1Final = record && record.results[0];
+    check("テスト10: 結果画面到達後もQ1のelapsedSeconds/pointsが回答直後にgetResults()で確認した値と一致している(改ざんなし)", q1Final && q1Final.elapsedSeconds === q1Immediate.elapsedSeconds && q1Final.points === q1Immediate.points);
     check("テスト10: ライフは一度も失っていないためnoMistakes===true", record && record.noMistakes === true);
     check("テスト10: ノーミスクリアとしても成立する(noMissClear===true)", record && record.noMissClear === true);
     check("テスト10: しかし全問1,000点ではないため満点クリアではない(perfectClear===false)", record && record.perfectClear === false);
-
-    await page.close();
+  } catch (e) {
+    check(`テスト10: 予期しない例外が発生せずに完走する (${e && e.message})`, false);
+  } finally {
+    if (page10) await page10.close().catch(() => {});
   }
 
   check("全テストでコンソール/ページエラーが発生していない", consoleErrors.length === 0);
