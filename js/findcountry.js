@@ -2196,6 +2196,10 @@ const FindCountryModule = (() => {
           // ネームフレーム未装備の行には付与しない(既存レイアウトのまま)
           row.classList.add("has-nameframe-row");
           nameFrameWrap.style.backgroundImage = `url("${display.frameImage}")`;
+          // 画面幅のライブリサイズ時(handleWindowResizeForRanking)に、再度
+          // サイズ計算をやり直すためフレームIDを行に保持しておく。display等
+          // 他の情報は再計算に不要(frameId・DOMの実測値のみで完結する)
+          row.dataset.nameFrameId = display.frameId;
           pendingNameFrameRows.push({ row, frameId: display.frameId });
         }
         // ランキングシェア(第2弾): 自分自身の記録にだけ、小さなシェア
@@ -2244,6 +2248,33 @@ const FindCountryModule = (() => {
       const mainEl = row.querySelector(".findcountry-rank-main");
       applyRankingNameFrameSizing(row, wrapEl, nameEl, frameId, mainEl);
     });
+  }
+
+  // ランキング画面のネームフレーム安全領域はみ出し対策(2026-12改修)の追加修正:
+  // 箱のサイズ・フォントサイズはrenderRankingList()呼び出し時点の画面幅
+  // だけを基準に一度だけ確定され、以後は再計算されない。480px以下限定の
+  // 専用全幅行CSSは画面幅に応じて即座に切り替わるため、例えば480px超の
+  // 画面でランキングを開いた後、画面を閉じずに480px以下までライブリサイズ
+  // すると、専用全幅行の見た目には切り替わるのに箱サイズ・フォントサイズは
+  // 480px超の時点の値のまま取り残され、はみ出しが悪化する(実測で約17px
+  // ではみ出していた問題を修正)。ランキング画面を開いている間だけ、画面幅
+  // 変更のたびに現在表示中のネームフレーム行のサイズを再計算し直す
+  let rankingNameFrameResizeTimer = null;
+  function recalcRankingNameFrameSizing() {
+    if (!$("screen-findcountry-ranking").classList.contains("active")) return;
+    const rows = document.querySelectorAll(".findcountry-rank-row.has-nameframe-row");
+    rows.forEach((row) => {
+      const frameId = row.dataset.nameFrameId;
+      if (!frameId) return;
+      const wrapEl = row.querySelector(".findcountry-rank-nameframe-wrap");
+      const nameEl = row.querySelector(".findcountry-rank-name");
+      const mainEl = row.querySelector(".findcountry-rank-main");
+      applyRankingNameFrameSizing(row, wrapEl, nameEl, frameId, mainEl);
+    });
+  }
+  function handleWindowResizeForRanking() {
+    if (rankingNameFrameResizeTimer) clearTimeout(rankingNameFrameResizeTimer);
+    rankingNameFrameResizeTimer = setTimeout(recalcRankingNameFrameSizing, 150);
   }
 
   // ---------- コレクション画面(第5段階後半) ----------
@@ -2378,6 +2409,9 @@ const FindCountryModule = (() => {
     document.addEventListener("visibilitychange", handleVisibilityChange);
     // UI改善: 画面回転・リサイズ時に国名の自動縮小/折り返し判定を再計算する
     window.addEventListener("resize", handleWindowResizeForName);
+    // ランキング画面のネームフレーム安全領域はみ出し対策の追加修正:
+    // 480px境界をまたぐライブリサイズでも箱サイズを追従させる
+    window.addEventListener("resize", handleWindowResizeForRanking);
 
     // プロフィール機能 第2段階: ランキングTOP5入賞時のランクイン演出画面
     $("findcountry-rankin-continue").addEventListener("click", handleRankInContinue);

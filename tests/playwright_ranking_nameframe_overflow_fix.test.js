@@ -232,6 +232,34 @@ async function readRowGeometry(page, { skipOverflow } = {}) {
     await page.close();
   }
 
+  // テスト11: 参照型トロフィー(称号経由で解放するNo.106・112)が正しい
+  // 解放条件(Storage.awardTitleIfNew)で解放された場合に、他の通常フレームと
+  // 同様にはみ出し対策が機能していることを確認(マージ前追加確認事項)
+  for (const frameId of ["frame_106", "frame_112"]) {
+    const page = await openRankingWithFrame(browser, base, frameId, NAME_K12, 320);
+    const [row] = await readRowGeometry(page);
+    check(`${frameId}(参照型トロフィー) 320px: 正しく解放されネームフレームが表示される`, row.hasNameframeRowClass);
+    check(`${frameId}(参照型トロフィー) 320px: はみ出しが実用上十分小さい(<3px)`, row.maxOver < 3);
+    await page.close();
+  }
+
+  // テスト12: ランキング画面を開いたまま画面幅を480px境界をまたいで
+  // ライブリサイズしても、箱サイズ・フォントサイズが新しい幅に追従して
+  // 再計算されることを確認(マージ前追加確認事項。修正前は1280px等の
+  // 広い画面で開いた後320pxへリサイズすると、箱サイズが広い画面時点の
+  // 値のまま取り残され、約17pxの新規はみ出しが発生していた)
+  {
+    const page = await openRankingWithFrame(browser, base, "frame_130", NAME_K12, 1280);
+    const wideState = await readRowGeometry(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.waitForTimeout(400); // デバウンス(150ms)を超えて待機
+    const narrowState = await readRowGeometry(page);
+    check("frame_130: 1280px表示時はワイド画面用の箱サイズ", wideState[0].wrapWidth > 300);
+    check("frame_130: 320pxへライブリサイズ後、箱サイズが狭い画面用に再計算される", narrowState[0].wrapWidth < 260);
+    check("frame_130: ライブリサイズ後のはみ出しが実用上十分小さい(<3px、修正前は約17px)", narrowState[0].maxOver < 3);
+    await page.close();
+  }
+
   await browser.close();
   server.close();
   const { pass, fail } = getSummary();
