@@ -2062,12 +2062,50 @@ const FindCountryModule = (() => {
   // textAreaVariants.short/longの3候補から、実際の名前・maxWidthPxで最大の
   // フォントサイズになる候補を選ぶ)を1回だけ呼び、安全表示領域のCSS変数・
   // 箱サイズ・フォントサイズを同じ結果から一致させて設定する
-  function applyRankingNameFrameSizing(wrapEl, nameEl, frameId, maxWidthPx) {
+
+  // NameFrameModule側のフレーム画像の縦横比(720:216=10:3)と同じ定数。
+  // js/nameframes.jsのFRAME_ASPECT_HEIGHT_RATIOは非公開(exportされて
+  // いない)ため、箱の高さ上限を幅の上限に変換するためだけにここで
+  // 同じ値を再定義する(画像仕様自体を変更しない限り値がずれることはない)
+  const RANKING_FRAME_ASPECT_HEIGHT_RATIO = 0.3;
+  // 480px以下の狭い画面幅でネームフレームが専用の全幅行になる場合、
+  // 箱の高さがこの上限(px)を超えないよう、幅の上限を連動して絞る。
+  // 全100種類を機械的に検証し、この上限なら短い名前の箱が不必要に
+  // 肥大化せず、8〜12文字名のはみ出しもごく一部の極端な余白を持つ
+  // フレーム(別途引き継ぎ)を除き解消することを確認済み
+  const RANKING_FULLWIDTH_HEIGHT_CAP_PX = 80;
+
+  // 名前欄に使える幅(maxWidthPx)を、画面幅に応じて算出する。
+  // 通常(デスクトップ・タブレット、mainElが従来どおりflex表示)は、
+  // 既存どおりmainEl.clientWidthをそのまま使う(820px以上の表示は
+  // 一切変更しない)。480px以下の狭い画面幅では、CSS側でmainElを
+  // display:contentsにしてネームフレームだけを専用の全幅行として
+  // 配置し直す(【ランキング画面のネームフレーム安全領域はみ出し対策】
+  // css/findcountry.css参照)。この場合はmainEl自身の幅が0になるため、
+  // 代わりに行(row)自身のpaddingを除いた幅を使い、箱の高さが際限なく
+  // 伸びないよう高さ上限も適用する
+  function rankingNameFrameWidthBudget(row, mainEl) {
+    const isFullWidthRow = !mainEl || getComputedStyle(mainEl).display === "contents";
+    if (!isFullWidthRow) {
+      return { maxWidthPx: mainEl.clientWidth, heightCapPx: null };
+    }
+    const rowStyle = getComputedStyle(row);
+    const padLeft = parseFloat(rowStyle.paddingLeft) || 0;
+    const padRight = parseFloat(rowStyle.paddingRight) || 0;
+    const rowAvailable = Math.max(0, row.clientWidth - padLeft - padRight);
+    return { maxWidthPx: rowAvailable, heightCapPx: RANKING_FULLWIDTH_HEIGHT_CAP_PX };
+  }
+
+  function applyRankingNameFrameSizing(row, wrapEl, nameEl, frameId, mainEl) {
     if (!wrapEl || !nameEl || typeof NameFrameModule === "undefined") return;
     const name = nameEl.textContent;
     const fontFamily = getComputedStyle(nameEl).fontFamily;
     const hardCapWidthPx = 320; // 行幅が広いPCでも間延びしすぎない上限
-    const effectiveMax = Math.min(maxWidthPx || hardCapWidthPx, hardCapWidthPx);
+    const { maxWidthPx, heightCapPx } = rankingNameFrameWidthBudget(row, mainEl);
+    let effectiveMax = Math.min(maxWidthPx || hardCapWidthPx, hardCapWidthPx);
+    if (heightCapPx) {
+      effectiveMax = Math.min(effectiveMax, heightCapPx / RANKING_FRAME_ASPECT_HEIGHT_RATIO);
+    }
 
     // 箱の大きさ・フォントサイズ・安全表示領域の選定は、マイプロフィール
     // 画面と共通のNameFrameModule.getEffectiveBoxFit(js/nameframes.js)に
@@ -2153,7 +2191,15 @@ const FindCountryModule = (() => {
         const nameFrameWrap = row.querySelector(".findcountry-rank-nameframe-wrap");
         if (nameFrameWrap && display.frameImage && display.frameId) {
           nameFrameWrap.classList.add("has-nameframe");
+          // 480px以下の狭い画面幅限定で、ネームフレーム表示部分だけを専用の
+          // 全幅行として配置し直すCSS(css/findcountry.css)に対応するマーカー。
+          // ネームフレーム未装備の行には付与しない(既存レイアウトのまま)
+          row.classList.add("has-nameframe-row");
           nameFrameWrap.style.backgroundImage = `url("${display.frameImage}")`;
+          // 画面幅のライブリサイズ時(handleWindowResizeForRanking)に、再度
+          // サイズ計算をやり直すためフレームIDを行に保持しておく。display等
+          // 他の情報は再計算に不要(frameId・DOMの実測値のみで完結する)
+          row.dataset.nameFrameId = display.frameId;
           pendingNameFrameRows.push({ row, frameId: display.frameId });
         }
         // ランキングシェア(第2弾): 自分自身の記録にだけ、小さなシェア
@@ -2200,9 +2246,35 @@ const FindCountryModule = (() => {
       const wrapEl = row.querySelector(".findcountry-rank-nameframe-wrap");
       const nameEl = row.querySelector(".findcountry-rank-name");
       const mainEl = row.querySelector(".findcountry-rank-main");
-      const maxWidthPx = mainEl ? mainEl.clientWidth : 0;
-      applyRankingNameFrameSizing(wrapEl, nameEl, frameId, maxWidthPx);
+      applyRankingNameFrameSizing(row, wrapEl, nameEl, frameId, mainEl);
     });
+  }
+
+  // ランキング画面のネームフレーム安全領域はみ出し対策(2026-12改修)の追加修正:
+  // 箱のサイズ・フォントサイズはrenderRankingList()呼び出し時点の画面幅
+  // だけを基準に一度だけ確定され、以後は再計算されない。480px以下限定の
+  // 専用全幅行CSSは画面幅に応じて即座に切り替わるため、例えば480px超の
+  // 画面でランキングを開いた後、画面を閉じずに480px以下までライブリサイズ
+  // すると、専用全幅行の見た目には切り替わるのに箱サイズ・フォントサイズは
+  // 480px超の時点の値のまま取り残され、はみ出しが悪化する(実測で約17px
+  // ではみ出していた問題を修正)。ランキング画面を開いている間だけ、画面幅
+  // 変更のたびに現在表示中のネームフレーム行のサイズを再計算し直す
+  let rankingNameFrameResizeTimer = null;
+  function recalcRankingNameFrameSizing() {
+    if (!$("screen-findcountry-ranking").classList.contains("active")) return;
+    const rows = document.querySelectorAll(".findcountry-rank-row.has-nameframe-row");
+    rows.forEach((row) => {
+      const frameId = row.dataset.nameFrameId;
+      if (!frameId) return;
+      const wrapEl = row.querySelector(".findcountry-rank-nameframe-wrap");
+      const nameEl = row.querySelector(".findcountry-rank-name");
+      const mainEl = row.querySelector(".findcountry-rank-main");
+      applyRankingNameFrameSizing(row, wrapEl, nameEl, frameId, mainEl);
+    });
+  }
+  function handleWindowResizeForRanking() {
+    if (rankingNameFrameResizeTimer) clearTimeout(rankingNameFrameResizeTimer);
+    rankingNameFrameResizeTimer = setTimeout(recalcRankingNameFrameSizing, 150);
   }
 
   // ---------- コレクション画面(第5段階後半) ----------
@@ -2337,6 +2409,9 @@ const FindCountryModule = (() => {
     document.addEventListener("visibilitychange", handleVisibilityChange);
     // UI改善: 画面回転・リサイズ時に国名の自動縮小/折り返し判定を再計算する
     window.addEventListener("resize", handleWindowResizeForName);
+    // ランキング画面のネームフレーム安全領域はみ出し対策の追加修正:
+    // 480px境界をまたぐライブリサイズでも箱サイズを追従させる
+    window.addEventListener("resize", handleWindowResizeForRanking);
 
     // プロフィール機能 第2段階: ランキングTOP5入賞時のランクイン演出画面
     $("findcountry-rankin-continue").addEventListener("click", handleRankInContinue);
