@@ -397,9 +397,15 @@ const NameFrameModule = (() => {
     { frameId: "frame_232", trophyNumber: 232, trophyId: "trophy_232", displayName: "WWL（ワールド・ワイド・ラブ）", image: "assets/nameframes/name_frame_232.webp",
       textArea: { left: 21.5, right: 14.5, top: 34.4, bottom: 33 },
       textAreaVariants: { short: { left: 21.5, right: 18.5, top: 29.7, bottom: 33 }, long: { left: 18.5, right: 13.5, top: 35.3, bottom: 37.6 } } },
+    // No.233のlongのみ総合品質点検の最終補足調査(12文字名が390px相当で
+    // 11px基準をわずかに下回る問題)を受けて再探索・更新。既存textArea/
+    // shortは変更せず、longのみ全候補から退行なし(c1/c5/c8は現状維持)で
+    // c12が10→11pxに改善する候補に差し替えている。算出手順は
+    // tools/nameframe-textarea-pipeline/reoptimize-batch6-233-235-246.js
+    // と reoptimize-batch6-233-235-246-merge.js を参照
     { frameId: "frame_233", trophyNumber: 233, trophyId: "trophy_233", displayName: "そして伝説へ…", image: "assets/nameframes/name_frame_233.webp",
       textArea: { left: 14.5, right: 29.5, top: 33.4, bottom: 33.9 },
-      textAreaVariants: { short: { left: 17.5, right: 32.5, top: 32.1, bottom: 28.4 }, long: { left: 13.5, right: 29.5, top: 35.3, bottom: 33.9 } } },
+      textAreaVariants: { short: { left: 17.5, right: 32.5, top: 32.1, bottom: 28.4 }, long: { left: 13, right: 28, top: 36.2, bottom: 36.7 } } },
     { frameId: "frame_234", trophyNumber: 234, trophyId: "trophy_234", displayName: "遥かなる時の彼方へ", image: "assets/nameframes/name_frame_234.webp",
       textArea: { left: 19.5, right: 7.5, top: 35.8, bottom: 28.8 },
       textAreaVariants: { short: { left: 21.5, right: 17.5, top: 27, bottom: 24.6 } } },

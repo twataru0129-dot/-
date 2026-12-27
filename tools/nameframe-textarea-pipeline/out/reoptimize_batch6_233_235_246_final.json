@@ -1,0 +1,464 @@
+{
+  "233": {
+    "textArea": {
+      "left": 14.5,
+      "right": 29.5,
+      "top": 33.4,
+      "bottom": 33.9
+    },
+    "finalShort": {
+      "area": {
+        "left": 17.5,
+        "right": 32.5,
+        "top": 32.1,
+        "bottom": 28.4
+      },
+      "source": "既存"
+    },
+    "finalLong": {
+      "area": {
+        "left": 13,
+        "right": 28,
+        "top": 36.2,
+        "bottom": 36.7
+      },
+      "source": "新規"
+    },
+    "beforeEffective": {
+      "c1": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 22,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 16,
+        "variant": "long"
+      },
+      "c12": {
+        "fontPx": 10,
+        "variant": "existing"
+      }
+    },
+    "afterEffective": {
+      "c1": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 22,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 16,
+        "variant": "long"
+      },
+      "c12": {
+        "fontPx": 11,
+        "variant": "long"
+      }
+    },
+    "allCombos": [
+      {
+        "label": "既存short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 22,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": false
+      },
+      {
+        "label": "新規short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 29,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 19,
+            "variant": "existing"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": true
+      },
+      {
+        "label": "既存short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 22,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 11,
+            "variant": "long"
+          }
+        },
+        "anyRegression": false
+      },
+      {
+        "label": "新規short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 29,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 19,
+            "variant": "existing"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 11,
+            "variant": "long"
+          }
+        },
+        "anyRegression": true
+      }
+    ],
+    "improved": true,
+    "anyRegression": false
+  },
+  "235": {
+    "textArea": {
+      "left": 15.5,
+      "right": 28.5,
+      "top": 41.8,
+      "bottom": 21.9
+    },
+    "finalShort": {
+      "area": {
+        "left": 17.5,
+        "right": 31.5,
+        "top": 41.8,
+        "bottom": 18.2
+      },
+      "source": "既存"
+    },
+    "finalLong": {
+      "area": {
+        "left": 14.5,
+        "right": 28.5,
+        "top": 44.6,
+        "bottom": 23.3
+      },
+      "source": "既存"
+    },
+    "beforeEffective": {
+      "c1": {
+        "fontPx": 24,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 16,
+        "variant": "long"
+      },
+      "c12": {
+        "fontPx": 10,
+        "variant": "existing"
+      }
+    },
+    "afterEffective": {
+      "c1": {
+        "fontPx": 24,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 16,
+        "variant": "long"
+      },
+      "c12": {
+        "fontPx": 10,
+        "variant": "existing"
+      }
+    },
+    "allCombos": [
+      {
+        "label": "既存short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 24,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": false
+      },
+      {
+        "label": "新規short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 28,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 21,
+            "variant": "existing"
+          },
+          "c8": {
+            "fontPx": 16,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": true
+      },
+      {
+        "label": "既存short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 24,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 15,
+            "variant": "existing"
+          },
+          "c12": {
+            "fontPx": 11,
+            "variant": "long"
+          }
+        },
+        "anyRegression": true
+      },
+      {
+        "label": "新規short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 28,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 21,
+            "variant": "existing"
+          },
+          "c8": {
+            "fontPx": 15,
+            "variant": "existing"
+          },
+          "c12": {
+            "fontPx": 11,
+            "variant": "long"
+          }
+        },
+        "anyRegression": true
+      }
+    ],
+    "improved": false,
+    "anyRegression": false
+  },
+  "246": {
+    "textArea": {
+      "left": 13.5,
+      "right": 30.5,
+      "top": 36.2,
+      "bottom": 39.5
+    },
+    "finalShort": {
+      "area": {
+        "left": 16.5,
+        "right": 35.5,
+        "top": 31.6,
+        "bottom": 29.7
+      },
+      "source": "既存"
+    },
+    "finalLong": {
+      "area": {
+        "left": 12.5,
+        "right": 30.5,
+        "top": 38.5,
+        "bottom": 39.5
+      },
+      "source": "既存"
+    },
+    "beforeEffective": {
+      "c1": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 21,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 14,
+        "variant": "existing"
+      },
+      "c12": {
+        "fontPx": 10,
+        "variant": "existing"
+      }
+    },
+    "afterEffective": {
+      "c1": {
+        "fontPx": 23,
+        "variant": "short"
+      },
+      "c5": {
+        "fontPx": 21,
+        "variant": "short"
+      },
+      "c8": {
+        "fontPx": 14,
+        "variant": "existing"
+      },
+      "c12": {
+        "fontPx": 10,
+        "variant": "existing"
+      }
+    },
+    "allCombos": [
+      {
+        "label": "既存short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 21,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 14,
+            "variant": "existing"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": false
+      },
+      {
+        "label": "新規short+既存long",
+        "eff": {
+          "c1": {
+            "fontPx": 29,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 14,
+            "variant": "existing"
+          },
+          "c8": {
+            "fontPx": 14,
+            "variant": "existing"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": true
+      },
+      {
+        "label": "既存short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 23,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 21,
+            "variant": "short"
+          },
+          "c8": {
+            "fontPx": 15,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": false
+      },
+      {
+        "label": "新規short+新規long",
+        "eff": {
+          "c1": {
+            "fontPx": 29,
+            "variant": "short"
+          },
+          "c5": {
+            "fontPx": 15,
+            "variant": "long"
+          },
+          "c8": {
+            "fontPx": 15,
+            "variant": "long"
+          },
+          "c12": {
+            "fontPx": 10,
+            "variant": "existing"
+          }
+        },
+        "anyRegression": true
+      }
+    ],
+    "improved": false,
+    "anyRegression": false
+  }
+}
