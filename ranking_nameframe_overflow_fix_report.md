@@ -225,4 +225,6 @@ batch6の残り3件(テスト69・70・72、No.233/235/246のフォントサイ�
    (目視による代表フレームでの崩れ確認のみ)。
 
 ## 7. 最新コミット・PR
-(コミット後に追記)
+- 最新コミット: `869f0d7c8be5a3311fbeb0385b0629715f381807`
+- PR: https://github.com/twataru0129-dot/-/pull/212(「fix: resolve ranking-screen nameframe text overflow at narrow widths」、マージ未要求・レビュー待ち)
+- ブランチ: `claude/ranking-nameframe-overflow-fix`(起点origin/main `5abd369` = PR #211マージ後)
