@@ -302,6 +302,12 @@ www/は含まない)。
 - 代表スクリーンショット3枚
 - 新規PR(マージ未要求)
 
+## 11.5 最新コミット・PR
+
+- 最新コミット: `59138b2`
+- PR: https://github.com/twataru0129-dot/-/pull/213(「feat: Capacitor prototype app scaffold (Phase 2 — iOS/Android)」、マージ未要求)
+- ブランチ: `claude/capacitor-app-prototype`(起点: origin/main `069f394`)
+
 ## 12. 未確認事項の総括
 
 - iOS実機・シミュレータでの起動・全機能確認(macOS環境が必須、本環境では
