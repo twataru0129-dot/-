@@ -403,7 +403,7 @@ const NameFrameModule = (() => {
     // c12が10→11pxに改善する候補に差し替えている。算出手順は
     // tools/nameframe-textarea-pipeline/reoptimize-batch6-233-235-246.js
     // と reoptimize-batch6-233-235-246-merge.js を参照
-    { frameId: "frame_233", trophyNumber: 233, trophyId: "trophy_233", displayName: "そして伝説へ…", image: "assets/nameframes/name_frame_233.webp",
+    { frameId: "frame_233", trophyNumber: 233, trophyId: "trophy_233", displayName: "新たなる伝説へ", image: "assets/nameframes/name_frame_233.webp",
       textArea: { left: 14.5, right: 29.5, top: 33.4, bottom: 33.9 },
       textAreaVariants: { short: { left: 17.5, right: 32.5, top: 32.1, bottom: 28.4 }, long: { left: 13, right: 28, top: 36.2, bottom: 36.7 } } },
     { frameId: "frame_234", trophyNumber: 234, trophyId: "trophy_234", displayName: "遥かなる時の彼方へ", image: "assets/nameframes/name_frame_234.webp",

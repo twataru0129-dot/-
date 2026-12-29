@@ -4433,3 +4433,68 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 @media (min-width: 900px) {
   .title-select-list { max-width: 640px; margin-left: auto; margin-right: auto; }
 }
+
+/* ==========================================================
+   著作権・ライセンス表示画面(著作権・素材ライセンス対策 第4弾)。
+   .ency-wrap/.ency-topbar/.ency-title/.btn-backは既存の図鑑系
+   画面と共通の見た目のため再利用し、本画面専用のCSSは本文の
+   タイポグラフィ(見出し・段落・箇条書き・リンク・コード表記)の
+   みに限定する
+   ========================================================== */
+.ency-wrap.license-wrap { max-width: 760px; }
+.license-content {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.license-content h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+.license-content h2:first-child { margin-top: 0; }
+.license-content h3 { font-size: 1rem; font-weight: 700; color: var(--color-text); margin: 20px 0 8px; }
+.license-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin: 16px 0 6px; }
+.license-content p { margin: 0 0 12px; }
+.license-content ul { margin: 0 0 12px; padding-left: 1.3em; }
+.license-content li { margin-bottom: 6px; }
+.license-content a { color: var(--color-primary); text-decoration: underline; overflow-wrap: anywhere; }
+.license-content code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.license-status-text { text-align: center; color: var(--color-text-sub); padding: 24px 0; }
+.license-error { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.license-retry-btn { padding: 10px 24px; }
+
+/* ホーム画面最下部の「著作権・ライセンス」リンク(#btn-open-license)のみに
+   限定した折り返し対策。原因はモバイルブラウザが狭いブロック内の文字列に
+   対して自動でフォントサイズを拡大する仕組み(iOS Safari等のtext
+   autosizing)で、ヘッドレスChromiumでは再現しないが実機では末尾の1文字
+   だけ2行目に送られる現象として現れる。同じ.btn-link-smallを使う
+   #btn-reset-dataや他画面の共通スタイルには影響しない */
+#btn-open-license {
+  white-space: nowrap;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ライセンス閲覧画面(#screen-license)の見出し「著作権・ライセンス」のみに
+   限定した折り返し対策。.ency-title/.ency-topbarは既存の図鑑系画面と共有
+   するクラスのため、ここを直接変更せず#screen-license配下に限定した上書き
+   ルールとして追加する。320px幅では.ency-topbar内の.btn-backとの共有幅が
+   見出しの自然な1行幅よりわずかに狭く、flexアイテムの既定の縮小により
+   末尾の「ス」だけが2行目に送られていた。white-space:nowrapで1行を強制し、
+   他の図鑑系画面(世界遺産詳細・復習リスト等)の見出し表示には影響しない */
+#screen-license .ency-title {
+  white-space: nowrap;
+}
