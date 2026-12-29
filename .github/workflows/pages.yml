@@ -47,7 +47,12 @@ jobs:
           cp -r assets site/
           cp -r css site/
           cp -r js site/
-          # dev/・tests/・.claude/・docs/・README.md・THIRD_PARTY_LICENSES.md は
+          # THIRD_PARTY_LICENSES.mdは本番画面(ホーム画面の「著作権・ライセンス」
+          # リンクからjs/license-view.jsが実行時にfetchする)が参照する原本
+          # なので、本番サイトにも必ず含める(著作権・素材ライセンス対策
+          # 第4弾で追加。欠けるとアプリ内のライセンス表示が常に失敗する)
+          cp THIRD_PARTY_LICENSES.md site/
+          # dev/・tests/・.claude/・docs/・README.md は
           # 意図的にコピーしない(本番サイトに含めない)
 
       - name: Upload artifact

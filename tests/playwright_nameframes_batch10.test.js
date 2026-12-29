@@ -14,6 +14,7 @@ const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
   awardTrophyForTest, startServer, ensureOriginMainRef,
+  LICENSE_BATCH4_STYLE_CSS_APPEND,
 } = require("./helpers/nameframes_test_helpers");
 
 // 依頼表とjs/trophy.jsの正式定義(STAGE_COMMON_DEFINITIONS)を照合した対応表。
@@ -770,10 +771,12 @@ function areaMaxAlpha(img, area) {
       // トロフィーグリッドの余白確保・スクロールボタン本体)だけを
       // 両バージョンから取り除いた「残りの部分」が完全一致することを求める。
       // 著作権・素材ライセンス点検 第4弾(2026-12)で、ファイル末尾に
-      // 著作権・ライセンス表示画面専用のCSSを追記した(既存行の変更・削除は
-      // ない純粋な追記)。この追記は末尾への新規追加に限って許可するため、
-      // 完全一致(===)ではなく、afterSrc側がbeforeSrc側を接頭辞として含む
-      // (startsWith)ことを条件とする(それ以外の削除・変更は引き続き禁止)
+      // 著作権・ライセンス表示画面専用のCSS(+ホーム画面「著作権・ライセンス」
+      // ボタンの折り返し対策)を追記した(既存行の変更・削除はない純粋な追記)。
+      // 任意の末尾追記を無条件に許容する緩い条件(startsWith)ではなく、
+      // afterSrc側がbeforeSrc側に対してLICENSE_BATCH4_STYLE_CSS_APPEND
+      // (承認済みの追記内容そのもの)を1回だけ追記した結果と完全一致する
+      // ことを条件とする(承認範囲外の追記・削除・変更は引き続き禁止)
       {
         const beforeSrc = execSync("git show origin/main:css/style.css", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
         const afterSrc = fs.readFileSync(path.join(ROOT, "css", "style.css"), "utf8");
@@ -784,7 +787,7 @@ function areaMaxAlpha(img, area) {
           if (na === null || nb === null) { ok = false; break; }
           a = na; b = nb;
         }
-        if (!ok || !b.startsWith(a)) { rewriteOk = false; console.log("テスト111 NG(css/style.cssの既知の書き換え範囲外に差分がある)"); }
+        if (!ok || b !== a + LICENSE_BATCH4_STYLE_CSS_APPEND) { rewriteOk = false; console.log("テスト111 NG(css/style.cssの既知の書き換え範囲外に差分がある、または著作権・素材ライセンス対策第4弾の承認済み追記と完全一致しない)"); }
       }
 
       protectedOk = changed === "" && rewriteOk;

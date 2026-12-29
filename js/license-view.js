@@ -17,6 +17,21 @@ const LicenseViewModule = (() => {
   // `コード`、[リンク文字](URL))のみに対応する。innerHTMLへの
   // フェッチ結果の直接書き込みは行わず、すべてDOM APIで安全に構築する
   // ------------------------------------------------------------
+  // javascript:/data:等の危険なURLスキームでリンクを生成しないための許可リスト。
+  // http/https/mailtoのみをクリック可能なリンクにし、それ以外(相対パスを
+  // 含む、コロンを含まない文字列も含む)は安全側としてリンク化せず、
+  // テキストのみ表示する(fetch元のMarkdown内容を将来的に信頼できない
+  // ソースへ差し替えても、リンク経由のコード実行を許さない設計)
+  const SAFE_LINK_SCHEMES = ["http:", "https:", "mailto:"];
+  function isSafeLinkUrl(url) {
+    try {
+      const u = new URL(url, window.location.href);
+      return SAFE_LINK_SCHEMES.indexOf(u.protocol) !== -1;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function renderInline(parent, text) {
     // `code`・**bold**・[text](url) を同時に処理するため、まとめて分割する
     const re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
@@ -32,13 +47,15 @@ const LicenseViewModule = (() => {
         const strong = document.createElement("strong");
         strong.textContent = m[2];
         parent.appendChild(strong);
-      } else {
+      } else if (isSafeLinkUrl(m[4])) {
         const a = document.createElement("a");
         a.textContent = m[3];
         a.href = m[4];
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(m[3]));
       }
       last = re.lastIndex;
     }

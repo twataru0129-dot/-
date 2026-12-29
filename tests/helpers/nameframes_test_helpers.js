@@ -13,6 +13,13 @@ const { execSync } = require("child_process");
 const ROOT = path.join(__dirname, "..", "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
 
+// css/style.cssの末尾に、著作権・素材ライセンス対策 第4弾で追記した、承認済みの
+// ライセンス表示画面専用CSS(+ホーム画面「著作権・ライセンス」ボタンの折り返し
+// 対策)。保護対象ファイルの差分検証では、単なる「末尾への追記」という緩い条件
+// (startsWith)ではなく、この正確な文字列が1回だけ追記されていることを厳密に
+// 要求する(任意の新規追記を無条件に許容しない)
+const LICENSE_BATCH4_STYLE_CSS_APPEND = "\n/* ==========================================================\n   著作権・ライセンス表示画面(著作権・素材ライセンス対策 第4弾)。\n   .ency-wrap/.ency-topbar/.ency-title/.btn-backは既存の図鑑系\n   画面と共通の見た目のため再利用し、本画面専用のCSSは本文の\n   タイポグラフィ(見出し・段落・箇条書き・リンク・コード表記)の\n   みに限定する\n   ========================================================== */\n.ency-wrap.license-wrap { max-width: 760px; }\n.license-content {\n  font-size: 0.92rem;\n  line-height: 1.7;\n  color: var(--color-text-sub);\n  word-break: break-word;\n  overflow-wrap: break-word;\n}\n.license-content h2 {\n  font-size: 1.1rem;\n  font-weight: 700;\n  color: var(--color-text);\n  margin: 26px 0 10px;\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--color-border);\n}\n.license-content h2:first-child { margin-top: 0; }\n.license-content h3 { font-size: 1rem; font-weight: 700; color: var(--color-text); margin: 20px 0 8px; }\n.license-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin: 16px 0 6px; }\n.license-content p { margin: 0 0 12px; }\n.license-content ul { margin: 0 0 12px; padding-left: 1.3em; }\n.license-content li { margin-bottom: 6px; }\n.license-content a { color: var(--color-primary); text-decoration: underline; overflow-wrap: anywhere; }\n.license-content code {\n  font-family: ui-monospace, \"SF Mono\", Menlo, monospace;\n  background: rgba(0, 0, 0, 0.05);\n  border-radius: 4px;\n  padding: 1px 5px;\n  font-size: 0.88em;\n  overflow-wrap: anywhere;\n}\n.license-status-text { text-align: center; color: var(--color-text-sub); padding: 24px 0; }\n.license-error { display: flex; flex-direction: column; align-items: center; gap: 12px; }\n.license-retry-btn { padding: 10px 24px; }\n\n/* ホーム画面最下部の「著作権・ライセンス」リンク(#btn-open-license)のみに\n   限定した折り返し対策。原因はモバイルブラウザが狭いブロック内の文字列に\n   対して自動でフォントサイズを拡大する仕組み(iOS Safari等のtext\n   autosizing)で、ヘッドレスChromiumでは再現しないが実機では末尾の1文字\n   だけ2行目に送られる現象として現れる。同じ.btn-link-smallを使う\n   #btn-reset-dataや他画面の共通スタイルには影響しない */\n#btn-open-license {\n  white-space: nowrap;\n  -webkit-text-size-adjust: 100%;\n  text-size-adjust: 100%;\n}\n";
+
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -248,7 +255,7 @@ function ensureOriginMainRef(root) {
 }
 
 module.exports = {
-  ROOT, MIME, startServer, check, getSummary,
+  ROOT, MIME, startServer, check, getSummary, LICENSE_BATCH4_STYLE_CSS_APPEND,
   waitForHomeReady, newPageWithProfiles, baseProfile,
   REFERENCE_TITLE_AWARD, awardTrophyForTest, ensureOriginMainRef,
   computeIndependentMaxFontPx, computeIndependentMaxFontPxFromAreas,
