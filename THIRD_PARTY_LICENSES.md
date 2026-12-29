@@ -1,5 +1,9 @@
 # サードパーティ ライセンス
 
+このファイルの内容は、アプリのホーム画面下部の「著作権・ライセンス」から、
+アプリ内で直接閲覧できます(iOS・Android版でも同じファイルがアプリ本体に
+同梱されており、オフラインでも閲覧できます)。
+
 ## assets/flags/ の国旗SVG
 
 `assets/flags/` 内の国旗SVGは [flag-icons](https://github.com/lipis/flag-icons)
@@ -117,3 +121,77 @@ SOFTWARE.
 `assets/map/glacier-icon.svg` をそのまま使用しています(内容の変更なし)。
 国旗ではない中立アイコンのため、図鑑詳細画面では画像直下に「独自の旗なし」と
 表示しています。
+
+## assets/map/antarctica-icon.svg(南極大陸アイコン)
+
+世界地図モードで南極大陸(ATA)の中立アイコンとして使用している、青地に白い
+線(雪結晶を模した図形)のシンプルなSVGです。
+
+制作経緯: **未確認です。** 過去の点検では、同時期に追加された他の自社制作
+アイコン(glacier-icon.svg等)と同一コミットで追加されていることから自社制作
+である可能性を指摘していましたが、これは状況証拠であり、制作者本人への確認や
+制作過程の記録による裏付けはできていません。断定はせず、出典・ライセンスとも
+「未確認」として扱います。第三者の権利を侵害する具体的な根拠(企業ロゴ・
+既存キャラクターとの一致等)は目視確認の範囲では見当たりませんが、それは
+権利侵害がないことの保証にはなりません。
+
+## js/map-uk-regions.js 内のイギリス構成国境界線データ
+
+世界地図モードでイギリス(gb)を選択した際に表示する、イングランド・
+スコットランド・ウェールズ・北アイルランド4地域の内部境界線・代表点座標です。
+
+- 海岸線の基礎データ: `assets/map/world-countries.geojson` と同じ
+  Natural Earth(1:50,000,000)のイギリス全体のポリゴンを基にしています。
+  Natural Earthのデータはパブリックドメインです
+  (出典: https://www.naturalearthdata.com/about/terms-of-use/ )。
+- 内陸の境界線: 上記の海岸線ポリゴンを、実在の地名(ソルウェー湾・
+  チェビオット丘陵・ツイード川河口・セバーン川河口・ワイ渓谷・
+  マーチズ地方等)に沿った経路で、Pythonのshapely.ops.split()により
+  分割して作成した、本リポジトリ独自のデータです。国境を正確に
+  なぞる精度(山間部・河川の詳細形状)までは再現していない近似ですが、
+  このアプリの地球儀の表示規模では視覚的に十分な精度です。
+- 北アイルランドの旗として使用している「アルスター・バナー」については、
+  `assets/flags/` 内の該当ファイルの出典記載を参照してください。
+
+## Capacitorランタイム依存関係(iOS・Android版のみ)
+
+iOS・Android版アプリ(Capacitorプロジェクト、`app/`配下)には、以下の
+Capacitor公式ランタイムライブラリが実際に同梱されます。Web版(GitHub Pages)
+には含まれません。
+
+- `@capacitor/core`
+- `@capacitor/android`
+- `@capacitor/ios`
+
+いずれも [Ionic Team / Capacitor](https://github.com/ionic-team/capacitor)
+が提供するMITライセンスのソフトウェアです(`app/node_modules/@capacitor/*/
+LICENSE` で直接確認済み)。
+
+MIT License
+
+Copyright (c) 2017-present Drifty Co.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 本ドキュメントの位置づけについて
+
+本ドキュメントは、既知の第三者素材・第三者ライブラリの出典とライセンスを
+記録したものであり、記載がないことや「未確認」という記載が、法的な安全性を
+保証するものではありません。記載内容は継続的な点検の時点のものであり、
+最新の状況と異なる場合があります。

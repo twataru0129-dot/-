@@ -359,6 +359,11 @@ function initTopScreen() {
 
   $("btn-reset-data").addEventListener("click", handleResetDataClick);
 
+  $("btn-open-license").addEventListener("click", () => {
+    showScreen("screen-license");
+    if (typeof LicenseViewModule !== "undefined") LicenseViewModule.render($("license-content"));
+  });
+
   if (typeof ProfileModule !== "undefined") ProfileModule.initUI();
   if (typeof NameFrameModule !== "undefined") NameFrameModule.initUI();
   if (typeof MyProfileModule !== "undefined") MyProfileModule.initUI();

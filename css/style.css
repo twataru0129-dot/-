@@ -4433,3 +4433,45 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 @media (min-width: 900px) {
   .title-select-list { max-width: 640px; margin-left: auto; margin-right: auto; }
 }
+
+/* ==========================================================
+   著作権・ライセンス表示画面(著作権・素材ライセンス対策 第4弾)。
+   .ency-wrap/.ency-topbar/.ency-title/.btn-backは既存の図鑑系
+   画面と共通の見た目のため再利用し、本画面専用のCSSは本文の
+   タイポグラフィ(見出し・段落・箇条書き・リンク・コード表記)の
+   みに限定する
+   ========================================================== */
+.ency-wrap.license-wrap { max-width: 760px; }
+.license-content {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.license-content h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+.license-content h2:first-child { margin-top: 0; }
+.license-content h3 { font-size: 1rem; font-weight: 700; color: var(--color-text); margin: 20px 0 8px; }
+.license-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin: 16px 0 6px; }
+.license-content p { margin: 0 0 12px; }
+.license-content ul { margin: 0 0 12px; padding-left: 1.3em; }
+.license-content li { margin-bottom: 6px; }
+.license-content a { color: var(--color-primary); text-decoration: underline; overflow-wrap: anywhere; }
+.license-content code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.license-status-text { text-align: center; color: var(--color-text-sub); padding: 24px 0; }
+.license-error { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.license-retry-btn { padding: 10px 24px; }
