@@ -4487,3 +4487,14 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* ライセンス閲覧画面(#screen-license)の見出し「著作権・ライセンス」のみに
+   限定した折り返し対策。.ency-title/.ency-topbarは既存の図鑑系画面と共有
+   するクラスのため、ここを直接変更せず#screen-license配下に限定した上書き
+   ルールとして追加する。320px幅では.ency-topbar内の.btn-backとの共有幅が
+   見出しの自然な1行幅よりわずかに狭く、flexアイテムの既定の縮小により
+   末尾の「ス」だけが2行目に送られていた。white-space:nowrapで1行を強制し、
+   他の図鑑系画面(世界遺産詳細・復習リスト等)の見出し表示には影響しない */
+#screen-license .ency-title {
+  white-space: nowrap;
+}
