@@ -40,11 +40,15 @@
   gap: 10px;
   /* #screen-map.activeがpaddingを0にリセットするため(地球儀を画面端まで
      広げるため)、.findcountry-quiz-headerと同じ手法でこの段だけ
-     env(safe-area-inset-top)を足し、ノッチ・Dynamic Island・ステータス
-     バーの下に戻る/検索欄が隠れないようにする。固定px値ではなくenv()
-     なので、セーフエリアを持たない環境(既存Web版・Android)では
+     env(safe-area-inset-*)を足し、ノッチ・Dynamic Island・ステータス
+     バー(縦向き)やノッチが画面の左右どちらかに来る横向きでも、
+     戻る/検索欄が隠れないようにする。固定px値ではなくenv()なので、
+     セーフエリアを持たない環境(既存Web版・Android・iPad)では
      従来どおり12pxのまま変化しない */
-  padding: calc(12px + env(safe-area-inset-top)) 12px 12px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-right: calc(12px + env(safe-area-inset-right));
+  padding-bottom: 12px;
+  padding-left: calc(12px + env(safe-area-inset-left));
   flex-shrink: 0;
   z-index: 30;
 }
@@ -128,7 +132,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px 10px;
+  /* .map-topbarと同じ理由で、横向きでノッチが左右どちらかに来ても
+     地域フィルター・ランダムボタンが隠れないようenv(safe-area-inset-*)
+     を左右だけ足す(上下は.map-topbar側で既に確保済みのため0/10pxのまま) */
+  padding-top: 0;
+  padding-right: calc(12px + env(safe-area-inset-right));
+  padding-bottom: 10px;
+  padding-left: calc(12px + env(safe-area-inset-left));
   flex-shrink: 0;
   z-index: 5;
 }

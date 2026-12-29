@@ -1086,7 +1086,10 @@ const MapModule = (() => {
     const cRect = container.getBoundingClientRect();
     const wRect = wrap.getBoundingClientRect();
     btn.style.top = `${cRect.top - wRect.top + 10}px`;
-    btn.style.right = `${wRect.right - cRect.right + 10}px`;
+    // 地球儀コンテナは画面右端(.map-wrapの右端)まで広がっているため、
+    // このJS計算値(実測px)にenv(safe-area-inset-right)をcalc()で足し、
+    // 横向きで右側にノッチが来てもピンON/OFFボタンが隠れないようにする
+    btn.style.right = `calc(${wRect.right - cRect.right + 10}px + env(safe-area-inset-right))`;
   }
 
   // ---------- PC・タブレット版 国情報カードの開始位置 ----------
