@@ -736,9 +736,18 @@ function areaMaxAlpha(img, area) {
       {
         let beforeSrc = execSync("git show origin/main:js/trophy.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
         const afterSrc = fs.readFileSync(path.join(ROOT, "js", "trophy.js"), "utf8");
+        // 本PRがマージされ、origin/mainが既に新名称へ更新された後は、
+        // 置換前の文字列(oldStr)がbeforeSrcに存在しなくなる。その場合は
+        // 新名称(newStr)が既に両バージョンに揃っているとみなし、置換自体は
+        // スキップする(非マージ時・マージ後のどちらでも検証が機能するように
+        // する)。旧名称・新名称のいずれも見つからない場合のみ、指定5件以外の
+        // 予期しない変更が発生したとみなして厳格に失敗させる
         for (const [oldStr, newStr] of TROPHY_JS_RENAMES) {
-          if (!beforeSrc.includes(oldStr)) { rewriteOk = false; console.log("テスト111 NG(js/trophy.jsの期待する旧名称が見つからない):", oldStr); continue; }
-          beforeSrc = beforeSrc.split(oldStr).join(newStr);
+          if (beforeSrc.includes(oldStr)) {
+            beforeSrc = beforeSrc.split(oldStr).join(newStr);
+          } else if (!beforeSrc.includes(newStr)) {
+            rewriteOk = false; console.log("テスト111 NG(js/trophy.jsに旧名称・新名称のいずれも見つからない。想定外の変更の可能性):", oldStr, "/", newStr);
+          }
         }
         if (beforeSrc !== afterSrc) { rewriteOk = false; console.log("テスト111 NG(js/trophy.jsの既知の名称変更範囲外に差分がある)"); }
       }
