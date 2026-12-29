@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # アプリ用配布物(Capacitorのwebdir)を許可リスト方式で組み立てるスクリプト。
-# .github/workflows/pages.yml の本番サイト組み立てロジックを踏襲し、
-# アプリ配布に必要な第三者ライセンス表記(THIRD_PARTY_LICENSES.md)のみを
-# 追加で同梱する(Web版のGitHub Pagesには含めない方針は変更しない)。
+# .github/workflows/pages.yml の本番サイト組み立てロジックを踏襲する。
+# THIRD_PARTY_LICENSES.mdは、著作権・素材ライセンス対策第4弾(PR #217)以降、
+# Web版のGitHub Pages(.github/workflows/pages.yml)にも同梱されるように
+# なったため、ここでも引き続き同梱する。
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WWW="$ROOT/app/www"
