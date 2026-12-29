@@ -1811,7 +1811,7 @@ const TrophyModule = (() => {
         && correctlyAnsweredCountryIdSet(ctx.results).size >= 20,
     },
     233: {
-      name: "そして伝説へ…", condition: "通常30問コースを全30問ノーミスで正解してクリアする", mode: "findcountry",
+      name: "新たなる伝説へ", condition: "通常30問コースを全30問ノーミスで正解してクリアする", mode: "findcountry",
       check: (ctx) => isFindCountryPlayResult(ctx) && ctx.difficultyId !== "pro" && ctx.target === 30
         && ctx.isNormalClear === true && ctx.noMistakes === true,
     },

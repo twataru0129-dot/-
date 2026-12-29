@@ -210,7 +210,7 @@ finalScoreCases.forEach(([num, total, id]) => {
   check("#232 達成(ノーミスで20か国)", awarded(T3, baseCtx({ noMistakes: true, results: results20 })).includes("trophy_232"));
 }
 
-// #233 そして伝説へ…: 通常30問コース全30問ノーミス正解
+// #233 新たなる伝説へ: 通常30問コース全30問ノーミス正解
 {
   const { Trophy } = freshSandbox();
   const results30 = Array.from({ length: 30 }, (_, i) => mkR(i + 1));
