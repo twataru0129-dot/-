@@ -424,9 +424,14 @@ const NameFrameModule = (() => {
     { frameId: "frame_242", trophyNumber: 242, trophyId: "trophy_242", displayName: "ギルティ", image: "assets/nameframes/name_frame_242.webp",
       textArea: { left: 9.5, right: 21.5, top: 38.5, bottom: 28.4 },
       textAreaVariants: { short: { left: 13.5, right: 29.5, top: 33.4, bottom: 21.9 } } },
-    { frameId: "frame_244", trophyNumber: 244, trophyId: "trophy_244", displayName: "神々のトライフォース", image: "assets/nameframes/name_frame_244.webp",
-      textArea: { left: 26.5, right: 9.5, top: 32.1, bottom: 29.3 },
-      textAreaVariants: { short: { left: 26.5, right: 19.5, top: 32.1, bottom: 25.6 }, long: { left: 25.5, right: 6.5, top: 40.4, bottom: 36.2 } } },
+    { frameId: "frame_244", trophyNumber: 244, trophyId: "trophy_244", displayName: "神々の力", image: "assets/nameframes/name_frame_244.webp",
+      // 著作権・素材ライセンス点検 第2弾(2026-12)で画像を差し替えたため、
+      // 新しい意匠(森の中の剣)の透過領域をピクセル単位で再計測し、
+      // 装飾(alpha>12)と重ならない最大安全領域をブルートフォース探索した上で
+      // 余裕を持たせた値に設定した(left/rightを0.5%刻みで総当たりし、
+      // 12文字名のフォントサイズが最大になる安全な矩形を採用)
+      textArea: { left: 28.5, right: 12.5, top: 33, bottom: 32 },
+      textAreaVariants: { short: { left: 28.5, right: 12.5, top: 33, bottom: 32 }, long: { left: 28.5, right: 12.5, top: 33, bottom: 32 } } },
     { frameId: "frame_246", trophyNumber: 246, trophyId: "trophy_246", displayName: "光と闇", image: "assets/nameframes/name_frame_246.webp",
       textArea: { left: 13.5, right: 30.5, top: 36.2, bottom: 39.5 },
       textAreaVariants: { short: { left: 16.5, right: 35.5, top: 31.6, bottom: 29.7 }, long: { left: 12.5, right: 30.5, top: 38.5, bottom: 39.5 } } },
@@ -469,8 +474,12 @@ const NameFrameModule = (() => {
       textArea: { left: 10.5, right: 10.5, top: 42.7, bottom: 18.6 },
       textAreaVariants: { short: { left: 14, right: 14, top: 42.7, bottom: 12.6 }, long: { left: 10, right: 10, top: 42.7, bottom: 19.6 } } },
     { frameId: "frame_325", trophyNumber: 325, trophyId: "trophy_325", displayName: "F1の伝説", image: "assets/nameframes/name_frame_325.webp",
-      textArea: { left: 10, right: 10, top: 39.5, bottom: 21.9 },
-      textAreaVariants: { short: { left: 14, right: 14, top: 36.7, bottom: 14.9 } } },
+      // 著作権・素材ライセンス点検 第2弾(2026-12)で画像(F1ロゴ→無地の
+      // ステアリングホイール+スピード装飾)を差し替えたため、新しい意匠の
+      // 透過領域をピクセル単位でブルートフォース再計測し、装飾(alpha>12)と
+      // 重ならない安全領域にtextArea/textAreaVariantsを再設定した
+      textArea: { left: 16, right: 16, top: 35.5, bottom: 18 },
+      textAreaVariants: { short: { left: 16, right: 16, top: 35.5, bottom: 18 } } },
     { frameId: "frame_328", trophyNumber: 328, trophyId: "trophy_328", displayName: "鍵盤に刻まれた三つの栄冠", image: "assets/nameframes/name_frame_328.webp",
       textArea: { left: 9.5, right: 9.5, top: 39.5, bottom: 22.3 },
       textAreaVariants: { short: { left: 14, right: 14, top: 38.1, bottom: 14.9 } } },

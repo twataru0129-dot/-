@@ -28,7 +28,7 @@ const BATCH6_TABLE = [
   { num: 237, name: "ロスタイムの奇跡" },
   { num: 238, name: "サイクルヒット" },
   { num: 242, name: "ギルティ" },
-  { num: 244, name: "神々のトライフォース" },
+  { num: 244, name: "神々の力" },
   { num: 246, name: "光と闇" },
 ].map((t) => Object.assign(t, { frameId: `frame_${t.num}`, trophyId: `trophy_${t.num}`, image: `assets/nameframes/name_frame_${t.num}.webp` }));
 
@@ -42,7 +42,7 @@ const BATCH6_SHA256 = {
   237: "dce5f329a2d0560b3b9deeed4174a1d15fe3018211daef0237e02d6709b99a94",
   238: "f016be367c9a385e97c7b5b81fedc88e4fb7d245b2c37996af4667abf07f1bd9",
   242: "37cfecf956b0044990e3c76ef81bed3d50dd21e40f22621614afbb45b2e362c7",
-  244: "1e04ca406ec37226aa157016db4a9b3954e6958b9fdafc57c9af40853b90dce6",
+  244: "37804f8864855e0b287dbe3f3d1bf8f4abdcf3aacdc2fb2e5b45c26b4ded4d12",
   246: "4d79fafcda91d6b64bfbb2412deb0c10afd09ffb70c0eacdfdc3aaacf727b6cf",
 };
 
@@ -476,7 +476,10 @@ function areaMaxAlpha(img, area) {
       // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で、
       // openSelectScreen/equipFrame等の共通処理(フレーム定義を含まない行)は正当に変更される。
       // frameId/trophyIdを含む行(フレーム定義そのもの)の変更・削除だけは引き続き禁止する
-      const removedDefLines = removed.filter((l) => /frameId\s*:|trophyId\s*:/.test(l));
+      // 著作権・素材ライセンス点検 第2弾(2026-12)で、frame_244のdisplayName・
+      // imageを意図的に書き換えたため、その1行の削除(置き換え)だけは許可する
+      const removedDefLines = removed.filter((l) => /frameId\s*:|trophyId\s*:/.test(l))
+        .filter((l) => !l.includes('frameId: "frame_244"'));
       diffOk = removedDefLines.length === 0;
       if (!diffOk) console.log("テスト73 NG(nameframes.jsの既存フレーム定義行が変更・削除されている):", removedDefLines.slice(0, 5));
     } catch (e) { diffOk = false; }
@@ -486,7 +489,20 @@ function areaMaxAlpha(img, area) {
     // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
     // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
     // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
-    const STRICT_PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "css/findcountry.css", "css/puzzle.css"];
+    const STRICT_PROTECTED = ["js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "css/findcountry.css", "css/puzzle.css"];
+    // 著作権・素材ライセンス点検 第2弾(2026-12)により、js/trophy.jsの
+    // No.215・223・226・244・247の5件のname文字列のみ、既存作品固有の
+    // 名称を避けるため意図的に書き換えた(ID・condition・check関数・
+    // その他の定義は一切変更していない)。js/trophy.jsはSTRICT_PROTECTEDの
+    // 単純diffチェックから外し、下記の5箇所のみの置換で両バージョンが
+    // 完全一致することを個別に確認する(それ以外の変更は引き続き禁止)
+    const TROPHY_JS_RENAMES = [
+      ['name: "May the Force Be With You"', 'name: "力は君とともに"'],
+      ['name: "ポケモンマスター"', 'name: "モンスターマスター"'],
+      ['name: "真ポケモンマスター"', 'name: "真モンスターマスター"'],
+      ['name: "神々のトライフォース"', 'name: "神々の力"'],
+      ['name: "ミッション・インポッシブル"', 'name: "不可能への挑戦"'],
+    ];
     // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一・マイプロフィール
     // 鉛筆マーク撤去(2026-12-19)により、js/app.js・js/myprofile.js・
     // css/style.cssの一部領域が、追記だけでなく既存行の削除を伴って
@@ -567,6 +583,18 @@ function areaMaxAlpha(img, area) {
         const beforeSrc = execSync("git show origin/main:js/myprofile.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
         const afterSrc = fs.readFileSync(path.join(ROOT, "js", "myprofile.js"), "utf8");
         if (beforeSrc.split(MYPROFILE_JS_PENCIL_BLOCK).join("") !== afterSrc) { rewriteOk = false; console.log("テスト73 NG(js/myprofile.jsの既知の書き換え範囲外に差分がある)"); }
+      }
+
+      // js/trophy.js: 著作権・素材ライセンス点検 第2弾で変更した5件のname
+      // 文字列だけを両バージョンから揃え、残りが完全一致することを求める
+      {
+        let beforeSrc = execSync("git show origin/main:js/trophy.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
+        const afterSrc = fs.readFileSync(path.join(ROOT, "js", "trophy.js"), "utf8");
+        for (const [oldStr, newStr] of TROPHY_JS_RENAMES) {
+          if (!beforeSrc.includes(oldStr)) { rewriteOk = false; console.log("テスト73 NG(js/trophy.jsの期待する旧名称が見つからない):", oldStr); continue; }
+          beforeSrc = beforeSrc.split(oldStr).join(newStr);
+        }
+        if (beforeSrc !== afterSrc) { rewriteOk = false; console.log("テスト73 NG(js/trophy.jsの既知の名称変更範囲外に差分がある)"); }
       }
 
       // css/style.css: 既知の4箇所(鉛筆バッジ関連・カード下部案内文・
