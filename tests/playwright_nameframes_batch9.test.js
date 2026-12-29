@@ -611,9 +611,13 @@ function areaMaxAlpha(img, area) {
     // 第10弾の10種類をこの時点の「origin/mainとの比較対象=既存80種類」の
     // 母集団から除く(第10弾はこの時点のorigin/mainにまだ存在しないため)
     const LATER_BATCH_FRAME_IDS = ["frame_412", "frame_414", "frame_415", "frame_419", "frame_420", "frame_421", "frame_422", "frame_423", "frame_424", "frame_425"];
+    // 著作権・素材ライセンス点検 第2弾(2026-12)で、第6弾のframe_244・
+    // 第7弾のframe_325の画像・名称/テキストエリアを意図的に書き換えたため、
+    // 両者は「origin/mainからバイト単位・定義単位で不変」のチェック対象から除く
+    const LICENSE_REMEDIATION_MODIFIED_FRAME_IDS = ["frame_244", "frame_325"];
     const existingIds = (await page.evaluate(() => NameFrameModule.getAllDefinitions().map((d) => d.frameId)))
-      .filter((id) => !BATCH9_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id));
-    check("テスト101: 第9弾以外の既存フレームが80種類(第10弾〈最終弾〉の10種類を除く)", existingIds.length === 80);
+      .filter((id) => !BATCH9_TABLE.some((t) => t.frameId === id) && !LATER_BATCH_FRAME_IDS.includes(id) && !LICENSE_REMEDIATION_MODIFIED_FRAME_IDS.includes(id));
+    check("テスト101: 第9弾以外の既存フレームが80種類(第10弾〈最終弾〉の10種類を除く)", existingIds.length === 78);
     let imgOk = true, defOk = true;
     let mainSrc = null;
     try { mainSrc = execSync("git show origin/main:js/nameframes.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8"); } catch (e) { mainSrc = null; }
@@ -638,7 +642,8 @@ function areaMaxAlpha(img, area) {
       // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で、
       // openSelectScreen/equipFrame等の共通処理(フレーム定義を含まない行)は正当に変更される。
       // frameId/trophyIdを含む行(フレーム定義そのもの)の変更・削除だけは引き続き禁止する
-      const removedDefLines = removed.filter((l) => /frameId\s*:|trophyId\s*:/.test(l));
+      const removedDefLines = removed.filter((l) => /frameId\s*:|trophyId\s*:/.test(l))
+        .filter((l) => !l.includes('frameId: "frame_244"') && !l.includes('frameId: "frame_325"'));
       diffOk = removedDefLines.length === 0;
       if (!diffOk) console.log("テスト101 NG(nameframes.jsの既存フレーム定義行が変更・削除されている):", removedDefLines.slice(0, 5));
     } catch (e) { diffOk = false; }
@@ -648,7 +653,20 @@ function areaMaxAlpha(img, area) {
     // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
     // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
     // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
-    const STRICT_PROTECTED = ["js/trophy.js", "js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/seven-wonders-questions.js", "css/findcountry.css", "css/puzzle.css"];
+    const STRICT_PROTECTED = ["js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "js/seven-wonders-questions.js", "css/findcountry.css", "css/puzzle.css"];
+    // 著作権・素材ライセンス点検 第2弾(2026-12)により、js/trophy.jsの
+    // No.215・223・226・244・247の5件のname文字列のみ、既存作品固有の
+    // 名称を避けるため意図的に書き換えた(ID・condition・check関数・
+    // その他の定義は一切変更していない)。js/trophy.jsはSTRICT_PROTECTEDの
+    // 単純diffチェックから外し、下記の5箇所のみの置換で両バージョンが
+    // 完全一致することを個別に確認する(それ以外の変更は引き続き禁止)
+    const TROPHY_JS_RENAMES = [
+      ['name: "May the Force Be With You"', 'name: "力は君とともに"'],
+      ['name: "ポケモンマスター"', 'name: "モンスターマスター"'],
+      ['name: "真ポケモンマスター"', 'name: "真モンスターマスター"'],
+      ['name: "神々のトライフォース"', 'name: "神々の力"'],
+      ['name: "ミッション・インポッシブル"', 'name: "不可能への挑戦"'],
+    ];
     // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一・マイプロフィール
     // 鉛筆マーク撤去(2026-12-19)により、js/app.js・js/myprofile.js・
     // css/style.cssの一部領域が、追記だけでなく既存行の削除を伴って
@@ -729,6 +747,27 @@ function areaMaxAlpha(img, area) {
         const beforeSrc = execSync("git show origin/main:js/myprofile.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
         const afterSrc = fs.readFileSync(path.join(ROOT, "js", "myprofile.js"), "utf8");
         if (beforeSrc.split(MYPROFILE_JS_PENCIL_BLOCK).join("") !== afterSrc) { rewriteOk = false; console.log("テスト101 NG(js/myprofile.jsの既知の書き換え範囲外に差分がある)"); }
+      }
+
+      // js/trophy.js: 著作権・素材ライセンス点検 第2弾で変更した5件のname
+      // 文字列だけを両バージョンから揃え、残りが完全一致することを求める
+      {
+        let beforeSrc = execSync("git show origin/main:js/trophy.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
+        const afterSrc = fs.readFileSync(path.join(ROOT, "js", "trophy.js"), "utf8");
+        // 本PRがマージされ、origin/mainが既に新名称へ更新された後は、
+        // 置換前の文字列(oldStr)がbeforeSrcに存在しなくなる。その場合は
+        // 新名称(newStr)が既に両バージョンに揃っているとみなし、置換自体は
+        // スキップする(非マージ時・マージ後のどちらでも検証が機能するように
+        // する)。旧名称・新名称のいずれも見つからない場合のみ、指定5件以外の
+        // 予期しない変更が発生したとみなして厳格に失敗させる
+        for (const [oldStr, newStr] of TROPHY_JS_RENAMES) {
+          if (beforeSrc.includes(oldStr)) {
+            beforeSrc = beforeSrc.split(oldStr).join(newStr);
+          } else if (!beforeSrc.includes(newStr)) {
+            rewriteOk = false; console.log("テスト101 NG(js/trophy.jsに旧名称・新名称のいずれも見つからない。想定外の変更の可能性):", oldStr, "/", newStr);
+          }
+        }
+        if (beforeSrc !== afterSrc) { rewriteOk = false; console.log("テスト101 NG(js/trophy.jsの既知の名称変更範囲外に差分がある)"); }
       }
 
       // css/style.css: 既知の4箇所(鉛筆バッジ関連・カード下部案内文・

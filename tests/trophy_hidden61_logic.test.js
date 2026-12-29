@@ -321,7 +321,7 @@ finalScoreCases.forEach(([num, total, id]) => {
   check("#243 達成(ライフ1になった後5問連続初回正解)", awarded(T3, baseCtx({ lifeAtOneMoment: { questionNumber: 3, countryId: "c3" }, results: resultsPos })).includes("trophy_243"));
 }
 
-// #244 神々のトライフォース: 初中上級の各30問コースを全てノーミスクリア(ストレージ依存)
+// #244 神々の力: 初中上級の各30問コースを全てノーミスクリア(ストレージ依存)
 {
   const { Trophy, Storage } = freshSandbox();
   check("#244 未達成(1コースのみノーミスクリア)", (() => {
@@ -351,7 +351,7 @@ finalScoreCases.forEach(([num, total, id]) => {
   check("#246 達成(1000点と200点未満の両方)", awarded(Trophy, baseCtx({ results: resultsPos })).includes("trophy_246"));
 }
 
-// #247 ミッション・インポッシブル: ライフ1後10問連続初回正解
+// #247 不可能への挑戦: ライフ1後10問連続初回正解
 {
   const { Trophy } = freshSandbox();
   const resultsNeg = Array.from({ length: 10 }, (_, i) => mkR(i + 1));

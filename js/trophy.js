@@ -1734,7 +1734,7 @@ const TrophyModule = (() => {
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 10000 === 9999,
     },
     215: {
-      name: "May the Force Be With You", condition: "合計得点の下4桁が1977になる", mode: "findcountry",
+      name: "力は君とともに", condition: "合計得点の下4桁が1977になる", mode: "findcountry",
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 10000 === 1977,
     },
     216: {
@@ -1766,7 +1766,7 @@ const TrophyModule = (() => {
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 10000 === 2112,
     },
     223: {
-      name: "ポケモンマスター", condition: "合計得点の下3桁が151になる", mode: "findcountry",
+      name: "モンスターマスター", condition: "合計得点の下3桁が151になる", mode: "findcountry",
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 1000 === 151,
     },
     224: {
@@ -1778,7 +1778,7 @@ const TrophyModule = (() => {
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 1000 === 108,
     },
     226: {
-      name: "真ポケモンマスター", condition: "合計得点の下4桁が1025になる", mode: "findcountry",
+      name: "真モンスターマスター", condition: "合計得点の下4桁が1025になる", mode: "findcountry",
       check: (ctx) => isFindCountryPlayConcluded(ctx) && sumPoints(ctx.results) % 10000 === 1025,
     },
     227: {
@@ -1863,7 +1863,7 @@ const TrophyModule = (() => {
         && hasConsecutiveRunAfterLifeOne(ctx, 5, (r) => r.result === "correct" && r.firstTryCorrect),
     },
     244: {
-      name: "神々のトライフォース", condition: "初級・中級・上級の各30問コースをすべてノーミスでクリアする(別プレイ可)", mode: "findcountry",
+      name: "神々の力", condition: "初級・中級・上級の各30問コースをすべてノーミスでクリアする(別プレイ可)", mode: "findcountry",
       check: (ctx) => ctx && ctx.source === "findcountry"
         && Storage.isFindCountryCourseNoMissCleared("beginner_30")
         && Storage.isFindCountryCourseNoMissCleared("intermediate_30")
@@ -1881,7 +1881,7 @@ const TrophyModule = (() => {
         && ctx.results.some((r) => r.result === "correct" && r.points < 200),
     },
     247: {
-      name: "ミッション・インポッシブル", condition: "ライフが1になった後、10問連続で初回正解する", mode: "findcountry",
+      name: "不可能への挑戦", condition: "ライフが1になった後、10問連続で初回正解する", mode: "findcountry",
       check: (ctx) => isFindCountryPlayResult(ctx)
         && hasConsecutiveRunAfterLifeOne(ctx, 10, (r) => r.result === "correct" && r.firstTryCorrect),
     },
