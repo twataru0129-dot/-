@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const sharp = require("sharp");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
@@ -73,6 +74,39 @@ function readPngHeader(filePath) {
     const maskableIcon = manifest.icons.find((i) => i.purpose === "maskable");
     return !!anyIcon && !!maskableIcon && anyIcon.src !== maskableIcon.src;
   })());
+
+  // maskable安全領域(512px正方形の中心を原点とし半径204.8px・直径409.6pxの円)の
+  // 機械検証: 背景色と有意に異なる全ピクセルが、この円の内側に収まっていることを
+  // 1px刻みで確認する(将来、異なるスケールのmaskableアイコンに差し替えられても、
+  // 安全領域からのはみ出しを検出できるようにするための回帰ガード)。
+  const maskableIconDef = manifest.icons.find((i) => i.purpose === "maskable");
+  if (maskableIconDef) {
+    const maskablePath = path.join(ROOT, maskableIconDef.src.replace(/^\.\//, ""));
+    const { data, info } = await sharp(maskablePath).raw().toBuffer({ resolveWithObject: true });
+    const w = info.width;
+    const h = info.height;
+    const channels = info.channels;
+    const bgR = data[0], bgG = data[1], bgB = data[2];
+    const cx = w / 2;
+    const cy = h / 2;
+    const radius = Math.min(w, h) * 0.8 / 2; // 直径80%の安全領域
+    const thresh = 12;
+    let maxExcess = 0;
+    for (let y = 0; y < h; y += 1) {
+      const dy = y + 0.5 - cy;
+      for (let x = 0; x < w; x += 1) {
+        const idx = (y * w + x) * channels;
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+        if (Math.abs(r - bgR) > thresh || Math.abs(g - bgG) > thresh || Math.abs(b - bgB) > thresh) {
+          const dx = x + 0.5 - cx;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const excess = dist - radius;
+          if (excess > maxExcess) maxExcess = excess;
+        }
+      }
+    }
+    check(`maskable icon content stays within the 80%-diameter safe zone (max excess: ${maxExcess.toFixed(2)}px)`, maxExcess <= 0.5);
+  }
 
   const appleTouchPath = path.join(ROOT, "apple-touch-icon.png.PNG");
   check("apple-touch-icon file exists", fs.existsSync(appleTouchPath));
