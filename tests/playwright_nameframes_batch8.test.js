@@ -698,7 +698,13 @@ function areaMaxAlpha(img, area) {
         // 一致せずno-opとなる)
         .replace(/\s*<button id="btn-open-license" class="btn-link-small">著作権・ライセンス<\/button>\n/, "\n")
         .replace(/<!-- ============ 著作権・ライセンス表示画面\(著作権・素材ライセンス対策 第4弾\) ============[\s\S]*?\n<section id="screen-license"[\s\S]*?\n<\/section>\n\n/, "")
-        .replace(/<script src="\.\/js\/license-view\.js"><\/script>\n/, "");
+        .replace(/<script src="\.\/js\/license-view\.js"><\/script>\n/, "")
+        // 正式アプリアイコン「世界への扉 WORLD」導入(2026-12-30)で、favicon参照を
+        // 既存の国旗SVG流用(assets/flags/jp.svg)から専用favicon.icoへ差し替えた。
+        // ネームフレーム関連DOMとは無関係な1行のみの変更のため、両バージョンを
+        // 同一の仮文字列へ正規化してから比較する(新旧どちらのリンクでも一致する)
+        .replace(/<link rel="icon" href="\.\/assets\/flags\/jp\.svg">\n/, '<link rel="icon">\n')
+        .replace(/<link rel="icon" href="\.\/favicon\.ico" sizes="48x48">\n/, '<link rel="icon">\n');
       const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
       const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
       indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
