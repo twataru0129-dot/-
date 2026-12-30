@@ -49,16 +49,11 @@ const EncyclopediaModule = (() => {
   // 販売・課金対応 第2段階A: 世界図鑑の無料対象30か国(確定仕様)。
   // この配列のid以外は、完全版未購入(ネイティブ版のみ)の場合に
   // 詳細の本文・豆知識・世界遺産等をロックパネルに差し替える。
-  // 一覧表示そのもの(国旗・国名)は常にすべて表示し、制限しない
-  const FREE_ENCYCLOPEDIA_COUNTRY_IDS = [
-    "jp", "cn", "kr", "in", "th", "fr", "gb", "de", "it", "es",
-    "eg", "za", "ke", "ma", "mg",
-    "us", "ca", "mx", "cu", "jm",
-    "br", "ar", "cl", "pe", "co",
-    "au", "nz", "fj", "pg", "ws",
-  ];
+  // 一覧表示そのもの(国旗・国名)は常にすべて表示し、制限しない。
+  // 判定ロジックの実体はjs/entitlement.jsに集約し(js/app.jsの地図連携
+  // トロフィー記録ガードからも同じ判定を使うため)、ここでは委譲するのみ
   function isEncyclopediaFreeAllowed(id) {
-    return FREE_ENCYCLOPEDIA_COUNTRY_IDS.indexOf(id) !== -1;
+    return EntitlementModule.isEncyclopediaCountryFreeAllowed(id);
   }
 
   function entriesFor(cat) {

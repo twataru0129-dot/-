@@ -4127,6 +4127,17 @@ function initMapEncyclopediaLink() {
   document.addEventListener("mapmodule:encyclopedia-link-selected", (e) => {
     const id = e.detail && e.detail.id;
     if (!id || typeof Storage === "undefined") return;
+    // 販売・課金対応 第2段階A: 完全版未購入(ネイティブ版)で無料対象外の
+    // 国・地域の場合は、地図への移動自体(上のencyclopediamodule:view-on-map
+    // リスナーおよび世界地図共通トロフィー)は妨げないが、「その図鑑を
+    // 実際に閲覧した」扱いとなる本記録・図鑑トロフィー判定だけは行わない
+    if (
+      typeof EntitlementModule !== "undefined" &&
+      !EntitlementModule.hasFullVersion() &&
+      !EntitlementModule.isEncyclopediaCountryFreeAllowed(id)
+    ) {
+      return;
+    }
     let changed = false;
     try {
       changed = Storage.recordEncyclopediaMapChecked(id);

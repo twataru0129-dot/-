@@ -6,18 +6,58 @@
 // ・Web版は常に全機能無料(window.Capacitorが存在しない=isNativeApp()はfalse)。
 // ・ネイティブ版は、完全版購入済みの場合のみhasFullVersion()がtrueを返す。
 // ・fail-closed: isNativeApp()の判定が曖昧な場合(window.Capacitorは存在する
-//   がisNativePlatform()が例外を投げる等)は、native側に倒す(true)。これは
-//   「Web版は常に無料」というhasFullVersion()側のショートカットが、ネイティブ
-//   環境のブリッジ初期化異常時に誤って全機能解放されることを防ぐため。
+//   がisNativePlatform()が未定義・例外を投げる等)は、native側に倒す(true)。
+//   これは「Web版は常に無料」というhasFullVersion()側のショートカットが、
+//   ネイティブ環境のブリッジ初期化異常時に誤って全機能解放されることを
+//   防ぐため。window.Capacitorが存在しない(確実にWeb)場合のみfalseを返す。
+//   isNativePlatformが関数として呼び出せて、かつ明示的にfalseを返した場合
+//   だけは、Capacitorの正規のWebプラットフォーム判定として信頼し、falseの
+//   まま扱う(これは曖昧な状態ではなく、Capacitor自身が「これはWeb実行
+//   である」と明言しているケース)。
 //   一方hasFullVersion()自身は、キャッシュの読み取り失敗時など判定不能な
 //   場合は必ずfalse(未購入)を返す。この2つの組み合わせにより、どちらの
 //   判定が失敗しても「誤って完全版を解放してしまう」方向には倒れない。
+// ・window.__WFQ_APP_DISTRIBUTION__ === trueが設定されている場合は、
+//   window.Capacitorの状態によらず常にnative扱いとする。これはアプリ配布物
+//   (Capacitorのwww)側だけに注入する、ビルド時点での明示的な実行環境識別
+//   フラグ用のフック。現時点ではこのフラグを実際にセットする仕組みは
+//   claude/capacitor-app-prototypeブランチのapp/assemble_www.sh側の対応と
+//   して別途必要(本PRのスコープ外、mainマージ後のCapacitorブランチ同期時に
+//   対応予定)であり、今回はWeb版・ネイティブ版とも未設定のため、この分岐
+//   は現時点では発火しない。
 // ・本段階(2A)では実際の課金プラグインを統合しない。purchaseFullVersion()・
 //   restorePurchases()・refreshFromStore()はモック実装で、実際の決済は
-//   行わない。
+//   行わない。これら3関数は、現時点ではwriteEntitlementCache()を一切
+//   呼び出さない(実際の解放経路がまだ存在しないことの確認)。
+// ・writeEntitlementCache()は意図的に外部公開しない(下記returnを参照)。
+//   本番コードから購入状態を直接書き換える経路は現時点で存在せず、将来
+//   実際の購入処理を実装する際は、この関数と同じクロージャ内にある
+//   purchaseFullVersion()・restorePurchases()からのみ呼び出す設計とする。
+//   テスト側は、このモジュールの関数を一切経由せず、localStorageの
+//   PURCHASE_ENTITLEMENT_KEYへ直接書き込むことで購入状態を注入しており
+//   (tests/playwright_entitlement_gates.test.jsのseedEntitlement参照)、
+//   本番の書き込み経路とテスト専用の注入経路は完全に分離されている。
 // ==========================================================
 const EntitlementModule = (() => {
   const SCHEMA_VERSION = 1;
+
+  const FREE_ENCYCLOPEDIA_COUNTRY_IDS = [
+    "jp", "cn", "kr", "in", "th", "fr", "gb", "de", "it", "es",
+    "eg", "za", "ke", "ma", "mg", "us", "ca", "mx", "cu", "jm",
+    "br", "ar", "cl", "pe", "co", "au", "nz", "fj", "pg", "ws",
+  ];
+
+  function isEncyclopediaCountryFreeAllowed(id) {
+    return FREE_ENCYCLOPEDIA_COUNTRY_IDS.indexOf(id) !== -1;
+  }
+
+  function hasExplicitAppDistributionFlag() {
+    try {
+      return typeof window !== "undefined" && window.__WFQ_APP_DISTRIBUTION__ === true;
+    } catch (e) {
+      return false;
+    }
+  }
 
   function hasCapacitorGlobal() {
     try {
@@ -28,13 +68,16 @@ const EntitlementModule = (() => {
   }
 
   function isNativeApp() {
+    if (hasExplicitAppDistributionFlag()) return true;
     if (!hasCapacitorGlobal()) return false;
     try {
-      return !!(
-        window.Capacitor &&
-        typeof window.Capacitor.isNativePlatform === "function" &&
-        window.Capacitor.isNativePlatform()
-      );
+      if (typeof window.Capacitor.isNativePlatform !== "function") {
+        // window.Capacitorは存在するがisNativePlatformが未定義・呼び出し
+        // 不能。ブリッジが壊れている曖昧な状態であり、Web(無料)側には
+        // 倒さずnative(要判定)側として扱う。
+        return true;
+      }
+      return !!window.Capacitor.isNativePlatform();
     } catch (e) {
       // window.Capacitorは存在するが判定に失敗した曖昧な状態。
       // Web(無料)側には倒さず、native(要判定)側として扱う。
@@ -123,12 +166,13 @@ const EntitlementModule = (() => {
   return {
     isNativeApp,
     hasFullVersion,
+    isEncyclopediaCountryFreeAllowed,
     refreshFromStore,
     purchaseFullVersion,
     restorePurchases,
     showLockedNotice,
     buildEntitlementRecord,
     readEntitlementCache,
-    writeEntitlementCache,
+    // writeEntitlementCacheは意図的に公開しない。上記コメント参照。
   };
 })();

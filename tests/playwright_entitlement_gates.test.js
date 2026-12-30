@@ -24,7 +24,24 @@
 //    誤って解放される方向には絶対に倒れないこと。
 // 7. 購入権利キー(PURCHASE_ENTITLEMENT_KEY)が、プロフィールの切替・削除・
 //    データリセットの対象(PER_PROFILE_KEY_SUFFIXES)に含まれておらず、
-//    端末内で独立して保持されること。
+//    端末内で独立して保持されること(切替・削除も含む)。
+// 8. 国旗/首都クイズの無料10問・制限20問以上を、実際のホーム画面→問題数
+//    選択画面のUI操作で確認する(直接startQuiz()を呼ぶのではなく)。
+// 9. どこかな?初級10問の境界確認(5問・20問だけでなく10問も)。
+// 10. 世界図鑑の無料対象30件・無料対象外の全件数を、本番データ
+//     (ENCYCLOPEDIA_PROFILES)から機械的に突き合わせて確認する。
+// 11. 世界図鑑の詳細画面から「地図で場所を見る」を押した場合、地図への
+//     遷移自体は無料のまま維持されつつ、無料対象外の国・地域については
+//     地図連携トロフィー実績(recordEncyclopediaMapChecked)が記録されない
+//     こと(js/app.jsのmapmodule:encyclopedia-link-selectedリスナーの
+//     ガード)。共通トロフィー(地図を使う)はロック状態と無関係に記録
+//     されること。
+// 12. 謎解きの無料/制限を、実際のトロフィー一覧画面の「この謎に挑む」
+//     ボタンのクリックで確認する(PuzzleModule.open()の直接呼び出しでは
+//     なく)。
+// 13. entitlement.jsの安全性強化: window.Capacitorは存在するが
+//     isNativePlatformが未定義の場合もnative(曖昧側)扱いとなること、
+//     writeEntitlementCacheが外部に公開されていないこと。
 //
 // 実行方法: node tests/playwright_entitlement_gates.test.js
 // ==========================================================
@@ -62,7 +79,9 @@ function check(name, cond) {
 
 // window.Capacitorの有無・isNativePlatform()の戻り値をテスト側から注入する。
 // モードは "none"(未定義=Web版)/"native"(ネイティブ版)/"throw"(フェイル
-// クローズ検証用。isNativePlatform()が例外を投げる)
+// クローズ検証用。isNativePlatform()が例外を投げる)/"partial"(フェイル
+// クローズ検証用。window.Capacitorは存在するがisNativePlatform自体が
+// 未定義=関数ではない、ブリッジ初期化異常を模した状態)
 async function stubCapacitor(page, mode) {
   await page.addInitScript((mode) => {
     if (mode === "none") return;
@@ -70,8 +89,29 @@ async function stubCapacitor(page, mode) {
       window.Capacitor = { isNativePlatform: () => { throw new Error("stub failure"); } };
       return;
     }
+    if (mode === "partial") {
+      window.Capacitor = {}; // isNativePlatformが存在しない
+      return;
+    }
     window.Capacitor = { isNativePlatform: () => mode === "native" };
   }, mode);
+}
+
+// 購入権利キャッシュを、addInitScript(=以後のreload全てで再実行される)
+// ではなく「その時点の1回だけ」書き込む。switchProfile()/deleteProfile()は
+// 内部でpage.reload()相当の画面再読み込みを行うため、addInitScriptで
+// 注入したままだと、本番コードが実際にキーを消していても再読み込みの
+// たびに上書きされてしまい、削除バグを検出できなくなる。プロフィール
+// 切替・削除後も購入状態が維持されることを正しく検証するため、この
+// ヘルパーは1回限りの書き込みに限定する
+async function seedEntitlementOnce(page, unlocked) {
+  await page.evaluate((unlocked) => {
+    const base = (typeof window.__WFQ_LAB_STORAGE_PREFIX__ === "string" && window.__WFQ_LAB_STORAGE_PREFIX__) ? window.__WFQ_LAB_STORAGE_PREFIX__ : "wfq_v1_";
+    localStorage.setItem(base + "purchase_entitlement", JSON.stringify({
+      schemaVersion: 1, unlocked: !!unlocked, source: "test",
+      lastVerifiedAt: new Date().toISOString(), productId: null, transactionId: null,
+    }));
+  }, unlocked);
 }
 
 // 購入権利キャッシュをテスト側から注入する。unlocked===undefinedの場合は
@@ -402,6 +442,278 @@ async function openEncyclopediaDetail(page, id) {
     check("テスト7-3: データリセット後も購入権利キー自体が残っている", keyPreserved === true);
 
     check("テスト7: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト8: 国旗/首都クイズの無料10問・制限20問以上を、実際の
+  // ホーム画面→問題数選択画面のUI操作で確認する(直接startQuiz()を
+  // 呼ぶのではなく)
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 国旗クイズ(data-mode="flag")→問題数選択画面→10問(無料)
+    await page.click('#btn-mode-flag');
+    await page.waitForTimeout(80);
+    await page.click('#count-options .count-card:nth-child(1)'); // QUESTION_COUNTS[0] = 10
+    await page.waitForTimeout(100);
+    const quiz10UiActive = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト8-1: 実際の画面操作(国旗クイズ→10問)は未購入でも開始できる", quiz10UiActive === "screen-quiz");
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 国旗クイズ→20問(有料)はブロックされる
+    await page.click('#btn-mode-flag');
+    await page.waitForTimeout(80);
+    await page.click('#count-options .count-card:nth-child(2)'); // QUESTION_COUNTS[1] = 20
+    await page.waitForTimeout(100);
+    const quiz20UiActive = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト8-2: 実際の画面操作(国旗クイズ→20問)は未購入でブロックされscreen-quizに遷移しない", quiz20UiActive !== "screen-quiz");
+    const paywallShown8 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
+    check("テスト8-3: 20問ブロック時にペイウォールが表示される(画面操作経由)", paywallShown8 === true);
+    await page.click("#paywall-modal-close");
+    await page.waitForTimeout(80);
+
+    // 首都クイズ(data-mode="capital")→10問(無料)も同様に確認する
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    await page.click('#btn-mode-capital');
+    await page.waitForTimeout(80);
+    await page.click('#count-options .count-card:nth-child(1)');
+    await page.waitForTimeout(100);
+    const capital10UiActive = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト8-4: 実際の画面操作(首都クイズ→10問)は未購入でも開始できる", capital10UiActive === "screen-quiz");
+
+    check("テスト8: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト9: どこかな?初級10問の境界確認(5問・20問だけでなく
+  // ちょうど10問も無料範囲に含まれることを確認する)
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
+    await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(1)"); // 初級
+    await page.click("#findcountry-count-options .count-card:nth-child(2)"); // QUESTION_COUNTS[1] = 10
+    await page.waitForTimeout(100);
+    const fc10Active = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト9-1: どこかな?初級ちょうど10問は未購入でも開始できる(境界値)", fc10Active === "screen-map");
+
+    check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト10: 世界図鑑の無料対象30件・無料対象外の全件数を、本番データ
+  // (ENCYCLOPEDIA_PROFILES)から機械的に突き合わせて確認する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    const breakdown = await page.evaluate(() => {
+      const allIds = Object.keys(ENCYCLOPEDIA_PROFILES);
+      const freeIds = allIds.filter((id) => EntitlementModule.isEncyclopediaCountryFreeAllowed(id));
+      const lockedIds = allIds.filter((id) => !EntitlementModule.isEncyclopediaCountryFreeAllowed(id));
+      return { total: allIds.length, freeCount: freeIds.length, lockedCount: lockedIds.length, lockedSample: lockedIds.slice(0, 3) };
+    });
+    check(`テスト10-1: 世界図鑑の登録総数は${breakdown.total}件(ENCYCLOPEDIA_PROFILES基準)`, breakdown.total > 0);
+    check(`テスト10-2: 無料対象は30件ちょうど(実測${breakdown.freeCount}件)`, breakdown.freeCount === 30);
+    check(`テスト10-3: 無料対象外は総数-30件(実測${breakdown.lockedCount}件、総数${breakdown.total}件)`, breakdown.lockedCount === breakdown.total - 30);
+
+    // 既存のcz以外にも、無料対象外の代表サンプルを追加で開き、
+    // 実際のDOM上でロックパネルに差し替わることを確認する
+    for (const id of breakdown.lockedSample) {
+      await openEncyclopediaDetail(page, id);
+      const lockShown = await page.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
+      check(`テスト10-4(${id}): 無料対象外の代表サンプルでロックパネルが表示される`, lockShown === true);
+    }
+
+    check("テスト10: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト11: 世界図鑑詳細画面の「地図で場所を見る」ボタン。地図への
+  // 遷移自体は無料のまま維持されるが、無料対象外の国・地域については
+  // 地図連携トロフィー実績(recordEncyclopediaMapChecked)が記録されない。
+  // 共通トロフィー(地図を使う)はロック状態と無関係に記録される。
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 無料対象外の国(cz)の詳細から「地図で場所を見る」を実際にクリックする。
+    // 地図画面への遷移自体はブロックされない(無料のまま)
+    await openEncyclopediaDetail(page, "cz");
+    await page.click("#ency-detail-map-btn");
+    await page.waitForTimeout(150);
+    const mapScreenActiveLocked = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト11-1: 無料対象外の国(cz)でも「地図で場所を見る」で地図画面へ遷移できる(地図閲覧は無料のまま)", mapScreenActiveLocked === "screen-map");
+    const usedMapAfterLockedNav = await page.evaluate(() => {
+      // common_progressはプロフィール単位のキー(wfq_v1_<profileId>_common_progress)。
+      // seedDefaultProfile()が作る既定プロフィールのidは"p1"固定
+      try {
+        const data = JSON.parse(localStorage.getItem("wfq_v1_p1_common_progress") || "{}");
+        return data.usedMap === true;
+      } catch (e) { return false; }
+    });
+    check("テスト11-2: 無料対象外の国からの地図遷移でも共通トロフィー(地図を使う)は記録される", usedMapAfterLockedNav === true);
+
+    // mapmodule:encyclopedia-link-selectedは実際には3D地図の描画が収束した
+    // 瞬間にjs/map.js側から発火するため、ここではapp.js側の修正対象
+    // リスナー自体を直接検証する(WebGLの収束待ちに依存しない、今回の
+    // 修正箇所そのものへの検証)。無料対象外(cz)でディスパッチしても
+    // recordEncyclopediaMapChecked由来の記録は増えないことを確認する
+    const lockedMapCheckResult = await page.evaluate(() => {
+      const before = Storage.getEncyclopediaMapChecked();
+      document.dispatchEvent(new CustomEvent("mapmodule:encyclopedia-link-selected", { detail: { id: "cz" } }));
+      const after = Storage.getEncyclopediaMapChecked();
+      return {
+        beforeHasCz: Object.prototype.hasOwnProperty.call(before, "cz"),
+        afterHasCz: Object.prototype.hasOwnProperty.call(after, "cz"),
+      };
+    });
+    check("テスト11-3: 無料対象外(cz)はディスパッチ前は地図連携記録に含まれない", lockedMapCheckResult.beforeHasCz === false);
+    check("テスト11-4: 無料対象外(cz)はイベント発火後も地図連携記録に追加されない(本修正の中核)", lockedMapCheckResult.afterHasCz === false);
+
+    // 無料対象(jp)では、同じイベントで従来どおり記録される(回帰なし)
+    const freeMapCheckResult = await page.evaluate(() => {
+      const before = Storage.getEncyclopediaMapChecked();
+      document.dispatchEvent(new CustomEvent("mapmodule:encyclopedia-link-selected", { detail: { id: "jp" } }));
+      const after = Storage.getEncyclopediaMapChecked();
+      return {
+        beforeHasJp: Object.prototype.hasOwnProperty.call(before, "jp"),
+        afterHasJp: Object.prototype.hasOwnProperty.call(after, "jp"),
+      };
+    });
+    check("テスト11-5: 無料対象(jp)はイベント発火前は未記録", freeMapCheckResult.beforeHasJp === false);
+    check("テスト11-6: 無料対象(jp)はイベント発火後に地図連携記録へ追加される(既存の正常系に回帰がない)", freeMapCheckResult.afterHasJp === true);
+
+    check("テスト11: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト12: 謎解きの無料/制限を、実際のトロフィー一覧画面の
+  // 「この謎に挑む」ボタンのクリックで確認する(PuzzleModule.open()の
+  // 直接呼び出しではなく)
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    await page.evaluate(() => { renderTrophyListScreen(); showScreen("screen-trophy-list"); });
+    await page.waitForSelector('.btn-puzzle-challenge[data-question-id="puzzle-01"]', { timeout: 5000 });
+
+    // 無料範囲(puzzle-01)は一覧画面から実際にクリックして開始できる
+    await page.click('.btn-puzzle-challenge[data-question-id="puzzle-01"]');
+    await page.waitForTimeout(150);
+    const puzzleFreeUiActive = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト12-1: 謎解き無料範囲(puzzle-01)はトロフィー一覧からの実クリックで開始できる", puzzleFreeUiActive === "screen-puzzle-flag-select");
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 無料範囲外(puzzle-011)は一覧画面からのクリックでもブロックされる
+    await page.evaluate(() => { renderTrophyListScreen(); showScreen("screen-trophy-list"); });
+    await page.waitForSelector('.btn-puzzle-challenge[data-question-id="puzzle-011"]', { timeout: 5000 });
+    await page.click('.btn-puzzle-challenge[data-question-id="puzzle-011"]');
+    await page.waitForTimeout(150);
+    const puzzlePaidUiActive = await page.$eval(".screen.active", (el) => el.id);
+    check("テスト12-2: 謎解き無料範囲外(puzzle-011)はトロフィー一覧からの実クリックでもブロックされる", puzzlePaidUiActive !== "screen-puzzle-flag-select");
+    const paywallShown12 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
+    check("テスト12-3: 一覧画面からのクリックでブロックされた際もペイウォールが表示される", paywallShown12 === true);
+
+    check("テスト12: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト13: entitlement.jsの安全性強化。
+  // window.Capacitorは存在するがisNativePlatformが未定義(関数ですらない)
+  // 場合もnative(曖昧側)扱いとなること。writeEntitlementCacheが外部に
+  // 公開されていないこと。
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "partial");
+    await page.goto(base, { waitUntil: "load" });
+
+    const partialIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト13-1: window.Capacitorは存在するがisNativePlatformが未定義の場合もisNativeApp()はtrue(Web扱いに倒れない)", partialIsNative === true);
+    const partialHasFull = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト13-2: 上記の曖昧な状態でも、購入キャッシュが無ければhasFullVersion()はfalse(解放方向に倒れない)", partialHasFull === false);
+
+    const writeCacheExposed = await page.evaluate(() => typeof EntitlementModule.writeEntitlementCache);
+    check("テスト13-3: writeEntitlementCacheはEntitlementModuleの公開APIに含まれない(本番から直接書き換える経路が無い)", writeCacheExposed === "undefined");
+    const otherApisStillWork = await page.evaluate(() => (
+      typeof EntitlementModule.hasFullVersion === "function" &&
+      typeof EntitlementModule.isNativeApp === "function" &&
+      typeof EntitlementModule.isEncyclopediaCountryFreeAllowed === "function" &&
+      typeof EntitlementModule.readEntitlementCache === "function"
+    ));
+    check("テスト13-4: 他の公開APIは従来どおり利用できる", otherApisStillWork === true);
+
+    check("テスト13: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト14: 購入権利がプロフィールの切替・削除後も維持されること
+  // (テスト7のデータリセットに加え、切替・削除も確認する)
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native"); // entitlementはaddInitScriptで注入しない(undefined)
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    // 1回限りの書き込みで購入済み状態を注入する(reloadのたびに再注入
+    // されるaddInitScript版は使わない。理由は上のseedEntitlementOnceの
+    // コメント参照)
+    await seedEntitlementOnce(page, true);
+    const beforeSwitch = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト14-1: 切替前は購入済み扱い", beforeSwitch === true);
+
+    const p2Id = await page.evaluate(() => {
+      const result = ProfileModule.createProfile({ name: "サブ", flagId: "us" });
+      return result.ok ? result.profile.id : null;
+    });
+    check("テスト14-2: 検証用の2人目プロフィールを作成できた", typeof p2Id === "string" && p2Id.length > 0);
+
+    // switchProfile()は内部でwindow.location.reload()を行う。再読み込み後、
+    // addInitScriptでの再注入が無いため、購入権利キーが本当に保持された
+    // かどうかを正しく検証できる
+    await page.evaluate((id) => { ProfileModule.switchProfile(id); }, p2Id);
+    await page.waitForLoadState("load");
+    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+    const afterSwitch = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト14-3: プロフィール切替(switchProfile)後も購入済み状態が維持される", afterSwitch === true);
+
+    // 切替後のプロフィール(p2)を削除し、残る1人(p1)に戻る形でdeleteProfile()
+    // を検証する。これも内部でreloadが発生する
+    await page.evaluate((id) => { ProfileModule.deleteProfile(id); }, p2Id);
+    await page.waitForLoadState("load");
+    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+    const afterDelete = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト14-4: プロフィール削除(deleteProfile)後も購入済み状態が維持される", afterDelete === true);
+
+    check("テスト14: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
