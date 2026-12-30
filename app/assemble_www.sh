@@ -11,6 +11,7 @@ rm -rf "$WWW"
 mkdir -p "$WWW"
 cp "$ROOT/index.html" "$ROOT/manifest.json" "$WWW/"
 cp "$ROOT/apple-touch-icon.png.PNG" "$WWW/" 2>/dev/null || true
+cp "$ROOT/favicon.ico" "$WWW/" 2>/dev/null || true
 cp -r "$ROOT/assets" "$WWW/"
 cp -r "$ROOT/css" "$WWW/"
 cp -r "$ROOT/js" "$WWW/"
