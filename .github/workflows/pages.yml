@@ -44,6 +44,7 @@ jobs:
           # されない安全側の構成にしている)
           cp index.html manifest.json site/
           cp "apple-touch-icon.png.PNG" site/ 2>/dev/null || true
+          cp favicon.ico site/ 2>/dev/null || true
           cp -r assets site/
           cp -r css site/
           cp -r js site/
