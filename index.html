@@ -1284,6 +1284,10 @@
 
     <button id="ency-detail-map-btn" class="ency-detail-map-btn" type="button">🌍 地図で場所を見る</button>
 
+    <!-- 販売・課金対応 第2段階A: 無料対象30か国・地域以外は、ここから先
+         (本文・豆知識・世界遺産等)だけをロックパネルに差し替える。上の
+         国旗・国名・首都・地域(一覧表示と同程度の情報)は常に表示する -->
+    <div id="ency-detail-richcontent">
     <div class="ency-detail-section">
       <!-- 見出しテキストはjs側で動的に設定する。既定(通常編198件・未登録の
            残り9地域)は「国の紹介」のまま変更しない。regionDetailが登録
@@ -1390,6 +1394,15 @@
       <p class="ency-detail-uk-heading">イギリスを構成する4つの国</p>
       <div id="ency-detail-uk-grid" class="ency-detail-uk-grid"></div>
       <p class="ency-detail-uk-note">※北アイルランドには現在、独自の単一の公式旗はありません。アルスター・バナーは歴史的な旗です。</p>
+    </div>
+    </div>
+    <!-- /ency-detail-richcontent -->
+
+    <div id="ency-detail-lockpanel" class="ency-detail-section hidden">
+      <div class="ency-detail-section-body">
+        <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
+        <p id="ency-detail-lockpanel-text" class="modal-text">この国・地域の詳細情報は完全版でご利用いただけます。</p>
+      </div>
     </div>
 
     <div class="ency-detail-nav">
@@ -1697,6 +1710,20 @@
   </div>
 </div>
 
+<!-- 販売・課金対応 第2段階A: 完全版限定機能をタップした際の案内モーダル
+     (仮デザイン。正式なデザイン・案内文は後工程で決定する。Web版では
+     EntitlementModule.hasFullVersion()が常にtrueのためこのモーダルは
+     表示されない) -->
+<div id="paywall-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
+    <p id="paywall-modal-text" class="modal-text">この機能は完全版でご利用いただけます。</p>
+    <div class="modal-buttons">
+      <button id="paywall-modal-close" class="btn btn-plain">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <canvas id="hidden-render-canvas" style="display:none;"></canvas>
 
 <script src="./js/countries.js"></script>
@@ -1723,6 +1750,7 @@
      通常編198件のENCYCLOPEDIA_PROFILES/COUNTRIESには一切影響しない -->
 <script src="./js/encyclopedia-regions.js"></script>
 <script src="./js/storage.js"></script>
+<script src="./js/entitlement.js"></script>
 <script src="./js/trophy.js"></script>
 <script src="./js/sound.js"></script>
 <script src="./js/quiz.js"></script>

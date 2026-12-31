@@ -70,6 +70,14 @@ const CapitalStorageKeys = {
   BEST_RECORDS: STORAGE_PREFIX + "capital_best_records",
 };
 
+// 販売・課金対応 第2段階A: 完全版の購入権利(entitlement)。SOUND・
+// FINDCOUNTRY_RANKING_KEYと同じ理由(端末内の全プロフィールで共有し、
+// プロフィールの切替・削除・データリセットの影響を受けない)で
+// SHARED_STORAGE_PREFIXを使う。js/entitlement.js(このファイルの直後に
+// 読み込まれる)が参照する。PER_PROFILE_KEY_SUFFIXES(js/profile.js)には
+// 追加しないことで、プロフィール削除・切替時にも自動的に保護される。
+const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
+
 // 「世界の国どこかな？」第5段階前半: ランキング・成績保存。国旗/首都クイズとは
 // 完全に別のキーに保存し、既存のStorageKeys/CapitalStorageKeysには一切触れない。
 // プロフィール機能(第1段階)の確定仕様により、各種ランキングは端末内の

@@ -306,6 +306,21 @@ async function readClearProgress(page) {
     const allPerfectPoints = record && record.results.every((r) => r.points === 1000);
     check("テスト5: 即タップにより全問1,000点になっている(前提確認)", allPerfectPoints === true);
     check("テスト5: 満点クリアと判定される(perfectClear===true)", record && record.perfectClear === true);
+    // 販売・課金対応 第2段階A 独立点検対応(テスト基盤改善): 上の
+    // allPerfectPoints前提は、CI環境が高負荷等で3.00秒の猶予を超えて
+    // 遅延した場合、タイミング起因で見かけ上失敗しうる(computeScore自体の
+    // バグではない)。そこで、実際に記録されたelapsedSeconds(実経過時間)
+    // から導かれる「正しい得点」と実際のpointsが一致することを別途検証
+    // する。この自己整合性チェックはタイミングに依存せず、3.00秒を
+    // 超過した場合でも(例: 970点)計算が正しいことを証明できるため、
+    // 上のallPerfectPoints前提が崩れた場合に「本当のバグ」と
+    // 「タイミングのばらつき」を切り分けられる
+    const expectedPointsOk = record && record.results.every((r) => {
+      const overSeconds = Math.max(0, r.elapsedSeconds - 3);
+      const expected = Math.max(0, Math.round(1000 - overSeconds * 30));
+      return r.points === expected;
+    });
+    check("テスト5(タイミング非依存の自己整合性確認): 実際に記録されたelapsedSecondsからcomputeScoreの定義通りに算出した得点と、実際のpointsが全問一致する(3.00秒超過時も含め、得点計算自体が常に正しいことを実経過時間から独立に確認)", expectedPointsOk === true);
 
     await page.close();
   }

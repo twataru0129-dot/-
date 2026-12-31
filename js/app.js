@@ -451,6 +451,13 @@ function startQuiz(count) {
   // 既に開始済みのプレイの完了・リトライ自体を妨げる仕様変更ではない
   // (このチェックは「新しく開始する」呼び出しの冒頭でのみ働く)
   if (warnAndAbortIfStaleProfileTab()) return;
+  // 販売・課金対応 第2段階A: 無料範囲は10問コースのみ(確定仕様)。
+  // Web版はEntitlementModule.hasFullVersion()が常にtrueのため、
+  // この分岐はネイティブ版の未購入状態でのみ働く。
+  if (count !== 10 && !EntitlementModule.hasFullVersion()) {
+    EntitlementModule.showLockedNotice("この問題数のコースは完全版でご利用いただけます。");
+    return;
+  }
   state.questions = QuizEngine.buildQuestionSet(count);
   state.currentQuestionIndex = 0;
   state.score = 0;
@@ -4120,6 +4127,17 @@ function initMapEncyclopediaLink() {
   document.addEventListener("mapmodule:encyclopedia-link-selected", (e) => {
     const id = e.detail && e.detail.id;
     if (!id || typeof Storage === "undefined") return;
+    // 販売・課金対応 第2段階A: 完全版未購入(ネイティブ版)で無料対象外の
+    // 国・地域の場合は、地図への移動自体(上のencyclopediamodule:view-on-map
+    // リスナーおよび世界地図共通トロフィー)は妨げないが、「その図鑑を
+    // 実際に閲覧した」扱いとなる本記録・図鑑トロフィー判定だけは行わない
+    if (
+      typeof EntitlementModule !== "undefined" &&
+      !EntitlementModule.hasFullVersion() &&
+      !EntitlementModule.isEncyclopediaCountryFreeAllowed(id)
+    ) {
+      return;
+    }
     let changed = false;
     try {
       changed = Storage.recordEncyclopediaMapChecked(id);
