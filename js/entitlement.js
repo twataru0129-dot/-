@@ -213,6 +213,66 @@ const EntitlementModule = (() => {
     }
   }
 
+  // ==========================================================
+  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更の検知と通知。
+  // 購入・復元・失効のいずれでも、購入状態キャッシュ(localStorageの
+  // PURCHASE_ENTITLEMENT_KEY)の実際の中身が変わったタイミングで、
+  // 登録済みリスナー全員へ通知する。検知手段は3つ組み合わせる:
+  // ①storageイベント(他タブでの変更。自タブでの変更では発火しない)
+  // ②visibilitychange/focus(アプリ復帰・タブ復帰時に即座に再確認)
+  // ③軽量なポーリング(1秒間隔。②を取りこぼした場合や、同一タブ内で
+  //   テスト等がlocalStorageへ直接書き込んだ場合でも、storageイベントに
+  //   依存せず変化を検知できるようにするための保険)
+  // 呼び出し側(js/app.js)は、どの経路で検知されたかを意識せず
+  // onEntitlementChange(cb)に登録するだけでよい
+  // ==========================================================
+  let lastKnownRawEntitlement = null;
+  try {
+    lastKnownRawEntitlement = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
+  } catch (e) {
+    lastKnownRawEntitlement = null;
+  }
+  const entitlementChangeListeners = [];
+
+  function onEntitlementChange(callback) {
+    if (typeof callback === "function") entitlementChangeListeners.push(callback);
+  }
+
+  function checkForExternalEntitlementChange() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
+    } catch (e) {
+      return;
+    }
+    if (raw === lastKnownRawEntitlement) return;
+    lastKnownRawEntitlement = raw;
+    entitlementChangeListeners.forEach((cb) => {
+      try {
+        cb();
+      } catch (e) {
+        /* noop: 1つのリスナーの例外で他のリスナー・検知処理を止めない */
+      }
+    });
+  }
+
+  try {
+    if (typeof window !== "undefined") {
+      window.addEventListener("storage", (e) => {
+        if (e.key === PURCHASE_ENTITLEMENT_KEY) checkForExternalEntitlementChange();
+      });
+      window.addEventListener("focus", checkForExternalEntitlementChange);
+      setInterval(checkForExternalEntitlementChange, 1000);
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") checkForExternalEntitlementChange();
+      });
+    }
+  } catch (e) {
+    /* noop: テスト環境等でwindow/documentが使えない場合は検知機構自体を省略する */
+  }
+
   return {
     isNativeApp,
     hasFullVersion,
@@ -224,6 +284,7 @@ const EntitlementModule = (() => {
     showLockedNotice,
     buildEntitlementRecord,
     readEntitlementCache,
+    onEntitlementChange,
     // writeEntitlementCacheは意図的に公開しない。上記コメント参照。
   };
 })();

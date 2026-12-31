@@ -73,6 +73,12 @@ const state = {
   // 開く直前にいた画面のid。この画面専用の「戻る」が、常にホーム画面
   // ではなく元の画面へ戻れるようにするための一時的な記録(永続保存はしない)
   purchaseCompareReturnScreen: null,
+  // 販売・課金対応 Stage3 追加修正(S3-05): 上記と同時に記録する、比較
+  // 画面を開く直前のスクロール位置(window.scrollY)。showScreen()は
+  // 呼び出すたびに必ずwindow.scrollTo(0,0)するため、「戻る」ではその後に
+  // この値へ改めて復元する(トロフィー一覧の深いスクロール位置・謎解き
+  // からの既存の戻り処理とは別経路なので、そちらには影響しない)
+  purchaseCompareReturnScroll: 0,
 };
 
 // 共通トロフィー(四つの扉・#403)用: 世界地図モードの画面を実際に表示した
@@ -416,7 +422,20 @@ function initTopScreen() {
       // 「戻る」。有料機能の案内モーダルから開いた場合は、常にホーム画面
       // (data-back既定値)ではなく、比較画面を開く直前にいた画面へ戻す
       if (btn.id === "btn-purchase-compare-back") {
-        showScreen(state.purchaseCompareReturnScreen || btn.dataset.back);
+        // 販売・課金対応 Stage3 追加修正(S3-01/S3-05): 比較画面を見ている
+        // 間に権利が変化している可能性があるため、戻る直前に必ず最新状態へ
+        // 更新する。showScreen()はwindow.scrollTo(0,0)を必ず行うため、戻り先
+        // 画面の描画が終わった後のrequestAnimationFrameで、比較画面を開く
+        // 直前のスクロール位置を改めて復元する(トロフィー一覧の深いスクロール
+        // 位置が先頭へ飛んでしまう不具合の修正。puzzleReturnContext経由の
+        // 既存の戻り処理とは別経路のため、そちらの動作は変えない)
+        const targetScreen = state.purchaseCompareReturnScreen || btn.dataset.back;
+        const targetScroll = state.purchaseCompareReturnScroll || 0;
+        showScreen(targetScreen);
+        refreshEntitlementDependentUI();
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: targetScroll, behavior: "auto" });
+        });
         return;
       }
       showScreen(btn.dataset.back);
@@ -488,11 +507,68 @@ function openPurchaseCompareScreen() {
   const activeScreen = document.querySelector(".screen.active");
   const activeId = activeScreen ? activeScreen.id : null;
   state.purchaseCompareReturnScreen = (activeId && activeId !== "screen-purchase-compare") ? activeId : "screen-top";
+  // 販売・課金対応 Stage3 追加修正(S3-05): 既に比較画面にいる状態から
+  // 再度この関数が呼ばれた場合(通常は起こらない)は、直前に記録した
+  // スクロール位置を不用意に0へ上書きしないよう、そのままにする
+  if (activeId !== "screen-purchase-compare") {
+    state.purchaseCompareReturnScroll = window.scrollY;
+  }
   renderPurchaseCompareScreen();
   showScreen("screen-purchase-compare");
 }
 
+// 販売・課金対応 Stage3 追加修正(S3-01): 権利が変化した(購入・復元・
+// 失効のいずれか)タイミングで、現在アクティブな画面に関係するUIだけを
+// その場で更新する共通処理。EntitlementModule.onEntitlementChange()に
+// 登録され、storageイベント・visibilitychange/focus・軽量ポーリングの
+// いずれで検知された場合でも同じこの関数が呼ばれる(呼び出し元は検知
+// 経路を意識しない)。将来Stage4で実際のストアの購入完了コールバックを
+// 統合する際も、そのコールバックの末尾でこの関数(または上記3経路のいずれか
+// 経由)を呼ぶだけで、ここに挙げた全画面が追従する設計にしてある
+function refreshEntitlementDependentUI() {
+  // ホーム画面のバナー・「購入情報」ボタンの表示切替は、画面を問わず
+  // 常に最新化しておく(次にホームへ戻った時に古い表示が一瞬でも
+  // 見えないようにするため)
+  updateHomeFreeVersionBanner();
+
+  const activeScreen = document.querySelector(".screen.active");
+  const activeId = activeScreen ? activeScreen.id : null;
+
+  // 購入情報モーダルを開いたままの場合、文言をその場で更新する
+  const statusModal = $("purchase-status-modal");
+  if (statusModal && !statusModal.classList.contains("hidden")) {
+    const currentEl = $("purchase-status-current");
+    if (currentEl && typeof EntitlementModule !== "undefined") {
+      currentEl.textContent = EntitlementModule.hasFullVersion()
+        ? "✓ 完全版をご利用中です。"
+        : "現在は無料体験版をご利用中です。";
+    }
+  }
+
+  if (activeId === "screen-purchase-compare") {
+    renderPurchaseCompareScreen();
+  } else if (activeId === "screen-select") {
+    // 国旗/首都クイズの問題数選択画面。既存のrenderSelectScreen()を
+    // そのまま再利用する(グリッドの作り直しのみで、スクロール位置には
+    // 触れない)
+    if (typeof renderSelectScreen === "function") renderSelectScreen();
+  } else if (activeId === "screen-trophy-list") {
+    refreshTrophyMonetizationBadges();
+  }
+
+  if (typeof FindCountryModule !== "undefined" && typeof FindCountryModule.refreshMonetizationBadges === "function") {
+    FindCountryModule.refreshMonetizationBadges(activeId);
+  }
+  if (typeof EncyclopediaModule !== "undefined" && typeof EncyclopediaModule.refreshEntitlementUI === "function") {
+    EncyclopediaModule.refreshEntitlementUI(activeId);
+  }
+}
+
 function initMonetizationUI() {
+  if (typeof EntitlementModule !== "undefined" && typeof EntitlementModule.onEntitlementChange === "function") {
+    EntitlementModule.onEntitlementChange(refreshEntitlementDependentUI);
+  }
+
   const banner = $("home-free-version-banner");
   if (banner) {
     banner.addEventListener("click", () => {
@@ -508,6 +584,16 @@ function initMonetizationUI() {
   if (unlockBtn) {
     unlockBtn.addEventListener("click", () => {
       const statusEl = $("purchase-compare-status");
+      // 販売・課金対応 Stage3 追加修正(S3-01 購入開始前の権利再確認):
+      // 比較画面を開いたまま他タブ等で既に完全版が解放されていた場合、
+      // 今さら購入処理(モック)を開始する意味が無いだけでなく、Stage4で
+      // 実際のストア連携後は二重購入の確認ダイアログが不要に出てしまう
+      // 可能性もある。クリック時点の最新の権利を必ず確認し、既に解放済み
+      // ならpurchaseFullVersion()自体を呼ばずに画面を更新するだけにする
+      if (typeof EntitlementModule !== "undefined" && EntitlementModule.hasFullVersion()) {
+        refreshEntitlementDependentUI();
+        return;
+      }
       EntitlementModule.purchaseFullVersion().then(() => {
         if (statusEl) statusEl.textContent = "現在、ストアでの購入処理は準備中です。しばらくお待ちください。";
       });
@@ -3399,10 +3485,18 @@ function applyMonetizationBadgeToTrophyElement(el) {
     const cards = el.classList && el.classList.contains("trophy-card") ? [el] : Array.from(el.querySelectorAll(".trophy-card"));
     cards.forEach((card) => {
       if (card.dataset.earned === "true") return;
-      const top = card.querySelector(".trophy-card-top");
       const trophyId = card.dataset.trophyId || "";
       const match = /^trophy_(\d+)$/.exec(trophyId);
-      if (!top || !match) return;
+      if (!match) return;
+      // 販売・課金対応 Stage3 追加修正(S3-02): 以前は.trophy-card-top
+      // (折り返しを許さないflex行)へ直接追加しており、番号・既存の
+      // カテゴリー/レア度バッジと合わせて1行に収まりきらない組み合わせで
+      // 横はみ出しが発生していた。.trophy-card-badges(既存のカテゴリー/
+      // レア度バッジと同じ、flex-wrapを持つ入れ物)に入れることで、収まら
+      // ない場合は自然に折り返す(内容を隠さず、番号・カテゴリー・レア度・
+      // 名称・獲得条件のいずれも引き続き表示されたままになる)
+      const badgesBox = card.querySelector(".trophy-card-badges") || card.querySelector(".trophy-card-top");
+      if (!badgesBox) return;
       const number = parseInt(match[1], 10);
       const badge = document.createElement("span");
       if (typeof TrophyModule !== "undefined" && TrophyModule.isTrophyPaidRequired(number)) {
@@ -3412,11 +3506,25 @@ function applyMonetizationBadgeToTrophyElement(el) {
         badge.className = "trophy-monetization-badge trophy-monetization-badge-free";
         badge.textContent = "無料";
       }
-      top.appendChild(badge);
+      badgesBox.appendChild(badge);
     });
   } catch (e) {
     /* noop */
   }
+}
+
+// 販売・課金対応 Stage3 追加修正(S3-01): 権利変更時の共通UI更新機構
+// (refreshEntitlementDependentUI)から、トロフィー一覧表示中にのみ呼ばれる。
+// renderTrophyListScreen()(グリッド全体の再構築)を呼び直すとスクロール
+// 位置が保てないため、既存のバッジだけを全て外してから現在の権利状態で
+// 付け直す、軽量な差し替えに留める(カード自体のDOM要素は一切作り直さない)
+function refreshTrophyMonetizationBadges() {
+  const grid = $("trophy-grid");
+  if (!grid) return;
+  grid.querySelectorAll(".trophy-monetization-badge").forEach((badge) => badge.remove());
+  if (typeof EntitlementModule === "undefined") return;
+  if (!EntitlementModule.isNativeApp() || EntitlementModule.hasFullVersion()) return;
+  grid.querySelectorAll(".trophy-card").forEach((card) => applyMonetizationBadgeToTrophyElement(card));
 }
 
 function renderTrophyGrid() {

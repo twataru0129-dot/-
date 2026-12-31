@@ -2371,6 +2371,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   max-width: 340px;
   width: 100%;
   text-align: center;
+  /* 販売・課金対応 Stage3 追加修正(S3-06): 横向き・縦に低い画面
+     (568x320等)では、.modalのpadding:20pxを差し引いた高さにこの
+     モーダルの内容が収まりきらないことがあった。高さに上限を設け、
+     収まらない場合のみ内部スクロールを許可する(通常の縦長画面では
+     max-heightに達しないため見た目は変わらない) */
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
 }
 .modal-text {
   font-weight: 700;
@@ -3056,6 +3063,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   box-shadow: var(--tl-shadow);
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): グリッドアイテムの既定の
+     min-width(auto=内容のmax-content幅)のままだと、カード内の文字・
+     バッジが折り返せても、グリッドの列(トラック)自体がその内容幅に
+     合わせて広がってしまい(いわゆるgrid blowout)、結果的にページ全体が
+     横にはみ出す。min-width: 0でこの既定を打ち消し、列幅はあくまで
+     .trophy-gridのgrid-template-columns(1fr等)で決まるようにする */
+  min-width: 0;
 }
 .trophy-card:hover { border-color: var(--tl-border-strong); transform: translateY(-2px); }
 /* 獲得済みカードに適度な光沢・ゴールド装飾を付与し、未獲得と明確に区別する。
@@ -3086,6 +3100,12 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): 無料/完全版バッジ追加後、
+     番号+カテゴリー/レア度バッジ+この新バッジが1行に収まりきらない
+     組み合わせがあったため、折り返しを許可する(内容を隠さず2行目へ
+     送るだけで、既存の番号・カテゴリー・レア度表示には影響しない) */
+  flex-wrap: wrap;
+  row-gap: 4px;
 }
 .trophy-number { font-size: 0.78rem; font-weight: 800; color: var(--tl-text-sub); }
 .trophy-category-badge {
@@ -3105,6 +3125,11 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): 無料/完全版バッジもこの
+     入れ物に合流するようになったため(js/app.js参照)、親の.trophy-card-top
+     がflex-wrapで折り返す際に、この入れ物自体が内容の最大幅のまま
+     縮まないことで折り返しが起きない、という事態を防ぐ */
+  min-width: 0;
 }
 .trophy-rarity-badge {
   font-size: 0.72rem;
@@ -3225,6 +3250,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   display: flex;
   align-items: stretch;
   gap: 8px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): .trophy-cardと同じ理由
+     (grid blowout防止)で、この要素自体がグリッドアイテムになる */
+  min-width: 0;
 }
 .trophy-dual-pair .trophy-card-split {
   flex: 0 1 calc(50% - 4px);
@@ -4753,6 +4781,20 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   flex: none;
   width: 100%;
   white-space: normal;
+}
+/* 販売・課金対応 Stage3 マージ前改訂(S3-06追加修正): 568x320等の
+   縦に低い画面では、.modal-boxのmax-height(S3-06)内部スクロールを
+   許可していても、見出し下の余白とボタン間の間隔の分だけ最後の
+   ボタン(閉じる)の下端がわずかに表示領域からはみ出すことがあった。
+   縦に低い画面でのみ、この画面の余白・間隔だけを詰めて収める
+   (通常の縦長画面の見た目・間隔は変更しない) */
+@media (max-height: 420px) {
+  #purchase-status-modal .purchase-status-current {
+    margin-bottom: 10px;
+  }
+  #purchase-status-modal .purchase-status-actions {
+    gap: 6px;
+  }
 }
 
 /* ---------- 有料機能の案内モーダル(#paywall-modal) ----------

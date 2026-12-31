@@ -509,6 +509,19 @@ const FindCountryModule = (() => {
     });
   }
 
+  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更時の共通UI更新機構
+  // (js/app.js)から、現在アクティブな画面idを渡して呼ばれる。難易度・
+  // 問題数選択画面を表示中の場合だけ、既存の描画関数をそのまま呼び直して
+  // バッジを再計算する(どちらもグリッドの中身を作り直すだけで、
+  // window.scrollTo等は呼ばないためスクロール位置は変化しない)
+  function refreshMonetizationBadges(activeScreenId) {
+    if (activeScreenId === "screen-findcountry-difficulty") {
+      renderDifficultyScreen();
+    } else if (activeScreenId === "screen-findcountry-count" && selection.difficultyId) {
+      renderCountScreen(selection.difficultyId);
+    }
+  }
+
   // ---------- 出題プールの構築(追加修正: 正解数ベースのクリア条件) ----------
   // Fisher-Yatesシャッフル(js/quiz.jsの既存のshuffleArray、QuizEngineの
   // 外にある素のグローバル関数)を再利用し、新たに別のシャッフル処理は
@@ -2547,7 +2560,7 @@ const FindCountryModule = (() => {
   return {
     initEvents, openDifficultyScreen, computeScore, maxLivesFor, getResults, getMistakeEvents,
     getHiddenAwardedIdsThisPlay, isProCompleteRun,
-    isNormalCourseClear, showCollectionScreen,
+    isNormalCourseClear, showCollectionScreen, refreshMonetizationBadges,
     // ---- テスト専用(本番コードからは一切呼ばれない) ----
     // 3D地球儀への実際のピクセル単位のタップをPlaywrightで安定して再現する
     // ことは現実的でないため、実際のタップ結果コールバック(handleTap、

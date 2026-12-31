@@ -1357,7 +1357,15 @@ const EncyclopediaModule = (() => {
 
     let list = computeList();
     if (!list.some((e) => e.id === id)) {
-      list = computeList({ category: cat, regionFilter: "all", searchQuery: "" });
+      // 販売・課金対応 Stage3 追加修正(S3-04): 「無料版のみ表示」が有効な
+      // 状態でこのフォールバックに入った場合、freeOnlyを明示的に指定し
+      // 忘れるとこのcomputeList呼び出しでも同じ絞り込みが適用されてしまい、
+      // 今まさに表示しようとしているid自体がこの一覧から漏れてしまう
+      // (前へ/次への両方が無効になる不具合の直接原因)。この分岐自体が
+      // 「一覧側の絞り込み条件を無視した独立計算」を目的としているため、
+      // freeOnlyも明示的に無効化する。一覧画面自体のfreeOnlyFilter(トグル
+      // の状態)は変更しないため、戻った際の表示には影響しない
+      list = computeList({ category: cat, regionFilter: "all", searchQuery: "", freeOnly: false });
     }
     // 地図上で直接選んだ国は、復習対象かどうかに関わらず常に通常の図鑑の
     // 範囲で開く(呼び出し元から渡されたoptionsにreviewSessionが混ざって
@@ -1474,8 +1482,49 @@ const EncyclopediaModule = (() => {
     $("ency-detail-next").addEventListener("click", () => goAdjacent(1));
   }
 
+  // 販売・課金対応 Stage3 追加修正(S3-03): 詳細画面を開いたまま権利が
+  // 変化した場合に、本文のロック/解除状態だけをその場で切り替える。
+  // renderDetail(id)を呼び直すと、閲覧記録の再評価・window.scrollTo(0,0)・
+  // 他セクション(豆知識等)の再構築まで毎回発生してしまうため、ロック
+  // パネルの出し分けだけを行う専用の軽量関数とする
+  function refreshDetailLockState() {
+    if (!currentDetailId) return;
+    const id = currentDetailId;
+    const richContentWrap = $("ency-detail-richcontent");
+    const lockPanel = $("ency-detail-lockpanel");
+    if (!richContentWrap || !lockPanel) return;
+    const nowLocked = !isEncyclopediaFreeAllowed(id) && !EntitlementModule.hasFullVersion();
+    if (nowLocked) {
+      richContentWrap.classList.add("hidden");
+      lockPanel.classList.remove("hidden");
+      return;
+    }
+    richContentWrap.classList.remove("hidden");
+    lockPanel.classList.add("hidden");
+    // ロック中は閲覧実績を記録していないため、権利復元でロックが解除され、
+    // 本文が実際に見えるようになった時点で初めて記録する(renderDetail()の
+    // 既存方針「ロック中は記録しない」と整合させる)。lastOpenFromSearch・
+    // currentSessionIsReviewはこの詳細セッションを開いた時点のまま変えない
+    recordEncyclopediaVisitFacts(id);
+  }
+
+  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更時の共通UI更新機構
+  // (js/app.js)から、現在アクティブな画面idを渡して呼ばれる。図鑑一覧
+  // 表示中は無料版のみ表示バナー・絞り込み結果を再計算し(renderList()は
+  // グリッドの中身を作り直すだけでscrollTopには触れない)、詳細画面表示中は
+  // 本文のロック/解除状態だけを切り替える。それ以外の画面では何もしない
+  function refreshEntitlementUI(activeScreenId) {
+    if (!initialized) return;
+    if (activeScreenId === "screen-encyclopedia-list") {
+      renderList();
+    } else if (activeScreenId === "screen-encyclopedia-detail") {
+      refreshDetailLockState();
+    }
+  }
+
   return {
     open, initEvents, openDetailById, openDetailWithList, filterAndSortByIds,
+    refreshEntitlementUI,
     // 以下2つはテスト専用(*ForTest)。面積表示統一仕様の境界値・異常値を
     // 本番データに存在しない値(1km²未満、日本と同じ面積等)も含めて
     // 直接検証するためのアクセサで、本番の描画コードからは呼ばない
