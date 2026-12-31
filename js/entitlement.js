@@ -63,7 +63,10 @@ const EntitlementModule = (() => {
     try {
       return typeof window !== "undefined" && typeof window.Capacitor !== "undefined";
     } catch (e) {
-      return false;
+      // window.Capacitorの読み取り自体が例外を投げる曖昧な状態。
+      // 「存在しない(確実にWeb)」とは判定できないため、isNativeApp()が
+      // Web側に倒れないよう、存在する(native側で要判定)として扱う。
+      return true;
     }
   }
 

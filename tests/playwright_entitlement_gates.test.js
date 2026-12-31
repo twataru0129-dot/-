@@ -89,10 +89,21 @@ function check(name, cond) {
 // (販売・課金対応 第2段階A 独立点検対応で修正した、isNativePlatform()が
 // 曖昧な非boolean値を返すブリッジ異常を模した状態。いずれも!!による
 // 型変換ではfalseに丸められてしまうため、この丸めバグの再発を防ぐための
-// 専用モード)
+// 専用モード)/"getter-throw"(販売・課金対応 第2段階A 追加修正対応・項目1:
+// isNativePlatform()自体ではなく、window.Capacitorというプロパティの
+// 読み取り自体がObject.definePropertyのgetterで例外を投げる、より手前の
+// 曖昧な状態。hasCapacitorGlobal()がこの例外を「存在しない(確実にWeb)」
+// と誤判定してしまっていた回帰を防ぐための専用モード)
 async function stubCapacitor(page, mode) {
   await page.addInitScript((mode) => {
     if (mode === "none") return;
+    if (mode === "getter-throw") {
+      Object.defineProperty(window, "Capacitor", {
+        configurable: true,
+        get() { throw new Error("Capacitor getter stub failure"); },
+      });
+      return;
+    }
     if (mode === "throw") {
       window.Capacitor = { isNativePlatform: () => { throw new Error("stub failure"); } };
       return;
@@ -714,28 +725,55 @@ async function openEncyclopediaDetail(page, id) {
     const beforeSwitch = await page.evaluate(() => EntitlementModule.hasFullVersion());
     check("テスト14-1: 切替前は購入済み扱い", beforeSwitch === true);
 
+    // 販売・課金対応 第2段階A 追加修正対応・項目2: ProfileModule.createProfile()
+    // は内部でreg.activeProfileIdを新規プロフィールへ即座に書き換えるため
+    // (ページのreloadは伴わない)、作成直後の時点で既にp2がアクティブに
+    // なっている。この状態で同じp2IdへswitchProfile()を呼んでも、
+    // switchProfile()自身が「reg.activeProfileId === profileId」の早期
+    // returnで何もせず終わる(reloadすら発生しない)ため、実際の切替・
+    // 再読み込みを一切経由せずに素通りしてしまい検証にならない。
+    // 元のp1(既定プロフィール、idは固定で"p1")へ明示的に切り戻すことで、
+    // 異なる2つのプロフィールID間での実際の切替・reloadを検証する
     const p2Id = await page.evaluate(() => {
       const result = ProfileModule.createProfile({ name: "サブ", flagId: "us" });
       return result.ok ? result.profile.id : null;
     });
     check("テスト14-2: 検証用の2人目プロフィールを作成できた", typeof p2Id === "string" && p2Id.length > 0);
+    const activeRightAfterCreate = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト14-2b(前提確認): createProfile()直後は新規作成したp2が既にアクティブになっている", activeRightAfterCreate === p2Id);
 
     // switchProfile()は内部でwindow.location.reload()を行う。再読み込み後、
     // addInitScriptでの再注入が無いため、購入権利キーが本当に保持された
-    // かどうかを正しく検証できる
-    await page.evaluate((id) => { ProfileModule.switchProfile(id); }, p2Id);
+    // かどうかを正しく検証できる。ここではp2(アクティブ)→p1(非アクティブ)
+    // という、IDが実際に異なる genuine な切替を行う
+    const switchToP1Result = await page.evaluate(() => ProfileModule.switchProfile("p1"));
+    check("テスト14-3(前提確認): p2からp1への切替がreloaded:trueを返す(早期returnで素通りしていない)", switchToP1Result && switchToP1Result.ok === true && switchToP1Result.reloaded === true);
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active", { timeout: 10000 });
-    const afterSwitch = await page.evaluate(() => EntitlementModule.hasFullVersion());
-    check("テスト14-3: プロフィール切替(switchProfile)後も購入済み状態が維持される", afterSwitch === true);
+    const activeAfterSwitchToP1 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト14-3a: switchProfile(\"p1\")後、実際にアクティブプロフィールがp1になっている", activeAfterSwitchToP1 === "p1");
+    const afterSwitchToP1 = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト14-3b: p2→p1への実際の切替・再読み込み後も購入済み状態が維持される", afterSwitchToP1 === true);
 
-    // 切替後のプロフィール(p2)を削除し、残る1人(p1)に戻る形でdeleteProfile()
+    // 続けてp1(アクティブ)→p2(非アクティブ)への逆方向の切替も検証する
+    const switchToP2Result = await page.evaluate((id) => ProfileModule.switchProfile(id), p2Id);
+    check("テスト14-4(前提確認): p1からp2への切替がreloaded:trueを返す", switchToP2Result && switchToP2Result.ok === true && switchToP2Result.reloaded === true);
+    await page.waitForLoadState("load");
+    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+    const activeAfterSwitchToP2 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト14-4a: switchProfile(p2Id)後、実際にアクティブプロフィールがp2になっている", activeAfterSwitchToP2 === p2Id);
+    const afterSwitchToP2 = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト14-4b: p1→p2への実際の切替・再読み込み後も購入済み状態が維持される", afterSwitchToP2 === true);
+
+    // 現在アクティブなp2を削除し、残る1人(p1)に戻る形でdeleteProfile()
     // を検証する。これも内部でreloadが発生する
     await page.evaluate((id) => { ProfileModule.deleteProfile(id); }, p2Id);
     await page.waitForLoadState("load");
     await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+    const activeAfterDelete = await page.evaluate(() => ProfileModule.getActiveProfile().id);
+    check("テスト14-5a: アクティブなp2を削除後、残るp1へアクティブIDが戻っている", activeAfterDelete === "p1");
     const afterDelete = await page.evaluate(() => EntitlementModule.hasFullVersion());
-    check("テスト14-4: プロフィール削除(deleteProfile)後も購入済み状態が維持される", afterDelete === true);
+    check("テスト14-5b: プロフィール削除(deleteProfile)後も購入済み状態が維持される", afterDelete === true);
 
     check("テスト14: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
@@ -910,6 +948,41 @@ async function openEncyclopediaDetail(page, id) {
     check("テスト16-7回帰確認: 完全版を復元して改めて正解すると、世界7不思議も正常にトロフィーが付与される(ガードが正当な操作まで阻害していない)", wonderEarnedAfterRestore === true);
 
     check("テスト16: コンソール/ページエラーが発生していない(世界7不思議)", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト17(PR #221追加修正・項目1): hasCapacitorGlobal()が
+  // window.Capacitorの読み取り自体(typeof window.Capacitor)で例外を
+  // 投げる、より手前の曖昧な状態に対するフェイルクローズ確認。
+  // 修正前はこのcatch内でfalseを返していたため、isNativeApp()の
+  // `if (!hasCapacitorGlobal()) return false;`がWeb判定として確定して
+  // しまい、未購入状態でも完全版が誤って解放されていた。
+  // 正常なWeb版(window.Capacitor自体が存在しない)では引き続き全機能
+  // 無料のままであることも対で確認する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "getter-throw", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const getterThrowIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト17-1: window.Capacitorの読み取り自体が例外を投げる場合もisNativeApp()はtrue(native側、Webに丸められない)", getterThrowIsNative === true);
+    const getterThrowHasFull = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト17-2: 上記の曖昧な状態で未購入なら、hasFullVersion()はfalse(未購入のまま完全版として誤解放されない)", getterThrowHasFull === false);
+    check("テスト17: コンソール/ページエラーが発生していない(getter-throw)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "none");
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const webIsNativeAfterFix = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト17-3(対照確認): window.Capacitor自体が存在しない正常なWeb版はisNativeApp()がfalseのまま", webIsNativeAfterFix === false);
+    const webHasFullAfterFix = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト17-4(対照確認): 正常なWeb版はhasFullVersion()が引き続きtrue(全機能無料)", webHasFullAfterFix === true);
+    check("テスト17: コンソール/ページエラーが発生していない(none対照)", consoleErrors.length === 0);
     await page.close();
   }
 
