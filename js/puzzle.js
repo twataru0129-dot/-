@@ -309,6 +309,16 @@ const PuzzleModule = (() => {
     return typeof SEVEN_WONDERS_QUESTIONS_BY_ID !== "undefined" && !!SEVEN_WONDERS_QUESTIONS_BY_ID[questionId];
   }
 
+  // 販売・課金対応 第2段階A: 謎解きの無料範囲(既存配列先頭10問、確定仕様)。
+  // trophyNumber 256,257,258,263,264,265,266,267,268,269。js/puzzle-questions.js
+  // のidの文字列パターンは不規則(puzzle-01,02,04,002,004,006,007,008,009,010)
+  // なため、必ずPUZZLE_QUESTIONS_BY_ID経由でtrophyNumberを引いて判定する
+  const FREE_PUZZLE_TROPHY_NUMBERS = [256, 257, 258, 263, 264, 265, 266, 267, 268, 269];
+  function isPuzzleQuestionFreeAllowed(questionId) {
+    const def = (typeof PUZZLE_QUESTIONS_BY_ID !== "undefined") ? PUZZLE_QUESTIONS_BY_ID[questionId] : null;
+    return !!(def && FREE_PUZZLE_TROPHY_NUMBERS.indexOf(def.trophyNumber) !== -1);
+  }
+
   // 正解時のトロフィー獲得処理(第3段階)。js/trophy.jsのevaluatePuzzleAnswer()
   // に、挑戦中のquestionIdだけを渡す(他の問題のトロフィーが誤って獲得
   // されることは構造上発生しない)。新規に獲得したトロフィーがあった場合
@@ -321,6 +331,15 @@ const PuzzleModule = (() => {
   // のオプションで伝える)
   function awardTrophyIfNew(questionId) {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.evaluatePuzzleAnswer !== "function") return;
+    // 販売・課金対応 第2段階A 独立点検対応: この関数はcurrentQuestionId(正規の
+    // open()経由でのみ設定される)を前提に呼ばれているが、仮にこの関数自体が
+    // open()の権限チェックを経ずに(直接)呼び出された場合でも、無料対象外の
+    // 問題であれば完全版所持を付与直前にもう一度確認する。js/trophy.js側は
+    // 意図的にEntitlementModuleに依存させない設計のため、ここ(呼び出し元)で
+    // 確認する。なお、これはこの関数自身の呼び出し経路を保護するものであり、
+    // TrophyModule.evaluatePuzzleAnswer()を本関数を経由せず直接呼び出す
+    // (devtools等からの任意のJS実行)経路までは保護できない
+    if (!isPuzzleQuestionFreeAllowed(questionId) && !EntitlementModule.hasFullVersion()) return;
     const result = TrophyModule.evaluatePuzzleAnswer({ questionId, correct: true });
     const ids = (result && result.awardedIds) || [];
     const mysteryHunterId = typeof TrophyModule.MYSTERY_HUNTER_NUMBER === "number"
@@ -353,6 +372,11 @@ const PuzzleModule = (() => {
   // (通常謎解きの判定経路(evaluatePuzzleAnswer)に一切混ざらないようにする)
   function awardSevenWonderTrophyIfNew(questionId) {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.evaluateSevenWonderAnswer !== "function") return;
+    // 販売・課金対応 第2段階A 独立点検対応: awardTrophyIfNew()と同じ理由で、
+    // 世界7不思議(常に完全版限定、無料対象なし)は付与直前にも完全版所持を
+    // 再確認する。TrophyModule.evaluateSevenWonderAnswer()を本関数を経由
+    // せず直接呼び出す経路までは保護できない(js/puzzle.js側の限界)
+    if (!EntitlementModule.hasFullVersion()) return;
     const result = TrophyModule.evaluateSevenWonderAnswer({ questionId, correct: true });
     const ids = (result && result.awardedIds) || [];
     const omniscientId = typeof TrophyModule.OMNISCIENT_GOD_NUMBER === "number"
@@ -454,6 +478,24 @@ const PuzzleModule = (() => {
         return;
       }
     }
+    // 販売・課金対応 第2段階A 追加修正: 正誤判定(judgeAnswer)の直前に、必ず
+    // 最新の購入権利を再確認する。open()時点では購入済みだったとしても、
+    // 国旗を選んでいる間(挑戦の途中)に購入権利が失効する(例: 復元処理の
+    // 失敗、ネイティブ側からの取消通知)ことがあり得るため、open()側の
+    // チェックだけに頼らない。無料対象(先頭10問)以外の通常謎解き・世界7
+    // 不思議(常に完全版限定)で購入権利が失われている場合は、judgeAnswer()
+    // 自体を一切呼ばない(採点・正解表示・解説表示・トロフィー付与のどれも
+    // 行わない)。選択内容は変更しないため、完全版の購入・復元後はそのまま
+    // 送信ボタンを押し直すだけで正常に再挑戦できる
+    if (isWonder) {
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return;
+      }
+    } else if (!isPuzzleQuestionFreeAllowed(currentQuestionId) && !EntitlementModule.hasFullVersion()) {
+      EntitlementModule.showLockedNotice("この謎解きは完全版でご利用いただけます。");
+      return;
+    }
     const result = judgeAnswer(currentQuestionId, selectedIds.slice());
     if (result.correct) {
       showAnswerMessage(`「${result.title}」\n${result.explanationText}`, "correct");
@@ -475,14 +517,31 @@ const PuzzleModule = (() => {
       return;
     }
     sevenWonderConfirmPending = true;
+    // 販売・課金対応 第2段階A 追加修正: この確認ダイアログはユーザー操作を
+    // 待つ非同期処理(Promise)のため、確定時点でcurrentQuestionId(可変の
+    // モジュール状態)を暗黙に信用せず、ダイアログを開く直前の対象問題IDを
+    // ここで固定しておく
+    const questionIdAtConfirm = currentQuestionId;
     showSevenWonderConfirm().then((confirmed) => {
       sevenWonderConfirmPending = false;
       if (!confirmed) return; // キャンセル: 何も確定しない
+      // 販売・課金対応 第2段階A 追加修正: ダイアログを表示している間に購入
+      // 権利が失効した場合(例: 復元処理の失敗、ネイティブ側からの取消通知)
+      // に備え、7日間ロックを確定する直前にも、対象問題(questionIdAtConfirm)
+      // に対する現在の購入権利をもう一度確認する。世界7不思議は確定仕様で
+      // 常に完全版限定のため、ここで購入権利が失われていれば、7日間の
+      // 再挑戦制限は新たに保存せず(Storage.recordSevenWonderFailure()を
+      // 呼ばない)、完全版の案内だけを表示する。既に正当に保存済みの
+      // トロフィー・制限記録はどちらも一切変更しない
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return;
+      }
       // 確認ダイアログを表示している間に状態が変わっている可能性
       // (別タブでの操作等)に備え、ロックを確定する直前にもう一度だけ
       // 再検証する。例えば既に獲得済みになっていた問題を誤ってロック
       // することがないようにする
-      const stateBeforeLock = getLiveSevenWonderState(currentQuestionId);
+      const stateBeforeLock = getLiveSevenWonderState(questionIdAtConfirm);
       if (stateBeforeLock !== "available") {
         showSevenWonderUnavailableMessage(stateBeforeLock);
         return;
@@ -490,14 +549,14 @@ const PuzzleModule = (() => {
       const failedAtMs = Date.now();
       let saved = false;
       if (typeof Storage !== "undefined" && typeof Storage.recordSevenWonderFailure === "function") {
-        saved = Storage.recordSevenWonderFailure(currentQuestionId, failedAtMs);
+        saved = Storage.recordSevenWonderFailure(questionIdAtConfirm, failedAtMs);
       }
       if (!saved) {
         // ロック日時を保存できなかった場合、「7日間ロックされた」と
         // 偽って表示することも、何も起きなかったかのようにプレイを
         // 続けさせることもしない。安全側に倒し、このセッションの間は
         // この問題への回答を止める
-        sessionBlockedSevenWonderIds.add(currentQuestionId);
+        sessionBlockedSevenWonderIds.add(questionIdAtConfirm);
         showSevenWonderUnavailableMessage("save-failed");
         return;
       }
@@ -634,6 +693,18 @@ const PuzzleModule = (() => {
         ? TrophyModule.getSevenWonderState(opts.questionId)
         : "locked";
       if (state !== "available") return false;
+      // 販売・課金対応 第2段階A: 世界七不思議は完全版限定(確定仕様)。
+      // 既存の解放条件(全謎解き制覇等)は上の判定で維持したまま、
+      // 完全版判定を追加する
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return false;
+      }
+    } else if (opts.questionId && !isPuzzleQuestionFreeAllowed(opts.questionId) && !EntitlementModule.hasFullVersion()) {
+      // 販売・課金対応 第2段階A: 無料範囲(先頭10問)以外の通常謎解きは
+      // 完全版が前提(確定仕様)
+      EntitlementModule.showLockedNotice("この謎解きは完全版でご利用いただけます。");
+      return false;
     }
     currentQuestionId = opts.questionId || null;
     currentQuestionText = opts.questionText || DEFAULT_QUESTION_TEXT;
