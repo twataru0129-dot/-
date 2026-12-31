@@ -157,6 +157,14 @@ const EntitlementModule = (() => {
     return Promise.resolve({ ok: false, reason: "not_implemented_yet", mocked: true });
   }
 
+  // 販売・課金対応 第3段階: 完全版の表示価格。現時点ではストアからの
+  // 実価格取得を行わない(課金プラグイン未統合)ため暫定値を返すが、
+  // 呼び出し側は必ずこの関数経由で表示することで、実際のストア実装時に
+  // この関数の中身だけを差し替えれば全画面の表示が追従する構造にする。
+  function getFullVersionPriceLabel() {
+    return "¥400";
+  }
+
   function showLockedNotice(message) {
     try {
       const modal = document.getElementById("paywall-modal");
@@ -172,6 +180,22 @@ const EntitlementModule = (() => {
         };
         closeBtn.addEventListener("click", onClose);
       }
+      // 販売・課金対応 第3段階: 「無料版と完全版の違いを見る」リンク。
+      // 無料機能の利用中は本関数自体が呼ばれないため、ここに到達する
+      // のは常に有料機能選択時のみ(強制表示にはならない)。
+      const compareBtn = document.getElementById("paywall-modal-compare");
+      if (compareBtn) {
+        const onCompare = () => {
+          modal.classList.add("hidden");
+          compareBtn.removeEventListener("click", onCompare);
+          if (typeof window.openPurchaseCompareScreen === "function") {
+            window.openPurchaseCompareScreen();
+          } else if (typeof window.showScreen === "function") {
+            window.showScreen("screen-purchase-compare");
+          }
+        };
+        compareBtn.addEventListener("click", onCompare);
+      }
     } catch (e) {
       /* noop */
     }
@@ -181,6 +205,7 @@ const EntitlementModule = (() => {
     isNativeApp,
     hasFullVersion,
     isEncyclopediaCountryFreeAllowed,
+    getFullVersionPriceLabel,
     refreshFromStore,
     purchaseFullVersion,
     restorePurchases,

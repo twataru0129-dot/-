@@ -12,6 +12,15 @@ const EncyclopediaModule = (() => {
   let category = "country";
   let regionFilter = "all"; // 既存のcountry.region値をそのまま使う("all"は全地域)
   let searchQuery = "";
+  // 販売・課金対応 第3段階: 「無料版のみ表示」フィルター。アプリ版・未購入時
+  // のみ有効(Web版・購入済みでは、トグルのUI自体が隠れるだけでなく、
+  // computeList内でも無条件に無視する=既存のcategory/regionFilter/
+  // searchQueryの絞り込み結果に一切影響しない)
+  let freeOnlyFilter = false;
+  function shouldApplyFreeOnlyFilter() {
+    return typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+  }
   let currentListIds = []; // 現在の検索・フィルター結果(五十音順)。一覧画面の描画にのみ使う
   // 現在開いている詳細画面の「前へ/次へ」に使うid列。一覧から開いた場合は
   // currentListIdsと同じ内容になるが、地図から直接開いた場合(openDetailById)は
@@ -819,8 +828,12 @@ const EncyclopediaModule = (() => {
     const filter = overrides && "regionFilter" in overrides ? overrides.regionFilter : regionFilter;
     const query = overrides && "searchQuery" in overrides ? overrides.searchQuery : searchQuery;
     const normalizedQuery = query ? normalizeForSearch(query) : "";
+    const freeOnly = overrides && "freeOnly" in overrides ? overrides.freeOnly : freeOnlyFilter;
+    const applyFreeOnly = freeOnly && shouldApplyFreeOnlyFilter();
     const pool = entriesFor(cat).filter(
-      (e) => (filter === "all" || e.region === filter) && matchesSearch(e, normalizedQuery)
+      (e) => (filter === "all" || e.region === filter)
+        && matchesSearch(e, normalizedQuery)
+        && (!applyFreeOnly || isEncyclopediaFreeAllowed(e.id))
     );
     return pool.slice().sort((a, b) => collator.compare(getYomigana(a.id), getYomigana(b.id)));
   }
@@ -844,9 +857,17 @@ const EncyclopediaModule = (() => {
     // 利用者入力やentry由来の値は含まないため、ここでのHTML生成は安全
     const ratioStyle = image.ratio ? ` style="aspect-ratio:${image.ratio}"` : "";
     const visited = typeof Storage !== "undefined" && Storage.hasEncyclopediaVisited(entry.id);
+    // 販売・課金対応 第3段階: アプリ版・未購入時のみ、課金対象の国・地域に
+    // 鍵マークを重ねる。国旗画像・国名・カード自体のクリック領域は一切
+        // 変更しない(タップすれば従来どおり詳細画面を開き、本文側の既存の
+    // ロックパネル表示に委ねる)
+    const lockBadge = (shouldApplyFreeOnlyFilter() && !isEncyclopediaFreeAllowed(entry.id))
+      ? `<span class="ency-card-lock" aria-label="完全版で閲覧可能" title="完全版で閲覧可能">🔒</span>`
+      : "";
     card.innerHTML = `
       <img class="ency-card-flag" src="${image.src}" alt="${image.alt}" loading="lazy"${ratioStyle}>
       ${visited ? `<span class="ency-card-visited" aria-label="閲覧済み" title="閲覧済み">✓</span>` : ""}
+      ${lockBadge}
       <span class="ency-card-name">${entry.name}</span>
       <span class="ency-card-capital">${label}：${value}</span>
     `;
@@ -905,9 +926,18 @@ const EncyclopediaModule = (() => {
 
     $("ency-empty").classList.toggle("hidden", list.length > 0);
     const total = entriesFor(category).length;
-    $("ency-result-count").textContent = searchQuery || regionFilter !== "all"
+    const freeOnlyActive = freeOnlyFilter && shouldApplyFreeOnlyFilter();
+    $("ency-result-count").textContent = searchQuery || regionFilter !== "all" || freeOnlyActive
       ? `${list.length}件 / 全${total}件`
       : `全${total}件`;
+
+    const monetizationBar = $("ency-monetization-bar");
+    if (monetizationBar) monetizationBar.classList.toggle("hidden", !shouldApplyFreeOnlyFilter());
+    const freeOnlyToggle = $("ency-free-only-toggle");
+    if (freeOnlyToggle) {
+      freeOnlyToggle.classList.toggle("active", freeOnlyActive);
+      freeOnlyToggle.setAttribute("aria-pressed", String(freeOnlyActive));
+    }
 
     renderProgressSummary();
   }
@@ -1400,6 +1430,17 @@ const EncyclopediaModule = (() => {
   function initEvents() {
     $("ency-tab-country").addEventListener("click", () => setCategory("country"));
     $("ency-tab-region").addEventListener("click", () => setCategory("region"));
+
+    // 販売・課金対応 第3段階: 「無料版のみ表示」トグル。既存のcategory/
+    // regionFilter/searchQuery/履歴(currentListIds等)には一切触れず、
+    // renderList()の再描画だけで反映する
+    const freeOnlyToggleBtn = $("ency-free-only-toggle");
+    if (freeOnlyToggleBtn) {
+      freeOnlyToggleBtn.addEventListener("click", () => {
+        freeOnlyFilter = !freeOnlyFilter;
+        renderList();
+      });
+    }
 
     $("ency-detail-map-btn").addEventListener("click", () => {
       if (!currentDetailId) return;

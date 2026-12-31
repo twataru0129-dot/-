@@ -303,6 +303,12 @@ function showScreen(id) {
         if (pendingIds.length) notifyNonQuizTrophyAward(pendingIds);
       }
     } catch (e) { /* noop */ }
+    // 販売・課金対応 第3段階: ホーム画面に戻るたびに、購入状態の変化
+    // (購入・復元・失効)を反映する。起動時に強制表示することはなく、
+    // あくまでホーム画面の通常表示に付随する(updateHomeFreeVersionBanner
+    // 自体はEntitlementModule.isNativeApp()&&!hasFullVersion()の場合のみ
+    // バナーのhiddenを解除する)
+    if (typeof updateHomeFreeVersionBanner === "function") updateHomeFreeVersionBanner();
   }
 }
 
@@ -371,6 +377,8 @@ function initTopScreen() {
   if (typeof GameShareModule !== "undefined") GameShareModule.initUI();
   if (typeof FavoriteSelectModule !== "undefined") FavoriteSelectModule.initUI();
   if (typeof TitleSelectModule !== "undefined") TitleSelectModule.initUI();
+  initMonetizationUI();
+  updateHomeFreeVersionBanner();
 
   document.querySelectorAll("[data-back]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -405,6 +413,137 @@ function initTopScreen() {
   });
 }
 
+// ==========================================================
+// 販売・課金対応 第3段階: 無料版/完全版の案内画面・UI整備
+// ==========================================================
+// ホーム画面footerの「無料版と完全版の違いを見る」バナー。アプリ版・
+// 未購入時のみ表示する(Web版・購入済みでは常にhiddenのまま)。起動時に
+// 強制表示することはなく、showScreen("screen-top")からの通常表示経路の
+// 一部として、現在の購入状態を反映するだけ
+function updateHomeFreeVersionBanner() {
+  const banner = $("home-free-version-banner");
+  if (!banner) return;
+  const shouldShow = typeof EntitlementModule !== "undefined"
+    && EntitlementModule.isNativeApp()
+    && !EntitlementModule.hasFullVersion();
+  banner.classList.toggle("hidden", !shouldShow);
+
+  // 設定画面に相当する「購入情報」へのアクセス自体は、未購入・購入済みに
+  // 関わらずアプリ版なら常に表示する(Web版では常にhidden)
+  const statusBtn = $("btn-purchase-status");
+  if (statusBtn) {
+    const isNative = typeof EntitlementModule !== "undefined" && EntitlementModule.isNativeApp();
+    statusBtn.classList.toggle("hidden", !isNative);
+  }
+}
+
+// 比較画面(#screen-purchase-compare)の表示内容を、開くたびに現在の
+// 購入状態に合わせて更新する。Web版・購入済みでは、完全版解放・購入復元
+// ボタン自体を隠し、案内文だけを表示する(購入済み状態を誤って上書き
+// する経路が無いことは、ボタンのクリックハンドラ自体がpurchaseFullVersion
+// ()/restorePurchases()(モック、必ずok:falseを返す)しか呼ばないことで
+// 保証されている。このrender関数はボタンの表示・非表示を切り替えるのみ)
+function renderPurchaseCompareScreen() {
+  const priceLabel = (typeof EntitlementModule !== "undefined" && EntitlementModule.getFullVersionPriceLabel)
+    ? EntitlementModule.getFullVersionPriceLabel()
+    : "¥400";
+  const priceCell = $("purchase-compare-price-cell");
+  if (priceCell) priceCell.textContent = priceLabel + "(買い切り)";
+  const unlockPrice = $("purchase-compare-unlock-price");
+  if (unlockPrice) unlockPrice.textContent = priceLabel;
+
+  const statusEl = $("purchase-compare-status");
+  const cta = document.querySelector(".purchase-compare-cta");
+  const isNative = typeof EntitlementModule !== "undefined" && EntitlementModule.isNativeApp();
+  const hasFull = typeof EntitlementModule !== "undefined" && EntitlementModule.hasFullVersion();
+  if (!isNative) {
+    if (statusEl) statusEl.textContent = "Web版は現在、すべての機能を無料でご利用いただけます。";
+    if (cta) cta.classList.add("hidden");
+  } else if (hasFull) {
+    if (statusEl) statusEl.textContent = "✓ 完全版をご利用中です。";
+    if (cta) cta.classList.add("hidden");
+  } else {
+    if (statusEl) statusEl.textContent = "";
+    if (cta) cta.classList.remove("hidden");
+  }
+}
+
+function openPurchaseCompareScreen() {
+  renderPurchaseCompareScreen();
+  showScreen("screen-purchase-compare");
+}
+
+function initMonetizationUI() {
+  const banner = $("home-free-version-banner");
+  if (banner) {
+    banner.addEventListener("click", () => {
+      openPurchaseCompareScreen();
+    });
+  }
+
+  // 第3段階ではStoreKit・Google Play Billingを一切統合しない。
+  // purchaseFullVersion()/restorePurchases()は常に{ok:false,
+  // reason:"not_implemented_yet"}を返すモックのため、この2つのボタンが
+  // 購入状態を書き換えることは無い(未接続である旨を案内するのみ)
+  const unlockBtn = $("btn-purchase-unlock");
+  if (unlockBtn) {
+    unlockBtn.addEventListener("click", () => {
+      const statusEl = $("purchase-compare-status");
+      EntitlementModule.purchaseFullVersion().then(() => {
+        if (statusEl) statusEl.textContent = "現在、ストアでの購入処理は準備中です。しばらくお待ちください。";
+      });
+    });
+  }
+  const restoreBtn = $("btn-purchase-restore");
+  if (restoreBtn) {
+    restoreBtn.addEventListener("click", () => {
+      const statusEl = $("purchase-compare-status");
+      EntitlementModule.restorePurchases().then(() => {
+        if (statusEl) statusEl.textContent = "現在、購入の復元機能は準備中です。しばらくお待ちください。";
+      });
+    });
+  }
+
+  // 「購入情報」(設定画面に相当): 購入状態の確認・購入復元への導線。
+  // アプリ版なら未購入・購入済みどちらでも開ける(Web版ではボタン自体が
+  // 常にhidden、updateHomeFreeVersionBanner参照)
+  const statusModal = $("purchase-status-modal");
+  const statusBtn = $("btn-purchase-status");
+  if (statusBtn && statusModal) {
+    statusBtn.addEventListener("click", () => {
+      const currentEl = $("purchase-status-current");
+      if (currentEl) {
+        currentEl.textContent = EntitlementModule.hasFullVersion()
+          ? "✓ 完全版をご利用中です。"
+          : "現在は無料体験版をご利用中です。";
+      }
+      statusModal.classList.remove("hidden");
+    });
+  }
+  const statusCloseBtn = $("btn-purchase-status-close");
+  if (statusCloseBtn && statusModal) {
+    statusCloseBtn.addEventListener("click", () => {
+      statusModal.classList.add("hidden");
+    });
+  }
+  const statusCompareBtn = $("btn-purchase-status-compare");
+  if (statusCompareBtn && statusModal) {
+    statusCompareBtn.addEventListener("click", () => {
+      statusModal.classList.add("hidden");
+      openPurchaseCompareScreen();
+    });
+  }
+  const statusRestoreBtn = $("btn-purchase-status-restore");
+  if (statusRestoreBtn) {
+    statusRestoreBtn.addEventListener("click", () => {
+      const currentEl = $("purchase-status-current");
+      EntitlementModule.restorePurchases().then(() => {
+        if (currentEl) currentEl.textContent = "現在、購入の復元機能は準備中です。しばらくお待ちください。";
+      });
+    });
+  }
+}
+
 function updateSoundButton() {
   const enabled = SoundManager.isEnabled();
   $("btn-sound-toggle").setAttribute("aria-pressed", String(enabled));
@@ -422,15 +561,25 @@ function renderSelectScreen() {
   const grid = $("count-options");
   grid.innerHTML = "";
   const isCapital = state.mode === "capital";
+  // 販売・課金対応 第3段階: アプリ版・未購入時のみ、10問コースに「無料」、
+  // それ以外のコースに鍵マークを表示する(クリック時の挙動・既存の
+  // startQuiz(count)によるゲート処理は変更しない。表示を追加するのみ)
+  const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+    && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
   QUESTION_COUNTS.forEach((count) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "count-card" + (count === 198 ? " special" : "");
+    const badgeHtml = showMonetizationBadge
+      ? (count === 10
+        ? `<span class="count-monetization-badge count-monetization-badge-free">無料</span>`
+        : `<span class="count-monetization-badge count-monetization-badge-paid">🔒完全版</span>`)
+      : "";
     if (count === 198) {
       const completeLabel = isCapital ? "WORLD CAPITAL COMPLETE 全ての首都" : "WORLD COMPLETE 全ての国旗";
-      card.innerHTML = `<div class="count-crown">👑</div><div class="count-num">198問</div><div class="count-complete">${completeLabel}</div>`;
+      card.innerHTML = `${badgeHtml}<div class="count-crown">👑</div><div class="count-num">198問</div><div class="count-complete">${completeLabel}</div>`;
     } else {
-      card.innerHTML = `<div class="count-num">${count}</div><div class="count-unit">問</div>`;
+      card.innerHTML = `${badgeHtml}<div class="count-num">${count}</div><div class="count-unit">問</div>`;
     }
     card.addEventListener("click", () => {
       state.selectedCount = count;
@@ -3212,6 +3361,41 @@ function renderTrophySubCategoryRow() {
   updateBucketChipActiveState();
 }
 
+// 販売・課金対応 第3段階: トロフィー一覧の各カードに、無料版/完全版の
+// 区別バッジを付ける。Web版(EntitlementModule.isNativeApp()===false)・
+// アプリ版購入済み(hasFullVersion()===true)では一切付けない(既存の
+// 未獲得表示=通常のロック表現と、課金による制限表示を混同しないため、
+// 既に獲得済みのトロフィーにもバッジは付けない。隠しトロフィー・謎解きの
+// 未正解時の「？？？？？？」表示自体は変更しない=名称・条件は一切漏れない)。
+// elはgrid.appendChild()した直後の要素で、単体の.trophy-card、または
+// .trophy-dual-pair(内部に2枚の.trophy-card-split)のどちらもありうる
+function applyMonetizationBadgeToTrophyElement(el) {
+  try {
+    if (typeof EntitlementModule === "undefined") return;
+    if (!EntitlementModule.isNativeApp() || EntitlementModule.hasFullVersion()) return;
+    const cards = el.classList && el.classList.contains("trophy-card") ? [el] : Array.from(el.querySelectorAll(".trophy-card"));
+    cards.forEach((card) => {
+      if (card.dataset.earned === "true") return;
+      const top = card.querySelector(".trophy-card-top");
+      const trophyId = card.dataset.trophyId || "";
+      const match = /^trophy_(\d+)$/.exec(trophyId);
+      if (!top || !match) return;
+      const number = parseInt(match[1], 10);
+      const badge = document.createElement("span");
+      if (typeof TrophyModule !== "undefined" && TrophyModule.isTrophyPaidRequired(number)) {
+        badge.className = "trophy-monetization-badge trophy-monetization-badge-paid";
+        badge.textContent = "🔒完全版";
+      } else {
+        badge.className = "trophy-monetization-badge trophy-monetization-badge-free";
+        badge.textContent = "無料";
+      }
+      top.appendChild(badge);
+    });
+  } catch (e) {
+    /* noop */
+  }
+}
+
 function renderTrophyGrid() {
   const grid = $("trophy-grid");
   grid.innerHTML = "";
@@ -3237,29 +3421,39 @@ function renderTrophyGrid() {
     // ため、この判定はdef.categoryではなくdef.stage(カテゴリー変更の
     // 影響を受けない内部分類)を見て行う
     if (def.stage === "sevenWondersSpecial") {
-      grid.appendChild(buildSevenWonderCardElement(def, earned[def.id]));
+      const el = buildSevenWonderCardElement(def, earned[def.id]);
+      grid.appendChild(el);
+      applyMonetizationBadgeToTrophyElement(el);
       return;
     }
     // 謎解きトロフィー(#256〜、第3段階)は、隠しトロフィーのsecretLocked
     // 処理とは異なる専用の表示(未獲得でも問題文を見せる)が必要なため、
     // 他のどの分岐よりも先にbuildPuzzleTrophyCardElement()へ回す
     if (def.category === "puzzle") {
-      grid.appendChild(buildPuzzleTrophyCardElement(def, earned[def.id]));
+      const el = buildPuzzleTrophyCardElement(def, earned[def.id]);
+      grid.appendChild(el);
+      applyMonetizationBadgeToTrophyElement(el);
       return;
     }
     // 世界7不思議7問(#386〜392)+#394は、通常の謎解き・隠しトロフィーの
     // どちらとも異なる専用カードで描画する
     if (def.category === "sevenWonders") {
-      grid.appendChild(buildSevenWonderCardElement(def, earned[def.id]));
+      const el = buildSevenWonderCardElement(def, earned[def.id]);
+      grid.appendChild(el);
+      applyMonetizationBadgeToTrophyElement(el);
       return;
     }
     // 集計方式A案: No.1〜19のみ、国旗クイズ・首都クイズの2枚の独立カードに
     // 分割する。No.20以降(他のmode==="both"のデュアルトロフィーを含む)は
     // 既存どおり1枚のカードに2つの達成マークを並べる表示のまま変更しない
     if (TrophyModule.isDualSplitCardNumber(def.number)) {
-      grid.appendChild(buildDualSplitCardPair(def, earned[def.id]));
+      const el = buildDualSplitCardPair(def, earned[def.id]);
+      grid.appendChild(el);
+      applyMonetizationBadgeToTrophyElement(el);
     } else {
-      grid.appendChild(buildTrophyCardElement(def, earned[def.id]));
+      const el = buildTrophyCardElement(def, earned[def.id]);
+      grid.appendChild(el);
+      applyMonetizationBadgeToTrophyElement(el);
     }
   });
 }
