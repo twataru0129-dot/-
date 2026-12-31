@@ -564,6 +564,175 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await page.close();
   }
 
+  // ========================================================
+  // テストM(S3-03 追加点検): renderDetail()の本文描画は、ロック中は
+  // 早期returnして一度も呼ばれない。一方、refreshDetailLockState()は
+  // 元々ロック/解除のhidden切替のみを行っていたため、「ロック中に開かれた
+  // 国・地域の権利が後から復元された場合」に、本文(ency-detail-richcontent)
+  // が現在のidに対応する内容へ再生成されていなかった(直前に閲覧していた
+  // 別の国・地域の内容が残る、または初期状態のまま空になる)不具合が
+  // ユーザー指摘により判明した。renderDetailRichContent(id)を抽出して
+  // 両経路から呼ぶよう修正したことを、以下4ケースで検証する。
+  // ========================================================
+
+  // テストM1: 新規起動後、直接有料対象の図鑑を開き、購入権利を復元する
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => { TrophyModule.evaluateEncyclopediaVisit = () => ({ awardedIds: [] }); });
+    await page.evaluate(() => EncyclopediaModule.openDetailById("ru", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const lockedInitially = await page.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
+    check("テストM1-1: 新規起動後に有料対象国(ru)を直接開くとロック表示になる", lockedInitially === true);
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("ency-detail-richcontent") && !document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const result = await page.evaluate(() => {
+      const profile = (typeof ENCYCLOPEDIA_PROFILES !== "undefined") ? ENCYCLOPEDIA_PROFILES["ru"] : null;
+      const country = COUNTRIES.find((e) => e.id === "ru");
+      const expectedDesc = (profile && typeof profile.introduction === "string" && profile.introduction.trim()) ? profile.introduction : (country.description || "");
+      return {
+        name: document.getElementById("ency-detail-name").textContent,
+        desc: document.getElementById("ency-detail-desc").textContent,
+        expectedName: country.name,
+        expectedDesc,
+      };
+    });
+    check("テストM1-2: 復元後の国名が現在開いているid(ru)と一致する", result.name === result.expectedName);
+    check(
+      "テストM1-3: 復元後の紹介文がruの正しいデータと一致する(新規起動直後に空・不整合のまま表示されない)",
+      result.desc === result.expectedDesc && result.desc.length > 0
+    );
+    check("テストM1: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // テストM2(本件の中心的な再現ケース): 無料対象国の図鑑を閲覧後、
+  // 有料対象国を開き、購入権利を復元する
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => { TrophyModule.evaluateEncyclopediaVisit = () => ({ awardedIds: [] }); });
+
+    await page.evaluate(() => EncyclopediaModule.openDetailById("jp", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const jpDesc = await page.$eval("#ency-detail-desc", (el) => el.textContent);
+    check("テストM2-1: 無料対象国(jp)は通常どおり閲覧でき、本文が空でない", jpDesc.length > 0);
+
+    await page.evaluate(() => EncyclopediaModule.openDetailById("ru", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const lockedForRu = await page.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
+    check("テストM2-2: 続けて有料対象国(ru)を開くとロック表示になる", lockedForRu === true);
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("ency-detail-richcontent") && !document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const result = await page.evaluate(() => {
+      const profile = (typeof ENCYCLOPEDIA_PROFILES !== "undefined") ? ENCYCLOPEDIA_PROFILES["ru"] : null;
+      const country = COUNTRIES.find((e) => e.id === "ru");
+      const expectedDesc = (profile && typeof profile.introduction === "string" && profile.introduction.trim()) ? profile.introduction : (country.description || "");
+      return {
+        name: document.getElementById("ency-detail-name").textContent,
+        desc: document.getElementById("ency-detail-desc").textContent,
+        expectedName: country.name,
+        expectedDesc,
+      };
+    });
+    check("テストM2-3: 復元後の国名がru(現在のid)と一致し、直前に見ていたjpのままになっていない", result.name === result.expectedName);
+    check(
+      "テストM2-4: 復元後の紹介文がruの正しいデータと一致し、jpの紹介文が残っていない(修正前はここが失敗していた再現ケース)",
+      result.desc === result.expectedDesc && result.desc !== jpDesc
+    );
+    check("テストM2: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // テストM3: 完全版で閲覧中に購入権利を失効させ、再度復元する
+  // (この経路は元々本文が既に正しく描画された後に隠すだけなので、
+  // 修正前から問題が無かったはずのケース。回帰していないことを確認する)
+  {
+    const page = await newPage(browser, consoleErrors, "native", true, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => { TrophyModule.evaluateEncyclopediaVisit = () => ({ awardedIds: [] }); });
+    await page.evaluate(() => EncyclopediaModule.openDetailById("ru", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+
+    const expected = await page.evaluate(() => {
+      const profile = (typeof ENCYCLOPEDIA_PROFILES !== "undefined") ? ENCYCLOPEDIA_PROFILES["ru"] : null;
+      const country = COUNTRIES.find((e) => e.id === "ru");
+      return {
+        name: country.name,
+        desc: (profile && typeof profile.introduction === "string" && profile.introduction.trim()) ? profile.introduction : (country.description || ""),
+      };
+    });
+
+    await writeEntitlementDirect(page, false);
+    await page.waitForFunction(
+      () => document.getElementById("ency-detail-lockpanel") && !document.getElementById("ency-detail-lockpanel").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("ency-detail-richcontent") && !document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const after = await page.evaluate(() => ({
+      name: document.getElementById("ency-detail-name").textContent,
+      desc: document.getElementById("ency-detail-desc").textContent,
+    }));
+    check("テストM3-1: 完全版で閲覧中に失効->復元しても国名は維持される", after.name === expected.name);
+    check("テストM3-2: 完全版で閲覧中に失効->復元しても紹介文の内容は維持される(回帰していないことの確認)", after.desc === expected.desc);
+    check("テストM3: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // テストM4: 特別編の図鑑(regionDetail登録地域)でも同様に確認する
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => { TrophyModule.evaluateEncyclopediaVisit = () => ({ awardedIds: [] }); });
+
+    await page.evaluate(() => EncyclopediaModule.openDetailById("jp", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const jpDesc = await page.$eval("#ency-detail-desc", (el) => el.textContent);
+
+    await page.evaluate(() => EncyclopediaModule.openDetailById("hk", {}));
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const lockedForHk = await page.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
+    check("テストM4-1: 特別編の地域(hk、無料対象外)も同様にロック表示になる", lockedForHk === true);
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("ency-detail-richcontent") && !document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const result = await page.evaluate(() => {
+      const profile = (typeof ENCYCLOPEDIA_PROFILES !== "undefined") ? ENCYCLOPEDIA_PROFILES["hk"] : null;
+      const region = (typeof MAP_ONLY_REGIONS !== "undefined") ? MAP_ONLY_REGIONS.find((e) => e.id === "hk") : null;
+      const expectedDesc = (profile && typeof profile.introduction === "string" && profile.introduction.trim()) ? profile.introduction : ((region && region.description) || "");
+      return {
+        name: document.getElementById("ency-detail-name").textContent,
+        desc: document.getElementById("ency-detail-desc").textContent,
+        expectedName: region ? region.name : null,
+        expectedDesc,
+        hasRegionDetail: !!(typeof ENCYCLOPEDIA_REGION_DETAILS !== "undefined" && ENCYCLOPEDIA_REGION_DETAILS["hk"]),
+      };
+    });
+    check("テストM4-2: 特別編の地域でregionDetailが登録されていることを前提とする(テスト自体の前提確認)", result.hasRegionDetail === true);
+    check("テストM4-3: 復元後の地域名がhk(現在のid)と一致し、jpのままになっていない", result.name === result.expectedName);
+    check(
+      "テストM4-4: 復元後の紹介文がhkの正しいデータと一致し、jpの紹介文が残っていない",
+      result.desc === result.expectedDesc && result.desc !== jpDesc
+    );
+    check("テストM4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   server.close();
   await browser.close();

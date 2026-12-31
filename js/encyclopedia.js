@@ -1228,6 +1228,30 @@ const EncyclopediaModule = (() => {
     }
     if (richContentWrap) richContentWrap.classList.remove("hidden");
     if (lockPanel) lockPanel.classList.add("hidden");
+    renderDetailRichContent(id);
+  }
+
+  // 販売・課金対応 Stage3 追加点検(S3-03): renderDetail()本来の本文描画
+  // (紹介文・豆知識・世界遺産・特別編セクション等、ency-detail-richcontent
+  // 配下)を独立関数化したもの。元はrenderDetail()内にインライン展開されて
+  // いたが、ロック中に開かれた国・地域(renderDetail()のencyclopediaLocked
+  // 分岐でここに到達せずreturnしていたケース)で後から権利が復元された場合、
+  // refreshDetailLockState()がロックパネルの出し分けを切り替えるだけで
+  // この本文描画を一度も呼んでいなかったため、richContentWrapの中身が
+  // 「以前に閲覧した別の国・地域の内容」または「初期状態のまま空」の
+  // どちらかに留まり、現在のidと一致しない内容が表示されてしまう不具合が
+  // あった。この関数を抽出し、renderDetail()とrefreshDetailLockState()の
+  // 両方から同じ経路で呼ぶことで、どちらの経路でもidに対応する正しい本文が
+  // 必ず再生成されるようにする(entry・profile・regionDetail・
+  // supplementEntriesは、呼び出し元の状態に依存せずこの関数内で自己完結的に
+  // 再計算する)
+  function renderDetailRichContent(id) {
+    const entry = entriesFor(category).find((e) => e.id === id) || COUNTRIES.find((e) => e.id === id) || MAP_ONLY_REGIONS.find((e) => e.id === id);
+    if (!entry) return;
+    const profile = getProfile(id);
+    const regionDetail = getRegionDetail(id);
+    const resolved = resolveCapitalDisplay(entry);
+    const supplementEntries = resolved.supplementEntries;
 
     // 国の紹介文: 拡張データ(profile.introduction)があればそちらを
     // 優先する。既存COUNTRIES[id].descriptionは一切変更しない
@@ -1484,9 +1508,14 @@ const EncyclopediaModule = (() => {
 
   // 販売・課金対応 Stage3 追加修正(S3-03): 詳細画面を開いたまま権利が
   // 変化した場合に、本文のロック/解除状態だけをその場で切り替える。
-  // renderDetail(id)を呼び直すと、閲覧記録の再評価・window.scrollTo(0,0)・
-  // 他セクション(豆知識等)の再構築まで毎回発生してしまうため、ロック
-  // パネルの出し分けだけを行う専用の軽量関数とする
+  // renderDetail(id)を丸ごと呼び直すと、前へ/次への有効・無効判定・
+  // window.scrollTo(0,0)まで毎回発生してしまうため、それらは行わない
+  // 専用関数とする。ただし本文(ency-detail-richcontent)自体は、ロック中に
+  // 開かれて一度も描画されていない可能性があるため、解除時は必ず
+  // renderDetailRichContent(id)で現在のidに対応する内容を再生成する
+  // (Stage3追加点検での修正: 以前はhiddenの切替のみ行っており、無料国
+  // 閲覧後に有料国を開いて復元した場合などに、前に開いていた別の国の
+  // 内容がそのまま表示される、または初期状態のまま空になる不具合があった)
   function refreshDetailLockState() {
     if (!currentDetailId) return;
     const id = currentDetailId;
@@ -1501,6 +1530,7 @@ const EncyclopediaModule = (() => {
     }
     richContentWrap.classList.remove("hidden");
     lockPanel.classList.add("hidden");
+    renderDetailRichContent(id);
     // ロック中は閲覧実績を記録していないため、権利復元でロックが解除され、
     // 本文が実際に見えるようになった時点で初めて記録する(renderDetail()の
     // 既存方針「ロック中は記録しない」と整合させる)。lastOpenFromSearch・
