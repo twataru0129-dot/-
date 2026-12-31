@@ -69,6 +69,10 @@ const state = {
   // 無いため、挑戦が終わって一覧に戻った時点で必ずnullへ戻す(保存データ・
   // localStorageには一切書き込まない、純粋なメモリ上の状態)
   puzzleReturnContext: null,
+  // マージ前UI修正: 無料版/完全版比較画面(screen-purchase-compare)を
+  // 開く直前にいた画面のid。この画面専用の「戻る」が、常にホーム画面
+  // ではなく元の画面へ戻れるようにするための一時的な記録(永続保存はしない)
+  purchaseCompareReturnScreen: null,
 };
 
 // 共通トロフィー(四つの扉・#403)用: 世界地図モードの画面を実際に表示した
@@ -408,6 +412,13 @@ function initTopScreen() {
         NameFrameModule.closeSelectScreen();
         return;
       }
+      // マージ前UI修正: 無料版/完全版比較画面(screen-purchase-compare)の
+      // 「戻る」。有料機能の案内モーダルから開いた場合は、常にホーム画面
+      // (data-back既定値)ではなく、比較画面を開く直前にいた画面へ戻す
+      if (btn.id === "btn-purchase-compare-back") {
+        showScreen(state.purchaseCompareReturnScreen || btn.dataset.back);
+        return;
+      }
       showScreen(btn.dataset.back);
     });
   });
@@ -469,6 +480,14 @@ function renderPurchaseCompareScreen() {
 }
 
 function openPurchaseCompareScreen() {
+  // マージ前UI修正: Web版では、この画面自体への遷移を行わない
+  // (価格・購入導線はネイティブ版専用のため、ボタン非表示だけでなく
+  // 画面遷移そのものをここで止める。通常のWeb版UI上にはこの画面を開く
+  // 経路が無いため、本来は到達しない防御的なガード)
+  if (typeof EntitlementModule !== "undefined" && !EntitlementModule.isNativeApp()) return;
+  const activeScreen = document.querySelector(".screen.active");
+  const activeId = activeScreen ? activeScreen.id : null;
+  state.purchaseCompareReturnScreen = (activeId && activeId !== "screen-purchase-compare") ? activeId : "screen-top";
   renderPurchaseCompareScreen();
   showScreen("screen-purchase-compare");
 }
@@ -511,6 +530,10 @@ function initMonetizationUI() {
   const statusBtn = $("btn-purchase-status");
   if (statusBtn && statusModal) {
     statusBtn.addEventListener("click", () => {
+      // マージ前UI修正: Web版ではこのモーダル自体を開かない(ボタンは
+      // updateHomeFreeVersionBannerで既に常時hiddenのため、本来は
+      // 到達しない防御的なガード)
+      if (typeof EntitlementModule !== "undefined" && !EntitlementModule.isNativeApp()) return;
       const currentEl = $("purchase-status-current");
       if (currentEl) {
         currentEl.textContent = EntitlementModule.hasFullVersion()

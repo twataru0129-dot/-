@@ -165,37 +165,49 @@ const EntitlementModule = (() => {
     return "¥400";
   }
 
+  // マージ前UI修正: 以前はshowLockedNotice()が呼ばれるたびに
+  // closeBtn/compareBtnへ新しいイベントリスナーを追加していたため、
+  // 1回も閉じられないまま別の有料機能をタップしてこの関数が再度呼ばれる
+  // (例: 謎解き→七不思議と連続でロック機能をタップする)と、同じボタンに
+  // リスナーが際限なく蓄積していた。ボタンの開閉処理はモジュール読み込み
+  // 時に一度だけ登録し、showLockedNotice()自体はメッセージの差し替えと
+  // 表示(hidden解除)だけを行うようにする
+  let paywallModalListenersReady = false;
+  function ensurePaywallModalListeners() {
+    if (paywallModalListenersReady) return;
+    const modal = document.getElementById("paywall-modal");
+    if (!modal) return;
+    const closeBtn = document.getElementById("paywall-modal-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+      });
+    }
+    // 販売・課金対応 第3段階: 「無料版と完全版の違いを見る」リンク。
+    // 無料機能の利用中は本関数自体が呼ばれないため、ここに到達する
+    // のは常に有料機能選択時のみ(強制表示にはならない)。
+    const compareBtn = document.getElementById("paywall-modal-compare");
+    if (compareBtn) {
+      compareBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        if (typeof window.openPurchaseCompareScreen === "function") {
+          window.openPurchaseCompareScreen();
+        } else if (typeof window.showScreen === "function") {
+          window.showScreen("screen-purchase-compare");
+        }
+      });
+    }
+    paywallModalListenersReady = true;
+  }
+
   function showLockedNotice(message) {
     try {
       const modal = document.getElementById("paywall-modal");
       if (!modal) return;
       const text = document.getElementById("paywall-modal-text");
       if (text && message) text.textContent = message;
+      ensurePaywallModalListeners();
       modal.classList.remove("hidden");
-      const closeBtn = document.getElementById("paywall-modal-close");
-      if (closeBtn) {
-        const onClose = () => {
-          modal.classList.add("hidden");
-          closeBtn.removeEventListener("click", onClose);
-        };
-        closeBtn.addEventListener("click", onClose);
-      }
-      // 販売・課金対応 第3段階: 「無料版と完全版の違いを見る」リンク。
-      // 無料機能の利用中は本関数自体が呼ばれないため、ここに到達する
-      // のは常に有料機能選択時のみ(強制表示にはならない)。
-      const compareBtn = document.getElementById("paywall-modal-compare");
-      if (compareBtn) {
-        const onCompare = () => {
-          modal.classList.add("hidden");
-          compareBtn.removeEventListener("click", onCompare);
-          if (typeof window.openPurchaseCompareScreen === "function") {
-            window.openPurchaseCompareScreen();
-          } else if (typeof window.showScreen === "function") {
-            window.showScreen("screen-purchase-compare");
-          }
-        };
-        compareBtn.addEventListener("click", onCompare);
-      }
     } catch (e) {
       /* noop */
     }

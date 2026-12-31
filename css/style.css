@@ -4509,9 +4509,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    その直後に独立したカードとして追加する */
 .home-free-version-banner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   width: 100%;
   margin: 4px 0 0;
   padding: 14px 16px;
@@ -4527,7 +4527,7 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
+  width: 100%;
 }
 .home-free-version-banner-title {
   font-weight: 800;
@@ -4539,11 +4539,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   color: #dbe3f5;
 }
 .home-free-version-banner-link {
-  flex-shrink: 0;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--tl-gold-strong);
-  white-space: nowrap;
 }
 
 /* ---------- 問題数/難易度カードの無料・完全版バッジ ---------- */
@@ -4591,36 +4589,132 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   color: var(--tl-gold-strong);
 }
 
-/* ---------- 無料版/完全版 比較画面(#screen-purchase-compare) ---------- */
-.purchase-compare-content {
-  padding: 4px 2px 24px;
+/* ---------- 無料版/完全版 比較画面(#screen-purchase-compare) ----------
+   マージ前UI修正: 既存のトロフィー一覧画面(#screen-trophy-list)と同じ
+   ダークネイビー×ゴールド配色・固定ヘッダーパターンに統一する。
+   表形式(.purchase-compare-table)から、無料体験版/完全版の左右2カード
+   (.purchase-compare-cards)構成に変更。320〜430px幅では
+   .purchase-compare-cardsがflex-direction: columnで縦に積み重なり、
+   横スクロールや文字切れが起きないようにする(700px以上でのみ左右並び)。
+   比較内容・価格・無料対象範囲の文言自体は変更しない */
+#screen-purchase-compare {
+  background: var(--tl-page-bg);
+  color: var(--tl-ink);
 }
-.purchase-compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 20px;
-  font-size: 0.86rem;
+.purchase-compare-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  position: relative;
 }
-.purchase-compare-table th, .purchase-compare-table td {
-  padding: 9px 8px;
-  text-align: center;
-  border-bottom: 1px solid var(--color-border);
+.purchase-compare-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -24px -20px 20px;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  background: var(--tl-bg);
+  border-bottom: 1px solid var(--tl-border);
 }
-.purchase-compare-table .purchase-compare-th-feature, .purchase-compare-table td:first-child {
-  text-align: left;
-  font-weight: 700;
+.purchase-compare-topbar .btn-back {
+  position: static;
+  flex-shrink: 0;
+  margin: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--tl-gold);
+  border-color: var(--tl-border-strong);
 }
-.purchase-compare-table thead th {
-  background: var(--color-bg);
+.purchase-compare-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--tl-text);
+}
+.purchase-compare-content { padding: 4px 2px 24px; }
+.purchase-compare-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (min-width: 700px) {
+  .purchase-compare-cards { flex-direction: row; align-items: stretch; }
+  .purchase-compare-card { flex: 1; }
+}
+.purchase-compare-card {
+  background: linear-gradient(160deg, var(--tl-card-bg) 0%, var(--tl-bg-soft) 100%);
+  border: 1px solid var(--tl-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 20px;
+  box-shadow: var(--tl-shadow);
+}
+.purchase-compare-card-full {
+  border: 1.5px solid var(--tl-gold);
+  box-shadow: var(--tl-shadow), 0 0 0 1px rgba(231, 196, 104, 0.25) inset;
+}
+.purchase-compare-card-name {
+  margin: 0 0 4px;
   font-weight: 800;
-  color: var(--color-text-sub);
+  font-size: 1rem;
+  color: var(--tl-text);
+}
+.purchase-compare-card-full .purchase-compare-card-name { color: var(--tl-gold-strong); }
+.purchase-compare-card-price {
+  margin: 0 0 2px;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--tl-text);
+}
+.purchase-compare-card-price-unit { font-size: 1rem; font-weight: 700; }
+.purchase-compare-card-full .purchase-compare-card-price {
+  font-size: 1.4rem;
+  color: var(--tl-gold-strong);
+}
+.purchase-compare-card-sub {
+  margin: 0 0 14px;
   font-size: 0.78rem;
+  color: var(--tl-text-sub);
 }
-.purchase-compare-table .purchase-compare-th-full, .purchase-compare-table .purchase-compare-td-full {
-  background: var(--tl-gold-pale);
-  color: var(--tl-gold-on-light);
+.purchase-compare-feature-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.purchase-compare-feature-list li {
+  position: relative;
+  padding: 7px 0 7px 1.5em;
+  font-size: 0.86rem;
+  color: var(--tl-text);
+  border-top: 1px solid var(--tl-border);
+}
+.purchase-compare-feature-list li:first-child { border-top: none; }
+.purchase-compare-feature-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 7px;
   font-weight: 800;
+  color: var(--tl-gold);
 }
+.purchase-compare-feature-list li.purchase-compare-feature-na {
+  color: var(--tl-text-sub);
+}
+.purchase-compare-feature-list li.purchase-compare-feature-na::before {
+  content: "—";
+  color: var(--tl-text-sub);
+}
+.purchase-compare-notes {
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+  font-size: 0.78rem;
+  color: var(--tl-ink-sub);
+}
+.purchase-compare-notes li { margin-bottom: 4px; }
 .purchase-compare-cta {
   display: flex;
   flex-direction: column;
@@ -4632,26 +4726,45 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   color: #1b2540;
   font-weight: 800;
 }
-.purchase-compare-notes {
-  margin: 0 0 14px;
-  padding-left: 1.2em;
-  font-size: 0.78rem;
-  color: var(--color-text-sub);
-}
-.purchase-compare-notes li { margin-bottom: 4px; }
 .purchase-compare-status {
   min-height: 1.2em;
   text-align: center;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: var(--tl-ink);
 }
 
-/* ---------- 購入情報モーダル(#purchase-status-modal) ---------- */
+/* ---------- 購入情報モーダル(#purchase-status-modal) ----------
+   マージ前UI修正: 3ボタン(違いを見る/復元する/閉じる)を縦並びにし、
+   390px幅のモーダル内でもはみ出さず全て収まるようにする。
+   .modal-buttons(既定: 横並びflex、他のモーダルで広く使われているため
+   変更しない)はそのまま維持し、この画面専用のクラスだけで上書きする */
 .purchase-status-current {
   margin: -6px 0 18px;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--color-text);
 }
-.purchase-status-actions { gap: 10px; }
+.purchase-status-actions {
+  flex-direction: column;
+  gap: 10px;
+}
+.purchase-status-actions .btn {
+  flex: none;
+  width: 100%;
+  white-space: normal;
+}
+
+/* ---------- 有料機能の案内モーダル(#paywall-modal) ----------
+   マージ前UI修正: 「無料版と完全版の違いを見る」の文字数が長く、
+   2ボタン横並び(.modal-buttons既定)では390px幅ではみ出していたため、
+   このモーダルのボタンだけ縦並びに変更する */
+.paywall-modal-buttons {
+  flex-direction: column;
+  gap: 10px;
+}
+.paywall-modal-buttons .btn {
+  flex: none;
+  width: 100%;
+  white-space: normal;
+}

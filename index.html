@@ -1563,32 +1563,50 @@
      案内モーダルのリンクがいずれも表示されない)ため、この画面自体は常に
      DOM上に存在するが、Web版のユーザーが実際にここへ到達することはない -->
 <section id="screen-purchase-compare" class="screen">
-  <div class="ency-wrap purchase-compare-wrap">
-    <div class="ency-topbar">
-      <button class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
-      <h2 class="ency-title">無料版 と 完全版</h2>
+  <div class="purchase-compare-wrap">
+    <div class="purchase-compare-topbar">
+      <button id="btn-purchase-compare-back" class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
+      <h2 class="purchase-compare-title">無料版 と 完全版</h2>
     </div>
     <div class="purchase-compare-content">
-      <table class="purchase-compare-table">
-        <thead>
-          <tr>
-            <th class="purchase-compare-th-feature">機能</th>
-            <th>無料体験版</th>
-            <th class="purchase-compare-th-full">完全版</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>価格</td><td>0円</td><td class="purchase-compare-td-full" id="purchase-compare-price-cell">400円</td></tr>
-          <tr><td>国旗クイズ</td><td>10問コース</td><td class="purchase-compare-td-full">全コース</td></tr>
-          <tr><td>首都クイズ</td><td>10問コース</td><td class="purchase-compare-td-full">全コース</td></tr>
-          <tr><td>どこかな？</td><td>初級5問・10問</td><td class="purchase-compare-td-full">全難易度・全コース・PROへの挑戦</td></tr>
-          <tr><td>世界地図</td><td>利用可能</td><td class="purchase-compare-td-full">利用可能</td></tr>
-          <tr><td>世界図鑑</td><td>30件</td><td class="purchase-compare-td-full">全216件</td></tr>
-          <tr><td>謎解き</td><td>10問</td><td class="purchase-compare-td-full">全問題</td></tr>
-          <tr><td>世界七不思議</td><td>対象外</td><td class="purchase-compare-td-full">挑戦可能</td></tr>
-          <tr><td>トロフィー</td><td>213種への挑戦</td><td class="purchase-compare-td-full">全456種への挑戦</td></tr>
-        </tbody>
-      </table>
+      <div class="purchase-compare-cards">
+        <div class="purchase-compare-card">
+          <p class="purchase-compare-card-name">無料体験版</p>
+          <p class="purchase-compare-card-price">0<span class="purchase-compare-card-price-unit">円</span></p>
+          <p class="purchase-compare-card-sub">期限・回数制限なし</p>
+          <ul class="purchase-compare-feature-list">
+            <li>国旗クイズ：10問コース</li>
+            <li>首都クイズ：10問コース</li>
+            <li>どこかな？：初級5問・10問</li>
+            <li>世界地図：利用可能</li>
+            <li>世界図鑑：30件</li>
+            <li>謎解き：10問</li>
+            <li class="purchase-compare-feature-na">世界七不思議：対象外</li>
+            <li>トロフィー：213種への挑戦</li>
+          </ul>
+        </div>
+        <div class="purchase-compare-card purchase-compare-card-full">
+          <p class="purchase-compare-card-name">完全版</p>
+          <p class="purchase-compare-card-price" id="purchase-compare-price-cell">¥400(買い切り)</p>
+          <p class="purchase-compare-card-sub">一度の購入で解放（買い切り）</p>
+          <ul class="purchase-compare-feature-list">
+            <li>国旗クイズ：全コース</li>
+            <li>首都クイズ：全コース</li>
+            <li>どこかな？：全難易度・全コース・PROへの挑戦</li>
+            <li>世界地図：利用可能</li>
+            <li>世界図鑑：全216件</li>
+            <li>謎解き：全問題</li>
+            <li>世界七不思議：挑戦可能</li>
+            <li>トロフィー：全456種への挑戦</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="purchase-compare-notes">
+        <li>広告なし・月額料金なし・買い切り</li>
+        <li>無料体験版は期限・回数制限なし</li>
+        <li>PRO・世界七不思議・トロフィーには、それぞれ既存の達成条件があります</li>
+      </ul>
 
       <div class="purchase-compare-cta">
         <button id="btn-purchase-unlock" class="btn btn-primary purchase-compare-unlock-btn" type="button">
@@ -1596,11 +1614,6 @@
         </button>
         <button id="btn-purchase-restore" class="btn btn-plain purchase-compare-restore-btn" type="button">購入を復元する</button>
       </div>
-
-      <ul class="purchase-compare-notes">
-        <li>広告なし・月額料金なし・買い切り</li>
-        <li>無料体験版は期限・回数制限なし</li>
-      </ul>
 
       <p id="purchase-compare-status" class="purchase-compare-status" role="status" aria-live="polite"></p>
     </div>
@@ -1805,7 +1818,7 @@
   <div class="modal-box">
     <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
     <p id="paywall-modal-text" class="modal-text">この機能は完全版でご利用いただけます。</p>
-    <div class="modal-buttons">
+    <div class="modal-buttons paywall-modal-buttons">
       <button id="paywall-modal-compare" class="btn">無料版と完全版の違いを見る</button>
       <button id="paywall-modal-close" class="btn btn-plain">閉じる</button>
     </div>

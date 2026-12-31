@@ -369,20 +369,197 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
   }
 
   // ========================================================
-  // テスト7: Web版での比較画面(到達不能なUIだが、仮に開いても
-  // 既存の全機能無料という実態と矛盾しない文言になること)
+  // テスト7(マージ前UI修正で挙動変更): Web版では比較画面・購入情報
+  // モーダルへの遷移そのものがブロックされること。
+  // 以前はWeb版でもopenPurchaseCompareScreen()を呼ぶと画面が開き、
+  // 「Web版は無料」という文言で price 表示を隠すだけだったが、
+  // ユーザー指摘により画面遷移自体を発生させない仕様に変更した
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors, "none", undefined);
     await page.goto(base, { waitUntil: "load" });
+    const beforeActiveId = await page.evaluate(() => document.querySelector(".screen.active")?.id);
     await page.evaluate(() => { if (typeof window.openPurchaseCompareScreen === "function") window.openPurchaseCompareScreen(); });
-    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
-    const webStatusText = await page.$eval("#purchase-compare-status", (el) => el.textContent);
-    check("テスト7-1: Web版で比較画面を開いた場合、「Web版は無料」の旨が表示される", webStatusText.includes("無料"));
-    const ctaHiddenWeb = await page.$eval(".purchase-compare-cta", (el) => el.classList.contains("hidden"));
-    check("テスト7-2: Web版では比較画面のCTA(解放/復元ボタン)が非表示", ctaHiddenWeb === true);
+    await page.waitForTimeout(150);
+    const compareIsActiveWeb = await page.$eval("#screen-purchase-compare", (el) => el.classList.contains("active"));
+    check("テスト7-1: Web版でopenPurchaseCompareScreen()を呼んでも比較画面へ遷移しない", compareIsActiveWeb === false);
+    const afterActiveId = await page.evaluate(() => document.querySelector(".screen.active")?.id);
+    check("テスト7-2: Web版では呼び出し前後で表示中の画面が変わらない", afterActiveId === beforeActiveId);
+
+    // 購入情報ボタン自体がhiddenのため、ボタンクリックの経路からも
+    // 購入情報モーダルは開かない(#btn-purchase-statusのクリックハンドラ
+    // 自体にもisNativeApp()ガードを追加済み)
+    const statusModalOpenedWeb = await page.evaluate(() => {
+      const btn = document.getElementById("btn-purchase-status");
+      const modal = document.getElementById("purchase-status-modal");
+      if (btn) btn.click();
+      return modal ? !modal.classList.contains("hidden") : null;
+    });
+    check("テスト7-3: Web版では#btn-purchase-statusを直接clickしても購入情報モーダルが開かない", statusModalOpenedWeb === false);
 
     check("テスト7: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト9: 比較画面の2カードレイアウト(無料体験版/完全版)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => window.openPurchaseCompareScreen());
+    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+
+    const cardCount = await page.$$eval(".purchase-compare-card", (els) => els.length);
+    check("テスト9-1: 比較画面に2枚のカード(無料体験版/完全版)が表示される", cardCount === 2);
+    const fullCardCount = await page.$$eval(".purchase-compare-card-full", (els) => els.length);
+    check("テスト9-2: うち1枚は完全版カード(.purchase-compare-card-full)として強調表示される", fullCardCount === 1);
+    const cardNames = await page.$$eval(".purchase-compare-card-name", (els) => els.map((e) => e.textContent.trim()));
+    check("テスト9-3: カード名が「無料体験版」「完全版」の2つ", cardNames.includes("無料体験版") && cardNames.includes("完全版"));
+    const freePriceText = await page.$eval(".purchase-compare-card:not(.purchase-compare-card-full) .purchase-compare-card-price", (el) => el.textContent.trim());
+    check("テスト9-4: 無料体験版カードの価格表示に「0」が含まれる", freePriceText.includes("0"));
+    const featureListCount = await page.$$eval(".purchase-compare-card .purchase-compare-feature-list li", (els) => els.length);
+    check("テスト9-5: 機能一覧の項目が両カード合計で16件(8項目x2カード)表示される", featureListCount === 16);
+
+    check("テスト9: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト10: 320/390/430px幅で比較画面に横スクロール(はみ出し)が
+  // 発生しないこと
+  // ========================================================
+  for (const width of [320, 390, 430]) {
+    const page = await newPage(browser, consoleErrors, "native", false, { width, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => window.openPurchaseCompareScreen());
+    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+    const overflow = await page.evaluate(() => {
+      const docEl = document.documentElement;
+      return { scrollWidth: docEl.scrollWidth, clientWidth: docEl.clientWidth };
+    });
+    check(`テスト10-${width}: ${width}px幅で比較画面に横スクロールが発生しない`, overflow.scrollWidth <= overflow.clientWidth + 1);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト11: 390px幅で購入情報モーダル・ペイウォールモーダルの
+  // ボタンがモーダル枠内に収まる(はみ出さない)こと
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+
+    await page.click("#btn-purchase-status");
+    await page.waitForSelector("#purchase-status-modal:not(.hidden)", { timeout: 5000 });
+    const statusBoxCheck = await page.evaluate(() => {
+      const box = document.querySelector("#purchase-status-modal .modal-box");
+      const boxRect = box.getBoundingClientRect();
+      const btns = Array.from(document.querySelectorAll("#purchase-status-modal .purchase-status-actions .btn"));
+      return {
+        btnCount: btns.length,
+        allInside: btns.every((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left >= boxRect.left - 1 && r.right <= boxRect.right + 1;
+        }),
+      };
+    });
+    check("テスト11-1: 購入情報モーダルに3つのボタンが存在する", statusBoxCheck.btnCount === 3);
+    check("テスト11-2: 購入情報モーダルの3ボタンはすべてモーダル枠内に収まる(横はみ出しなし)", statusBoxCheck.allInside === true);
+    await page.click("#btn-purchase-status-close");
+    await page.waitForTimeout(80);
+
+    await page.evaluate(() => EntitlementModule.showLockedNotice("テスト用の案内文"));
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+    const paywallBoxCheck = await page.evaluate(() => {
+      const box = document.querySelector("#paywall-modal .modal-box");
+      const boxRect = box.getBoundingClientRect();
+      const btns = Array.from(document.querySelectorAll("#paywall-modal .modal-buttons .btn"));
+      return {
+        btnCount: btns.length,
+        allInside: btns.every((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left >= boxRect.left - 1 && r.right <= boxRect.right + 1;
+        }),
+      };
+    });
+    check("テスト11-3: ペイウォールダイアログに2つのボタンが存在する", paywallBoxCheck.btnCount === 2);
+    check("テスト11-4: ペイウォールダイアログの2ボタンはすべてモーダル枠内に収まる(横はみ出しなし、購入復元ボタンの欠落なし)", paywallBoxCheck.allInside === true);
+
+    check("テスト11: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト12: 有料機能のロック案内から比較画面を開いた場合、
+  // 「戻る」でホーム画面ではなく元の画面(国どこかな？の問題数選択画面)
+  // へ戻れること
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    await page.evaluate(() => FindCountryModule.openDifficultyScreen());
+    await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
+    await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll("#findcountry-difficulty-options .difficulty-card"));
+      const beginner = cards.find((c) => c.textContent.includes("初級"));
+      if (beginner) beginner.click();
+    });
+    await page.waitForSelector("#screen-findcountry-count.active", { timeout: 5000 });
+    // 初級の20問(無料対象外)をクリックしてロック案内を発生させる
+    await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll("#findcountry-count-options .count-card"));
+      const twenty = cards.find((c) => c.textContent.includes("20"));
+      if (twenty) twenty.click();
+    });
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+    await page.click("#paywall-modal-compare");
+    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+    await page.click("#btn-purchase-compare-back");
+    await page.waitForTimeout(100);
+    const returnedScreenId = await page.evaluate(() => document.querySelector(".screen.active")?.id);
+    check("テスト12-1: 比較画面の「戻る」で、ホーム画面ではなく元の画面(国どこかな？の問題数選択画面)へ戻る", returnedScreenId === "screen-findcountry-count");
+
+    // ホームバナーから開いた場合は従来どおりホーム画面へ戻る
+    await page.evaluate(() => showScreen("screen-top"));
+    await page.click("#home-free-version-banner");
+    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+    await page.click("#btn-purchase-compare-back");
+    await page.waitForTimeout(100);
+    const returnedToHome = await page.evaluate(() => document.querySelector(".screen.active")?.id);
+    check("テスト12-2: ホームバナーから開いた場合は「戻る」でホーム画面へ戻る", returnedToHome === "screen-top");
+
+    check("テスト12: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト13: showLockedNotice()を連続で呼んでも(モーダルを閉じずに
+  // 別の有料機能を連続タップした場合を想定)、イベントリスナーが
+  // 蓄積しないこと(比較画面への遷移が1回しか起きない)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, "native", false);
+    await page.goto(base, { waitUntil: "load" });
+    const navCallCount = await page.evaluate(() => {
+      let calls = 0;
+      const original = window.openPurchaseCompareScreen;
+      window.openPurchaseCompareScreen = function (...args) {
+        calls += 1;
+        return original.apply(this, args);
+      };
+      // モーダルを閉じずに5回連続でshowLockedNotice()を呼ぶ
+      // (以前の実装ではcloseBtn/compareBtnに5個ずつリスナーが蓄積した)
+      for (let i = 0; i < 5; i += 1) {
+        EntitlementModule.showLockedNotice(`テスト用の案内文${i}`);
+      }
+      document.getElementById("paywall-modal-compare").click();
+      return calls;
+    });
+    check("テスト13-1: showLockedNotice()を5回連続で呼んでも、比較画面への遷移関数は1回しか呼ばれない(リスナー蓄積なし)", navCallCount === 1);
+    await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+
+    check("テスト13: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
