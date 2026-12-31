@@ -642,10 +642,15 @@ function refreshEntitlementDependentUI() {
   if (activeId === "screen-purchase-compare") {
     renderPurchaseCompareScreen();
   } else if (activeId === "screen-select") {
-    // 国旗/首都クイズの問題数選択画面。既存のrenderSelectScreen()を
-    // そのまま再利用する(グリッドの作り直しのみで、スクロール位置には
-    // 触れない)
-    if (typeof renderSelectScreen === "function") renderSelectScreen();
+    // 販売・課金対応 Stage3 追加修正(Codex指摘S3-01 フォーカス復帰): 以前は
+    // 既存のrenderSelectScreen()(グリッドの作り直し)をそのまま再利用して
+    // いたが、この権利変化での再描画のタイミングでは、直前に開いていた
+    // 案内モーダル(#paywall-modal)の自動クローズ直後にフォーカスを元の
+    // ボタンへ戻す既存の共通処理(closeModalA11y)が働く前に、そのボタンが
+    // 作り直されてDOMから切り離されてしまい、フォーカスがBODYへ落ちる
+    // (キーボード操作者が続けて開始できなくなる)。ここではボタン要素自体は
+    // 維持したまま、バッジの表示だけを差し替える
+    if (typeof refreshSelectScreenMonetizationBadges === "function") refreshSelectScreenMonetizationBadges();
   } else if (activeId === "screen-trophy-list") {
     refreshTrophyMonetizationBadges();
   }
@@ -789,6 +794,35 @@ function renderSelectScreen() {
       startQuiz(count);
     });
     grid.appendChild(card);
+  });
+}
+
+// 販売・課金対応 Stage3 追加修正(Codex指摘S3-01 フォーカス復帰): 権利変化
+// (購入・復元・失効)のたびに呼ばれる更新専用の関数。renderSelectScreen()と
+// 異なり既存のボタン要素は一切作り直さず、各カード内のバッジ(無料/
+// 🔒完全版)だけを付け外しする。このため、ちょうどこのタイミングで
+// キーボード操作でフォーカスが当たっていたカードがあっても、要素自体が
+// 生き続けるため閉じたモーダルからのフォーカス復元(closeModalA11y)が
+// そのまま機能する。198問カードの文言(国旗/首都)は画面表示中に変わる
+// ことがないため、ここでは更新しない
+function refreshSelectScreenMonetizationBadges() {
+  const grid = $("count-options");
+  if (!grid) return;
+  const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+    && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+  const cards = Array.from(grid.querySelectorAll(".count-card"));
+  cards.forEach((card, i) => {
+    const count = QUESTION_COUNTS[i];
+    if (count === undefined) return;
+    const existingBadge = card.querySelector(".count-monetization-badge");
+    if (existingBadge) existingBadge.remove();
+    if (!showMonetizationBadge) return;
+    const badge = document.createElement("span");
+    badge.className = count === 10
+      ? "count-monetization-badge count-monetization-badge-free"
+      : "count-monetization-badge count-monetization-badge-paid";
+    badge.textContent = count === 10 ? "無料" : "🔒完全版";
+    card.appendChild(badge);
   });
 }
 

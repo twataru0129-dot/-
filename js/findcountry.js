@@ -509,16 +509,65 @@ const FindCountryModule = (() => {
     });
   }
 
-  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更時の共通UI更新機構
-  // (js/app.js)から、現在アクティブな画面idを渡して呼ばれる。難易度・
-  // 問題数選択画面を表示中の場合だけ、既存の描画関数をそのまま呼び直して
-  // バッジを再計算する(どちらもグリッドの中身を作り直すだけで、
-  // window.scrollTo等は呼ばないためスクロール位置は変化しない)
+  // 販売・課金対応 Stage3 追加修正(Codex指摘S3-01 フォーカス復帰): 以前は
+  // 難易度・問題数選択画面のグリッドをrenderDifficultyScreen()/
+  // renderCountScreen()で作り直していたが、この権利変化での再描画の
+  // タイミングでは、直前に開いていた購入案内モーダル(#paywall-modal)が
+  // 自動的に閉じた直後にフォーカスを元のボタンへ戻す共通処理
+  // (js/app.jsのcloseModalA11y)より先にグリッドが作り直されてしまい、
+  // 戻すべきボタン自体がDOMから切り離されてフォーカスが失われる
+  // (キーボード操作者が続けて開始できなくなる)。ここでは既存のボタン
+  // 要素はそのまま維持し、バッジ(無料/🔒完全版)の表示だけを差し替える
+  // (ロック表示・クリア進捗・クリック挙動には一切触れない)
+  function refreshDifficultyScreenMonetizationBadges() {
+    const grid = $("findcountry-difficulty-options");
+    if (!grid) return;
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+    const cards = Array.from(grid.querySelectorAll(".difficulty-card"));
+    cards.forEach((card, i) => {
+      const d = DIFFICULTIES[i];
+      if (!d) return;
+      const existingBadge = card.querySelector(".count-monetization-badge");
+      if (existingBadge) existingBadge.remove();
+      if (!showMonetizationBadge || d.id === FREE_DIFFICULTY_ID) return;
+      const badge = document.createElement("span");
+      badge.className = "count-monetization-badge count-monetization-badge-paid";
+      badge.textContent = "🔒完全版";
+      card.appendChild(badge);
+    });
+  }
+
+  function refreshCountScreenMonetizationBadges() {
+    const grid = $("findcountry-count-options");
+    if (!grid || !selection.difficultyId) return;
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+    const cards = Array.from(grid.querySelectorAll(".count-card"));
+    cards.forEach((card, i) => {
+      const count = QUESTION_COUNTS[i];
+      if (count === undefined) return;
+      const existingBadge = card.querySelector(".count-monetization-badge");
+      if (existingBadge) existingBadge.remove();
+      if (!showMonetizationBadge) return;
+      const free = isFindCountryFreeAllowed(selection.difficultyId, count);
+      const badge = document.createElement("span");
+      badge.className = free
+        ? "count-monetization-badge count-monetization-badge-free"
+        : "count-monetization-badge count-monetization-badge-paid";
+      badge.textContent = free ? "無料" : "🔒完全版";
+      card.appendChild(badge);
+    });
+  }
+
+  // 権利変更時の共通UI更新機構(js/app.js)から、現在アクティブな画面idを
+  // 渡して呼ばれる。難易度・問題数選択画面を表示中の場合だけ、上記の
+  // バッジ専用更新を行う
   function refreshMonetizationBadges(activeScreenId) {
     if (activeScreenId === "screen-findcountry-difficulty") {
-      renderDifficultyScreen();
+      refreshDifficultyScreenMonetizationBadges();
     } else if (activeScreenId === "screen-findcountry-count" && selection.difficultyId) {
-      renderCountScreen(selection.difficultyId);
+      refreshCountScreenMonetizationBadges();
     }
   }
 

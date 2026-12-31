@@ -907,7 +907,9 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await pageA.evaluate(() => EncyclopediaModule.openDetailById("ru", {}));
     await pageA.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
     const lockedFirst = await pageA.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
-    check("テストM6-0: 未購入のため、ru初回表示時点ではロック表示で閲覧記録も行われない(検証の前提)", lockedFirst === true);
+    const visitedFirst = await pageA.evaluate(() => Storage.hasEncyclopediaVisited("ru"));
+    check("テストM6-0: 未購入のため、ru初回表示時点ではロック表示である(検証の前提)", lockedFirst === true);
+    check("テストM6-0b: 未購入のため、ru初回表示時点では実際の保存データにも閲覧記録が一切残っていない(表示上のロックだけでなく、Storage.hasEncyclopediaVisited()で実データを確認)", visitedFirst === false);
 
     const pageB = await context.newPage();
     await pageB.goto(base, { waitUntil: "load" });
@@ -948,6 +950,240 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     check("テストM6: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await context.close();
   }
+
+  // ========================================================
+  // テストN: 残存するS3-01 フォーカス復帰の不具合
+  // (国旗クイズ・首都クイズ・「世界の国どこかな？」で、購入制限案内
+  // (#paywall-modal)が権利復元によって自動的に閉じた直後、問題数/
+  // 難易度選択グリッドの再描画によって元のボタンが破棄され、フォーカスが
+  // BODYへ落ちる)の修正を検証する。3モードすべてで、フォーカスが正しい
+  // ボタンへ戻ること、Enterキーのみで正しいコースを開始できることまで
+  // 確認する(クリックへのフォールバックではなく、フォーカス自体が正しい
+  // 要素に戻っていることが前提)。あわせて、謎解き画面の既存の正常な
+  // フォーカス復帰(ボタンを破棄しないため元々問題が無い経路)が今回の
+  // 修正で壊れていないことも回帰確認する
+  // ========================================================
+
+  // ---- N-flag: 国旗クイズ(screen-select / #count-options) ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 1280, height: 900 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.click('.mode-card[data-mode="flag"]');
+    await page.waitForSelector("#screen-select.active", { timeout: 5000 });
+
+    const cardTexts = await page.$$eval("#count-options .count-card", (els) => els.map((el) => el.textContent));
+    const lockedIndex = cardTexts.findIndex((t) => /20/.test(t) && !/^10/.test(t.trim()));
+    check("テストN-flag-0: 国旗クイズの問題数選択に20問(有料)カードが存在する(検証の前提)", lockedIndex !== -1);
+    const cardSelector = `#count-options .count-card:nth-child(${lockedIndex + 1})`;
+
+    await page.click(cardSelector);
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("paywall-modal").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const focusInfo = await page.evaluate((sel) => {
+      const btn = document.querySelector(sel);
+      return { onOriginal: !!btn && document.activeElement === btn, activeTag: document.activeElement.tagName };
+    }, cardSelector);
+    check(
+      "テストN-flag-1: 権利復元で案内が自動的に閉じた後、フォーカスが元の問題数ボタン(破棄されず維持されたまま)に戻る",
+      focusInfo.onOriginal === true
+    );
+    check("テストN-flag-1b: フォーカス先がBODY等へ落ちていない", focusInfo.activeTag === "BUTTON");
+
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#screen-quiz.active", { timeout: 5000 });
+    const startedCount = await page.evaluate(() => state.questions.length);
+    check(
+      "テストN-flag-2: フォーカス復帰後、Enterキーのみで正しい20問の国旗クイズが開始される(クリックへのフォールバックなし)",
+      startedCount === 20
+    );
+  }
+
+  // ---- N-capital: 首都クイズ(screen-select / #count-options、国旗クイズと共用) ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 1280, height: 900 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.click('.mode-card[data-mode="capital"]');
+    await page.waitForSelector("#screen-select.active", { timeout: 5000 });
+
+    const cardTexts = await page.$$eval("#count-options .count-card", (els) => els.map((el) => el.textContent));
+    const lockedIndex = cardTexts.findIndex((t) => /20/.test(t) && !/^10/.test(t.trim()));
+    check("テストN-capital-0: 首都クイズの問題数選択に20問(有料)カードが存在する(検証の前提)", lockedIndex !== -1);
+    const cardSelector = `#count-options .count-card:nth-child(${lockedIndex + 1})`;
+
+    await page.click(cardSelector);
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("paywall-modal").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const focusInfo = await page.evaluate((sel) => {
+      const btn = document.querySelector(sel);
+      return { onOriginal: !!btn && document.activeElement === btn, activeTag: document.activeElement.tagName };
+    }, cardSelector);
+    check(
+      "テストN-capital-1: 首都クイズでも同様に、権利復元後のフォーカスが元の問題数ボタンに戻る",
+      focusInfo.onOriginal === true
+    );
+    check("テストN-capital-1b: フォーカス先がBODY等へ落ちていない", focusInfo.activeTag === "BUTTON");
+
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#screen-quiz.active", { timeout: 5000 });
+    const startedCount = await page.evaluate(() => state.questions.length);
+    const isCapital = await page.evaluate(() => state.mode === "capital");
+    check(
+      "テストN-capital-2: フォーカス復帰後、Enterキーのみで正しい20問の首都クイズが開始される",
+      startedCount === 20 && isCapital === true
+    );
+  }
+
+  // ---- N-findcountry: 「世界の国どこかな？」(screen-findcountry-count) ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 1280, height: 900 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.click('.mode-card[data-mode="findcountry"]');
+    await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
+    // 初級(beginner)は無料対象の難易度自体はロックされていないが、
+    // 20問・30問は有料(FREE_QUESTION_COUNTS=[5,10])のため、ここで
+    // 問題数選択画面へ進む
+    await page.click('#findcountry-difficulty-options .difficulty-card:first-child');
+    await page.waitForSelector("#screen-findcountry-count.active", { timeout: 5000 });
+
+    const cardTexts = await page.$$eval("#findcountry-count-options .count-card", (els) => els.map((el) => el.textContent));
+    const lockedIndex = cardTexts.findIndex((t) => /20/.test(t));
+    check("テストN-findcountry-0: 初級の問題数選択に20問(有料)カードが存在する(検証の前提)", lockedIndex !== -1);
+    const cardSelector = `#findcountry-count-options .count-card:nth-child(${lockedIndex + 1})`;
+
+    await page.click(cardSelector);
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("paywall-modal").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const focusInfo = await page.evaluate((sel) => {
+      const btn = document.querySelector(sel);
+      return { onOriginal: !!btn && document.activeElement === btn, activeTag: document.activeElement.tagName };
+    }, cardSelector);
+    check(
+      "テストN-findcountry-1: 「世界の国どこかな？」でも同様に、権利復元後のフォーカスが元の問題数ボタンに戻る(js/findcountry.js側の修正)",
+      focusInfo.onOriginal === true
+    );
+    check("テストN-findcountry-1b: フォーカス先がBODY等へ落ちていない", focusInfo.activeTag === "BUTTON");
+
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#screen-map.active", { timeout: 5000 });
+    check("テストN-findcountry-2: フォーカス復帰後、Enterキーのみで正しい20問の「世界の国どこかな？」が開始される", true);
+  }
+
+  // ---- N-manual: 手動で案内を閉じる場合の動作(既存の正常動作)が維持されていること ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 1280, height: 900 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.click('.mode-card[data-mode="flag"]');
+    await page.waitForSelector("#screen-select.active", { timeout: 5000 });
+
+    const cardTexts = await page.$$eval("#count-options .count-card", (els) => els.map((el) => el.textContent));
+    const lockedIndex = cardTexts.findIndex((t) => /20/.test(t) && !/^10/.test(t.trim()));
+    const cardSelector = `#count-options .count-card:nth-child(${lockedIndex + 1})`;
+
+    await page.click(cardSelector);
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+    await page.click("#paywall-modal-close");
+    await page.waitForSelector("#paywall-modal.hidden", { state: "attached", timeout: 5000 });
+    const focusInfo = await page.evaluate((sel) => {
+      const btn = document.querySelector(sel);
+      return { onOriginal: !!btn && document.activeElement === btn };
+    }, cardSelector);
+    check(
+      "テストN-manual: 権利変化を伴わず手動で案内を閉じた場合の既存のフォーカス復帰動作は、今回の修正後も維持されている(退行なし)",
+      focusInfo.onOriginal === true
+    );
+  }
+
+  // ---- N-puzzle: 謎解き画面(screen-puzzle-flag-select)の既存の正常な
+  //      フォーカス復帰(回答ボタン自体は権利変化時も破棄されないため、
+  //      元々問題が無い経路)が今回の修正で壊れていないことの回帰確認 ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 1280, height: 900 });
+    await page.goto(base, { waitUntil: "load" });
+    // open()自体が未購入の対象外問題(puzzle-011)を拒否してしまうため、まず
+    // 購入済み状態でopen()を成功させ、screen-puzzle-flag-selectに入った
+    // 「挑戦の途中」で初めて権利が失効する(本番のStage2A追加修正が想定する
+    // 経路そのもの)という、より現実的な手順で再現する
+    await writeEntitlementDirect(page, true);
+    const opened = await page.evaluate(() => {
+      const ok = PuzzleModule.open({ questionId: "puzzle-011" });
+      if (ok) showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テストN-puzzle-0: 無料対象外(先頭10問以外)の謎解き(puzzle-011)を、購入済み状態なら開ける(検証の前提)", opened === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 5000 });
+
+    await page.click(".puzzle-flag-card:first-child");
+    // 挑戦の途中(国旗選択後、送信前)に購入権利が失効する
+    await writeEntitlementDirect(page, false);
+    await page.click("#puzzle-answer-submit");
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("paywall-modal").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    const focusInfo = await page.evaluate(() => ({
+      onSubmit: document.activeElement === document.getElementById("puzzle-answer-submit"),
+    }));
+    check(
+      "テストN-puzzle-1: 謎解き画面は回答ボタン自体が権利変化時に破棄されないため、権利復元後も元々正しくフォーカスが戻る(今回の修正による退行なし)",
+      focusInfo.onSubmit === true
+    );
+
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(
+      () => {
+        const msg = document.getElementById("puzzle-answer-message");
+        return msg && !msg.classList.contains("hidden");
+      },
+      { timeout: 3000 }
+    );
+    check("テストN-puzzle-2: フォーカス復帰後、Enterキーで再度回答を送信でき、正誤判定が実行される(ブロックされない)", true);
+  }
+
+  // ---- N-mobile: スマートフォン想定のタップ操作(click)への悪影響がないこと ----
+  {
+    const page = await newPage(browser, consoleErrors, "native", false, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+    await page.click('.mode-card[data-mode="flag"]');
+    await page.waitForSelector("#screen-select.active", { timeout: 5000 });
+
+    const cardTexts = await page.$$eval("#count-options .count-card", (els) => els.map((el) => el.textContent));
+    const lockedIndex = cardTexts.findIndex((t) => /20/.test(t) && !/^10/.test(t.trim()));
+    const cardSelector = `#count-options .count-card:nth-child(${lockedIndex + 1})`;
+
+    await page.click(cardSelector);
+    await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 });
+    await writeEntitlementDirect(page, true);
+    await page.waitForFunction(
+      () => document.getElementById("paywall-modal").classList.contains("hidden"),
+      { timeout: 3000 }
+    );
+    // タップ(クリック)操作は、フォーカス状態に関わらず、同じボタンを
+    // 直接タップすれば常に機能する(キーボード専用のフォーカス復帰とは
+    // 独立した経路であることの確認)
+    await page.click(cardSelector);
+    await page.waitForSelector("#screen-quiz.active", { timeout: 5000 });
+    check("テストN-mobile: 390px幅でのタップ操作でも、権利復元後に問題数カードを直接タップしてコースを開始できる(悪影響なし)", true);
+  }
+
+  check("テストN: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
 
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
   server.close();
