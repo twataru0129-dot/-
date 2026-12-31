@@ -137,7 +137,7 @@ $ gh api repos/twataru0129-dot/-/pulls/223 --jq '{mergeable, mergeable_state, st
 | `tests/playwright_monetization_stage3_revision.test.js` | テストM1〜M4(18チェック)追加 |
 | `monetization_stage3_s303_followup_report.md` | 本報告書(新規) |
 
-(このあとコミット・プッシュを行い、実際のコミットSHAを本セクションおよびPRコメントに追記します)
+最新コミット: `905ba4d` (branch: `claude/monetization-stage3-purchase-ui`, PR #223)
 
 ---
 
