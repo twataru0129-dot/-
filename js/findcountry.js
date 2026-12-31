@@ -39,6 +39,12 @@ const FindCountryModule = (() => {
   ];
   const QUESTION_COUNTS = [5, 10, 20, 30];
   const PRO_DIFFICULTY_ID = "pro";
+  // 販売・課金対応 第2段階A: 無料範囲は初級(beginner)の5問・10問のみ(確定仕様)
+  const FREE_DIFFICULTY_ID = "beginner";
+  const FREE_QUESTION_COUNTS = [5, 10];
+  function isFindCountryFreeAllowed(difficultyId, questionCount) {
+    return difficultyId === FREE_DIFFICULTY_ID && FREE_QUESTION_COUNTS.indexOf(questionCount) !== -1;
+  }
   function maxLivesFor(difficultyId) {
     return difficultyById(difficultyId).maxLives;
   }
@@ -517,6 +523,12 @@ const FindCountryModule = (() => {
     // 画面遷移の抜け道からPROが始まらないようにするための第6段階確定仕様)
     if (difficultyId === PRO_DIFFICULTY_ID && !Storage.isFindCountryProUnlocked()) {
       console.warn("世界の国どこかな？: PROは未解放のため開始できません");
+      return;
+    }
+    // 販売・課金対応 第2段階A: 無料範囲(初級5問・10問)以外は完全版が前提
+    // (確定仕様)。PROの解放判定(上)とは独立に、完全版判定を行う。
+    if (!isFindCountryFreeAllowed(difficultyId, questionCount) && !EntitlementModule.hasFullVersion()) {
+      EntitlementModule.showLockedNotice("この難易度・問題数は完全版でご利用いただけます。");
       return;
     }
     const d = difficultyById(difficultyId);

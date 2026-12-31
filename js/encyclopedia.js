@@ -46,6 +46,16 @@ const EncyclopediaModule = (() => {
 
   function $(id) { return document.getElementById(id); }
 
+  // 販売・課金対応 第2段階A: 世界図鑑の無料対象30か国(確定仕様)。
+  // この配列のid以外は、完全版未購入(ネイティブ版のみ)の場合に
+  // 詳細の本文・豆知識・世界遺産等をロックパネルに差し替える。
+  // 一覧表示そのもの(国旗・国名)は常にすべて表示し、制限しない。
+  // 判定ロジックの実体はjs/entitlement.jsに集約し(js/app.jsの地図連携
+  // トロフィー記録ガードからも同じ判定を使うため)、ここでは委譲するのみ
+  function isEncyclopediaFreeAllowed(id) {
+    return EntitlementModule.isEncyclopediaCountryFreeAllowed(id);
+  }
+
   function entriesFor(cat) {
     return cat === "region" ? MAP_ONLY_REGIONS : COUNTRIES;
   }
@@ -1075,7 +1085,13 @@ const EncyclopediaModule = (() => {
     const entry = entriesFor(category).find((e) => e.id === id) || COUNTRIES.find((e) => e.id === id) || MAP_ONLY_REGIONS.find((e) => e.id === id);
     if (!entry) return;
     currentDetailId = id;
-    recordEncyclopediaVisitFacts(id);
+    // 販売・課金対応 第2段階A: 無料対象30か国・地域以外は、完全版未購入
+    // (ネイティブ版のみ)の場合、詳細の本文・豆知識・世界遺産等を
+    // ロックパネルに差し替える。この判定より前に実績を記録すると、
+    // ロック中の国・地域を開いただけで訪問実績が進んでしまうため、
+    // 判定結果に応じて記録するかどうかを分ける
+    const encyclopediaLocked = !isEncyclopediaFreeAllowed(id) && !EntitlementModule.hasFullVersion();
+    if (!encyclopediaLocked) recordEncyclopediaVisitFacts(id);
     // 世界図鑑モード強化(先行実装: アイスランド)。対応データが無い
     // 国・地域ではnullになり、以降の各render関数が自動的に該当
     // セクションを非表示のままにする
@@ -1153,6 +1169,36 @@ const EncyclopediaModule = (() => {
       supplementEl.classList.add("hidden");
     }
     $("ency-detail-region").textContent = entry.regionJa || "";
+
+    // 前へ/次への有効・無効は、一覧画面自体の状態(currentListIds)ではなく、
+    // 今開いている詳細画面専用のdetailListIdsで判定する。地図から開いた
+    // 詳細画面は、一覧側のcategory/searchQuery/regionFilterを変更しないため、
+    // currentListIdsを参照すると一覧側の条件に対象が無く不整合が起きうる。
+    // 販売・課金対応 第2段階A: ロック中の国・地域でも前へ/次へは機能する
+    // 必要があるため、この判定とwindow.scrollTo(0,0)は、下記のロック判定
+    // (早期return)より前に実行する
+    const idx = detailListIds.indexOf(id);
+    $("ency-detail-prev").disabled = idx <= 0;
+    $("ency-detail-next").disabled = idx < 0 || idx >= detailListIds.length - 1;
+
+    // 一覧から開いた場合だけでなく、「前へ/次へ」で画面を切り替えない場合も
+    // 必ず先頭までスクロールを戻す
+    window.scrollTo(0, 0);
+
+    // 販売・課金対応 第2段階A: ここまでの基本情報(国旗・国名・首都・地域等、
+    // 一覧表示と同程度の情報)は常に表示する。ここから先の本文・豆知識・
+    // 世界遺産等(ency-detail-richcontent)だけを、ロック時はパネルに
+    // 差し替えて非表示にする
+    const richContentWrap = $("ency-detail-richcontent");
+    const lockPanel = $("ency-detail-lockpanel");
+    if (encyclopediaLocked) {
+      if (richContentWrap) richContentWrap.classList.add("hidden");
+      if (lockPanel) lockPanel.classList.remove("hidden");
+      return;
+    }
+    if (richContentWrap) richContentWrap.classList.remove("hidden");
+    if (lockPanel) lockPanel.classList.add("hidden");
+
     // 国の紹介文: 拡張データ(profile.introduction)があればそちらを
     // 優先する。既存COUNTRIES[id].descriptionは一切変更しない
     // (未登録の197か国・地域は従来どおりdescriptionを表示する)
@@ -1209,18 +1255,6 @@ const EncyclopediaModule = (() => {
     } else {
       ukSection.classList.add("hidden");
     }
-
-    // 前へ/次への有効・無効は、一覧画面自体の状態(currentListIds)ではなく、
-    // 今開いている詳細画面専用のdetailListIdsで判定する。地図から開いた
-    // 詳細画面は、一覧側のcategory/searchQuery/regionFilterを変更しないため、
-    // currentListIdsを参照すると一覧側の条件に対象が無く不整合が起きうる
-    const idx = detailListIds.indexOf(id);
-    $("ency-detail-prev").disabled = idx <= 0;
-    $("ency-detail-next").disabled = idx < 0 || idx >= detailListIds.length - 1;
-
-    // 一覧から開いた場合だけでなく、「前へ/次へ」で画面を切り替えない場合も
-    // 必ず先頭までスクロールを戻す
-    window.scrollTo(0, 0);
   }
 
   // 詳細画面を表示する低レベル処理(戻り先・前後移動用リストの設定はしない。
