@@ -422,6 +422,15 @@ const FindCountryModule = (() => {
     const grid = $("findcountry-difficulty-options");
     grid.innerHTML = "";
     const proStatus = Storage.getFindCountryProUnlockProgress(); // {clearedCount, total, unlocked}
+    // 販売・課金対応 第3段階: アプリ版・未購入時のみ、難易度カードに
+    // 無料/完全版の区別バッジを付ける。PROの既存の実績解放ロック(🔒+進捗)
+    // とは見た目を変え(バッジは別要素として追加するのみで、既存の
+    // headIcon/progressLineは一切変更しない)、達成条件による制限と
+    // 課金による制限を混同しないようにする。初級は5/10問が無料のため
+    // バッジなし(問題数選択画面側で区別する)、中級・上級は全問題数が
+    // 課金対象のため「🔒完全版」バッジを付ける
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
     DIFFICULTIES.forEach((d) => {
       const card = document.createElement("button");
       card.type = "button";
@@ -438,7 +447,11 @@ const FindCountryModule = (() => {
       const progressLine = locked
         ? `<div class="difficulty-card-line difficulty-card-progress">クリア済み ${proStatus.clearedCount} / ${proStatus.total}コース</div>`
         : "";
+      const monetizationBadgeHtml = (showMonetizationBadge && d.id !== FREE_DIFFICULTY_ID)
+        ? `<span class="count-monetization-badge count-monetization-badge-paid">🔒完全版</span>`
+        : "";
       card.innerHTML =
+        monetizationBadgeHtml +
         `<div class="difficulty-card-head">${headIcon} ${d.label}</div>` +
         `<div class="difficulty-card-line">${d.count}の国と地域</div>` +
         `<div class="difficulty-card-line">制限時間${d.seconds}秒</div>` +
@@ -472,17 +485,90 @@ const FindCountryModule = (() => {
     $("findcountry-count-lead").textContent = `${d.icon} ${d.label}(${d.count}の国・地域)`;
     const grid = $("findcountry-count-options");
     grid.innerHTML = "";
+    // 販売・課金対応 第3段階: アプリ版・未購入時のみ、既存のisFindCountry
+    // FreeAllowed()(初級の5/10問のみtrue)に基づいて無料/鍵マークを表示する。
+    // このバッジは表示専用で、実際の開始可否はstartQuiz内の既存ゲートが
+    // 引き続き判定する(このバッジの有無で挙動は変えない)
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
     QUESTION_COUNTS.forEach((count) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "count-card";
-      card.innerHTML = `<div class="count-num">${count}</div><div class="count-unit">問</div>`;
+      const badgeHtml = showMonetizationBadge
+        ? (isFindCountryFreeAllowed(difficultyId, count)
+          ? `<span class="count-monetization-badge count-monetization-badge-free">無料</span>`
+          : `<span class="count-monetization-badge count-monetization-badge-paid">🔒完全版</span>`)
+        : "";
+      card.innerHTML = `${badgeHtml}<div class="count-num">${count}</div><div class="count-unit">問</div>`;
       card.addEventListener("click", () => {
         selection.questionCount = count;
         startQuiz(difficultyId, count);
       });
       grid.appendChild(card);
     });
+  }
+
+  // 販売・課金対応 Stage3 追加修正(Codex指摘S3-01 フォーカス復帰): 以前は
+  // 難易度・問題数選択画面のグリッドをrenderDifficultyScreen()/
+  // renderCountScreen()で作り直していたが、この権利変化での再描画の
+  // タイミングでは、直前に開いていた購入案内モーダル(#paywall-modal)が
+  // 自動的に閉じた直後にフォーカスを元のボタンへ戻す共通処理
+  // (js/app.jsのcloseModalA11y)より先にグリッドが作り直されてしまい、
+  // 戻すべきボタン自体がDOMから切り離されてフォーカスが失われる
+  // (キーボード操作者が続けて開始できなくなる)。ここでは既存のボタン
+  // 要素はそのまま維持し、バッジ(無料/🔒完全版)の表示だけを差し替える
+  // (ロック表示・クリア進捗・クリック挙動には一切触れない)
+  function refreshDifficultyScreenMonetizationBadges() {
+    const grid = $("findcountry-difficulty-options");
+    if (!grid) return;
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+    const cards = Array.from(grid.querySelectorAll(".difficulty-card"));
+    cards.forEach((card, i) => {
+      const d = DIFFICULTIES[i];
+      if (!d) return;
+      const existingBadge = card.querySelector(".count-monetization-badge");
+      if (existingBadge) existingBadge.remove();
+      if (!showMonetizationBadge || d.id === FREE_DIFFICULTY_ID) return;
+      const badge = document.createElement("span");
+      badge.className = "count-monetization-badge count-monetization-badge-paid";
+      badge.textContent = "🔒完全版";
+      card.appendChild(badge);
+    });
+  }
+
+  function refreshCountScreenMonetizationBadges() {
+    const grid = $("findcountry-count-options");
+    if (!grid || !selection.difficultyId) return;
+    const showMonetizationBadge = typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+    const cards = Array.from(grid.querySelectorAll(".count-card"));
+    cards.forEach((card, i) => {
+      const count = QUESTION_COUNTS[i];
+      if (count === undefined) return;
+      const existingBadge = card.querySelector(".count-monetization-badge");
+      if (existingBadge) existingBadge.remove();
+      if (!showMonetizationBadge) return;
+      const free = isFindCountryFreeAllowed(selection.difficultyId, count);
+      const badge = document.createElement("span");
+      badge.className = free
+        ? "count-monetization-badge count-monetization-badge-free"
+        : "count-monetization-badge count-monetization-badge-paid";
+      badge.textContent = free ? "無料" : "🔒完全版";
+      card.appendChild(badge);
+    });
+  }
+
+  // 権利変更時の共通UI更新機構(js/app.js)から、現在アクティブな画面idを
+  // 渡して呼ばれる。難易度・問題数選択画面を表示中の場合だけ、上記の
+  // バッジ専用更新を行う
+  function refreshMonetizationBadges(activeScreenId) {
+    if (activeScreenId === "screen-findcountry-difficulty") {
+      refreshDifficultyScreenMonetizationBadges();
+    } else if (activeScreenId === "screen-findcountry-count" && selection.difficultyId) {
+      refreshCountScreenMonetizationBadges();
+    }
   }
 
   // ---------- 出題プールの構築(追加修正: 正解数ベースのクリア条件) ----------
@@ -2523,7 +2609,7 @@ const FindCountryModule = (() => {
   return {
     initEvents, openDifficultyScreen, computeScore, maxLivesFor, getResults, getMistakeEvents,
     getHiddenAwardedIdsThisPlay, isProCompleteRun,
-    isNormalCourseClear, showCollectionScreen,
+    isNormalCourseClear, showCollectionScreen, refreshMonetizationBadges,
     // ---- テスト専用(本番コードからは一切呼ばれない) ----
     // 3D地球儀への実際のピクセル単位のタップをPlaywrightで安定して再現する
     // ことは現実的でないため、実際のタップ結果コールバック(handleTap、

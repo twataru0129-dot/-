@@ -167,6 +167,45 @@
   color: var(--color-text-sub);
 }
 
+/* ---------- 販売・課金対応 第3段階: 無料版案内バー・無料版のみ表示トグル ---------- */
+/* アプリ版・未購入時のみ表示(js/encyclopedia.js renderList)。
+   Web版・購入済みでは#ency-monetization-bar自体がhiddenのため、
+   既存の.ency-progress-summary等の縦方向レイアウトには影響しない */
+.ency-monetization-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 2px 12px;
+  padding: 10px 14px;
+  background: var(--tl-gold-pale);
+  border: 1px solid var(--tl-gold-deep);
+  border-radius: var(--radius-md);
+}
+.ency-free-notice {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tl-gold-on-light);
+}
+.ency-free-only-toggle {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border: 1px solid var(--tl-gold-deep);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tl-gold-on-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ency-free-only-toggle.active {
+  background: var(--tl-gold-deep);
+  border-color: var(--tl-gold-deep);
+  color: #fff;
+}
+
 /* ---------- 世界図鑑トロフィー(No.143〜158)用: 探索進捗表示 ---------- */
 .ency-progress-summary {
   margin: 2px 2px 14px;
@@ -294,6 +333,26 @@
 /* 世界図鑑トロフィー(No.143〜158)用: 閲覧済みの印。カードの通常レイアウト
    (flex方向)には含めず、絶対配置で右上に重ねるだけなので、クリック領域
    (ボタン全体)・国旗画像・国名の表示には一切影響しない */
+/* 販売・課金対応 第3段階: 無料版で未収録の国の右上に重ねる鍵アイコン。
+   .ency-card-visited(右上)とは逆の左上に配置し、両方が同時に付く国
+   (閲覧済み履歴が残ったまま未購入に戻るような想定外の状態)でも重ならない。
+   国旗・国名・カードのクリック領域には一切影響しない */
+.ency-card-lock {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tl-gold-deep);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
 .ency-card-visited {
   position: absolute;
   top: 6px;

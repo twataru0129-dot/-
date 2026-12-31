@@ -12,6 +12,15 @@ const EncyclopediaModule = (() => {
   let category = "country";
   let regionFilter = "all"; // 既存のcountry.region値をそのまま使う("all"は全地域)
   let searchQuery = "";
+  // 販売・課金対応 第3段階: 「無料版のみ表示」フィルター。アプリ版・未購入時
+  // のみ有効(Web版・購入済みでは、トグルのUI自体が隠れるだけでなく、
+  // computeList内でも無条件に無視する=既存のcategory/regionFilter/
+  // searchQueryの絞り込み結果に一切影響しない)
+  let freeOnlyFilter = false;
+  function shouldApplyFreeOnlyFilter() {
+    return typeof EntitlementModule !== "undefined"
+      && EntitlementModule.isNativeApp() && !EntitlementModule.hasFullVersion();
+  }
   let currentListIds = []; // 現在の検索・フィルター結果(五十音順)。一覧画面の描画にのみ使う
   // 現在開いている詳細画面の「前へ/次へ」に使うid列。一覧から開いた場合は
   // currentListIdsと同じ内容になるが、地図から直接開いた場合(openDetailById)は
@@ -819,8 +828,12 @@ const EncyclopediaModule = (() => {
     const filter = overrides && "regionFilter" in overrides ? overrides.regionFilter : regionFilter;
     const query = overrides && "searchQuery" in overrides ? overrides.searchQuery : searchQuery;
     const normalizedQuery = query ? normalizeForSearch(query) : "";
+    const freeOnly = overrides && "freeOnly" in overrides ? overrides.freeOnly : freeOnlyFilter;
+    const applyFreeOnly = freeOnly && shouldApplyFreeOnlyFilter();
     const pool = entriesFor(cat).filter(
-      (e) => (filter === "all" || e.region === filter) && matchesSearch(e, normalizedQuery)
+      (e) => (filter === "all" || e.region === filter)
+        && matchesSearch(e, normalizedQuery)
+        && (!applyFreeOnly || isEncyclopediaFreeAllowed(e.id))
     );
     return pool.slice().sort((a, b) => collator.compare(getYomigana(a.id), getYomigana(b.id)));
   }
@@ -844,9 +857,17 @@ const EncyclopediaModule = (() => {
     // 利用者入力やentry由来の値は含まないため、ここでのHTML生成は安全
     const ratioStyle = image.ratio ? ` style="aspect-ratio:${image.ratio}"` : "";
     const visited = typeof Storage !== "undefined" && Storage.hasEncyclopediaVisited(entry.id);
+    // 販売・課金対応 第3段階: アプリ版・未購入時のみ、課金対象の国・地域に
+    // 鍵マークを重ねる。国旗画像・国名・カード自体のクリック領域は一切
+        // 変更しない(タップすれば従来どおり詳細画面を開き、本文側の既存の
+    // ロックパネル表示に委ねる)
+    const lockBadge = (shouldApplyFreeOnlyFilter() && !isEncyclopediaFreeAllowed(entry.id))
+      ? `<span class="ency-card-lock" aria-label="完全版で閲覧可能" title="完全版で閲覧可能">🔒</span>`
+      : "";
     card.innerHTML = `
       <img class="ency-card-flag" src="${image.src}" alt="${image.alt}" loading="lazy"${ratioStyle}>
       ${visited ? `<span class="ency-card-visited" aria-label="閲覧済み" title="閲覧済み">✓</span>` : ""}
+      ${lockBadge}
       <span class="ency-card-name">${entry.name}</span>
       <span class="ency-card-capital">${label}：${value}</span>
     `;
@@ -905,9 +926,18 @@ const EncyclopediaModule = (() => {
 
     $("ency-empty").classList.toggle("hidden", list.length > 0);
     const total = entriesFor(category).length;
-    $("ency-result-count").textContent = searchQuery || regionFilter !== "all"
+    const freeOnlyActive = freeOnlyFilter && shouldApplyFreeOnlyFilter();
+    $("ency-result-count").textContent = searchQuery || regionFilter !== "all" || freeOnlyActive
       ? `${list.length}件 / 全${total}件`
       : `全${total}件`;
+
+    const monetizationBar = $("ency-monetization-bar");
+    if (monetizationBar) monetizationBar.classList.toggle("hidden", !shouldApplyFreeOnlyFilter());
+    const freeOnlyToggle = $("ency-free-only-toggle");
+    if (freeOnlyToggle) {
+      freeOnlyToggle.classList.toggle("active", freeOnlyActive);
+      freeOnlyToggle.setAttribute("aria-pressed", String(freeOnlyActive));
+    }
 
     renderProgressSummary();
   }
@@ -1198,6 +1228,30 @@ const EncyclopediaModule = (() => {
     }
     if (richContentWrap) richContentWrap.classList.remove("hidden");
     if (lockPanel) lockPanel.classList.add("hidden");
+    renderDetailRichContent(id);
+  }
+
+  // 販売・課金対応 Stage3 追加点検(S3-03): renderDetail()本来の本文描画
+  // (紹介文・豆知識・世界遺産・特別編セクション等、ency-detail-richcontent
+  // 配下)を独立関数化したもの。元はrenderDetail()内にインライン展開されて
+  // いたが、ロック中に開かれた国・地域(renderDetail()のencyclopediaLocked
+  // 分岐でここに到達せずreturnしていたケース)で後から権利が復元された場合、
+  // refreshDetailLockState()がロックパネルの出し分けを切り替えるだけで
+  // この本文描画を一度も呼んでいなかったため、richContentWrapの中身が
+  // 「以前に閲覧した別の国・地域の内容」または「初期状態のまま空」の
+  // どちらかに留まり、現在のidと一致しない内容が表示されてしまう不具合が
+  // あった。この関数を抽出し、renderDetail()とrefreshDetailLockState()の
+  // 両方から同じ経路で呼ぶことで、どちらの経路でもidに対応する正しい本文が
+  // 必ず再生成されるようにする(entry・profile・regionDetail・
+  // supplementEntriesは、呼び出し元の状態に依存せずこの関数内で自己完結的に
+  // 再計算する)
+  function renderDetailRichContent(id) {
+    const entry = entriesFor(category).find((e) => e.id === id) || COUNTRIES.find((e) => e.id === id) || MAP_ONLY_REGIONS.find((e) => e.id === id);
+    if (!entry) return;
+    const profile = getProfile(id);
+    const regionDetail = getRegionDetail(id);
+    const resolved = resolveCapitalDisplay(entry);
+    const supplementEntries = resolved.supplementEntries;
 
     // 国の紹介文: 拡張データ(profile.introduction)があればそちらを
     // 優先する。既存COUNTRIES[id].descriptionは一切変更しない
@@ -1327,7 +1381,15 @@ const EncyclopediaModule = (() => {
 
     let list = computeList();
     if (!list.some((e) => e.id === id)) {
-      list = computeList({ category: cat, regionFilter: "all", searchQuery: "" });
+      // 販売・課金対応 Stage3 追加修正(S3-04): 「無料版のみ表示」が有効な
+      // 状態でこのフォールバックに入った場合、freeOnlyを明示的に指定し
+      // 忘れるとこのcomputeList呼び出しでも同じ絞り込みが適用されてしまい、
+      // 今まさに表示しようとしているid自体がこの一覧から漏れてしまう
+      // (前へ/次への両方が無効になる不具合の直接原因)。この分岐自体が
+      // 「一覧側の絞り込み条件を無視した独立計算」を目的としているため、
+      // freeOnlyも明示的に無効化する。一覧画面自体のfreeOnlyFilter(トグル
+      // の状態)は変更しないため、戻った際の表示には影響しない
+      list = computeList({ category: cat, regionFilter: "all", searchQuery: "", freeOnly: false });
     }
     // 地図上で直接選んだ国は、復習対象かどうかに関わらず常に通常の図鑑の
     // 範囲で開く(呼び出し元から渡されたoptionsにreviewSessionが混ざって
@@ -1401,6 +1463,17 @@ const EncyclopediaModule = (() => {
     $("ency-tab-country").addEventListener("click", () => setCategory("country"));
     $("ency-tab-region").addEventListener("click", () => setCategory("region"));
 
+    // 販売・課金対応 第3段階: 「無料版のみ表示」トグル。既存のcategory/
+    // regionFilter/searchQuery/履歴(currentListIds等)には一切触れず、
+    // renderList()の再描画だけで反映する
+    const freeOnlyToggleBtn = $("ency-free-only-toggle");
+    if (freeOnlyToggleBtn) {
+      freeOnlyToggleBtn.addEventListener("click", () => {
+        freeOnlyFilter = !freeOnlyFilter;
+        renderList();
+      });
+    }
+
     $("ency-detail-map-btn").addEventListener("click", () => {
       if (!currentDetailId) return;
       // detailListIdsのスナップショットも一緒に渡す。地図から戻ってきた
@@ -1433,8 +1506,55 @@ const EncyclopediaModule = (() => {
     $("ency-detail-next").addEventListener("click", () => goAdjacent(1));
   }
 
+  // 販売・課金対応 Stage3 追加修正(S3-03): 詳細画面を開いたまま権利が
+  // 変化した場合に、本文のロック/解除状態だけをその場で切り替える。
+  // renderDetail(id)を丸ごと呼び直すと、前へ/次への有効・無効判定・
+  // window.scrollTo(0,0)まで毎回発生してしまうため、それらは行わない
+  // 専用関数とする。ただし本文(ency-detail-richcontent)自体は、ロック中に
+  // 開かれて一度も描画されていない可能性があるため、解除時は必ず
+  // renderDetailRichContent(id)で現在のidに対応する内容を再生成する
+  // (Stage3追加点検での修正: 以前はhiddenの切替のみ行っており、無料国
+  // 閲覧後に有料国を開いて復元した場合などに、前に開いていた別の国の
+  // 内容がそのまま表示される、または初期状態のまま空になる不具合があった)
+  function refreshDetailLockState() {
+    if (!currentDetailId) return;
+    const id = currentDetailId;
+    const richContentWrap = $("ency-detail-richcontent");
+    const lockPanel = $("ency-detail-lockpanel");
+    if (!richContentWrap || !lockPanel) return;
+    const nowLocked = !isEncyclopediaFreeAllowed(id) && !EntitlementModule.hasFullVersion();
+    if (nowLocked) {
+      richContentWrap.classList.add("hidden");
+      lockPanel.classList.remove("hidden");
+      return;
+    }
+    richContentWrap.classList.remove("hidden");
+    lockPanel.classList.add("hidden");
+    renderDetailRichContent(id);
+    // ロック中は閲覧実績を記録していないため、権利復元でロックが解除され、
+    // 本文が実際に見えるようになった時点で初めて記録する(renderDetail()の
+    // 既存方針「ロック中は記録しない」と整合させる)。lastOpenFromSearch・
+    // currentSessionIsReviewはこの詳細セッションを開いた時点のまま変えない
+    recordEncyclopediaVisitFacts(id);
+  }
+
+  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更時の共通UI更新機構
+  // (js/app.js)から、現在アクティブな画面idを渡して呼ばれる。図鑑一覧
+  // 表示中は無料版のみ表示バナー・絞り込み結果を再計算し(renderList()は
+  // グリッドの中身を作り直すだけでscrollTopには触れない)、詳細画面表示中は
+  // 本文のロック/解除状態だけを切り替える。それ以外の画面では何もしない
+  function refreshEntitlementUI(activeScreenId) {
+    if (!initialized) return;
+    if (activeScreenId === "screen-encyclopedia-list") {
+      renderList();
+    } else if (activeScreenId === "screen-encyclopedia-detail") {
+      refreshDetailLockState();
+    }
+  }
+
   return {
     open, initEvents, openDetailById, openDetailWithList, filterAndSortByIds,
+    refreshEntitlementUI,
     // 以下2つはテスト専用(*ForTest)。面積表示統一仕様の境界値・異常値を
     // 本番データに存在しない値(1km²未満、日本と同じ面積等)も含めて
     // 直接検証するためのアクセサで、本番の描画コードからは呼ばない
