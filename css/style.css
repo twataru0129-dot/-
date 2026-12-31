@@ -2371,6 +2371,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   max-width: 340px;
   width: 100%;
   text-align: center;
+  /* 販売・課金対応 Stage3 追加修正(S3-06): 横向き・縦に低い画面
+     (568x320等)では、.modalのpadding:20pxを差し引いた高さにこの
+     モーダルの内容が収まりきらないことがあった。高さに上限を設け、
+     収まらない場合のみ内部スクロールを許可する(通常の縦長画面では
+     max-heightに達しないため見た目は変わらない) */
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
 }
 .modal-text {
   font-weight: 700;
@@ -3056,6 +3063,13 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   box-shadow: var(--tl-shadow);
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): グリッドアイテムの既定の
+     min-width(auto=内容のmax-content幅)のままだと、カード内の文字・
+     バッジが折り返せても、グリッドの列(トラック)自体がその内容幅に
+     合わせて広がってしまい(いわゆるgrid blowout)、結果的にページ全体が
+     横にはみ出す。min-width: 0でこの既定を打ち消し、列幅はあくまで
+     .trophy-gridのgrid-template-columns(1fr等)で決まるようにする */
+  min-width: 0;
 }
 .trophy-card:hover { border-color: var(--tl-border-strong); transform: translateY(-2px); }
 /* 獲得済みカードに適度な光沢・ゴールド装飾を付与し、未獲得と明確に区別する。
@@ -3086,6 +3100,12 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): 無料/完全版バッジ追加後、
+     番号+カテゴリー/レア度バッジ+この新バッジが1行に収まりきらない
+     組み合わせがあったため、折り返しを許可する(内容を隠さず2行目へ
+     送るだけで、既存の番号・カテゴリー・レア度表示には影響しない) */
+  flex-wrap: wrap;
+  row-gap: 4px;
 }
 .trophy-number { font-size: 0.78rem; font-weight: 800; color: var(--tl-text-sub); }
 .trophy-category-badge {
@@ -3105,6 +3125,11 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): 無料/完全版バッジもこの
+     入れ物に合流するようになったため(js/app.js参照)、親の.trophy-card-top
+     がflex-wrapで折り返す際に、この入れ物自体が内容の最大幅のまま
+     縮まないことで折り返しが起きない、という事態を防ぐ */
+  min-width: 0;
 }
 .trophy-rarity-badge {
   font-size: 0.72rem;
@@ -3225,6 +3250,9 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   display: flex;
   align-items: stretch;
   gap: 8px;
+  /* 販売・課金対応 Stage3 追加修正(S3-02): .trophy-cardと同じ理由
+     (grid blowout防止)で、この要素自体がグリッドアイテムになる */
+  min-width: 0;
 }
 .trophy-dual-pair .trophy-card-split {
   flex: 0 1 calc(50% - 4px);
@@ -4497,4 +4525,300 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
    他の図鑑系画面(世界遺産詳細・復習リスト等)の見出し表示には影響しない */
 #screen-license .ency-title {
   white-space: nowrap;
+}
+
+/* ==========================================================
+   販売・課金対応 第3段階: 無料版/完全版の案内画面・UI整備
+   ========================================================== */
+
+/* ---------- ホーム画面: 無料版案内バナー ---------- */
+/* アプリ版・未購入時のみ表示(js/app.js updateHomeFreeVersionBanner)。
+   既存のhome-menu/mode-card/btn-trophy-listのレイアウトを変更せず、
+   その直後に独立したカードとして追加する */
+.home-free-version-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(135deg, #0a1328 0%, #16407a 100%);
+  border: 1px solid var(--tl-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--tl-shadow);
+  cursor: pointer;
+}
+.home-free-version-banner-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+.home-free-version-banner-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--tl-gold-strong);
+}
+.home-free-version-banner-sub {
+  font-size: 0.78rem;
+  color: #dbe3f5;
+}
+.home-free-version-banner-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tl-gold-strong);
+}
+
+/* ---------- 問題数/難易度カードの無料・完全版バッジ ---------- */
+/* .count-card(国旗/首都クイズの問題数選択、どこかな？の問題数選択)・
+   .difficulty-card(どこかな？の難易度選択)の右上に重ねるだけで、
+   既存のカード内レイアウト・クリック領域には一切影響しない */
+.count-card, .difficulty-card { position: relative; }
+.count-monetization-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.count-monetization-badge-free {
+  background: var(--color-correct-bg);
+  color: var(--color-correct);
+}
+.count-monetization-badge-paid {
+  background: var(--tl-gold-pale);
+  color: var(--tl-gold-on-light);
+}
+
+/* ---------- トロフィー一覧カードの無料・完全版バッジ ---------- */
+/* .trophy-card-top(ダークネイビー系の--tl-*配色)の末尾に追加する
+   インラインバッジ。既存の.trophy-category-badge等とは別要素として
+   並ぶだけなので、カテゴリー絞り込み・既存の未獲得表示には影響しない */
+.trophy-monetization-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.trophy-monetization-badge-free {
+  background: rgba(31, 166, 76, 0.18);
+  color: #6bdc92;
+}
+.trophy-monetization-badge-paid {
+  background: rgba(231, 196, 104, 0.18);
+  color: var(--tl-gold-strong);
+}
+
+/* ---------- 無料版/完全版 比較画面(#screen-purchase-compare) ----------
+   マージ前UI修正: 既存のトロフィー一覧画面(#screen-trophy-list)と同じ
+   ダークネイビー×ゴールド配色・固定ヘッダーパターンに統一する。
+   表形式(.purchase-compare-table)から、無料体験版/完全版の左右2カード
+   (.purchase-compare-cards)構成に変更。320〜430px幅では
+   .purchase-compare-cardsがflex-direction: columnで縦に積み重なり、
+   横スクロールや文字切れが起きないようにする(700px以上でのみ左右並び)。
+   比較内容・価格・無料対象範囲の文言自体は変更しない */
+#screen-purchase-compare {
+  background: var(--tl-page-bg);
+  color: var(--tl-ink);
+}
+.purchase-compare-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  position: relative;
+}
+.purchase-compare-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -24px -20px 20px;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+  background: var(--tl-bg);
+  border-bottom: 1px solid var(--tl-border);
+}
+.purchase-compare-topbar .btn-back {
+  position: static;
+  flex-shrink: 0;
+  margin: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--tl-gold);
+  border-color: var(--tl-border-strong);
+}
+.purchase-compare-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--tl-text);
+}
+.purchase-compare-content { padding: 4px 2px 24px; }
+.purchase-compare-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (min-width: 700px) {
+  .purchase-compare-cards { flex-direction: row; align-items: stretch; }
+  .purchase-compare-card { flex: 1; }
+}
+.purchase-compare-card {
+  background: linear-gradient(160deg, var(--tl-card-bg) 0%, var(--tl-bg-soft) 100%);
+  border: 1px solid var(--tl-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 20px;
+  box-shadow: var(--tl-shadow);
+}
+.purchase-compare-card-full {
+  border: 1.5px solid var(--tl-gold);
+  box-shadow: var(--tl-shadow), 0 0 0 1px rgba(231, 196, 104, 0.25) inset;
+}
+.purchase-compare-card-name {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--tl-text);
+}
+.purchase-compare-card-full .purchase-compare-card-name { color: var(--tl-gold-strong); }
+.purchase-compare-card-price {
+  margin: 0 0 2px;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--tl-text);
+}
+.purchase-compare-card-price-unit { font-size: 1rem; font-weight: 700; }
+.purchase-compare-card-full .purchase-compare-card-price {
+  font-size: 1.4rem;
+  color: var(--tl-gold-strong);
+}
+.purchase-compare-card-sub {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  color: var(--tl-text-sub);
+}
+.purchase-compare-feature-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.purchase-compare-feature-list li {
+  position: relative;
+  padding: 7px 0 7px 1.5em;
+  font-size: 0.86rem;
+  color: var(--tl-text);
+  border-top: 1px solid var(--tl-border);
+}
+.purchase-compare-feature-list li:first-child { border-top: none; }
+.purchase-compare-feature-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  font-weight: 800;
+  color: var(--tl-gold);
+}
+.purchase-compare-feature-list li.purchase-compare-feature-na {
+  color: var(--tl-text-sub);
+}
+.purchase-compare-feature-list li.purchase-compare-feature-na::before {
+  content: "—";
+  color: var(--tl-text-sub);
+}
+.purchase-compare-notes {
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+  font-size: 0.78rem;
+  color: var(--tl-ink-sub);
+}
+.purchase-compare-notes li { margin-bottom: 4px; }
+.purchase-compare-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.purchase-compare-unlock-btn {
+  background: linear-gradient(135deg, var(--tl-gold-deep), var(--tl-gold-strong));
+  color: #1b2540;
+  font-weight: 800;
+}
+.purchase-compare-status {
+  min-height: 1.2em;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tl-ink);
+}
+
+/* ---------- 購入情報モーダル(#purchase-status-modal) ----------
+   マージ前UI修正: 3ボタン(違いを見る/復元する/閉じる)を縦並びにし、
+   390px幅のモーダル内でもはみ出さず全て収まるようにする。
+   .modal-buttons(既定: 横並びflex、他のモーダルで広く使われているため
+   変更しない)はそのまま維持し、この画面専用のクラスだけで上書きする */
+.purchase-status-current {
+  margin: -6px 0 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.purchase-status-actions {
+  flex-direction: column;
+  gap: 10px;
+}
+.purchase-status-actions .btn {
+  flex: none;
+  width: 100%;
+  white-space: normal;
+}
+/* 販売・課金対応 Stage3 マージ前改訂(S3-06追加修正): 568x320等の
+   縦に低い画面では、.modal-boxのmax-height(S3-06)内部スクロールを
+   許可していても、見出し下の余白とボタン間の間隔の分だけ最後の
+   ボタン(閉じる)の下端がわずかに表示領域からはみ出すことがあった。
+   縦に低い画面でのみ、この画面の余白・間隔だけを詰めて収める
+   (通常の縦長画面の見た目・間隔は変更しない) */
+@media (max-height: 420px) {
+  #purchase-status-modal .purchase-status-current {
+    margin-bottom: 10px;
+    /* Codex独立点検(S3-06再点検)で、復元ボタン押下後の「現在、購入の
+       復元機能は準備中です。しばらくお待ちください。」という2行に
+       なりやすい文言表示時のみ、既存のこのmax-height限定の詰め方
+       だけでは閉じるボタンの下端数px〜20px程度が足りないことが
+       確認された。文言自体(js/app.js)は変更せず、縦に低い画面限定で
+       行の高さをさらに詰める */
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  #purchase-status-modal .purchase-status-actions {
+    gap: 6px;
+  }
+  #purchase-status-modal .purchase-status-actions .btn {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* ---------- 有料機能の案内モーダル(#paywall-modal) ----------
+   マージ前UI修正: 「無料版と完全版の違いを見る」の文字数が長く、
+   2ボタン横並び(.modal-buttons既定)では390px幅ではみ出していたため、
+   このモーダルのボタンだけ縦並びに変更する */
+.paywall-modal-buttons {
+  flex-direction: column;
+  gap: 10px;
+}
+.paywall-modal-buttons .btn {
+  flex: none;
+  width: 100%;
+  white-space: normal;
 }

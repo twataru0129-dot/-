@@ -157,36 +157,134 @@ const EntitlementModule = (() => {
     return Promise.resolve({ ok: false, reason: "not_implemented_yet", mocked: true });
   }
 
+  // 販売・課金対応 第3段階: 完全版の表示価格。現時点ではストアからの
+  // 実価格取得を行わない(課金プラグイン未統合)ため暫定値を返すが、
+  // 呼び出し側は必ずこの関数経由で表示することで、実際のストア実装時に
+  // この関数の中身だけを差し替えれば全画面の表示が追従する構造にする。
+  function getFullVersionPriceLabel() {
+    return "¥400";
+  }
+
+  // マージ前UI修正: 以前はshowLockedNotice()が呼ばれるたびに
+  // closeBtn/compareBtnへ新しいイベントリスナーを追加していたため、
+  // 1回も閉じられないまま別の有料機能をタップしてこの関数が再度呼ばれる
+  // (例: 謎解き→七不思議と連続でロック機能をタップする)と、同じボタンに
+  // リスナーが際限なく蓄積していた。ボタンの開閉処理はモジュール読み込み
+  // 時に一度だけ登録し、showLockedNotice()自体はメッセージの差し替えと
+  // 表示(hidden解除)だけを行うようにする
+  let paywallModalListenersReady = false;
+  function ensurePaywallModalListeners() {
+    if (paywallModalListenersReady) return;
+    const modal = document.getElementById("paywall-modal");
+    if (!modal) return;
+    const closeBtn = document.getElementById("paywall-modal-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+      });
+    }
+    // 販売・課金対応 第3段階: 「無料版と完全版の違いを見る」リンク。
+    // 無料機能の利用中は本関数自体が呼ばれないため、ここに到達する
+    // のは常に有料機能選択時のみ(強制表示にはならない)。
+    const compareBtn = document.getElementById("paywall-modal-compare");
+    if (compareBtn) {
+      compareBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        if (typeof window.openPurchaseCompareScreen === "function") {
+          window.openPurchaseCompareScreen();
+        } else if (typeof window.showScreen === "function") {
+          window.showScreen("screen-purchase-compare");
+        }
+      });
+    }
+    paywallModalListenersReady = true;
+  }
+
   function showLockedNotice(message) {
     try {
       const modal = document.getElementById("paywall-modal");
       if (!modal) return;
       const text = document.getElementById("paywall-modal-text");
       if (text && message) text.textContent = message;
+      ensurePaywallModalListeners();
       modal.classList.remove("hidden");
-      const closeBtn = document.getElementById("paywall-modal-close");
-      if (closeBtn) {
-        const onClose = () => {
-          modal.classList.add("hidden");
-          closeBtn.removeEventListener("click", onClose);
-        };
-        closeBtn.addEventListener("click", onClose);
-      }
     } catch (e) {
       /* noop */
     }
+  }
+
+  // ==========================================================
+  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更の検知と通知。
+  // 購入・復元・失効のいずれでも、購入状態キャッシュ(localStorageの
+  // PURCHASE_ENTITLEMENT_KEY)の実際の中身が変わったタイミングで、
+  // 登録済みリスナー全員へ通知する。検知手段は3つ組み合わせる:
+  // ①storageイベント(他タブでの変更。自タブでの変更では発火しない)
+  // ②visibilitychange/focus(アプリ復帰・タブ復帰時に即座に再確認)
+  // ③軽量なポーリング(1秒間隔。②を取りこぼした場合や、同一タブ内で
+  //   テスト等がlocalStorageへ直接書き込んだ場合でも、storageイベントに
+  //   依存せず変化を検知できるようにするための保険)
+  // 呼び出し側(js/app.js)は、どの経路で検知されたかを意識せず
+  // onEntitlementChange(cb)に登録するだけでよい
+  // ==========================================================
+  let lastKnownRawEntitlement = null;
+  try {
+    lastKnownRawEntitlement = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
+  } catch (e) {
+    lastKnownRawEntitlement = null;
+  }
+  const entitlementChangeListeners = [];
+
+  function onEntitlementChange(callback) {
+    if (typeof callback === "function") entitlementChangeListeners.push(callback);
+  }
+
+  function checkForExternalEntitlementChange() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
+    } catch (e) {
+      return;
+    }
+    if (raw === lastKnownRawEntitlement) return;
+    lastKnownRawEntitlement = raw;
+    entitlementChangeListeners.forEach((cb) => {
+      try {
+        cb();
+      } catch (e) {
+        /* noop: 1つのリスナーの例外で他のリスナー・検知処理を止めない */
+      }
+    });
+  }
+
+  try {
+    if (typeof window !== "undefined") {
+      window.addEventListener("storage", (e) => {
+        if (e.key === PURCHASE_ENTITLEMENT_KEY) checkForExternalEntitlementChange();
+      });
+      window.addEventListener("focus", checkForExternalEntitlementChange);
+      setInterval(checkForExternalEntitlementChange, 1000);
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") checkForExternalEntitlementChange();
+      });
+    }
+  } catch (e) {
+    /* noop: テスト環境等でwindow/documentが使えない場合は検知機構自体を省略する */
   }
 
   return {
     isNativeApp,
     hasFullVersion,
     isEncyclopediaCountryFreeAllowed,
+    getFullVersionPriceLabel,
     refreshFromStore,
     purchaseFullVersion,
     restorePurchases,
     showLockedNotice,
     buildEntitlementRecord,
     readEntitlementCache,
+    onEntitlementChange,
     // writeEntitlementCacheは意図的に公開しない。上記コメント参照。
   };
 })();
