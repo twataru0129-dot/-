@@ -478,6 +478,24 @@ const PuzzleModule = (() => {
         return;
       }
     }
+    // 販売・課金対応 第2段階A 追加修正: 正誤判定(judgeAnswer)の直前に、必ず
+    // 最新の購入権利を再確認する。open()時点では購入済みだったとしても、
+    // 国旗を選んでいる間(挑戦の途中)に購入権利が失効する(例: 復元処理の
+    // 失敗、ネイティブ側からの取消通知)ことがあり得るため、open()側の
+    // チェックだけに頼らない。無料対象(先頭10問)以外の通常謎解き・世界7
+    // 不思議(常に完全版限定)で購入権利が失われている場合は、judgeAnswer()
+    // 自体を一切呼ばない(採点・正解表示・解説表示・トロフィー付与のどれも
+    // 行わない)。選択内容は変更しないため、完全版の購入・復元後はそのまま
+    // 送信ボタンを押し直すだけで正常に再挑戦できる
+    if (isWonder) {
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return;
+      }
+    } else if (!isPuzzleQuestionFreeAllowed(currentQuestionId) && !EntitlementModule.hasFullVersion()) {
+      EntitlementModule.showLockedNotice("この謎解きは完全版でご利用いただけます。");
+      return;
+    }
     const result = judgeAnswer(currentQuestionId, selectedIds.slice());
     if (result.correct) {
       showAnswerMessage(`「${result.title}」\n${result.explanationText}`, "correct");
@@ -499,14 +517,31 @@ const PuzzleModule = (() => {
       return;
     }
     sevenWonderConfirmPending = true;
+    // 販売・課金対応 第2段階A 追加修正: この確認ダイアログはユーザー操作を
+    // 待つ非同期処理(Promise)のため、確定時点でcurrentQuestionId(可変の
+    // モジュール状態)を暗黙に信用せず、ダイアログを開く直前の対象問題IDを
+    // ここで固定しておく
+    const questionIdAtConfirm = currentQuestionId;
     showSevenWonderConfirm().then((confirmed) => {
       sevenWonderConfirmPending = false;
       if (!confirmed) return; // キャンセル: 何も確定しない
+      // 販売・課金対応 第2段階A 追加修正: ダイアログを表示している間に購入
+      // 権利が失効した場合(例: 復元処理の失敗、ネイティブ側からの取消通知)
+      // に備え、7日間ロックを確定する直前にも、対象問題(questionIdAtConfirm)
+      // に対する現在の購入権利をもう一度確認する。世界7不思議は確定仕様で
+      // 常に完全版限定のため、ここで購入権利が失われていれば、7日間の
+      // 再挑戦制限は新たに保存せず(Storage.recordSevenWonderFailure()を
+      // 呼ばない)、完全版の案内だけを表示する。既に正当に保存済みの
+      // トロフィー・制限記録はどちらも一切変更しない
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return;
+      }
       // 確認ダイアログを表示している間に状態が変わっている可能性
       // (別タブでの操作等)に備え、ロックを確定する直前にもう一度だけ
       // 再検証する。例えば既に獲得済みになっていた問題を誤ってロック
       // することがないようにする
-      const stateBeforeLock = getLiveSevenWonderState(currentQuestionId);
+      const stateBeforeLock = getLiveSevenWonderState(questionIdAtConfirm);
       if (stateBeforeLock !== "available") {
         showSevenWonderUnavailableMessage(stateBeforeLock);
         return;
@@ -514,14 +549,14 @@ const PuzzleModule = (() => {
       const failedAtMs = Date.now();
       let saved = false;
       if (typeof Storage !== "undefined" && typeof Storage.recordSevenWonderFailure === "function") {
-        saved = Storage.recordSevenWonderFailure(currentQuestionId, failedAtMs);
+        saved = Storage.recordSevenWonderFailure(questionIdAtConfirm, failedAtMs);
       }
       if (!saved) {
         // ロック日時を保存できなかった場合、「7日間ロックされた」と
         // 偽って表示することも、何も起きなかったかのようにプレイを
         // 続けさせることもしない。安全側に倒し、このセッションの間は
         // この問題への回答を止める
-        sessionBlockedSevenWonderIds.add(currentQuestionId);
+        sessionBlockedSevenWonderIds.add(questionIdAtConfirm);
         showSevenWonderUnavailableMessage("save-failed");
         return;
       }

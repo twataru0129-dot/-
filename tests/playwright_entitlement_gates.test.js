@@ -893,6 +893,11 @@ async function openEncyclopediaDetail(page, id) {
     const earnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
     check("テスト16-3: open()時点では購入済みでも、正解(付与)時点で完全版が取り消されていればトロフィーは付与されない(直接呼び出し漏れ対策の実効性確認)", earnedAfterRevoke === false);
 
+    // PR #221追加修正(項目1)により、上記の送信は正誤判定の直前の再確認で
+    // ブロックされ、完全版の案内(ペイウォール)が表示されるようになった。
+    // 次の操作に進む前に閉じておく
+    await page.click("#paywall-modal-close");
+
     // 正当な操作(購入済みのまま正解)まで阻害していないことも確認する。
     // addSelection()は同じ国を選ぶたびに積み増す仕様(前回の選択は
     // クリアしないと残ったまま)のため、先に選択済み内容をクリアしてから
@@ -936,6 +941,10 @@ async function openEncyclopediaDetail(page, id) {
 
     const wonderEarnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
     check("テスト16-6: 世界7不思議でも、open()時点では購入済みでも正解(付与)時点で完全版が取り消されていればトロフィーは付与されない", wonderEarnedAfterRevoke === false);
+
+    // PR #221追加修正(項目1)により表示されるようになったペイウォールを
+    // 次の操作に進む前に閉じておく
+    await page.click("#paywall-modal-close");
 
     // 正当な操作(購入済みのまま正解)まで阻害していないことも確認する
     // (テスト16-4と同じ理由で、再選択前に選択済み内容をクリアする)
@@ -983,6 +992,208 @@ async function openEncyclopediaDetail(page, id) {
     const webHasFullAfterFix = await page.evaluate(() => EntitlementModule.hasFullVersion());
     check("テスト17-4(対照確認): 正常なWeb版はhasFullVersion()が引き続きtrue(全機能無料)", webHasFullAfterFix === true);
     check("テスト17: コンソール/ページエラーが発生していない(none対照)", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト18(PR #221追加修正・Codex最終点検対応): 有料謎解き・世界7不思議の
+  // 挑戦途中(国旗を選んでいる間)に購入権利が失効した場合、正誤判定の直前の
+  // 再確認により、採点・正解表示・解説表示・トロフィー付与のいずれも行わず、
+  // 完全版の案内だけを表示すること。選択内容を変更せずに完全版を復元すれば
+  // そのまま正常に再挑戦できることも確認する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", true); // open()時点では購入済み
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 無料対象外の通常謎解き(puzzle-011、trophyNumber 270、正解は単一国"mn")
+    const opened18 = await page.evaluate(() => {
+      const ok = PuzzleModule.open({ questionId: "puzzle-011", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト18-1(前提確認): 購入済み状態ではpuzzle-011もopen()できる", opened18 === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+
+    // 国旗を選んでいる間(挑戦の途中)に購入権利が失効する
+    // (別タブでの購入取消・復元失敗等を想定。open()を経由しないため、
+    // open()自身のガードはもう働かない)
+    await seedEntitlementOnce(page, false);
+    await page.click('.puzzle-flag-card[data-id="mn"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+
+    const paywallShown18 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
+    check("テスト18-2: 購入権利が失効した状態で送信すると、完全版の案内(ペイウォール)が表示される", paywallShown18 === true);
+    const answerMsgHidden18 = await page.$eval("#puzzle-answer-message", (el) => el.classList.contains("hidden"));
+    check("テスト18-3: 上記の場合、正解・不正解のどちらの表示も一切行われない(採点自体が実行されていない)", answerMsgHidden18 === true);
+    const earned18 = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
+    check("テスト18-4: 上記の場合、トロフィーも付与されない", earned18 === false);
+
+    // ペイウォールを閉じ、完全版を復元してから、選択内容を変更せず
+    // そのまま再送信するだけで正常に再挑戦できることを確認する
+    await page.click("#paywall-modal-close");
+    await seedEntitlementOnce(page, true);
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+    const earnedAfterRestore18 = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
+    check("テスト18-5: 完全版を復元すれば、選択内容を変更せずそのまま再送信するだけで正常に正解・付与される", earnedAfterRestore18 === true);
+
+    check("テスト18: コンソール/ページエラーが発生していない(通常謎解き)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", true); // open()時点では購入済み
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 世界7不思議(wonder-01、常に完全版限定。正解は単一国"pe")。
+    // 既存の解放条件(ロック中)チェックを通すため解放済み扱いにする
+    const openedWonder18 = await page.evaluate(() => {
+      TrophyModule.getSevenWonderState = () => "available";
+      const ok = PuzzleModule.open({ questionId: "wonder-01", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト18-6(前提確認): 購入済み・解放済み状態ではwonder-01もopen()できる", openedWonder18 === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+
+    await seedEntitlementOnce(page, false);
+    await page.click('.puzzle-flag-card[data-id="pe"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+
+    const paywallShownWonder18 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
+    check("テスト18-7: 世界7不思議でも、購入権利が失効した状態で送信すると完全版の案内が表示される", paywallShownWonder18 === true);
+    const earnedWonder18 = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
+    check("テスト18-8: 上記の場合、トロフィーは付与されない", earnedWonder18 === false);
+
+    await page.click("#paywall-modal-close");
+    await seedEntitlementOnce(page, true);
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+    const earnedWonderAfterRestore18 = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
+    check("テスト18-9: 完全版を復元すればそのまま再送信するだけで世界7不思議も正常に付与される", earnedWonderAfterRestore18 === true);
+
+    check("テスト18: コンソール/ページエラーが発生していない(世界7不思議)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    // 対照確認: 無料範囲の謎解き(puzzle-01、trophyNumber 256)は、未購入の
+    // ままでも今回の修正の影響を一切受けず、通常どおり採点・付与される
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", false); // 未購入のまま
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const openedFree18 = await page.evaluate(() => {
+      const ok = PuzzleModule.open({ questionId: "puzzle-01", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト18-10(前提確認): 未購入でも無料範囲(puzzle-01)はopen()できる", openedFree18 === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+    await page.click('.puzzle-flag-card[data-id="fr"]');
+    await page.click('.puzzle-flag-card[data-id="cn"]');
+    await page.click('.puzzle-flag-card[data-id="tr"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+    const earnedFree18 = await page.evaluate(() => TrophyModule.isEarned("trophy_256"));
+    check("テスト18-11: 無料範囲の謎解きは未購入のままでも正常に採点・付与される(今回の修正による影響を受けない)", earnedFree18 === true);
+    const paywallHiddenFree18 = await page.$eval("#paywall-modal", (el) => el.classList.contains("hidden"));
+    check("テスト18-12: 無料範囲の謎解きでは完全版の案内は表示されない", paywallHiddenFree18 === true);
+    check("テスト18: コンソール/ページエラーが発生していない(無料謎解き)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    // 対照確認: 通常Web版は購入キャッシュが一切無くても、常にhasFullVersion()
+    // がtrueのため、無料対象外の謎解きも今回の修正の影響を受けず全機能無料
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "none"); // Web版
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const openedWeb18 = await page.evaluate(() => {
+      const ok = PuzzleModule.open({ questionId: "puzzle-011", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト18-13(前提確認): Web版では購入キャッシュが無くても無料対象外(puzzle-011)もopen()できる", openedWeb18 === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+    await page.click('.puzzle-flag-card[data-id="mn"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(200);
+    const earnedWeb18 = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
+    check("テスト18-14: Web版は無料対象外の謎解きも正常に採点・付与される(全機能無料が維持される)", earnedWeb18 === true);
+    check("テスト18: コンソール/ページエラーが発生していない(Web版)", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト19(PR #221追加修正・Codex最終点検対応・項目3/4): 世界7不思議の
+  // 不正解確認ダイアログを表示している間に購入権利が失効した場合、確定
+  // ボタンを押しても7日間の再挑戦制限を新たに保存せず、完全版の案内だけを
+  // 表示すること。購入権利の復元後は、既存条件どおり正常に不正解確定
+  // (7日間ロック)できることと、再読み込み後もその正当なロック記録が
+  // 維持されることも確認する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", true);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    const openedWonder19 = await page.evaluate(() => {
+      TrophyModule.getSevenWonderState = () => "available";
+      const ok = PuzzleModule.open({ questionId: "wonder-01", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト19-1(前提確認): 購入済み・解放済み状態でwonder-01をopen()できる", openedWonder19 === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+
+    // 誤答(jp)を選んで送信し、確認ダイアログを表示させる
+    await page.click('.puzzle-flag-card[data-id="jp"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForSelector("#seven-wonder-confirm-modal:not(.hidden)", { timeout: 3000 });
+
+    // ダイアログを表示している間に、別タブでの購入取消・復元失敗等を
+    // 想定し、購入権利だけを取り消す
+    await seedEntitlementOnce(page, false);
+
+    // 確定ボタンを押す
+    await page.click("#seven-wonder-confirm-yes");
+    await page.waitForTimeout(200);
+
+    const paywallShown19 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
+    check("テスト19-2: 確認ダイアログ表示中に購入権利が失効した場合、確定を押しても完全版の案内が表示される", paywallShown19 === true);
+    const stateAfterLostConfirm19 = await page.evaluate(() => TrophyModule.getSevenWonderState("wonder-01"));
+    check("テスト19-3: 上記の場合、7日間の再挑戦制限は新たに保存されない(available維持)", stateAfterLostConfirm19 === "available");
+    const wrongMsgHidden19 = await page.$eval("#puzzle-answer-message", (el) => el.classList.contains("hidden"));
+    check("テスト19-4: 上記の場合、「7日間ロックされた」旨のメッセージも表示されない", wrongMsgHidden19 === true);
+
+    // 購入権利を復元した後は、既存条件どおり正常に不正解確定(ロック)できる
+    await page.click("#paywall-modal-close");
+    await seedEntitlementOnce(page, true);
+    await page.click("#puzzle-answer-submit"); // 選択(jp)は保持されたまま再送信
+    await page.waitForSelector("#seven-wonder-confirm-modal:not(.hidden)", { timeout: 3000 });
+    await page.click("#seven-wonder-confirm-yes");
+    await page.waitForTimeout(200);
+    // このページではopen()を通すためTrophyModule.getSevenWonderStateを
+    // 恒久的に"available"固定で上書きしているため(前提確認19-1)、以降は
+    // 実データを直接見るgetSevenWonderUnlockAt()(上書きしていない)で
+    // ロックの保存自体を検証する
+    const unlockAtAfterRestoreConfirm19 = await page.evaluate(() => TrophyModule.getSevenWonderUnlockAt("wonder-01"));
+    check("テスト19-5: 購入権利の復元後は、既存条件どおり正常に不正解確定・7日間ロックの記録が保存される", typeof unlockAtAfterRestoreConfirm19 === "number" && unlockAtAfterRestoreConfirm19 > Date.now());
+
+    // 再読み込み後も、正当にロックされた制限記録は維持される
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const unlockAtAfterReload19 = await page.evaluate(() => TrophyModule.getSevenWonderUnlockAt("wonder-01"));
+    check("テスト19-6: 再読み込み後も、正当に保存されたロック記録(解除予定時刻)が維持されている", unlockAtAfterReload19 === unlockAtAfterRestoreConfirm19);
+
+    check("テスト19: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
