@@ -2,7 +2,7 @@
 
 - 対象ブランチ: `claude/monetization-stage3-purchase-ui`
 - ベースコミット: `1da3f0c`（PR #221「課金対応 Stage 2A：entitlement基盤」マージ後のmain）
-- 最新コミット: （コミット後に追記）
+- 最新コミット: `5eaa145`
 - 作成日: 2026-12-31
 
 ## 0. 前提・引き継ぎ事項の確認
