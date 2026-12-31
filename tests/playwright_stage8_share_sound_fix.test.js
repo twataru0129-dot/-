@@ -682,7 +682,18 @@ async function profileShareState(page) {
       // 1回目の共有サイクル: 共有ボタンを押した直後(処理中)にモーダルを
       // 閉じて、古い世代のcanvasのまま裏で共有処理が進行する状態を作る
       await page.click("#btn-profile-share-send");
-      await page.waitForTimeout(30); // busyになったことを確実にしてから閉じる
+      // 販売・課金対応 第2段階A 独立点検対応(テスト基盤改善): 固定の
+      // 30ms待機では、CI環境が高負荷の場合にbusy化(送信ボタンのdisabled)
+      // が間に合わず、モーダルを閉じる操作が先に実行されてしまいうる
+      // (本テストが検証したい「処理中にモーダルを閉じる」状況を
+      // 再現できず、タイミング依存で見かけ上失敗する恐れがある)。
+      // js/sharecore.jsのsetBusy()はhandleShareClick()の最初の
+      // await直前で同期的に送信ボタンをdisabledにするため、固定時間を
+      // 待つのではなく、その実際のDOM状態変化を直接待つ
+      await page.waitForFunction(() => {
+        const btn = document.getElementById("btn-profile-share-send");
+        return !!(btn && btn.disabled);
+      }, { timeout: 5000 });
       await page.click("#profile-share-close-x");
       await page.waitForSelector("#profile-share-modal.hidden", { state: "attached", timeout: 5000 });
 

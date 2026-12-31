@@ -77,7 +77,18 @@ const EntitlementModule = (() => {
         // 倒さずnative(要判定)側として扱う。
         return true;
       }
-      return !!window.Capacitor.isNativePlatform();
+      // 販売・課金対応 第2段階A 独立点検対応: isNativePlatform()は本来
+      // 厳密なbooleanを返す契約だが、ブリッジの実装次第ではundefined・null・
+      // 0等の曖昧な値を返す余地がある。!!による型変換はこれらの値をすべて
+      // falseに丸めてしまい(!!undefined===false)、window.Capacitorが存在する
+      // =ネイティブ環境であるにもかかわらずWeb(全機能無料)側へ誤って
+      // 解放してしまう。上記コメント(13〜16行目)が元々意図していた
+      // 「明示的に厳密なfalseを返した場合だけをWebとして信頼する」契約に
+      // 実装を合わせ、それ以外の戻り値(true・曖昧な値いずれも)はnative側
+      // (要判定)として扱う
+      const result = window.Capacitor.isNativePlatform();
+      if (result === false) return false;
+      return true;
     } catch (e) {
       // window.Capacitorは存在するが判定に失敗した曖昧な状態。
       // Web(無料)側には倒さず、native(要判定)側として扱う。

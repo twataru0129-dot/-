@@ -81,7 +81,15 @@ function check(name, cond) {
 // モードは "none"(未定義=Web版)/"native"(ネイティブ版)/"throw"(フェイル
 // クローズ検証用。isNativePlatform()が例外を投げる)/"partial"(フェイル
 // クローズ検証用。window.Capacitorは存在するがisNativePlatform自体が
-// 未定義=関数ではない、ブリッジ初期化異常を模した状態)
+// 未定義=関数ではない、ブリッジ初期化異常を模した状態)/"false-explicit"
+// (window.Capacitorは存在し、isNativePlatform()が厳密なbooleanのfalseを
+// 明示的に返す。これはCapacitor自身が「Web実行である」と明言している
+// 正規のケースであり、"none"(window.Capacitor自体が無い)とは別に
+// 区別して検証する)/"undefined-return"・"null-return"・"zero-return"
+// (販売・課金対応 第2段階A 独立点検対応で修正した、isNativePlatform()が
+// 曖昧な非boolean値を返すブリッジ異常を模した状態。いずれも!!による
+// 型変換ではfalseに丸められてしまうため、この丸めバグの再発を防ぐための
+// 専用モード)
 async function stubCapacitor(page, mode) {
   await page.addInitScript((mode) => {
     if (mode === "none") return;
@@ -91,6 +99,22 @@ async function stubCapacitor(page, mode) {
     }
     if (mode === "partial") {
       window.Capacitor = {}; // isNativePlatformが存在しない
+      return;
+    }
+    if (mode === "false-explicit") {
+      window.Capacitor = { isNativePlatform: () => false };
+      return;
+    }
+    if (mode === "undefined-return") {
+      window.Capacitor = { isNativePlatform: () => undefined };
+      return;
+    }
+    if (mode === "null-return") {
+      window.Capacitor = { isNativePlatform: () => null };
+      return;
+    }
+    if (mode === "zero-return") {
+      window.Capacitor = { isNativePlatform: () => 0 };
       return;
     }
     window.Capacitor = { isNativePlatform: () => mode === "native" };
@@ -714,6 +738,178 @@ async function openEncyclopediaDetail(page, id) {
     check("テスト14-4: プロフィール削除(deleteProfile)後も購入済み状態が維持される", afterDelete === true);
 
     check("テスト14: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト15(販売・課金対応 第2段階A 独立点検対応・項目1): isNativeApp()の
+  // 曖昧な戻り値に対するフェイルクローズ設計の網羅確認。
+  // isNativePlatform()が厳密なbooleanではない値(undefined/null/0)を
+  // 返した場合、!!による型変換ではすべてfalseに丸められ、window.Capacitor
+  // が存在する(=ネイティブ環境)にもかかわらずWeb(全機能無料)側へ誤って
+  // 解放されてしまっていた。この回帰を防ぐための専用テスト。
+  // 併せて、window.Capacitorが存在し明示的にfalseを返す正規のケース
+  // ("false-explicit"、"none"とは異なる)と、window.__WFQ_APP_DISTRIBUTION__
+  // によるアプリ配布物側の明示的な上書きフックも検証する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "undefined-return", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const undefinedIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト15-1: isNativePlatform()がundefinedを返す場合もisNativeApp()はtrue(native側、Webに丸められない)", undefinedIsNative === true);
+    check("テスト15: コンソール/ページエラーが発生していない(undefined-return)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "null-return", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const nullIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト15-2: isNativePlatform()がnullを返す場合もisNativeApp()はtrue(native側、Webに丸められない)", nullIsNative === true);
+    check("テスト15: コンソール/ページエラーが発生していない(null-return)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "zero-return", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const zeroIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト15-3: isNativePlatform()が0を返す場合もisNativeApp()はtrue(native側、Webに丸められない)", zeroIsNative === true);
+    check("テスト15: コンソール/ページエラーが発生していない(zero-return)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "false-explicit", false);
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const explicitFalseIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト15-4: window.Capacitorが存在しisNativePlatform()が厳密なfalseを明示的に返す場合は、正規のWeb判定として信頼されisNativeApp()はfalse(noneとは別経路でも同じ結果になることを確認)", explicitFalseIsNative === false);
+    check("テスト15: コンソール/ページエラーが発生していない(false-explicit)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await browser.newPage({ viewport: { width: 390, height: 1600 } });
+    // window.Capacitor自体が無い("none"相当)状態でも、__WFQ_APP_DISTRIBUTION__
+    // が明示的にセットされていればnative扱いとする上書きフックを検証する
+    await stubCapacitor(page, "none");
+    await page.addInitScript(() => { window.__WFQ_APP_DISTRIBUTION__ = true; });
+    await seedEntitlement(page, false);
+    await seedDefaultProfile(page);
+    page.on("pageerror", (e) => consoleErrors.push(String(e)));
+    page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+    const distributionFlagIsNative = await page.evaluate(() => EntitlementModule.isNativeApp());
+    check("テスト15-5: window.__WFQ_APP_DISTRIBUTION__===trueが設定されている場合、window.Capacitorが存在しなくても常にnative扱いになる(アプリ配布物側の明示的な実行環境識別フック)", distributionFlagIsNative === true);
+    check("テスト15: コンソール/ページエラーが発生していない(__WFQ_APP_DISTRIBUTION__)", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テスト16(販売・課金対応 第2段階A 独立点検対応・項目3): awardTrophyIfNew/
+  // awardSevenWonderTrophyIfNew自身が持つ、付与直前の完全版再確認ガードの
+  // 検証。js/puzzle.jsのPuzzleModuleはこの2関数を外部に公開していないため
+  // 直接呼び出すことはできないが、open()が許可した「時点」と、実際に
+  // 正解してトロフィーが付与される「時点」の間に完全版の所持状態が
+  // 変化した場合(別タブでの購入取消・復元操作の失敗・プロフィール切替等の
+  // 実競合)にも、open()自身のチェックだけに頼らず、付与の瞬間にもう一度
+  // 判定することを、実際のDOM操作(国旗選択→送信)を通じて確認する
+  // ========================================================
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", true); // open()時点では購入済み
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 無料対象外の謎解き(puzzle-011、trophyNumber 270、正解は単一国"mn")。
+    // 購入済みのためopen()自体は成功する。open()はPUZZLE-02の設計どおり
+    // 成功/失敗の真偽値を返すだけで画面遷移自体は行わないため、実際の
+    // 呼び出し元(トロフィー一覧のクリックハンドラ)と同じく、ここでも
+    // 成功後にshowScreen()で明示的に遷移する
+    const openedPaid = await page.evaluate(() => {
+      const ok = PuzzleModule.open({ questionId: "puzzle-011", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト16-1(前提確認): 購入済み状態では無料対象外の謎解き(puzzle-011)もopen()できる", openedPaid === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+
+    // open()成功の直後、画面遷移はそのままに、完全版の所持状態だけを
+    // 取り消す(別タブでの購入取消・復元失敗等を想定した直接書き込み。
+    // open()を経由しないため、open()自身のガードはもう働かない)
+    await seedEntitlementOnce(page, false);
+    const stillUnlockedPerModule = await page.evaluate(() => EntitlementModule.hasFullVersion());
+    check("テスト16-2(前提確認): 取消書き込み後はEntitlementModule.hasFullVersion()もfalseになっている", stillUnlockedPerModule === false);
+
+    // 正解(mn=モンゴル)を選択して送信する
+    await page.click('.puzzle-flag-card[data-id="mn"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(300);
+
+    const earnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
+    check("テスト16-3: open()時点では購入済みでも、正解(付与)時点で完全版が取り消されていればトロフィーは付与されない(直接呼び出し漏れ対策の実効性確認)", earnedAfterRevoke === false);
+
+    // 正当な操作(購入済みのまま正解)まで阻害していないことも確認する。
+    // addSelection()は同じ国を選ぶたびに積み増す仕様(前回の選択は
+    // クリアしないと残ったまま)のため、先に選択済み内容をクリアしてから
+    // 選び直す(クリアせずに選ぶと["mn","mn"]となり、正解の多重集合
+    // ["mn"]とは一致しなくなってしまう)
+    await seedEntitlementOnce(page, true);
+    await page.click("#puzzle-answer-clear");
+    await page.click('.puzzle-flag-card[data-id="mn"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(300);
+    const earnedAfterRestore = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
+    check("テスト16-4回帰確認: 完全版を復元して改めて正解すると、正常にトロフィーが付与される(ガードが正当な操作まで阻害していない)", earnedAfterRestore === true);
+
+    check("テスト16: コンソール/ページエラーが発生していない(通常謎解き)", consoleErrors.length === 0);
+    await page.close();
+  }
+  {
+    consoleErrors.length = 0;
+    const page = await newPage(browser, consoleErrors, "native", true); // open()時点では購入済み
+    await page.goto(base, { waitUntil: "load" });
+    await dismissAwardIfShown(page);
+
+    // 世界7不思議(wonder-01、常に完全版限定。正解は単一国"pe")。
+    // 既存の解放条件(ロック中)チェックを通すため解放済み扱いにする
+    const openedWonder = await page.evaluate(() => {
+      TrophyModule.getSevenWonderState = () => "available";
+      const ok = PuzzleModule.open({ questionId: "wonder-01", questionText: "test" });
+      if (ok && typeof showScreen === "function") showScreen("screen-puzzle-flag-select");
+      return ok;
+    });
+    check("テスト16-5(前提確認): 購入済み・解放済み状態では世界7不思議(wonder-01)もopen()できる", openedWonder === true);
+    await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
+
+    // open()成功の直後、完全版の所持状態だけを取り消す
+    await seedEntitlementOnce(page, false);
+
+    // 正解(pe=ペルー)を選択して送信する
+    await page.click('.puzzle-flag-card[data-id="pe"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(300);
+
+    const wonderEarnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
+    check("テスト16-6: 世界7不思議でも、open()時点では購入済みでも正解(付与)時点で完全版が取り消されていればトロフィーは付与されない", wonderEarnedAfterRevoke === false);
+
+    // 正当な操作(購入済みのまま正解)まで阻害していないことも確認する
+    // (テスト16-4と同じ理由で、再選択前に選択済み内容をクリアする)
+    await seedEntitlementOnce(page, true);
+    await page.click("#puzzle-answer-clear");
+    await page.click('.puzzle-flag-card[data-id="pe"]');
+    await page.click("#puzzle-answer-submit");
+    await page.waitForTimeout(300);
+    const wonderEarnedAfterRestore = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
+    check("テスト16-7回帰確認: 完全版を復元して改めて正解すると、世界7不思議も正常にトロフィーが付与される(ガードが正当な操作まで阻害していない)", wonderEarnedAfterRestore === true);
+
+    check("テスト16: コンソール/ページエラーが発生していない(世界7不思議)", consoleErrors.length === 0);
     await page.close();
   }
 

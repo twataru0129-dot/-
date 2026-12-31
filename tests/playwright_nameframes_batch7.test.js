@@ -512,7 +512,12 @@ function areaMaxAlpha(img, area) {
     // (css/encyclopedia.css・css/map.cssは世界図鑑・世界地図モード専用で、js/encyclopedia.js・
     // js/map.jsもこの保護対象リストに含まれていない。両モードの正当なCSS変更でこのテストが
     // 誤検出しないよう、2026-12-15に"css"から該当3ファイルへ保護範囲を絞り込んだ)
-    const STRICT_PROTECTED = ["js/profile.js", "js/storage.js", "js/findcountry.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "css/findcountry.css", "css/puzzle.css"];
+    // 販売・課金対応 第2段階A(2026-12-31)で、js/storage.js・js/findcountry.js・
+    // js/puzzle.jsに正当な追加が入ったため、この3ファイルは単純diffチェックから
+    // 外し、下のverifyStage2aPureAddition()で追加内容そのものを厳密に検証する
+    // (「変更禁止」のリストから丸ごと除外するのではなく、より厳密な
+    // 「この内容の追加だけを許可」という個別検証に置き換える)
+    const STRICT_PROTECTED = ["js/profile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "css/findcountry.css", "css/puzzle.css"];
     // 著作権・素材ライセンス点検 第2弾(2026-12)により、js/trophy.jsの
     // No.215・223・226・244・247・233の6件のname文字列のみ意図的に書き換えた
     // (ID・condition・check関数は無変更)。js/trophy.jsはSTRICT_PROTECTEDの
@@ -594,7 +599,27 @@ function areaMaxAlpha(img, area) {
         // ネームフレーム関連DOMとは無関係な1行のみの変更のため、両バージョンを
         // 同一の仮文字列へ正規化してから比較する(新旧どちらのリンクでも一致する)
         .replace(/<link rel="icon" href="\.\/assets\/flags\/jp\.svg">\n/, '<link rel="icon">\n')
-        .replace(/<link rel="icon" href="\.\/favicon\.ico" sizes="48x48">\n/, '<link rel="icon">\n');
+        .replace(/<link rel="icon" href="\.\/favicon\.ico" sizes="48x48">\n/, '<link rel="icon">\n')
+        // 販売・課金対応 第2段階A: 完全版限定機能タップ時の案内モーダル(paywall-modal)と
+        // js/entitlement.js読み込み行は、ネームフレーム関連DOMとは無関係な純粋追加のため
+        // 比較対象から除外する(いずれも既存行の変更を伴わない追加のため、origin/main側では
+        // この置換は一致せずno-opとなる)
+        .replace(`<!-- 販売・課金対応 第2段階A: 完全版限定機能をタップした際の案内モーダル
+     (仮デザイン。正式なデザイン・案内文は後工程で決定する。Web版では
+     EntitlementModule.hasFullVersion()が常にtrueのためこのモーダルは
+     表示されない) -->
+<div id="paywall-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
+    <p id="paywall-modal-text" class="modal-text">この機能は完全版でご利用いただけます。</p>
+    <div class="modal-buttons">
+      <button id="paywall-modal-close" class="btn btn-plain">閉じる</button>
+    </div>
+  </div>
+</div>
+
+`, "")
+        .replace('<script src="./js/entitlement.js"></script>\n', "");
       const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
       const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
       indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
@@ -603,6 +628,80 @@ function areaMaxAlpha(img, area) {
     try {
       const changed = execSync(`git diff --name-only origin/main -- ${STRICT_PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
       let rewriteOk = true;
+
+      // 販売・課金対応 第2段階A(2026-12-31): js/storage.js・js/findcountry.js・
+      // js/puzzle.jsは、無料範囲判定(購入権利キーの追加・既存関数へのガード
+      // 条件追加)のみが正当な変更。git diffで(1)既存行の削除・変更が一切ない
+      // こと(numstatの削除行数が0)、(2)追加された行の内容が下記の承認済み
+      // テキストと一字一句完全一致すること、の両方を要求する
+      function verifyStage2aPureAddition(file, expectedAddedLines) {
+        const numstatOut = execSync(`git diff --numstat origin/main -- ${file}`, { cwd: ROOT }).toString("utf8").trim();
+        if (numstatOut === "") return true;
+        const delCount = numstatOut.split(/\s+/)[1];
+        if (delCount !== "0") return false;
+        const diffOut = execSync(`git diff origin/main -- ${file}`, { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
+        const addedLines = diffOut.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).map((l) => l.slice(1)).join("\n");
+        return addedLines === expectedAddedLines;
+      }
+      const STAGE2A_STORAGE_JS_ADDED = `// 販売・課金対応 第2段階A: 完全版の購入権利(entitlement)。SOUND・
+// FINDCOUNTRY_RANKING_KEYと同じ理由(端末内の全プロフィールで共有し、
+// プロフィールの切替・削除・データリセットの影響を受けない)で
+// SHARED_STORAGE_PREFIXを使う。js/entitlement.js(このファイルの直後に
+// 読み込まれる)が参照する。PER_PROFILE_KEY_SUFFIXES(js/profile.js)には
+// 追加しないことで、プロフィール削除・切替時にも自動的に保護される。
+const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
+`;
+      const STAGE2A_FINDCOUNTRY_JS_ADDED = `  // 販売・課金対応 第2段階A: 無料範囲は初級(beginner)の5問・10問のみ(確定仕様)
+  const FREE_DIFFICULTY_ID = "beginner";
+  const FREE_QUESTION_COUNTS = [5, 10];
+  function isFindCountryFreeAllowed(difficultyId, questionCount) {
+    return difficultyId === FREE_DIFFICULTY_ID && FREE_QUESTION_COUNTS.indexOf(questionCount) !== -1;
+  }
+    // 販売・課金対応 第2段階A: 無料範囲(初級5問・10問)以外は完全版が前提
+    // (確定仕様)。PROの解放判定(上)とは独立に、完全版判定を行う。
+    if (!isFindCountryFreeAllowed(difficultyId, questionCount) && !EntitlementModule.hasFullVersion()) {
+      EntitlementModule.showLockedNotice("この難易度・問題数は完全版でご利用いただけます。");
+      return;
+    }`;
+      const STAGE2A_PUZZLE_JS_ADDED = `  // 販売・課金対応 第2段階A: 謎解きの無料範囲(既存配列先頭10問、確定仕様)。
+  // trophyNumber 256,257,258,263,264,265,266,267,268,269。js/puzzle-questions.js
+  // のidの文字列パターンは不規則(puzzle-01,02,04,002,004,006,007,008,009,010)
+  // なため、必ずPUZZLE_QUESTIONS_BY_ID経由でtrophyNumberを引いて判定する
+  const FREE_PUZZLE_TROPHY_NUMBERS = [256, 257, 258, 263, 264, 265, 266, 267, 268, 269];
+  function isPuzzleQuestionFreeAllowed(questionId) {
+    const def = (typeof PUZZLE_QUESTIONS_BY_ID !== "undefined") ? PUZZLE_QUESTIONS_BY_ID[questionId] : null;
+    return !!(def && FREE_PUZZLE_TROPHY_NUMBERS.indexOf(def.trophyNumber) !== -1);
+  }
+
+    // 販売・課金対応 第2段階A 独立点検対応: この関数はcurrentQuestionId(正規の
+    // open()経由でのみ設定される)を前提に呼ばれているが、仮にこの関数自体が
+    // open()の権限チェックを経ずに(直接)呼び出された場合でも、無料対象外の
+    // 問題であれば完全版所持を付与直前にもう一度確認する。js/trophy.js側は
+    // 意図的にEntitlementModuleに依存させない設計のため、ここ(呼び出し元)で
+    // 確認する。なお、これはこの関数自身の呼び出し経路を保護するものであり、
+    // TrophyModule.evaluatePuzzleAnswer()を本関数を経由せず直接呼び出す
+    // (devtools等からの任意のJS実行)経路までは保護できない
+    if (!isPuzzleQuestionFreeAllowed(questionId) && !EntitlementModule.hasFullVersion()) return;
+    // 販売・課金対応 第2段階A 独立点検対応: awardTrophyIfNew()と同じ理由で、
+    // 世界7不思議(常に完全版限定、無料対象なし)は付与直前にも完全版所持を
+    // 再確認する。TrophyModule.evaluateSevenWonderAnswer()を本関数を経由
+    // せず直接呼び出す経路までは保護できない(js/puzzle.js側の限界)
+    if (!EntitlementModule.hasFullVersion()) return;
+      // 販売・課金対応 第2段階A: 世界七不思議は完全版限定(確定仕様)。
+      // 既存の解放条件(全謎解き制覇等)は上の判定で維持したまま、
+      // 完全版判定を追加する
+      if (!EntitlementModule.hasFullVersion()) {
+        EntitlementModule.showLockedNotice("世界七不思議は完全版でご利用いただけます。");
+        return false;
+      }
+    } else if (opts.questionId && !isPuzzleQuestionFreeAllowed(opts.questionId) && !EntitlementModule.hasFullVersion()) {
+      // 販売・課金対応 第2段階A: 無料範囲(先頭10問)以外の通常謎解きは
+      // 完全版が前提(確定仕様)
+      EntitlementModule.showLockedNotice("この謎解きは完全版でご利用いただけます。");
+      return false;`;
+      if (!verifyStage2aPureAddition("js/storage.js", STAGE2A_STORAGE_JS_ADDED)) { rewriteOk = false; console.log("テスト81 NG(js/storage.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
+      if (!verifyStage2aPureAddition("js/findcountry.js", STAGE2A_FINDCOUNTRY_JS_ADDED)) { rewriteOk = false; console.log("テスト81 NG(js/findcountry.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
+      if (!verifyStage2aPureAddition("js/puzzle.js", STAGE2A_PUZZLE_JS_ADDED)) { rewriteOk = false; console.log("テスト81 NG(js/puzzle.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
 
       // js/app.js: 既知のトロフィー一覧スクロールボタン機能ブロック
       // だけを両バージョンから取り除き、残りが完全一致することを求める

@@ -331,6 +331,15 @@ const PuzzleModule = (() => {
   // のオプションで伝える)
   function awardTrophyIfNew(questionId) {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.evaluatePuzzleAnswer !== "function") return;
+    // 販売・課金対応 第2段階A 独立点検対応: この関数はcurrentQuestionId(正規の
+    // open()経由でのみ設定される)を前提に呼ばれているが、仮にこの関数自体が
+    // open()の権限チェックを経ずに(直接)呼び出された場合でも、無料対象外の
+    // 問題であれば完全版所持を付与直前にもう一度確認する。js/trophy.js側は
+    // 意図的にEntitlementModuleに依存させない設計のため、ここ(呼び出し元)で
+    // 確認する。なお、これはこの関数自身の呼び出し経路を保護するものであり、
+    // TrophyModule.evaluatePuzzleAnswer()を本関数を経由せず直接呼び出す
+    // (devtools等からの任意のJS実行)経路までは保護できない
+    if (!isPuzzleQuestionFreeAllowed(questionId) && !EntitlementModule.hasFullVersion()) return;
     const result = TrophyModule.evaluatePuzzleAnswer({ questionId, correct: true });
     const ids = (result && result.awardedIds) || [];
     const mysteryHunterId = typeof TrophyModule.MYSTERY_HUNTER_NUMBER === "number"
@@ -363,6 +372,11 @@ const PuzzleModule = (() => {
   // (通常謎解きの判定経路(evaluatePuzzleAnswer)に一切混ざらないようにする)
   function awardSevenWonderTrophyIfNew(questionId) {
     if (typeof TrophyModule === "undefined" || typeof TrophyModule.evaluateSevenWonderAnswer !== "function") return;
+    // 販売・課金対応 第2段階A 独立点検対応: awardTrophyIfNew()と同じ理由で、
+    // 世界7不思議(常に完全版限定、無料対象なし)は付与直前にも完全版所持を
+    // 再確認する。TrophyModule.evaluateSevenWonderAnswer()を本関数を経由
+    // せず直接呼び出す経路までは保護できない(js/puzzle.js側の限界)
+    if (!EntitlementModule.hasFullVersion()) return;
     const result = TrophyModule.evaluateSevenWonderAnswer({ questionId, correct: true });
     const ids = (result && result.awardedIds) || [];
     const omniscientId = typeof TrophyModule.OMNISCIENT_GOD_NUMBER === "number"
