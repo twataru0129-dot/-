@@ -4791,9 +4791,21 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 @media (max-height: 420px) {
   #purchase-status-modal .purchase-status-current {
     margin-bottom: 10px;
+    /* Codex独立点検(S3-06再点検)で、復元ボタン押下後の「現在、購入の
+       復元機能は準備中です。しばらくお待ちください。」という2行に
+       なりやすい文言表示時のみ、既存のこのmax-height限定の詰め方
+       だけでは閉じるボタンの下端数px〜20px程度が足りないことが
+       確認された。文言自体(js/app.js)は変更せず、縦に低い画面限定で
+       行の高さをさらに詰める */
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
   #purchase-status-modal .purchase-status-actions {
     gap: 6px;
+  }
+  #purchase-status-modal .purchase-status-actions .btn {
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 }
 

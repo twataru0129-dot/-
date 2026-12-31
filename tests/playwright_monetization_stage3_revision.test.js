@@ -403,21 +403,32 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
       navState.prevDisabled === false || navState.nextDisabled === false
     );
 
-    // 一覧画面自体のフィルター設定(トグルON)は変更されていないことも確認する
-    await page.click("#ency-detail-back").catch(() => {});
-    await page.waitForSelector("#screen-encyclopedia-list.active", { timeout: 5000 }).catch(() => {});
-    const toggleStillActive = await page.$eval("#ency-free-only-toggle", (el) => el.classList.contains("active")).catch(() => null);
-    if (toggleStillActive !== null) {
-      check("テストH-2: 一覧画面へ戻った後も「無料版のみ表示」トグルの設定自体は変更されていない", toggleStillActive === true);
-    }
+    // 一覧画面自体のフィルター設定(トグルON)は変更されていないことも確認する。
+    // Codex独立点検で指摘: 以前はボタンidが実際のマークアップ(index.html)と
+    // 異なり(#ency-detail-back は存在せず、正しくは#btn-ency-detail-back)、
+    // クリック自体が静かに失敗していたうえ、.catch(() => {})で例外を握り
+    // つぶし、戻り先の判定もnullガードで静かにスキップされていたため、実際に
+    // 一覧画面へ戻ったかどうかを一切検証せずにPASSし得た。ボタンidを実在する
+    // ものへ修正し、例外の握りつぶしを廃止して、遷移そのものをハード
+    // アサーションにする
+    await page.click("#btn-ency-detail-back");
+    await page.waitForSelector("#screen-encyclopedia-list.active", { timeout: 5000 });
+    const toggleStillActive = await page.$eval("#ency-free-only-toggle", (el) => el.classList.contains("active"));
+    check("テストH-2: 一覧画面へ戻った後も「無料版のみ表示」トグルの設定自体は変更されていない", toggleStillActive === true);
 
     check("テストH: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
   }
 
   // ========================================================
-  // テストI(S3-05): トロフィー一覧を深くスクロールした状態で比較画面を
-  // 開き、「戻る」で戻った際にスクロール位置が保持される
+  // テストI(S3-05再点検): トロフィー一覧を深くスクロールし、特定のカードが
+  // 画面内に見えている状態で比較画面を開く。Codex独立点検の指摘どおり、
+  // 旧版のこのテストは比較画面を開閉するだけで権利変化を一切起こしておらず、
+  // 実際のS3-05の不具合(比較画面を見ている間に権利が変化し、戻り先の
+  // トロフィー一覧の各カードの有料バッジ有無でレイアウト高さ自体が
+  // ずれる現象)を検出できなかった。比較画面滞在中に実際に権利を変化させ、
+  // 絶対スクロール座標の単純一致ではなく、特定のカード(data-trophy-id)を
+  // 再特定してその相対位置が保たれることを検証する
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors, "native", false);
@@ -425,21 +436,53 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await page.click("#btn-trophy-list");
     await page.waitForSelector("#screen-trophy-list.active", { timeout: 5000 });
     const maxScroll = await page.evaluate(() => Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
-    const targetScroll = Math.min(500, maxScroll);
+    // 画面上端付近のカードより上に積み上がった有料バッジの数が、権利変化後の
+    // 高さの差分を生むため、一覧の浅い位置(先頭付近)では差分がほぼ0になり
+    // 絶対座標のままでも偶然一致してしまう。実際の不具合を検出できるよう、
+    // 一覧の深い位置(70%地点)までスクロールしてから検証する
+    const targetScroll = Math.round(maxScroll * 0.7);
     check("テストI-0: トロフィー一覧はスクロールが発生する高さを持つ(検証の前提)", maxScroll > 50);
     await page.evaluate((y) => window.scrollTo(0, y), targetScroll);
     await page.waitForTimeout(50);
-    const scrollBeforeCompare = await page.evaluate(() => window.scrollY);
+
+    // 画面上端付近に見えている実在のカードを1枚特定し、その時点での
+    // ビューポート内の相対位置(top)を記録する
+    const anchorBefore = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll("#trophy-grid .trophy-card"));
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom > 0 && card.dataset.trophyId) return { trophyId: card.dataset.trophyId, top: rect.top };
+      }
+      return null;
+    });
+    check("テストI-0b: 画面上端付近の基準カードを特定できる(検証の前提)", !!(anchorBefore && anchorBefore.trophyId));
 
     await page.evaluate(() => window.openPurchaseCompareScreen());
     await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
+
+    // 比較画面を見ている間に、権利が未購入→購入済みへ変化する(戻った先の
+    // 一覧で多数の有料バッジが外れ、カードの積み上がりの高さが変わる)
+    const badgesBefore = await page.evaluate(() => document.querySelectorAll("#trophy-grid .trophy-monetization-badge").length);
+    check("テストI-0c: 変化前の一覧には有料バッジが複数ついている(検証の前提)", badgesBefore > 10);
+    await writeEntitlementDirect(page, true);
+    await page.waitForTimeout(1200);
+
     await page.click("#btn-purchase-compare-back");
     await page.waitForSelector("#screen-trophy-list.active", { timeout: 5000 });
     await page.waitForTimeout(150);
-    const scrollAfterReturn = await page.evaluate(() => window.scrollY);
+
+    const badgesAfter = await page.evaluate(() => document.querySelectorAll("#trophy-grid .trophy-monetization-badge").length);
+    check("テストI-1: 権利復元後、トロフィー一覧の有料バッジは全て外れている(レイアウト変化が実際に起きたことの確認)", badgesAfter === 0);
+
+    const anchorAfterTop = anchorBefore
+      ? await page.evaluate((trophyId) => {
+        const card = document.querySelector(`#trophy-grid .trophy-card[data-trophy-id="${CSS.escape(trophyId)}"]`);
+        return card ? card.getBoundingClientRect().top : null;
+      }, anchorBefore.trophyId)
+      : null;
     check(
-      "テストI-1: 比較画面から「戻る」で戻ると、トロフィー一覧のスクロール位置が開く直前の位置に復元される(先頭に飛ばない)",
-      Math.abs(scrollAfterReturn - scrollBeforeCompare) <= 2
+      "テストI-2: 比較画面滞在中に権利が変化し一覧のレイアウト高さが変わっても、「戻る」で戻ると基準カードがほぼ同じ画面上の位置に留まる(絶対座標ではなくカードの再特定で検証)",
+      anchorBefore !== null && anchorAfterTop !== null && Math.abs(anchorAfterTop - anchorBefore.top) <= 15
     );
 
     check("テストI: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
@@ -556,9 +599,47 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
         }),
       };
     });
-    check("テストL-1: 568x320幅でも購入情報モーダルの外枠が画面の高さ内に収まる", boxCheck.boxBottom <= boxCheck.viewportHeight + 1);
-    check("テストL-2: モーダル内の3ボタンはすべてモーダル枠内(縦方向)に収まる", boxCheck.allInsideVertically === true);
-    check("テストL-3: モーダル内の3ボタンはすべて他要素に隠れず実際にクリック可能な位置にある", boxCheck.allClickable === true);
+    check("テストL-1: 568x320幅でも購入情報モーダルの外枠が画面の高さ内に収まる(通常文言)", boxCheck.boxBottom <= boxCheck.viewportHeight + 1);
+    check("テストL-2: モーダル内の3ボタンはすべてモーダル枠内(縦方向)に収まる(通常文言)", boxCheck.allInsideVertically === true);
+    check("テストL-3: モーダル内の3ボタンはすべて他要素に隠れず実際にクリック可能な位置にある(通常文言)", boxCheck.allClickable === true);
+
+    // Codex独立点検(S3-06再点検)での指摘: 上記までは文言が1行の初期状態
+    // のみの確認で、「購入を復元する」を実際に押した後に表示される2行の
+    // 「現在、購入の復元機能は準備中です。しばらくお待ちください。」文言
+    // では未検証だった。実際にボタンを押した後の状態でも同じ3項目を
+    // 再検証する
+    await page.click("#btn-purchase-status-restore");
+    await page.waitForFunction(
+      () => {
+        const el = document.getElementById("purchase-status-current");
+        return !!el && el.textContent.includes("準備中");
+      },
+      undefined,
+      { timeout: 3000 }
+    );
+    const boxCheckAfterRestore = await page.evaluate(() => {
+      const box = document.querySelector("#purchase-status-modal .modal-box");
+      const boxRect = box.getBoundingClientRect();
+      const btns = Array.from(document.querySelectorAll("#purchase-status-modal .purchase-status-actions .btn"));
+      return {
+        boxBottom: boxRect.bottom,
+        viewportHeight: window.innerHeight,
+        allInsideVertically: btns.every((b) => {
+          const r = b.getBoundingClientRect();
+          return r.top >= boxRect.top - 1 && r.bottom <= boxRect.bottom + 1;
+        }),
+        allClickable: btns.every((b) => {
+          const r = b.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const el = document.elementFromPoint(cx, cy);
+          return el === b || b.contains(el) || (el && el.contains(b));
+        }),
+      };
+    });
+    check("テストL-4: 「購入を復元する」押下後の2行文言表示時も、568x320幅でモーダルの外枠が画面の高さ内に収まる", boxCheckAfterRestore.boxBottom <= boxCheckAfterRestore.viewportHeight + 1);
+    check("テストL-5: 同状態でも3ボタンはすべてモーダル枠内(縦方向)に収まる", boxCheckAfterRestore.allInsideVertically === true);
+    check("テストL-6: 同状態でも3ボタンはすべて他要素に隠れず実際にクリック可能な位置にある(閉じるボタンの下端欠け修正の確認)", boxCheckAfterRestore.allClickable === true);
 
     check("テストL: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
@@ -731,6 +812,141 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     );
     check("テストM4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
     await page.close();
+  }
+
+  // ========================================================
+  // テストM5(S3-03本件、Codex最終指摘①の再現テスト): M1〜M4はいずれも
+  // TrophyModule.evaluateEncyclopediaVisitをモック化して獲得通知
+  // (screen-trophy-award)自体の表示を避けており、その通知表示中に
+  // 権利が変化する経路自体は未検証だった。本テストはモックを一切使わず、
+  // 本番のトロフィー判定・通知キュー処理(notifyNonQuizTrophyAward/
+  // showNextNonQuizTrophyAward)をそのまま使って再現する。
+  // シナリオA: 購入済みの状態で初めて有料対象国(ru)を開くと、本文表示と
+  // 同時にNo.143「はじめての探検」が実際に獲得され、本物の通知画面が
+  // 表示される。その通知を見ている間に、同一タブ内の直接書き込みで
+  // 権利が失効する(storageイベントの出ない経路。1秒間隔のポーリング
+  // 検知を待つ)
+  // ========================================================
+  {
+    const page = await newPage(browser, consoleErrors, "native", true, { width: 390, height: 844 });
+    await page.goto(base, { waitUntil: "load" });
+
+    // openDetailById()の呼び出しと、本文表示状態の読み取りを同じ
+    // evaluate()内(=同一の同期実行区間)で行う。recordEncyclopediaVisitFacts()
+    // によるトロフィー獲得通知はsetTimeout(0)で次のタスクまで遅延される
+    // ため、ここで分けて2回evaluate()を呼ぶと、その僅かな時間差で既に
+    // 通知画面へ切り替わってしまい、本文表示確認自体が成立しなくなる
+    // (テスト側の競合状態を避けるための構成であり、本番の遅延仕様自体は
+    // 変更しない)
+    const unlockedBeforeAward = await page.evaluate(() => {
+      EncyclopediaModule.openDetailById("ru", {});
+      return !document.getElementById("ency-detail-richcontent").classList.contains("hidden");
+    });
+    check("テストM5-0: 購入済みのため、ru初回閲覧時点でまず本文が表示される(検証の前提)", unlockedBeforeAward === true);
+
+    // ここでTrophyModule.evaluateEncyclopediaVisitは一切上書きしない。
+    // 新規プロフィールでの初回閲覧のため、本番の判定によりNo.143が実際に
+    // 獲得され、1tick後に本物の通知画面(screen-trophy-award)が表示される
+    await page.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
+    const buttonTextA = await page.$eval("#btn-trophy-award-continue", (el) => el.textContent);
+    check(
+      "テストM5-1: 本番の判定により、ru初回閲覧でトロフィー獲得通知(screen-trophy-award)が実際に表示される(図鑑経由の戻る導線、モック無し)",
+      buttonTextA === "戻る"
+    );
+
+    // 通知画面を見ている間に、同一タブ内の直接書き込みで権利が失効する
+    await writeEntitlementDirect(page, false);
+    await page.waitForTimeout(1300);
+
+    await page.click("#btn-trophy-award-continue");
+    await page.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+
+    const immediatelyAfter = await page.evaluate(() => ({
+      lockedVisible: !document.getElementById("ency-detail-lockpanel").classList.contains("hidden"),
+      richHidden: document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+    }));
+    check(
+      "テストM5-2: 通知を閉じて図鑑詳細画面(ru)に戻った直後、通知表示中に失効した権利が反映されロック表示になる(本文が表示されたまま残らない。修正前はここが失敗していた)",
+      immediatelyAfter.lockedVisible === true && immediatelyAfter.richHidden === true
+    );
+
+    // しばらく時間が経過した後もロック状態が維持されていることを確認する
+    await page.waitForTimeout(1200);
+    const afterDelay = await page.evaluate(() => ({
+      lockedVisible: !document.getElementById("ency-detail-lockpanel").classList.contains("hidden"),
+      richHidden: document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+    }));
+    check(
+      "テストM5-3: 戻ってからしばらく経過してもロック状態が維持される(揺り戻らない)",
+      afterDelay.lockedVisible === true && afterDelay.richHidden === true
+    );
+
+    check("テストM5: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await page.close();
+  }
+
+  // ========================================================
+  // テストM6(S3-03本件、Codex最終指摘①の再現テスト、シナリオ②):
+  // 未購入の状態で初めて有料対象国(ru)を開くとロック表示のまま閲覧記録
+  // が行われない。別タブ(同一コンテキスト、cross-tab)からの購入復元で
+  // 初めて本文が解放され、その瞬間に初めてNo.143の獲得通知が表示される。
+  // その「最初の」通知を見ている間に、再び別タブから権利が失効する
+  // (storageイベント経由、同一タブ直接書き込みのテストM5とは別経路)
+  // ケースを検証する
+  // ========================================================
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const pageA = await context.newPage();
+    await stubCapacitor(pageA, "native");
+    await seedEntitlement(pageA, false);
+    await seedDefaultProfile(pageA);
+    pageA.on("pageerror", (e) => consoleErrors.push(String(e)));
+    pageA.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
+    await pageA.goto(base, { waitUntil: "load" });
+
+    await pageA.evaluate(() => EncyclopediaModule.openDetailById("ru", {}));
+    await pageA.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const lockedFirst = await pageA.$eval("#ency-detail-lockpanel", (el) => !el.classList.contains("hidden"));
+    check("テストM6-0: 未購入のため、ru初回表示時点ではロック表示で閲覧記録も行われない(検証の前提)", lockedFirst === true);
+
+    const pageB = await context.newPage();
+    await pageB.goto(base, { waitUntil: "load" });
+    const keyName = await entitlementStorageKey(pageB);
+    const writeEntitlementFromPageB = (unlocked) => pageB.evaluate(({ key, unlocked }) => {
+      localStorage.setItem(key, JSON.stringify({
+        schemaVersion: 1, unlocked: !!unlocked, source: "test-other-tab",
+        lastVerifiedAt: new Date().toISOString(), productId: null, transactionId: null,
+      }));
+    }, { key: keyName, unlocked });
+
+    // 別タブから権利を復元する。storageイベント経由でタブAへ即座に届き、
+    // ロック解除・本文描画と同時にruが初めて実際に閲覧記録されるため、
+    // 本番の判定によりNo.143の獲得通知が表示される(モック無し)
+    await writeEntitlementFromPageB(true);
+    await pageA.waitForSelector("#screen-trophy-award.active", { timeout: 5000 });
+    const buttonTextC = await pageA.$eval("#btn-trophy-award-continue", (el) => el.textContent);
+    check(
+      "テストM6-1: 別タブからの復元で初めて本文が解放され、本番の判定により初回閲覧トロフィーの獲得通知(screen-trophy-award)が実際に表示される(モック無し)",
+      buttonTextC === "戻る"
+    );
+
+    // その「最初の」通知を見ている間に、再度別タブから権利を失効させる
+    await writeEntitlementFromPageB(false);
+    await pageA.waitForTimeout(400);
+
+    await pageA.click("#btn-trophy-award-continue");
+    await pageA.waitForSelector("#screen-encyclopedia-detail.active", { timeout: 5000 });
+    const afterReturnC = await pageA.evaluate(() => ({
+      lockedVisible: !document.getElementById("ency-detail-lockpanel").classList.contains("hidden"),
+      richHidden: document.getElementById("ency-detail-richcontent").classList.contains("hidden"),
+    }));
+    check(
+      "テストM6-2: 未購入→復元→同じ最初の通知中に再失効、という経路でも、通知を閉じた図鑑詳細画面(ru)が正しくロック表示に追従する(別タブ経由でも修正されていることの確認)",
+      afterReturnC.lockedVisible === true && afterReturnC.richHidden === true
+    );
+
+    check("テストM6: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
+    await context.close();
   }
 
   console.log(`\n合計: ${pass} 件成功 / ${fail} 件失敗`);
