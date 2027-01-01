@@ -94,6 +94,7 @@ final class WFQStoreManager {
     /// 監視を始める。取りこぼしを防ぐため、起動直後に一度だけ呼ぶ。
     func start() {
         guard updatesTask == nil else { return }
+        log("監視開始 \(ProcessInfo.processInfo.operatingSystemVersionString)")
         updatesTask = Task { [weak self] in
             for await result in StoreKit.Transaction.updates {
                 guard let self else { return }
@@ -103,6 +104,7 @@ final class WFQStoreManager {
     }
 
     private func handleUpdate(_ result: VerificationResult<StoreKit.Transaction>) async {
+        log("updates \(Self.describe(result))")
         // 検証に失敗した取引では解放せず、finish()もしない
         guard case .verified(let transaction) = result,
               isFullVersion(transaction) else { return }
@@ -144,26 +146,30 @@ final class WFQStoreManager {
     /// 一覧を1回照会して台帳に記録する。返り値は、照会し直す必要があるか。
     private func readOnce() async -> Bool {
         let readID = ledger.beginRead()
-        var facts: [WFQEntitlementLedger.Fact] = []
+        var listed: [WFQEntitlementLedger.Fact] = []
+        var latest: WFQEntitlementLedger.Fact?
         var sawUnverified = false
         for await result in StoreKit.Transaction.currentEntitlements {
+            log("照会\(readID) currentEntitlements \(Self.describe(result))")
             switch result {
             case .verified(let transaction):
-                if isFullVersion(transaction) { facts.append(Self.fact(from: transaction)) }
+                if isFullVersion(transaction) { listed.append(Self.fact(from: transaction)) }
             case .unverified(let transaction, _):
                 if transaction.productID == productID { sawUnverified = true }
             }
         }
         // 取り消された取引はcurrentEntitlementsに載らないため、最新の取引も調べる
-        switch await StoreKit.Transaction.latest(for: productID) {
+        let latestResult = await StoreKit.Transaction.latest(for: productID)
+        log("照会\(readID) latest \(latestResult.map(Self.describe) ?? "なし")")
+        switch latestResult {
         case .verified(let transaction)?:
-            if isFullVersion(transaction) { facts.append(Self.fact(from: transaction)) }
+            if isFullVersion(transaction) { latest = Self.fact(from: transaction) }
         case .unverified?:
             sawUnverified = true
         case nil:
             break
         }
-        return ledger.finishRead(readID, facts: facts, sawUnverified: sawUnverified)
+        return ledger.finishRead(readID, listed: listed, latest: latest, sawUnverified: sawUnverified)
     }
 
     /// この瞬間の台帳から判定し、通し番号を付ける。awaitを挟まないため、番号が
@@ -182,6 +188,7 @@ final class WFQStoreManager {
         case .none:
             reason = ledger.hasUnverified ? .unverified : .none
         }
+        log("判定\(revision) \(reason.rawValue) id=\(transactionID.map { String($0) } ?? "なし")")
         return WFQEntitlementSnapshot(
             revision: revision,
             reason: reason,
@@ -255,12 +262,14 @@ final class WFQStoreManager {
 
             switch result {
             case .success(.verified(let transaction)) where isFullVersion(transaction):
+                log("購入結果 success \(Self.describe(.verified(transaction)))")
                 return .success(transaction)
             case .success:
                 return stop(.failed("verification_failed"))
             case .userCancelled:
                 return stop(.cancelled)
             case .pending:
+                log("購入結果 pending")
                 return stop(.pending)
             @unknown default:
                 return stop(.failed("store_error"))
@@ -315,5 +324,34 @@ final class WFQStoreManager {
             }
         }
         return "store_error"
+    }
+
+    // MARK: - 診断ログ
+
+    /// 権利の根拠になった情報を、Xcodeのコンソールに残す。開発用ビルドだけで
+    /// 動き、配布用(Release)のビルドでは何も出力しない。
+    private func log(_ message: @autoclosure () -> String) {
+        #if DEBUG
+        print("[WFQStoreKit] \(message())")
+        #endif
+    }
+
+    /// 取引の要約。利用者やアカウントを特定できる値は含めず、署名済みデータに
+    /// ついても項目名だけを出す(承認待ちを示す項目が無いかを確かめるため)。
+    private static func describe(_ result: VerificationResult<StoreKit.Transaction>) -> String {
+        let transaction = result.unsafePayloadValue
+        var isVerified = false
+        if case .verified = result { isVerified = true }
+        let json = try? JSONSerialization.jsonObject(with: transaction.jsonRepresentation) as? [String: Any]
+        return [
+            "id=\(transaction.id)",
+            "original=\(transaction.originalID)",
+            "検証=\(isVerified ? "済み" : "失敗")",
+            "取消=\(transaction.revocationDate.map { $0.ISO8601Format() } ?? "なし")",
+            "購入=\(transaction.purchaseDate.ISO8601Format())",
+            "署名=\(transaction.signedDate.ISO8601Format())",
+            "環境=\(transaction.environment.rawValue)",
+            "項目=\((json ?? [:]).keys.sorted().joined(separator: ","))"
+        ].joined(separator: " ")
     }
 }

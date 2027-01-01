@@ -142,6 +142,31 @@ scenario("4 保留中の購入が後から承認される", { owned: false }, as
   check("4-2 「承認待ち」の表示が残らない", t.includes("完全版をご利用中") && !t.includes("承認待ち"), t);
 });
 
+scenario("4b 承認待ちのまま・承認の拒否", { owned: false }, async (page) => {
+  await openCompare(page);
+  await page.evaluate(() => {
+    window.__store.handlers.purchase = () => Promise.resolve({ status: "pending", entitlement: window.__store.entitlement(false) });
+  });
+  await page.click("#btn-purchase-unlock");
+  await waitText(page, "#purchase-compare-status", "承認待ち");
+  // アプリへの復帰・起動中の変化で何度確認し直しても、権利が無ければ無料版のまま
+  for (let i = 0; i < 3; i += 1) {
+    const before = (await calls(page)).getEntitlement;
+    await page.evaluate(() => window.__store.emit({ recheck: true }));
+    await page.waitForFunction((n) => window.__store.calls.getEntitlement > n, before, { timeout: 5000 });
+    await page.waitForTimeout(50);
+  }
+  check("4b-1 確認し直しても、承認待ちのままなら解放しない", await hasFull(page) === false);
+  await page.evaluate(() => { showScreen("screen-top"); startModeSelectForTest(); });
+  await page.click("#count-options .count-card:has(.count-monetization-badge-paid) >> nth=0");
+  check("4b-2 国旗クイズ20問は購入の案内が出て、始まらない", await isHidden(page, "#paywall-modal") === false
+    && !await page.$eval("#screen-quiz", (el) => el.classList.contains("active")));
+  // 拒否しても取引は届かない(Appleの文書どおり)。起動し直しても無料版のまま
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => EntitlementModule.getStoreState().entitlement === "not_owned", null, { timeout: 5000 });
+  check("4b-3 拒否された後に起動し直しても無料版のまま", await hasFull(page) === false);
+});
+
 scenario("5 二重購入の防止", { owned: false }, async (page) => {
   await openCompare(page);
   await page.evaluate(() => {
@@ -643,6 +668,15 @@ function checkNativeFiles() {
   const sources = pbxText.slice(pbxText.indexOf("isa = PBXSourcesBuildPhase"), pbxText.indexOf("End PBXSourcesBuildPhase"));
   check("N-1d 課金処理のSwiftファイル3つが、すべてビルド対象に入っている",
     ["WFQEntitlementLedger", "WFQStoreManager", "WFQStoreKitPlugin"].every((f) => sources.includes(`${f}.swift in Sources`)));
+  check("N-1e 一覧に無い取引は、取り消しの検出と既知の購入の確認にだけ使う(静的確認)",
+    /listed: listed, latest: latest, sawUnverified/.test(manager)
+    && /latest\.isRevoked \|\| entries\[latest\.originalID\]\?\.fact\.isRevoked == false/.test(ledger));
+  const describe = manager.slice(manager.indexOf("private static func describe"));
+  check("N-1f 診断ログは開発用ビルドだけで、個人に関わる値を出さない(静的確認)",
+    (manager.match(/print\(/g) || []).length === 1 && /#if DEBUG\s+print\([^\n]+\s+#endif/.test(manager)
+    && describe.includes(".keys.sorted()") && !/appAccountToken|appTransactionID|deviceVerification|jwsRepresentation/.test(describe));
+  check("N-1g .storekitに手元のテスト設定(Ask to Buyや開発チーム)が混ざっていない",
+    Object.keys(storekit.settings).sort().join() === "_locale,_storefront");
   check("N-2 非消費型・¥400", product.type === "NonConsumable" && product.displayPrice === "400");
   const plugin = read("App/WFQStoreKitPlugin.swift");
   const js = fs.readFileSync(path.join(ROOT, "js/entitlement.js"), "utf8");

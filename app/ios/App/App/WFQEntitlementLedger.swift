@@ -13,6 +13,8 @@ import Foundation
 ///    購入の「有効」という情報は、買い直しより後に署名されたものだけを使う。
 /// 3. 一覧に載っていた取引が、後から始めた照会に無ければ、消えたとみなす。
 ///    照会が終わった順序は使わない。
+/// 4. `latest(for:)`だけにある有効な取引は、購入の根拠にしない。取り消しの検出と、
+///    すでに有効と分かっている購入の確認だけに使う。
 struct WFQEntitlementLedger {
     struct Fact: Equatable {
         let id: UInt64
@@ -87,9 +89,16 @@ struct WFQEntitlementLedger {
     }
 
     /// 一覧の照会結果を記録する。照会がどの順に終わっても、最後の結論は変わらない。
+    /// - Parameters:
+    ///   - listed: `currentEntitlements`にあった取引
+    ///   - latest: `latest(for:)`の取引。利用する権利があることまでは示さない
     /// - Returns: 照会し直す必要があるか。一覧にあった有効な取引が、後から始めて
     ///   先に終わった照会には無かった場合に`true`になる
-    mutating func finishRead(_ readID: Int, facts: [Fact], sawUnverified: Bool) -> Bool {
+    mutating func finishRead(_ readID: Int, listed: [Fact], latest: Fact?, sawUnverified: Bool) -> Bool {
+        var facts = listed
+        if let latest, latest.isRevoked || entries[latest.originalID]?.fact.isRevoked == false {
+            facts.append(latest)
+        }
         for fact in facts {
             guard var entry = entries[fact.originalID] else {
                 entries[fact.originalID] = Entry(

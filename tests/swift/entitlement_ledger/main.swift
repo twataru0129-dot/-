@@ -60,7 +60,7 @@ check("何も受け取っていない", Ledger().decision == .none)
 /// 一覧の照会を1回行う
 func read(_ ledger: inout Ledger, _ facts: [Fact], unverified: Bool = false) {
     let id = ledger.beginRead()
-    _ = ledger.finishRead(id, facts: facts, sawUnverified: unverified)
+    _ = ledger.finishRead(id, listed: facts, latest: nil, sawUnverified: unverified)
 }
 
 var ledger = Ledger()
@@ -79,7 +79,7 @@ ledger = Ledger()
 read(&ledger, [x])
 var oldRead = ledger.beginRead()
 ledger.receive(xRefunded)
-_ = ledger.finishRead(oldRead, facts: [x], sawUnverified: false)
+_ = ledger.finishRead(oldRead, listed: [x], latest: nil, sawUnverified: false)
 check("照会の途中で返金されたら、その照会の古い「所有」は使わない", ledger.decision == .revoked(90))
 read(&ledger, [])
 check("返金された取引が一覧から消えても、返金として扱う", ledger.decision == .revoked(90))
@@ -93,7 +93,7 @@ for (name, known, notice, expected) in [
     read(&ledger, known)
     oldRead = ledger.beginRead()
     ledger.receive(notice)
-    _ = ledger.finishRead(oldRead, facts: [], sawUnverified: false)
+    _ = ledger.finishRead(oldRead, listed: [], latest: nil, sawUnverified: false)
     check("照会の開始後に受け取った取引 / \(name)", ledger.decision == expected, "\(ledger.decision)")
 }
 
@@ -105,14 +105,14 @@ check("一覧で返金と分かった取引が一覧から消えても、返金�
 ledger = Ledger()
 oldRead = ledger.beginRead()
 read(&ledger, [x])
-_ = ledger.finishRead(oldRead, facts: [], sawUnverified: false)
+_ = ledger.finishRead(oldRead, listed: [], latest: nil, sawUnverified: false)
 check("先に始めた照会に無くても、後から始めた照会で確認した取引は消さない", ledger.decision == .owned(90))
 
 ledger = Ledger()
 read(&ledger, [x])
 oldRead = ledger.beginRead()
 read(&ledger, [])
-_ = ledger.finishRead(oldRead, facts: [x], sawUnverified: true)
+_ = ledger.finishRead(oldRead, listed: [x], latest: nil, sawUnverified: true)
 check("先に始めた照会が後から終わっても、新しい照会の結果を覆さない", ledger.decision == .none && !ledger.hasUnverified)
 
 // 照会が始めた順と違う順序で終わる場合(F1)
@@ -130,12 +130,12 @@ for (name, known, listed, expected) in [
         var needsReread = false
         var wasOwnedAfterSecond = false
         if isReversed {
-            _ = ledger.finishRead(second, facts: [], sawUnverified: false)
-            needsReread = ledger.finishRead(first, facts: [listed], sawUnverified: false)
+            _ = ledger.finishRead(second, listed: [], latest: nil, sawUnverified: false)
+            needsReread = ledger.finishRead(first, listed: [listed], latest: nil, sawUnverified: false)
             if case .owned = ledger.decision { wasOwnedAfterSecond = true }
         } else {
-            _ = ledger.finishRead(first, facts: [listed], sawUnverified: false)
-            _ = ledger.finishRead(second, facts: [], sawUnverified: false)
+            _ = ledger.finishRead(first, listed: [listed], latest: nil, sawUnverified: false)
+            _ = ledger.finishRead(second, listed: [], latest: nil, sawUnverified: false)
         }
         let order = isReversed ? "後の空の照会が先に終わる" : "始めた順に終わる"
         check("F1 \(name) / \(order)", ledger.decision == expected && !wasOwnedAfterSecond, "\(ledger.decision)")
@@ -190,6 +190,55 @@ read(&ledger, [x, yRefunded])
 read(&ledger, [x])
 check("返金された買い直しが一覧から消えても、それより前の購入の古い署名では解放しない", ledger.decision == .revoked(20))
 
+// latest(for:)だけにある有効な取引。Xcodeのテスト環境では、承認待ち(Ask to Buy)の
+// 取引が有効な取引として返ることがあるため、購入の根拠にしない
+let pending = fact(99, bought: 900, signed: 901)
+ledger = Ledger()
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: pending, sawUnverified: false)
+check("承認待ち: latestだけにある取引では解放しない", ledger.decision == .none)
+read(&ledger, [])
+check("承認待ち: 拒否されて取引が無くなっても無料版のまま", ledger.decision == .none)
+ledger.receive(fact(99, bought: 900, signed: 950))
+check("承認待ち: 承認の通知(updates)で解放する", ledger.decision == .owned(99))
+
+ledger = Ledger()
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: pending, sawUnverified: false)
+read(&ledger, [pending])
+check("承認待ち: 一覧に載れば、承認の通知を逃していても解放する", ledger.decision == .owned(99))
+
+ledger = Ledger()
+read(&ledger, [xRefunded])
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: pending, sawUnverified: false)
+check("承認待ち: 返金後の買い直しが承認待ちでも解放しない", ledger.decision == .revoked(90))
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: xReversed, sawUnverified: false)
+check("返金済みの購入は、latestだけでは有効に戻さない", ledger.decision == .revoked(90))
+
+ledger = Ledger()
+read(&ledger, [x])
+_ = ledger.finishRead(ledger.beginRead(), listed: [x], latest: pending, sawUnverified: false)
+check("承認待ち: 既存の購入は有効なまま、その購入で判定する", ledger.decision == .owned(90))
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: x, sawUnverified: false)
+check("一覧が空でも、latestが既知の購入を有効と示せば維持する", ledger.decision == .owned(90))
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: xRefunded, sawUnverified: false)
+check("返金はlatestだけでも検出する", ledger.decision == .revoked(90))
+
+ledger = Ledger()
+_ = ledger.finishRead(ledger.beginRead(), listed: [], latest: xRefunded, sawUnverified: false)
+check("起動直後でも、latestだけで返金済みと分かる", ledger.decision == .revoked(90))
+
+for newerFirst in [false, true] {
+    ledger = Ledger()
+    let older = ledger.beginRead()
+    let newer = ledger.beginRead()
+    var needsReread = false
+    if newerFirst { _ = ledger.finishRead(newer, listed: [], latest: x, sawUnverified: false) }
+    needsReread = ledger.finishRead(older, listed: [x], latest: x, sawUnverified: false)
+    if !newerFirst { _ = ledger.finishRead(newer, listed: [], latest: x, sawUnverified: false) }
+    if needsReread { _ = ledger.finishRead(ledger.beginRead(), listed: [], latest: x, sawUnverified: false) }
+    check("一覧とlatestが食い違う照会の終わる順を変えても、購入を失わない(\(newerFirst ? "後の照会が先" : "始めた順"))",
+          ledger.decision == .owned(90))
+}
+
 // 無作為な履歴。購入・返金・返金の撤回を進め、署名済みの情報を無作為な順序で
 // (重複も含めて)渡す。すべて渡し終えたら、App Store側の実際の状態と一致すること
 struct Random: RandomNumberGenerator {
@@ -236,7 +285,8 @@ check("無作為な履歴と配送順序\(rounds)通りで、実際の状態と�
 
 // 照会を無作為に重ねる。通知は決まった時点で届き、照会は任意の順序で終わる。
 // 全部終われば、照会を1回ずつ順に行った場合と同じ結論になること。さらに通知が
-// 無い場合は、途中でも、終わった照会のうち最後に始めたものの内容と一致すること
+// 無い場合は、途中でも、終わった照会のうち最後に始めたものの内容と一致すること。
+// 重ねた側の照会には、latestだけにある承認待ちの取引も混ぜ、結論に影響しないことを確かめる
 enum Step { case begin(Int), finish(Int), notice(Fact, Bool) }
 var orderMismatches: [UInt64] = []
 var midMismatches: [UInt64] = []
@@ -246,6 +296,7 @@ for seed in 1...UInt64(rounds) {
     let usesNotices = Bool.random(using: &random)
     let known = [xOlder, x, xLater, xRefunded, xReversed, y, yRefunded]
     var lists: [(facts: [Fact], unverified: Bool)] = []
+    var pendings: [Fact?] = []
     var atomic: [Step] = []
     var mixed: [Step] = []
     var open: [Int] = []
@@ -258,6 +309,7 @@ for seed in 1...UInt64(rounds) {
             let index = lists.count
             let facts = usesNotices ? known.filter { _ in Int.random(in: 0..<5, using: &random) == 0 } : (Bool.random(using: &random) ? [x] : [])
             lists.append((facts, usesNotices && Int.random(in: 0..<5, using: &random) == 0))
+            pendings.append(Bool.random(using: &random) ? pending : nil)
             atomic += [.begin(index), .finish(index)]
             mixed.append(.begin(index))
             open.append(index)
@@ -276,7 +328,8 @@ for seed in 1...UInt64(rounds) {
             case .begin(let index): ids[index] = ledger.beginRead()
             case .notice(let fact, let isPurchase): ledger.receive(fact, isPurchaseResult: isPurchase)
             case .finish(let index):
-                _ = ledger.finishRead(ids[index]!, facts: lists[index].facts, sawUnverified: lists[index].unverified)
+                _ = ledger.finishRead(ids[index]!, listed: lists[index].facts, latest: isChecked ? pendings[index] : nil,
+                                      sawUnverified: lists[index].unverified)
                 lastFinished = max(lastFinished, index)
                 if isChecked && !usesNotices && ledger.decision != (lists[lastFinished].facts.isEmpty ? .none : .owned(90)) {
                     midMismatches.append(seed)
