@@ -134,6 +134,15 @@ final class WFQStoreManager {
     }
 
     private func readTransactions() async {
+        // 待っている間に、後から始めた照会が先に終わって結果が食い違ったら、
+        // どちらが今の状態かを推測せずに照会し直す(続く場合も3回まで)
+        for _ in 0..<3 {
+            guard await readOnce() else { return }
+        }
+    }
+
+    /// 一覧を1回照会して台帳に記録する。返り値は、照会し直す必要があるか。
+    private func readOnce() async -> Bool {
         let readID = ledger.beginRead()
         var facts: [WFQEntitlementLedger.Fact] = []
         var sawUnverified = false
@@ -154,7 +163,7 @@ final class WFQStoreManager {
         case nil:
             break
         }
-        ledger.finishRead(readID, facts: facts, sawUnverified: sawUnverified)
+        return ledger.finishRead(readID, facts: facts, sawUnverified: sawUnverified)
     }
 
     /// この瞬間の台帳から判定し、通し番号を付ける。awaitを挟まないため、番号が
@@ -211,7 +220,7 @@ final class WFQStoreManager {
             return WFQStoreResult(outcome: stop.outcome, entitlement: makeSnapshot())
         }
 
-        ledger.receive(Self.fact(from: transaction))
+        ledger.receive(Self.fact(from: transaction), isPurchaseResult: true)
         await transaction.finish()
         // finish()を待つ間に取り消された場合も含めて、最新の権利を返す
         let latest = await currentEntitlement()

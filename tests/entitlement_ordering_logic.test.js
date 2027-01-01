@@ -234,6 +234,79 @@ async function queryTests() {
   t = await late(() => none(), () => owned(1), "new-first");
   check("C-4 新しい所有 → 古い未購入: 再ロックしない", t.full());
 
+  // 先に始めた照会(Q1)が最後に終わり、いちばん新しい判定になる場合(F3)。
+  // 番号は判定した順に付くため、Q2の判定をQ1より先に作る
+  for (const trigger of ["recheck", "timeout"]) {
+    const overtaken = async (initial, buildSecond, buildFirst) => {
+      const a = await ready(initial());
+      a.m.refreshFromStore();
+      if (trigger === "timeout") { await a.advance(10000); await a.advance(2000); }
+      else a.emit({ recheck: true });
+      a.queries[1].resolve(buildSecond());
+      await tick();
+      a.mid = a.full();
+      a.queries[0].resolve(buildFirst());
+      await tick();
+      return a;
+    };
+    t = await overtaken(() => owned(1), () => owned(1), () => revoked(1));
+    check(`F3-1 ${trigger}) 先に始めた照会で分かった最新の取消を、すぐに反映する`, t.mid && !t.full() && t.queries.length === 2);
+    t = await overtaken(() => owned(1), () => owned(1), () => ({ ...revoked(1), hasUnverified: true }));
+    check(`F3-2 ${trigger}) 未検証の購入を伴う取消も反映する`, !t.full() && t.status() === "unverified");
+    t = await overtaken(() => owned(1), () => owned(1), none);
+    check(`F3-3 ${trigger}) 最新の「権利なし」も反映する`, !t.full() && t.status() === "not_owned");
+    t = await overtaken(none, none, () => owned(1));
+    check(`F3-4 ${trigger}) 最新の所有では解放せず、1回だけ照会し直す`, !t.full() && !t.history.includes(true) && t.queries.length === 3);
+    t.queries[2].resolve(owned(1));
+    await tick();
+    check(`F3-5 ${trigger}) 照会し直して所有と確定すれば解放する`, t.full() && t.queries.length === 3);
+    t = await overtaken(() => owned(1), () => owned(1), () => ({ ...revoked(1), transactionId: undefined }));
+    check(`F3-6 ${trigger}) 不正な応答では状態を変えない`, t.full());
+    await t.advance(600000);
+    check(`F3-7 ${trigger}) 照会を繰り返し続けない`, t.queries.length === 2, t.queries.length);
+  }
+  // 使わなかった判定(3)より古い判定(2)が、新しい照会の応答として届く場合
+  t = await ready();
+  t.m.refreshFromStore();
+  t.emit({ recheck: true });
+  let second = none();
+  t.queries[0].resolve(owned(1));
+  await tick();
+  check("F3-8 新しい照会の応答を待つ間は、解放も照会もしない", !t.full() && t.queries.length === 2);
+  t.queries[1].resolve(second);
+  await tick();
+  check("F3-9 その応答の方が古ければ、もう1回照会する", !t.full() && t.queries.length === 3);
+  t.queries[2].resolve(owned(1));
+  await tick();
+  check("F3-10 その結果を反映する", t.full() && t.queries.length === 3);
+  // 取消(3)を反映した後に、それより古い所有(2)が新しい照会の応答として届く場合
+  t = await ready(owned(1));
+  t.m.refreshFromStore();
+  t.emit({ recheck: true });
+  second = owned(1);
+  t.queries[0].resolve(revoked(1));
+  await tick();
+  check("F3-11 新しい照会の応答を待たずに、取消を反映する", !t.full());
+  t.queries[1].resolve(second);
+  await tick();
+  check("F3-12 後から届いた古い所有では、解放しない", !t.full() && t.history.join() === "false");
+  // 通信復旧の後に始めた照会が終わってから、復旧前に始めた照会が終わる場合
+  for (const [name, initial, buildLate] of [["取消", () => owned(1), () => revoked(1)], ["所有", none, () => owned(1)]]) {
+    t = await ready(initial());
+    const before = t.full();
+    t.m.refreshFromStore();
+    await t.advance(10000);
+    t.events.online();
+    t.queries[1].resolve(initial());
+    await tick();
+    t.queries[0].resolve(buildLate());
+    await tick();
+    check(`F3-13 復旧前の照会の「${name}」はそのまま使わず、必ず照会し直す`, t.full() === before && t.queries.length === 3);
+    t.queries[2].resolve(buildLate());
+    await tick();
+    check(`F3-14 照会し直した結果(${name})を反映する`, t.full() === !before);
+  }
+
   t = await ready();
   t.m.refreshFromStore();
   await t.advance(10000);
@@ -436,6 +509,8 @@ async function payloadTests() {
     ["取引IDの無い取消", () => ({ ...revoked(), transactionId: undefined })], ["検証済みの否定", () => ({ ...none(), verified: true })],
     ["未購入なのに取引ID", () => ({ ...none(), transactionId: "1" })], ["未購入なのに数値の取引ID(R12)", () => ({ ...none(), transactionId: 1 })],
     ["未知の理由", () => ({ ...none(), reason: "x" })], ["通し番号の無い取消", () => ({ ...revoked(), revision: undefined })], ["空", () => null],
+    ["未購入なのに未検証の購入がある(F4)", () => ({ ...none(), hasUnverified: true })],
+    ["未検証なのに未検証の購入が無い(F4)", () => ({ ...unverified(), hasUnverified: false })],
   ]) {
     const t = await ready(owned(1));
     t.emit(build());
@@ -467,6 +542,13 @@ async function payloadTests() {
   t = await ready(owned(1));
   t.emit({ ...revoked(1), hasUnverified: true });
   check("S8 返金に加えて未検証の購入があれば、ロックした上で確認不能と表示する", !t.full() && t.status() === "unverified");
+  for (const build of [none, unverified, () => revoked(1), () => ({ ...revoked(1), hasUnverified: true }), () => ({ ...owned(1), hasUnverified: true })]) {
+    t = await ready();
+    const payload = build();
+    t.emit(payload);
+    check(`F4 対照: 矛盾の無い ${payload.reason}・未検証${payload.hasUnverified ? "あり" : "なし"} は受け付ける`,
+      t.full() === (payload.reason === "owned") && t.queries.length === 0);
+  }
 }
 
 async function pendingTests() {

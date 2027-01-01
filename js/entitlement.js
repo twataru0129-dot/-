@@ -128,6 +128,9 @@ const EntitlementModule = (() => {
   let querySeq = 0;
   let refreshInFlight = null;
   let recheckQueued = false;
+  // 反映しなかった判定の番号。実行中の照会でこれより新しい判定が得られなければ、
+  // もう1回照会する
+  let skippedRevision = 0;
   let retryCount = 0;
   let retryTimer = null;
   let productSeq = 0;
@@ -223,6 +226,8 @@ const EntitlementModule = (() => {
       if (!isTransactionId(payload.transactionId)) return null;
     } else if (state === "none" || state === "unverified") {
       if (payload.transactionId !== undefined) return null;
+      // 未検証の購入があるのに「未購入」、無いのに「未検証」は矛盾している
+      if (payload.hasUnverified !== (state === "unverified")) return null;
     } else {
       return null;
     }
@@ -256,6 +261,22 @@ const EntitlementModule = (() => {
     }
   }
 
+  // 後から始めた照会がある、または通信の復旧前に始めた照会の判定。反映したらtrue。
+  // 先に始めた照会でも、後から終われば、番号が大きい最新の判定になることがある。
+  // ・失効は取りこぼさずに反映する。解放はせず、新しい照会で確かめる
+  // ・復旧前に始めた照会の判定は、失効も含めて反映せず、新しい照会で確かめる
+  function applyOvertakenSnapshot(snapshot, isReconnected) {
+    if (snapshot.revision <= appliedRevision) return false;
+    const { state } = snapshot;
+    if (!isReconnected && (state === "revoked" || state === "none" || (state === "owned" && isOwned()))) {
+      applySnapshot(snapshot);
+      return true;
+    }
+    skippedRevision = Math.max(skippedRevision, snapshot.revision);
+    if (!refreshInFlight) refreshFromStore();
+    return false;
+  }
+
   // 確認できなかった場合。検証済みの権利は維持し、回数を限って確認し直す
   function markCheckFailed(status) {
     if (!isOwned()) setEntitlementState(confirmedState, status || "error");
@@ -274,14 +295,15 @@ const EntitlementModule = (() => {
     querySeq += 1;
     const seq = querySeq;
     const startReconnectCount = reconnectCount;
-    // 後から始めた照会がある場合と、通信が復旧する前に始めた照会は使わない。
-    // どちらも、使わなかった分は新しい照会で確認する
-    const isCurrent = () => seq === querySeq && startReconnectCount === reconnectCount;
+    const isReconnected = () => startReconnectCount !== reconnectCount;
+    const isCurrent = () => seq === querySeq && !isReconnected();
     let timedOut = false;
     const settled = invoke(plugin, "getEntitlement").then(
       (payload) => {
-        if (!isCurrent()) return { ok: false, reason: "superseded" };
         const snapshot = parseSnapshot(payload);
+        if (!isCurrent() && !(snapshot && applyOvertakenSnapshot(snapshot, isReconnected()))) {
+          return { ok: false, reason: "superseded" };
+        }
         if (snapshot) {
           applySnapshot(snapshot);
           return snapshot.state === "unverified" ? { ok: false, reason: "unverified" } : { ok: true };
@@ -320,7 +342,9 @@ const EntitlementModule = (() => {
     const current = startEntitlementQuery(plugin).then((result) => {
       if (refreshInFlight === current) {
         refreshInFlight = null;
-        if (recheckQueued) refreshFromStore();
+        const isUnresolved = skippedRevision > appliedRevision;
+        skippedRevision = 0;
+        if (recheckQueued || isUnresolved) refreshFromStore();
       }
       return result;
     });
