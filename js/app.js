@@ -501,13 +501,16 @@ let purchaseNotice = "";
 const PURCHASE_RESULT_MESSAGES = {
   cancelled: "購入手続きをキャンセルしました。料金は発生していません。",
   pending: "購入は承認待ちです。承認されると、自動的に完全版が解放されます。",
-  in_progress: "処理中です。しばらくお待ちください。",
+  pending_hold: "承認待ちの購入があります。却下された場合は、5分ほどたってから、もう一度お試しください。",
+  in_progress: "前の処理が終わっていません。しばらくたっても変わらない場合は、アプリを再起動してください。",
+  no_response: "処理の完了を確認できませんでした。購入が完了していれば、自動的に完全版が解放されます。",
   network: "ストアに接続できませんでした。通信状況を確認して、もう一度お試しください。",
   price_unavailable: "価格を取得できませんでした。通信状況を確認して、もう一度お試しください。",
   price_changed: "価格が更新されました。表示中の価格を確認して、もう一度お試しください。",
   product_unavailable: "現在、この商品を購入できません。時間をおいてお試しください。",
   payments_not_allowed: "この端末では購入が制限されています。端末の設定をご確認ください。",
   verification_failed: "購入情報を確認できませんでした。時間をおいて「購入を復元する」をお試しください。",
+  revoked: "この購入は返金または取り消しされているため、完全版を利用できません。",
   nothing_to_restore: "復元できる購入が見つかりませんでした。購入時と同じアカウントかご確認ください。",
 };
 
@@ -531,6 +534,7 @@ function purchaseStatusText() {
   if (purchaseNotice) return purchaseNotice;
   const status = EntitlementModule.getStoreState().entitlement;
   if (status === "checking") return "購入状態を確認しています…";
+  if (status === "unverified") return PURCHASE_RESULT_MESSAGES.verification_failed;
   if (status === "error") return "購入状態を確認できませんでした。通信状況を確認して、もう一度お試しください。";
   return "現在は無料体験版をご利用中です。";
 }
@@ -572,9 +576,10 @@ function renderPurchaseCompareScreen() {
   const cta = document.querySelector(".purchase-compare-cta");
   let text = "";
   if (!isNative) text = "Web版は現在、すべての機能を無料でご利用いただけます。";
+  else if (hasFull) text = purchaseStatusText();
   else if (store.operation === "purchase") text = "購入手続きを進めています…";
   else if (store.operation === "restore") text = "購入を確認しています…";
-  else if (hasFull || purchaseNotice || store.entitlement === "error") text = purchaseStatusText();
+  else if (purchaseNotice || store.entitlement === "error" || store.entitlement === "unverified") text = purchaseStatusText();
   if (statusEl) statusEl.textContent = text;
   if (cta) cta.classList.toggle("hidden", !isNative || hasFull);
 }
@@ -725,7 +730,13 @@ function renderPurchaseUI() {
 }
 
 function showPurchaseResult(operation, result) {
-  purchaseNotice = purchaseResultMessage(operation, result);
+  // 結果が届いてからここまでの間に権利が変わっていれば、結果の方が古い。
+  // 「完了」なのにロック中、「対象なし」なのに利用中、とは案内しない
+  const hasFull = EntitlementModule.hasFullVersion();
+  const staleFailure = hasFull && !result.ok
+    && (operation === "purchase" || result.reason === "nothing_to_restore" || result.reason === "revoked");
+  if (result.ok && !hasFull) result = { ok: false, reason: "verification_failed" };
+  purchaseNotice = staleFailure ? "" : purchaseResultMessage(operation, result);
   renderPurchaseUI();
 }
 
@@ -766,8 +777,9 @@ function initMonetizationUI() {
       // 表示された金額を確認してから、もう一度押してもらう
       if (EntitlementModule.getFullVersionPriceLabel() === null) {
         purchaseNotice = "";
-        EntitlementModule.loadProduct().then((result) => {
-          if (!result.ok) showPurchaseResult("purchase", { ok: false, reason: "price_unavailable" });
+        EntitlementModule.loadProduct().then(() => {
+          // 待っている間に別の取得で価格が出ていれば、失敗とは案内しない
+          if (EntitlementModule.getStoreState().product === "error") showPurchaseResult("purchase", { ok: false, reason: "price_unavailable" });
         });
         return;
       }

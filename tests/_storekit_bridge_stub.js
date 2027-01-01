@@ -21,15 +21,15 @@ async function installOwnershipBridge(page) {
       try { return JSON.parse(localStorage.getItem(KEY)).unlocked === true; } catch (e) { return false; }
     };
     const payload = () => (readOwned()
-      ? { entitled: true, verified: true, reason: "owned", productId: "test.full", transactionId: "1" }
-      : { entitled: false, verified: false, reason: "none", productId: "test.full" });
+      ? { entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1" }
+      : { entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" });
     const emit = () => listeners.forEach((cb) => cb(payload()));
 
     window.Capacitor.Plugins = {
       WFQStoreKit: {
         addListener: (name, cb) => { listeners.push(cb); return Promise.resolve({ remove() {} }); },
         getEntitlement: () => Promise.resolve(payload()),
-        getProduct: () => Promise.resolve({ productId: "test.full", displayName: "完全版", displayPrice: "¥400" }),
+        getProduct: () => Promise.resolve({ productId: "com.prototype.wfqapp.fullversion", displayName: "完全版", displayPrice: "¥400" }),
         purchase: () => Promise.resolve({ status: "cancelled" }),
         restore: () => Promise.resolve({ status: "nothing_to_restore", entitlement: payload() }),
       },
@@ -59,10 +59,10 @@ async function installScriptedBridge(page, options) {
       setOwned(owned) { store.owned = owned; sessionStorage.setItem(SESSION_KEY, owned ? "1" : "0"); },
       entitlement(owned) {
         return (owned === undefined ? store.owned : owned)
-          ? { entitled: true, verified: true, reason: "owned", productId: "test.full", transactionId: "1001" }
-          : { entitled: false, verified: false, reason: "none", productId: "test.full" };
+          ? { entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1001" }
+          : { entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" };
       },
-      product() { return { productId: "test.full", displayName: "完全版", displayPrice: store.price }; },
+      product() { return { productId: "com.prototype.wfqapp.fullversion", displayName: "完全版", displayPrice: store.price }; },
       emit(data) { listeners.forEach((cb) => cb(data)); },
       // 応答のタイミングをテスト側が決めるための保留
       defer() {

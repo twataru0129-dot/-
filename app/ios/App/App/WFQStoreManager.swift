@@ -17,6 +17,8 @@ struct WFQEntitlementSnapshot {
     let reason: Reason
     let productID: String
     let transactionID: String?
+    /// 判定を始めた時点の`WFQStoreManager.changeCount`
+    let changeCount: Int
 
     var isEntitled: Bool { reason == .owned }
 
@@ -63,6 +65,14 @@ final class WFQStoreManager {
 
     private var updatesTask: Task<Void, Never>?
     private var isBusy = false
+    /// 取引の更新・購入完了を受け取るたびに増やす。判定の途中で変わったら判定し直す。
+    private var changeCount = 0
+    /// この起動中に取り消しを確認した取引。StoreKitの一覧に古い「所有」が残って
+    /// いても解放しない。取り消しが撤回された場合は、更新通知で取り除く。
+    private var revokedTransactionIDs: Set<UInt64> = []
+    /// この起動中に検証済みとして受け取った有効な取引。購入直後に
+    /// currentEntitlementsとlatestへの反映が遅れている場合だけ使う。
+    private var confirmedTransaction: StoreKit.Transaction?
 
     init(productID: String) {
         self.productID = productID
@@ -87,47 +97,96 @@ final class WFQStoreManager {
     private func handleUpdate(_ result: VerificationResult<StoreKit.Transaction>) async {
         // 検証に失敗した取引では解放せず、finish()もしない
         guard case .verified(let transaction) = result,
-              transaction.productID == productID else { return }
-        var snapshot = await currentEntitlement()
-        if snapshot.reason == .none, transaction.revocationDate == nil {
-            // currentEntitlementsへの反映が遅れている場合に備え、いま届いた
-            // 検証済みの取引そのものを根拠にする
-            snapshot = ownedSnapshot(transaction)
-        }
-        onEntitlementChange?(snapshot)
+              isFullVersion(transaction) else { return }
+        record(transaction)
+        // 取り消し後に正規に買い直していれば、新しい取引により「所有」になる
+        onEntitlementChange?(await currentEntitlement())
         await transaction.finish()
+    }
+
+    /// 検証済みの取引を受け取ったことを記録する。awaitを挟まずに呼ぶこと。
+    private func record(_ transaction: StoreKit.Transaction) {
+        changeCount += 1
+        if transaction.revocationDate == nil {
+            revokedTransactionIDs.remove(transaction.id)
+            confirmedTransaction = transaction
+        } else {
+            markRevoked(transaction)
+        }
+    }
+
+    private func markRevoked(_ transaction: StoreKit.Transaction) {
+        revokedTransactionIDs.insert(transaction.id)
+        if confirmedTransaction?.id == transaction.id {
+            confirmedTransaction = nil
+        }
+    }
+
+    private func isFullVersion(_ transaction: StoreKit.Transaction) -> Bool {
+        transaction.productID == productID && transaction.productType == .nonConsumable
+    }
+
+    /// 完全版を解放してよい取引かどうか。署名の検証は呼び出し元で済ませておく。
+    private func isValid(_ transaction: StoreKit.Transaction) -> Bool {
+        isFullVersion(transaction)
+            && transaction.revocationDate == nil
+            && !revokedTransactionIDs.contains(transaction.id)
     }
 
     /// 現在の購入権利。端末に保存済みの署名付き取引から判定するため、
     /// オフラインでも購入済みの利用者を判定できる。
     func currentEntitlement() async -> WFQEntitlementSnapshot {
+        var snapshot = await evaluateEntitlement()
+        // 判定中に更新が届いた場合、その結果は古い可能性がある。更新が続いても
+        // 終わらなくならないよう、回数を限る
+        for _ in 0..<3 {
+            guard snapshot.changeCount != changeCount else { break }
+            snapshot = await evaluateEntitlement()
+        }
+        return snapshot
+    }
+
+    private func evaluateEntitlement() async -> WFQEntitlementSnapshot {
+        let startCount = changeCount
         var sawUnverified = false
+        var owned: StoreKit.Transaction?
         for await result in StoreKit.Transaction.currentEntitlements {
             switch result {
             case .verified(let transaction):
-                if transaction.productID == productID, transaction.revocationDate == nil {
-                    return ownedSnapshot(transaction)
-                }
+                if isValid(transaction) { owned = transaction }
             case .unverified(let transaction, _):
-                if transaction.productID == productID {
-                    sawUnverified = true
-                }
+                if transaction.productID == productID { sawUnverified = true }
             }
         }
 
-        // 返金・取り消しの判別と、currentEntitlementsの反映遅れへの備え
+        // 取り消しの判別と、currentEntitlementsの反映遅れへの備え
+        var revokedID: UInt64?
         if let latest = await StoreKit.Transaction.latest(for: productID) {
             switch latest {
             case .verified(let transaction):
-                if transaction.revocationDate == nil {
-                    return ownedSnapshot(transaction)
+                if isFullVersion(transaction) {
+                    if transaction.revocationDate != nil { markRevoked(transaction) }
+                    if isValid(transaction) {
+                        owned = owned ?? transaction
+                    } else {
+                        revokedID = transaction.id
+                    }
                 }
-                return snapshot(.revoked, transactionID: String(transaction.id))
             case .unverified:
                 sawUnverified = true
             }
         }
-        return snapshot(sawUnverified ? .unverified : .none)
+
+        // ここから先はawaitを挟まない。待っている間に取り消された取引を除く
+        if let transaction = owned ?? confirmedTransaction, isValid(transaction) {
+            return snapshot(.owned, transactionID: transaction.id, changeCount: startCount)
+        }
+        // 取り消した取引がStoreKitの一覧から消えていても、「未購入」ではなく
+        // 「取り消し」として返す
+        if let revokedID = revokedID ?? owned?.id ?? revokedTransactionIDs.max() {
+            return snapshot(.revoked, transactionID: revokedID, changeCount: startCount)
+        }
+        return snapshot(sawUnverified ? .unverified : .none, changeCount: startCount)
     }
 
     func loadProduct() async throws -> Product {
@@ -165,13 +224,16 @@ final class WFQStoreManager {
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification,
-                      transaction.productID == productID,
+                      isFullVersion(transaction),
                       transaction.revocationDate == nil else {
                     return .failed("verification_failed")
                 }
-                let owned = ownedSnapshot(transaction)
+                // 更新通知で先に取り消しを受け取っていれば、この結果の方が古い
+                if !revokedTransactionIDs.contains(transaction.id) { record(transaction) }
                 await transaction.finish()
-                return .purchased(owned)
+                // finish()を待つ間の変化も含めて、最新の権利を返す
+                let latest = await currentEntitlement()
+                return latest.isEntitled ? .purchased(latest) : .failed("revoked")
             case .userCancelled:
                 return .cancelled
             case .pending:
@@ -201,6 +263,10 @@ final class WFQStoreManager {
             let code = Self.errorCode(for: error)
             return code == "cancelled" ? .cancelled : .failed(code)
         }
+        // App Storeと同期した直後なので、起動中に覚えた取り消しより新しい。
+        // 取り消しが撤回されていれば解放し、取り消されたままなら下の判定で
+        // 改めて取り消しと分かる
+        revokedTransactionIDs.removeAll()
         let synced = await currentEntitlement()
         return synced.isEntitled ? .restored(synced) : .nothingToRestore(synced)
     }
@@ -226,11 +292,16 @@ final class WFQStoreManager {
         return "store_error"
     }
 
-    private func ownedSnapshot(_ transaction: StoreKit.Transaction) -> WFQEntitlementSnapshot {
-        snapshot(.owned, transactionID: String(transaction.id))
-    }
-
-    private func snapshot(_ reason: WFQEntitlementSnapshot.Reason, transactionID: String? = nil) -> WFQEntitlementSnapshot {
-        WFQEntitlementSnapshot(reason: reason, productID: productID, transactionID: transactionID)
+    private func snapshot(
+        _ reason: WFQEntitlementSnapshot.Reason,
+        transactionID: UInt64? = nil,
+        changeCount: Int
+    ) -> WFQEntitlementSnapshot {
+        WFQEntitlementSnapshot(
+            reason: reason,
+            productID: productID,
+            transactionID: transactionID.map { String($0) },
+            changeCount: changeCount
+        )
     }
 }

@@ -13,6 +13,8 @@
 // ・「権利が無い」という回答と「確認できなかった」(通信エラー・応答なし・
 //   不正な応答)を区別する。確認できなかっただけなら、このセッションで
 //   検証済みの権利は取り消さず、未検証の権利を解放することもしない。
+// ・応答と通知の前後が入れ替わっても、古い情報で新しい状態を上書きしない。
+//   順序の規則は「権利の反映順序」の項を参照。
 // ・fail-closed: isNativeApp()の判定が曖昧な場合(window.Capacitorは存在する
 //   がisNativePlatform()が未定義・例外を投げる等)は、native側に倒す(true)。
 //   「Web版は常に無料」というショートカットが、ブリッジ初期化異常時に
@@ -88,27 +90,48 @@ const EntitlementModule = (() => {
   // ストア連携(app/ios/App/App/WFQStoreKitPlugin.swift)
   // ==========================================================
   const STORE_PLUGIN_NAME = "WFQStoreKit";
+  // Info.plistのWFQFullVersionProductIDと同じ値にする(一致は専用テストで検査)
+  const FULL_VERSION_PRODUCT_ID = "com.prototype.wfqapp.fullversion";
   const QUERY_TIMEOUT_MS = 10000;
   const RETRY_DELAYS_MS = [2000, 10000, 30000];
+  // 承認待ちの間、購入の再申請を止める時間。却下はStoreKitから通知されない
+  // ため、永久には止めない
+  const PENDING_HOLD_MS = 5 * 60 * 1000;
+  // 購入・復元の応答がこの時間届かなければ、画面の操作だけを再び可能にする
+  const OPERATION_STALL_MS = 5 * 60 * 1000;
   const LEGACY_PRICE_LABEL = "¥400";
 
-  // ストアが検証した権利。applyEntitlement()以外からは変更しない
+  // ストアが検証した権利。applyEvidence()以外からは変更しない
   let verifiedOwned = false;
-  // "web" | "unsupported" | "checking" | "owned" | "not_owned" | "error"
+  let ownedTransactionId = null;
+  // "web" | "unsupported" | "checking" | "owned" | "not_owned"
+  // | "unverified"(購入情報はあるが検証できない) | "error"(確認できない)
   let entitlementStatus = "checking";
   // "idle" | "loading" | "ready" | "error"
   let productStatus = "idle";
   let product = null;
-  // 実行中の操作。null | "purchase" | "restore"
+  // 実行中の購入・復元。{ name, 開始時点の各番号 } または null
   let activeOperation = null;
-  // 新しい確定情報を反映するたびに増やす。問い合わせ開始時の値と違って
-  // いれば、その応答は古い情報なので捨てる(購入完了の直後に、購入前に
-  // 始めた問い合わせの「未購入」が届いて再ロックされることを防ぐ)
-  let epoch = 0;
+  let pendingSince = null;
+
+  // ---- 権利の反映順序 ----
+  // ・確定情報(所有・未購入・取消)を反映するたびにevidenceVersionを進める。
+  // ・問い合わせの応答は、自分が最後に始めた問い合わせで、かつ開始後に別の
+  //   確定情報が反映されていない場合だけ使う。
+  // ・購入・復元の結果は、開始後に届いた確定情報と照合する。同じ取引の取消は
+  //   所有より優先し、取引を特定しない「未購入」は検証済みの取引を覆さない。
+  //   食い違いがあれば、最新の状態を問い合わせ直す。
+  let evidenceVersion = 0;
+  let ownedVersion = 0;
+  const revokedVersions = new Map(); // 取引ID → 取消を反映した時点の番号
+  let querySeq = 0;
   let refreshInFlight = null;
+  let recheckQueued = false;
   let retryCount = 0;
   let retryTimer = null;
+  let productSeq = 0;
   let productInFlight = null;
+  let subscribedPlugin = null;
 
   const entitlementChangeListeners = [];
   const storeStateListeners = [];
@@ -175,16 +198,23 @@ const EntitlementModule = (() => {
     });
   }
 
-  // ネイティブ側の判定結果を厳密に検査する。形が違うものはnull
-  // (=確認できなかった)とし、解放にも失効にも使わない
+  const isNonEmptyString = (value) => typeof value === "string" && value.trim() !== "";
+
+  // ネイティブ側の判定結果を厳密に検査する。別の商品・矛盾・欠落がある
+  // ものはnull(=確認できなかった)とし、解放にも失効にも使わない。
+  // 署名の検証はStoreKitが行う。ここでの検査はその代わりではない
   function parseEntitlement(payload) {
     if (!payload || typeof payload !== "object") return null;
-    if (payload.entitled === false) return { entitled: false };
-    if (payload.entitled === true && payload.verified === true
-      && typeof payload.productId === "string" && payload.productId
-      && typeof payload.transactionId === "string" && payload.transactionId) {
-      return { entitled: true };
+    if (payload.productId !== FULL_VERSION_PRODUCT_ID) return null;
+    const hasTransaction = isNonEmptyString(payload.transactionId);
+    const transactionId = hasTransaction ? payload.transactionId : null;
+    if (payload.entitled === true && payload.verified === true) {
+      return payload.reason === "owned" && hasTransaction ? { state: "owned", transactionId } : null;
     }
+    if (payload.entitled !== false || payload.verified !== false) return null;
+    if (payload.reason === "none") return hasTransaction ? null : { state: "none", transactionId };
+    if (payload.reason === "revoked") return hasTransaction ? { state: "revoked", transactionId } : null;
+    if (payload.reason === "unverified") return { state: "unverified", transactionId };
     return null;
   }
 
@@ -195,15 +225,26 @@ const EntitlementModule = (() => {
     if (changed) notify(entitlementChangeListeners);
   }
 
-  function applyEntitlement(entitled) {
-    epoch += 1;
+  // 確定情報(owned / none / revoked)を反映する唯一の場所
+  function applyEvidence(evidence) {
+    const owned = evidence.state === "owned";
+    evidenceVersion += 1;
+    if (owned) {
+      ownedVersion = evidenceVersion;
+      revokedVersions.delete(evidence.transactionId);
+      pendingSince = null;
+    } else if (evidence.state === "revoked") {
+      revokedVersions.set(evidence.transactionId, evidenceVersion);
+    }
+    ownedTransactionId = owned ? evidence.transactionId : null;
     retryCount = 0;
     clearTimeout(retryTimer);
-    setEntitlementState(entitled, entitled ? "owned" : "not_owned");
+    setEntitlementState(owned, owned ? "owned" : "not_owned");
   }
 
-  function markCheckFailed() {
-    if (!verifiedOwned) setEntitlementState(false, "error");
+  // 確認できなかった場合。検証済みの権利は維持し、回数を限って確認し直す
+  function markCheckFailed(status) {
+    if (!verifiedOwned) setEntitlementState(false, status || "error");
     if (retryCount >= RETRY_DELAYS_MS.length) return;
     clearTimeout(retryTimer);
     retryTimer = setTimeout(() => { refreshFromStore(); }, RETRY_DELAYS_MS[retryCount]);
@@ -216,53 +257,73 @@ const EntitlementModule = (() => {
   }
 
   function startEntitlementQuery(plugin) {
-    const startEpoch = epoch;
+    querySeq += 1;
+    const seq = querySeq;
+    const startVersion = evidenceVersion;
+    const isCurrent = () => seq === querySeq && startVersion === evidenceVersion;
+    let timedOut = false;
     const settled = invoke(plugin, "getEntitlement").then(
       (payload) => {
-        if (startEpoch !== epoch) return { ok: true, superseded: true };
-        const result = parseEntitlement(payload);
-        if (!result) {
-          markCheckFailed();
-          return { ok: false, reason: "invalid_response" };
+        if (!isCurrent()) return { ok: true, superseded: true };
+        const evidence = parseEntitlement(payload);
+        if (evidence && evidence.state !== "unverified") {
+          applyEvidence(evidence);
+          return { ok: true };
         }
-        applyEntitlement(result.entitled);
-        return { ok: true };
+        if (!timedOut) markCheckFailed(evidence ? "unverified" : "error");
+        return { ok: false, reason: evidence ? "unverified" : "invalid_response" };
       },
       (err) => {
-        if (startEpoch === epoch) markCheckFailed();
+        if (!timedOut && isCurrent()) markCheckFailed();
         return { ok: false, reason: errorCode(err) };
       }
     );
-    // 時間切れの後に届いた応答も、情報が古くなっていなければ反映される
+    // 時間切れの後に届いた応答も、次の問い合わせを始める前で、情報が古く
+    // なっていなければ反映される
     return withTimeout(settled, () => {
-      if (startEpoch === epoch) markCheckFailed();
+      timedOut = true;
+      if (isCurrent()) markCheckFailed();
       return { ok: false, reason: "timeout" };
     });
   }
 
-  // 現在の購入権利をストアに問い合わせる。force=trueは、実行中の問い合わせの
-  // 後で状態が変わった可能性がある場合(ネイティブからの再確認要求)に使う
+  // 現在の購入権利をストアに問い合わせる。force=trueは、実行中の問い合わせを
+  // 無効にして始め直す(ネイティブからの再確認要求など)
   function refreshFromStore(force) {
     if (!isNativeApp()) return Promise.resolve({ ok: true });
     const plugin = getStorePlugin();
     if (!plugin) {
       const reason = missingPluginReason();
-      setEntitlementState(verifiedOwned, reason === "unsupported_platform" ? "unsupported" : "error");
+      if (reason === "unsupported_platform") setEntitlementState(verifiedOwned, "unsupported");
+      else markCheckFailed();
       return Promise.resolve({ ok: false, reason });
     }
+    subscribeToChanges(plugin);
     if (refreshInFlight && force !== true) return refreshInFlight;
-    if (force === true) epoch += 1;
+    // これから始める問い合わせは、予約済みの再確認を兼ねる
+    recheckQueued = false;
     const current = startEntitlementQuery(plugin).then((result) => {
-      if (refreshInFlight === current) refreshInFlight = null;
+      if (refreshInFlight === current) {
+        refreshInFlight = null;
+        if (recheckQueued) refreshFromStore();
+      }
       return result;
     });
     refreshInFlight = current;
     return current;
   }
 
+  // 「いまの状態」を確認し直す。問い合わせの実行中なら、その応答は要求より
+  // 前の状態かもしれないため、終わった後に1回だけ確認する(要求が重なっても1回)
+  function requestRecheck() {
+    if (refreshInFlight) recheckQueued = true;
+    else refreshFromStore();
+  }
+
   function parseProduct(payload) {
     if (!payload || typeof payload !== "object") return null;
-    if (typeof payload.displayPrice !== "string" || !payload.displayPrice.trim()) return null;
+    if (payload.productId !== FULL_VERSION_PRODUCT_ID) return null;
+    if (!isNonEmptyString(payload.displayPrice)) return null;
     return { displayPrice: payload.displayPrice };
   }
 
@@ -273,37 +334,116 @@ const EntitlementModule = (() => {
   }
 
   // 商品情報(表示価格)をストアから取得する。取得済みでも取り直し、
-  // 失敗した場合は古い価格を残さない
-  function loadProduct() {
+  // 失敗した場合は古い価格を残さない。後から始めた取得がある場合、
+  // 先に始めた取得の応答は(届く順序によらず)使わない
+  function loadProduct(force) {
     const plugin = isNativeApp() ? getStorePlugin() : null;
     if (!plugin) {
       if (isNativeApp() && isIosPlatform()) setProduct(null, "error");
       return Promise.resolve({ ok: false, reason: missingPluginReason() });
     }
-    if (productInFlight) return productInFlight;
+    if (productInFlight && force !== true) return productInFlight;
+    productSeq += 1;
+    const seq = productSeq;
     if (!product) setProduct(null, "loading");
     let timedOut = false;
     const settled = invoke(plugin, "getProduct").then(
       (payload) => {
+        if (seq !== productSeq) return { ok: false, reason: "superseded" };
         const parsed = parseProduct(payload);
-        if (timedOut && !parsed) return null;
-        setProduct(parsed, parsed ? "ready" : "error");
+        if (parsed || !timedOut) setProduct(parsed, parsed ? "ready" : "error");
         return parsed ? { ok: true } : { ok: false, reason: "invalid_response" };
       },
       (err) => {
-        if (!timedOut) setProduct(null, "error");
+        if (!timedOut && seq === productSeq) setProduct(null, "error");
         return { ok: false, reason: errorCode(err) };
       }
     );
-    productInFlight = withTimeout(settled, () => {
+    const current = withTimeout(settled, () => {
       timedOut = true;
-      setProduct(null, "error");
+      if (seq === productSeq) setProduct(null, "error");
       return { ok: false, reason: "timeout" };
     }).then((result) => {
-      productInFlight = null;
+      if (productInFlight === current) productInFlight = null;
       return result;
     });
-    return productInFlight;
+    productInFlight = current;
+    return current;
+  }
+
+  // 購入・復元が「権利あり」を返した場合
+  function settleOwnedResult(operation, result) {
+    const evidence = parseEntitlement(result.entitlement);
+    if (!evidence || evidence.state !== "owned") {
+      requestRecheck();
+      return { ok: false, reason: "verification_failed" };
+    }
+    if ((revokedVersions.get(evidence.transactionId) || 0) > operation.startVersion) {
+      // 処理中に同じ取引の取消が届いている。この結果は取消より前のもの
+      requestRecheck();
+      return { ok: false, reason: "revoked" };
+    }
+    const conflicted = evidenceVersion !== operation.startVersion && !verifiedOwned;
+    applyEvidence(evidence);
+    if (conflicted) requestRecheck();
+    return { ok: true, status: result.status };
+  }
+
+  // 復元が「権利なし」を返した場合
+  function settleNothingToRestore(operation, result) {
+    const evidence = parseEntitlement(result.entitlement);
+    if (!evidence || evidence.state === "owned" || evidence.state === "unverified") {
+      // 応答が不正、または検証できない。未購入とは断定しない
+      if (!verifiedOwned) setEntitlementState(false, "unverified");
+      requestRecheck();
+      return { ok: false, reason: "verification_failed" };
+    }
+    const reason = evidence.state === "revoked" ? "revoked" : "nothing_to_restore";
+    const ownedDuringOperation = verifiedOwned && ownedVersion > operation.startVersion;
+    const sameTransaction = evidence.state === "revoked" && evidence.transactionId === ownedTransactionId;
+    if (ownedDuringOperation && !sameTransaction) {
+      requestRecheck();
+      return { ok: false, reason };
+    }
+    applyEvidence(evidence);
+    return { ok: false, reason };
+  }
+
+  function settlePriceChanged(operation, result) {
+    const parsed = parseProduct(result.product);
+    if (productSeq === operation.startProductSeq && parsed) {
+      productSeq += 1; // 取得中の古い価格を無効にする
+      productInFlight = null;
+      setProduct(parsed, "ready");
+    } else {
+      // 処理中に価格を取得し直しているため、どちらが新しいか分からない
+      loadProduct(true);
+    }
+    return { ok: false, reason: "price_changed" };
+  }
+
+  function settleOperation(operation, result) {
+    const status = result && typeof result === "object" ? result.status : null;
+    let outcome;
+    if (status === "purchased" || status === "already_owned" || status === "restored") {
+      outcome = settleOwnedResult(operation, result);
+    } else if (status === "nothing_to_restore") {
+      outcome = settleNothingToRestore(operation, result);
+    } else if (status === "price_changed") {
+      outcome = settlePriceChanged(operation, result);
+    } else if (status === "cancelled" || status === "pending") {
+      outcome = { ok: false, reason: status };
+    } else {
+      outcome = { ok: false, reason: status === "failed" ? errorCode(result) : "store_error" };
+      if (outcome.reason === "verification_failed" || outcome.reason === "revoked") requestRecheck();
+    }
+    // 処理中に別の経路(承認の通知など)で購入済みと確定していれば、遅れて
+    // 届いた「キャンセル」「対象なし」などの結果は案内しない
+    if (!outcome.ok && verifiedOwned && ownedVersion > operation.startVersion) {
+      outcome = { ok: true, status: operation.name === "restore" ? "restored" : "already_owned" };
+    }
+    if (operation.name === "purchase") pendingSince = outcome.reason === "pending" ? Date.now() : null;
+    return outcome;
   }
 
   // 購入・復元の共通処理。同時に1つだけ実行し、解放は検証済みの権利が
@@ -312,41 +452,47 @@ const EntitlementModule = (() => {
     const plugin = getStorePlugin();
     if (!plugin) return Promise.resolve({ ok: false, reason: missingPluginReason() });
     if (activeOperation) return Promise.resolve({ ok: false, reason: "in_progress" });
-    activeOperation = name;
+    const operation = { name, startVersion: evidenceVersion, startProductSeq: productSeq };
+    activeOperation = operation;
     notify(storeStateListeners);
-    return invoke(plugin, name, options).then(
-      (result) => {
-        const status = result && typeof result === "object" ? result.status : null;
-        if (status === "purchased" || status === "already_owned" || status === "restored") {
-          const entitlement = parseEntitlement(result.entitlement);
-          if (!entitlement || !entitlement.entitled) return { ok: false, reason: "verification_failed" };
-          applyEntitlement(true);
-          return { ok: true, status };
-        }
-        if (status === "nothing_to_restore") {
-          const entitlement = parseEntitlement(result.entitlement);
-          if (entitlement && !entitlement.entitled) applyEntitlement(false);
-          return { ok: false, reason: status };
-        }
-        if (status === "price_changed") {
-          const parsed = parseProduct(result.product);
-          setProduct(parsed, parsed ? "ready" : "error");
-          return { ok: false, reason: status };
-        }
-        if (status === "cancelled" || status === "pending") return { ok: false, reason: status };
-        return { ok: false, reason: status === "failed" ? errorCode(result) : "store_error" };
-      },
-      (err) => ({ ok: false, reason: errorCode(err) })
-    ).then((outcome) => {
+    const release = () => {
+      if (activeOperation !== operation) return;
       activeOperation = null;
       notify(storeStateListeners);
-      return outcome;
+    };
+    return new Promise((resolve) => {
+      // 応答が無いまま操作不能になることを防ぐ。ネイティブ側の処理は止めず
+      // (二重実行はネイティブ側でも拒否される)、遅れて届いた結果は反映する
+      const stallTimer = setTimeout(() => {
+        release();
+        requestRecheck();
+        resolve({ ok: false, reason: "no_response" });
+      }, OPERATION_STALL_MS);
+      invoke(plugin, name, options).then(
+        (result) => settleOperation(operation, result),
+        (err) => settleOperation(operation, { status: "failed", code: errorCode(err) })
+      ).then((outcome) => {
+        clearTimeout(stallTimer);
+        release();
+        resolve(outcome);
+      });
     });
+  }
+
+  function isPurchasePending() {
+    if (pendingSince === null) return false;
+    const elapsed = Date.now() - pendingSince;
+    return elapsed >= 0 && elapsed < PENDING_HOLD_MS;
   }
 
   function purchaseFullVersion() {
     if (!isNativeApp()) return Promise.resolve({ ok: false, reason: "web" });
     if (verifiedOwned) return Promise.resolve({ ok: true, status: "already_owned" });
+    if (isPurchasePending()) {
+      // 承認待ちの申請を重ねない。承認済みなら、この確認で解放される
+      requestRecheck();
+      return Promise.resolve({ ok: false, reason: "pending_hold" });
+    }
     if (getStorePlugin() && !product) return Promise.resolve({ ok: false, reason: "price_unavailable" });
     return runStoreOperation("purchase", product ? { expectedDisplayPrice: product.displayPrice } : {});
   }
@@ -369,7 +515,7 @@ const EntitlementModule = (() => {
     return {
       entitlement: isNativeApp() ? entitlementStatus : "web",
       product: productStatus,
-      operation: activeOperation,
+      operation: activeOperation ? activeOperation.name : null,
     };
   }
 
@@ -429,34 +575,38 @@ const EntitlementModule = (() => {
   // 別端末での購入・バックグラウンドからの復帰) ②画面の復帰 ③再接続
   // ==========================================================
   function handleNativeChange(payload) {
-    const result = parseEntitlement(payload);
-    if (result) applyEntitlement(result.entitled);
+    const evidence = parseEntitlement(payload);
+    if (evidence && evidence.state !== "unverified") applyEvidence(evidence);
     else refreshFromStore(true);
+  }
+
+  function subscribeToChanges(plugin) {
+    if (subscribedPlugin === plugin) return;
+    subscribedPlugin = plugin;
+    try {
+      plugin.addListener("entitlementChanged", handleNativeChange);
+    } catch (e) {
+      /* noop: 通知が使えなくても、復帰時の再確認で検知できる */
+    }
   }
 
   function recheck() {
     retryCount = 0;
-    refreshFromStore();
+    requestRecheck();
   }
 
   function startStoreSync() {
     if (!isNativeApp()) return;
-    const plugin = getStorePlugin();
-    if (plugin) {
-      try {
-        // 問い合わせより先に登録し、その間の変化を取りこぼさない
-        plugin.addListener("entitlementChanged", handleNativeChange);
-      } catch (e) {
-        /* noop: 通知が使えなくても、復帰時の再確認で検知できる */
-      }
-    }
+    // 問い合わせより先に通知を登録し、その間の変化を取りこぼさない
     refreshFromStore();
     loadProduct();
-    if (!plugin) return;
+    // iOSでプラグインの準備が遅れた場合も、再試行や復帰時に回復できるように
+    // する。課金プラグインが無い環境(Android版)では監視しない
+    if (!getStorePlugin() && !isIosPlatform()) return;
     window.addEventListener("focus", recheck);
     window.addEventListener("online", () => {
       recheck();
-      if (!product) loadProduct();
+      if (!product) loadProduct(true);
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") recheck();
