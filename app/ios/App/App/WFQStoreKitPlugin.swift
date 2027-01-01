@@ -83,35 +83,33 @@ public class WFQStoreKitPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         withManager(call) { manager in
             let scene = self.bridge?.viewController?.view.window?.windowScene
-            switch await manager.purchase(expectedDisplayPrice: expectedDisplayPrice, in: scene) {
-            case .purchased(let snapshot):
-                call.resolve(["status": "purchased", "entitlement": snapshot.payload])
-            case .alreadyOwned(let snapshot):
-                call.resolve(["status": "already_owned", "entitlement": snapshot.payload])
-            case .priceChanged(let product):
-                call.resolve(["status": "price_changed", "product": Self.productPayload(product)])
-            case .cancelled:
-                call.resolve(["status": "cancelled"])
-            case .pending:
-                call.resolve(["status": "pending"])
-            case .failed(let code):
-                call.resolve(["status": "failed", "code": code])
+            let result = await manager.purchase(expectedDisplayPrice: expectedDisplayPrice, in: scene)
+            var data: [String: Any]
+            switch result.outcome {
+            case .purchased: data = ["status": "purchased"]
+            case .alreadyOwned: data = ["status": "already_owned"]
+            case .priceChanged(let product): data = ["status": "price_changed", "product": Self.productPayload(product)]
+            case .cancelled: data = ["status": "cancelled"]
+            case .pending: data = ["status": "pending"]
+            case .failed(let code): data = ["status": "failed", "code": code]
             }
+            data["entitlement"] = result.entitlement?.payload
+            call.resolve(data)
         }
     }
 
     @objc func restore(_ call: CAPPluginCall) {
         withManager(call) { manager in
-            switch await manager.restore() {
-            case .restored(let snapshot):
-                call.resolve(["status": "restored", "entitlement": snapshot.payload])
-            case .nothingToRestore(let snapshot):
-                call.resolve(["status": "nothing_to_restore", "entitlement": snapshot.payload])
-            case .cancelled:
-                call.resolve(["status": "cancelled"])
-            case .failed(let code):
-                call.resolve(["status": "failed", "code": code])
+            let result = await manager.restore()
+            var data: [String: Any]
+            switch result.outcome {
+            case .restored: data = ["status": "restored"]
+            case .nothingToRestore: data = ["status": "nothing_to_restore"]
+            case .cancelled: data = ["status": "cancelled"]
+            case .failed(let code): data = ["status": "failed", "code": code]
             }
+            data["entitlement"] = result.entitlement?.payload
+            call.resolve(data)
         }
     }
 

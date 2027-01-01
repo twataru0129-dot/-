@@ -1,8 +1,11 @@
 // 販売・課金対応 第4段階A: 購入権利・価格の「順序」の専用テスト(ブラウザ不要)。
 //
 // js/entitlement.jsの実物をNodeのvmで動かし、時刻・応答・通知の順序を
-// テスト側で決める。前半は個別の順序、後半は無作為に作った順序で、最後に
-// 必ずストアの実際の状態と一致することを確かめる。
+// テスト側で決める。
+//
+// 権利の判定(owned()など)は、作った順に通し番号が付く。「古い判定が遅れて
+// 届く」状況は、先に作った判定を後から渡して表す。最終状態だけでなく、配送の
+// たびに、途中で一瞬でも古い状態へ戻っていないことを確かめる。
 "use strict";
 
 const vm = require("vm");
@@ -11,10 +14,18 @@ const path = require("path");
 
 const source = fs.readFileSync(path.join(__dirname, "../js/entitlement.js"), "utf8") + "\n;EntitlementModule";
 const PID = "com.prototype.wfqapp.fullversion";
-const owned = (id) => ({ entitled: true, verified: true, reason: "owned", productId: PID, transactionId: String(id || 1) });
-const revoked = (id) => ({ entitled: false, verified: false, reason: "revoked", productId: PID, transactionId: String(id || 1) });
-const none = () => ({ entitled: false, verified: false, reason: "none", productId: PID });
-const unverified = () => ({ ...none(), reason: "unverified" });
+let revision = 0;
+const snapshot = (reason, transactionId) => {
+  revision += 1;
+  const isOwned = reason === "owned";
+  const payload = { revision, hasUnverified: false, entitled: isOwned, verified: isOwned, reason, productId: PID };
+  if (transactionId !== undefined) payload.transactionId = String(transactionId);
+  return payload;
+};
+const owned = (id) => snapshot("owned", id || 1);
+const revoked = (id) => snapshot("revoked", id || 1);
+const none = () => snapshot("none");
+const unverified = () => ({ ...snapshot("unverified"), hasUnverified: true });
 const price = (displayPrice) => ({ productId: PID, displayPrice });
 
 // 待ち続けたまま終了した場合に、成功扱いにしない
@@ -77,96 +88,134 @@ async function ready(state) {
 }
 
 async function operationTests() {
-  let t = await ready();
-  let r = t.m.purchaseFullVersion();
-  t.emit(revoked(1));
-  t.purchases[0].resolve({ status: "purchased", entitlement: owned(1) });
-  let out = await r;
-  check("A-1 取消 → 古い購入成功: 解放せず、一瞬も解放しない", !t.full() && !t.history.includes(true) && out.reason === "revoked", out);
-  check("A-2 食い違いの後、最新の状態を問い合わせ直す", t.queries.length === 1);
+  // [名前, 始める操作, 途中の通知, 操作の結果(通知より古い/新しい判定), 期待]
+  const run = async (kind, build) => {
+    const t = await ready();
+    const r = kind === "restore" ? t.m.restorePurchases() : t.m.purchaseFullVersion();
+    const { notice, result } = build();
+    t.emit(notice);
+    (kind === "restore" ? t.restores : t.purchases)[0].resolve(result);
+    t.out = await r;
+    return t;
+  };
+  const success = (kind, entitlement) => ({ status: kind === "restore" ? "restored" : "purchased", entitlement });
 
-  t = await ready();
-  r = t.m.purchaseFullVersion();
-  t.purchases[0].resolve({ status: "purchased", entitlement: owned(1) });
-  out = await r;
-  check("A-3 逆順) 購入成功: 解放する", t.full() && out.ok);
-  t.emit(revoked(1));
-  check("A-4 逆順) 購入成功 → 取消: 失効する", !t.full());
-
-  t = await ready();
-  r = t.m.purchaseFullVersion();
-  t.emit(revoked(1));
-  t.purchases[0].resolve({ status: "purchased", entitlement: owned(2) });
-  out = await r;
-  check("A-5 以前の取引の取消中に、正規に買い直した取引は解放する", t.full() && out.ok);
-
-  t = await ready(revoked(1));
-  r = t.m.restorePurchases();
-  t.restores[0].resolve({ status: "restored", entitlement: owned(1) });
-  out = await r;
-  check("A-6 取消の撤回後に始めた復元は、同じ取引でも解放する", t.full() && out.ok);
-
-  t = await ready();
-  r = t.m.restorePurchases();
-  t.emit(owned(1));
-  t.restores[0].resolve({ status: "nothing_to_restore", entitlement: none() });
-  out = await r;
-  check("B-1 所有の通知 → 古い「対象なし」: 再ロックせず、成功として案内する", t.full() && !t.history.includes(false) && out.status === "restored", out);
-  check("B-2 食い違いの後、最新の状態を問い合わせ直す", t.queries.length === 1);
-
-  t = await ready();
-  r = t.m.restorePurchases();
-  t.restores[0].resolve({ status: "nothing_to_restore", entitlement: none() });
-  out = await r;
-  t.emit(owned(1));
-  check("B-3 逆順) 「対象なし」 → 所有の通知: 解放する", t.full() && out.reason === "nothing_to_restore");
-
-  t = await ready();
-  r = t.m.restorePurchases();
-  t.emit(revoked(1));
-  t.restores[0].resolve({ status: "restored", entitlement: owned(1) });
-  out = await r;
-  check("B-4 取消 → 古い復元成功: 解放しない", !t.full() && out.reason === "revoked");
-
-  t = await ready(owned(1));
-  r = t.m.restorePurchases();
-  t.restores[0].resolve({ status: "nothing_to_restore", entitlement: revoked(1) });
-  out = await r;
-  check("B-5 復元で返金が判明: 失効し、返金として案内する", !t.full() && out.reason === "revoked");
-
-  for (const result of [{ status: "cancelled" }, { status: "pending" }, { status: "failed", code: "network" }]) {
-    t = await ready();
-    r = t.m.purchaseFullVersion();
-    t.emit(owned(1));
-    t.purchases[0].resolve(result);
-    out = await r;
-    check(`B-6 処理中に購入済みと確定 → 古い「${result.status}」: 失敗と案内しない`, t.full() && out.status === "already_owned", out);
+  for (const kind of ["purchase", "restore"]) {
+    let t = await run(kind, () => { const old = owned(1); return { notice: revoked(1), result: success(kind, old) }; });
+    check(`A-1 ${kind}) 取消の後に、同じ取引の古い成功: 一瞬も解放しない`, !t.full() && !t.history.includes(true) && t.out.reason === "revoked", t.out);
+    t = await run(kind, () => { const old = owned(1); return { notice: revoked(2), result: success(kind, old) }; });
+    check(`A-2 ${kind}) 取消の後に、別の取引の古い成功: 一瞬も解放しない(R2・R34)`, !t.full() && !t.history.includes(true) && t.out.reason === "revoked", t.out);
+    t.queries[0].reject({ code: "network" });
+    await tick();
+    await t.advance(600000);
+    check(`A-3 ${kind}) その後の確認がすべて失敗しても、解放しない(R2b)`, !t.full() && !t.history.includes(true));
+    t = await run(kind, () => ({ notice: revoked(1), result: success(kind, owned(2)) }));
+    check(`A-4 ${kind}) 対照: 取消の後の正規の再購入は解放する(R36)`, t.full() && t.out.ok);
+    t = await run(kind, () => ({ notice: revoked(1), result: success(kind, owned(1)) }));
+    check(`A-5 ${kind}) 対照: 取消が撤回されれば、同じ取引でも解放する`, t.full() && t.out.ok);
+    t.emit(revoked(1));
+    check(`A-6 ${kind}) 成功の後の新しい取消で失効する`, !t.full());
   }
 
+  let t = await run("restore", () => { const old = revoked(1); return { notice: owned(1), result: { status: "nothing_to_restore", entitlement: old } }; });
+  check("B-1 所有の後に、同じ取引の古い取消: 一瞬もロックしない(R1)", t.full() && !t.history.includes(false));
+  check("B-2 権利があっても、復元が成功したとは報告しない", t.out.ok === false && t.out.reason === "revoked", t.out);
+  t = await run("restore", () => ({ notice: owned(1), result: { status: "nothing_to_restore", entitlement: revoked(1) } }));
+  check("B-3 対照: 所有の後の新しい取消では失効する(R35)", !t.full() && t.out.reason === "revoked");
+  t = await run("restore", () => { const old = none(); return { notice: owned(1), result: { status: "nothing_to_restore", entitlement: old } }; });
+  check("B-4 所有の後に、古い「対象なし」: 一瞬もロックしない", t.full() && !t.history.includes(false) && !t.out.ok);
+
   t = await ready();
-  t.m.refreshFromStore();
-  r = t.m.purchaseFullVersion();
-  t.queries.shift().resolve(none());
+  let r = t.m.restorePurchases();
+  t.emit(owned(1));
+  const old = revoked(1);
+  const fresh = owned(1);
+  await t.advance(5 * 60 * 1000);
+  await r;
+  t.queries[0].resolve(fresh);
   await tick();
-  t.purchases[0].resolve({ status: "purchased", entitlement: owned(1) });
-  out = await r;
-  check("B-7 購入中の再確認が「未購入」でも、検証済みの購入は解放する", t.full() && out.ok);
-  check("B-8 その場合も最新の状態を確認し直す", t.queries.length === 1);
+  t.restores[0].resolve({ status: "nothing_to_restore", entitlement: old });
+  await tick();
+  check("B-5 応答が無かった復元の古い取消が、確認の後に届いてもロックしない(R8)", t.full() && !t.history.includes(false));
+
+  // 権利の状態と操作の成否の分離
+  for (const [name, result, reason] of [
+    ["purchase", { status: "cancelled" }, "cancelled"], ["purchase", { status: "pending" }, "pending"],
+    ["purchase", { status: "failed", code: "network" }, "network"], ["restore", { status: "failed", code: "network" }, "network"],
+    ["restore", { status: "cancelled" }, "cancelled"],
+  ]) {
+    t = await run(name, () => ({ notice: owned(1), result }));
+    check(`B-6 ${name}が「${result.status}」なら、別の経路で権利が確定していても成功と報告しない(R25)`, t.full() && !t.out.ok && t.out.reason === reason, t.out);
+  }
+  t = await run("restore", () => { const u = unverified(); return { notice: owned(1), result: { status: "nothing_to_restore", entitlement: u } }; });
+  check("B-7 未検証の復元を、別の経路の権利で成功に変えない(R33)", t.full() && t.out.reason === "verification_failed", t.out);
+  t = await run("purchase", () => ({ notice: none(), result: { status: "failed", code: "network", entitlement: owned(1) } }));
+  check("B-8 操作が失敗でも、添えられた新しい権利は反映する", t.full() && !t.out.ok && t.out.reason === "network");
 
   t = await ready();
   t.m.refreshFromStore();
   r = t.m.purchaseFullVersion();
+  const before = none();
   t.purchases[0].resolve({ status: "purchased", entitlement: owned(1) });
   await r;
-  t.queries.shift().resolve(none());
+  t.queries.shift().resolve(before);
   await tick();
-  check("B-9 購入前に始めた確認の「未購入」が購入後に届いても、再ロックしない", t.full());
+  check("B-9 購入前の「未購入」が購入後に届いても、再ロックしない", t.full() && !t.history.includes(false));
+}
+
+// 発生順に並べた判定を、あらゆる順序・経路で届ける。届けるたびに、それまでに
+// 届いた中で最も新しい判定と一致すること
+async function permutationTests() {
+  const permute = (list) => (list.length < 2 ? [list]
+    : list.flatMap((x, i) => permute([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [x, ...rest])));
+  const histories = {
+    "購入→返金": () => [owned(7), revoked(7)],
+    "購入→返金→撤回": () => [owned(7), revoked(7), owned(7)],
+    "購入→返金→再購入": () => [owned(7), revoked(7), owned(3)],
+    "返金→再購入→再び返金": () => [revoked(7), owned(3), revoked(3)],
+    "未購入→購入→返金→再購入": () => [none(), owned(7), revoked(7), owned(3)],
+  };
+  const asResult = (kind, e) => {
+    if (e.entitled) return { status: kind === "restore" ? "restored" : "purchased", entitlement: e };
+    return kind === "restore" ? { status: "nothing_to_restore", entitlement: e } : { status: "failed", code: "store_error", entitlement: e };
+  };
+  for (const [name, build] of Object.entries(histories)) {
+    let count = 0;
+    const bad = [];
+    const size = build().length;
+    for (const kind of ["notice", "query", "purchase", "restore"]) {
+      for (let index = 0; index < (kind === "notice" ? 1 : size); index += 1) {
+        for (const order of permute([...Array(size).keys()])) {
+          const t = await ready();
+          const events = build();
+          if (kind === "query") t.m.refreshFromStore();
+          if (kind === "purchase") t.m.purchaseFullVersion();
+          if (kind === "restore") t.m.restorePurchases();
+          let newest = null;
+          for (const k of order) {
+            const e = events[k];
+            if (kind === "notice" || k !== index) t.emit(e);
+            else if (kind === "query") t.queries[0].resolve(e);
+            else (kind === "purchase" ? t.purchases : t.restores)[0].resolve(asResult(kind, e));
+            await tick();
+            if (!newest || e.revision > newest.revision) newest = e;
+            if (t.full() !== newest.entitled) bad.push({ kind, index, order });
+          }
+          // 状態の変化は、新しい判定が届いたときにしか起きない
+          count += 1;
+        }
+      }
+    }
+    check(`P ${name}: ${count}通りの経路と順序で、途中も含めて常に最新の判定と一致する`, bad.length === 0, { count: bad.length, first: bad[0] });
+  }
 }
 
 async function queryTests() {
   // 時間切れ後に始め直した確認と、最初の確認の応答が前後する場合
-  const late = async (first, second, order) => {
+  const late = async (buildFirst, buildSecond, order) => {
     const t = await ready();
+    const first = buildFirst();
+    const second = buildSecond();
     t.m.refreshFromStore();
     await t.advance(10000);
     await t.advance(2000);
@@ -176,13 +225,13 @@ async function queryTests() {
     await tick();
     return t;
   };
-  let t = await late(owned(1), revoked(1), "old-first");
+  let t = await late(() => owned(1), () => revoked(1), "old-first");
   check("C-1 古い所有 → 新しい取消: 一瞬も解放しない", !t.full() && !t.history.includes(true));
-  t = await late(owned(1), revoked(1), "new-first");
+  t = await late(() => owned(1), () => revoked(1), "new-first");
   check("C-2 新しい取消 → 古い所有: 解放しない", !t.full() && !t.history.includes(true));
-  t = await late(none(), owned(1), "old-first");
+  t = await late(() => none(), () => owned(1), "old-first");
   check("C-3 古い未購入 → 新しい所有: 解放する", t.full() && t.mid === false);
-  t = await late(none(), owned(1), "new-first");
+  t = await late(() => none(), () => owned(1), "new-first");
   check("C-4 新しい所有 → 古い未購入: 再ロックしない", t.full());
 
   t = await ready();
@@ -245,10 +294,41 @@ async function recheckTests() {
   t = await ready();
   t.m.refreshFromStore();
   t.events.focus();
+  const outdated = none();
   t.emit(owned(1));
-  t.queries[0].resolve(none());
+  t.queries[0].resolve(outdated);
   await tick();
-  check("E-5 通知で古くなった応答は捨て、予約した再確認は行う", t.full() && t.queries.length === 2);
+  check("E-5 通知で古くなった応答は捨て、予約した再確認は行う", t.full() && !t.history.includes(false) && t.queries.length === 2);
+
+  t = await ready();
+  t.m.refreshFromStore();
+  t.events.online();
+  t.queries[0].resolve(owned(1));
+  await tick();
+  check("E-12 通信復旧の前に始めた照会の「所有」では解放せず、照会し直す(R23)", !t.full() && t.history.length === 0 && t.queries.length === 2);
+  for (const wait of [2000, 10000, 30000, 60000]) {
+    t.queries[t.queries.length - 1].reject({ code: "network" });
+    await tick();
+    await t.advance(wait);
+  }
+  check("E-13 復旧後の確認がすべて失敗しても、復旧前の結果は使わない(R28)", !t.full() && t.queries.length === 5, t.queries.length);
+  t = await ready(owned(1));
+  t.m.refreshFromStore();
+  t.events.online();
+  t.queries[0].resolve(revoked(1));
+  await tick();
+  check("E-14 復旧前の照会の「取消」でも、確認し直すまで状態を変えない", t.full() && t.queries.length === 2);
+  t.queries[1].resolve(revoked(1));
+  await tick();
+  check("E-15 復旧後の照会で取消と確定すれば失効する", !t.full());
+  t = await ready();
+  t.m.refreshFromStore();
+  t.events.online();
+  t.queries[0].resolve(owned(1));
+  await tick();
+  t.queries[1].resolve(owned(1));
+  await tick();
+  check("E-16 復旧後の照会で所有と確定すれば解放する", t.full());
 
   t = await ready();
   t.m.refreshFromStore();
@@ -333,34 +413,65 @@ async function priceTests() {
 }
 
 async function payloadTests() {
-  for (const [label, bad] of [
-    ["別の商品", { ...owned(), productId: "other" }], ["取消なのに所有", { ...owned(), reason: "revoked" }],
-    ["未検証なのに所有", { ...owned(), verified: false }], ["取引IDなし", { ...owned(), transactionId: undefined }],
-    ["理由なし", { ...owned(), reason: undefined }], ["空の取引ID", { ...owned(), transactionId: " " }],
+  const MAX = "18446744073709551615";
+  for (const [label, change] of [
+    ["別の商品", { productId: "other" }], ["取消なのに所有", { reason: "revoked" }], ["未検証なのに所有", { verified: false }],
+    ["entitledが真偽値でない", { entitled: 1 }], ["理由なし", { reason: undefined }], ["取引IDなし", { transactionId: undefined }],
+    ["空の取引ID", { transactionId: " " }], ["数字でない取引ID(R11)", { transactionId: "bad" }], ["数値型の取引ID", { transactionId: 1 }],
+    ["先頭が0の取引ID", { transactionId: "01" }], ["負の取引ID", { transactionId: "-1" }], ["64ビットを超える取引ID", { transactionId: "18446744073709551616" }],
+    ["改行を含む取引ID", { transactionId: "1\n" }], ["通し番号なし", { revision: undefined }], ["通し番号が文字列", { revision: "999999999" }],
+    ["通し番号が小数", { revision: 999999999.5 }], ["通し番号が無限大", { revision: Infinity }], ["未検証の有無が無い", { hasUnverified: undefined }],
   ]) {
     const t = await ready();
-    t.emit(bad);
-    check(`F 解放しない: ${label}`, !t.full() && t.queries.length === 1);
+    t.emit({ ...owned(), ...change });
+    check(`F 解放せず確認し直す: ${label}`, !t.full() && t.queries.length === 1);
   }
-  for (const [label, bad] of [
-    ["否定だけ", { entitled: false }], ["別の商品の未購入", { ...none(), productId: "other" }], ["取引IDの無い取消", { ...revoked(), transactionId: undefined }],
-    ["検証済みの否定", { ...none(), verified: true }], ["未購入なのに取引ID", { ...none(), transactionId: "1" }], ["未知の理由", { ...none(), reason: "x" }], ["空", null],
+  for (const id of ["0", "1", "2000000123456789", MAX]) {
+    const t = await ready();
+    t.emit({ ...owned(), transactionId: id });
+    check(`F 対照: 正規の取引ID ${id} は受け付ける`, t.full());
+  }
+  for (const [label, build] of [
+    ["否定だけ", () => ({ entitled: false })], ["別の商品の未購入", () => ({ ...none(), productId: "other" })],
+    ["取引IDの無い取消", () => ({ ...revoked(), transactionId: undefined })], ["検証済みの否定", () => ({ ...none(), verified: true })],
+    ["未購入なのに取引ID", () => ({ ...none(), transactionId: "1" })], ["未購入なのに数値の取引ID(R12)", () => ({ ...none(), transactionId: 1 })],
+    ["未知の理由", () => ({ ...none(), reason: "x" })], ["通し番号の無い取消", () => ({ ...revoked(), revision: undefined })], ["空", () => null],
   ]) {
     const t = await ready(owned(1));
-    t.emit(bad);
+    t.emit(build());
     check(`H 失効させず確認し直す: ${label}`, t.full() && t.queries.length === 1);
   }
-  for (const [label, entitlement] of [["未検証", unverified()], ["欠落", undefined], ["矛盾", owned(1)]]) {
+
+  for (const [label, build] of [["欠落", () => undefined], ["矛盾", () => owned(1)], ["未検証", unverified]]) {
     const t = await ready();
     const r = t.m.restorePurchases();
-    t.restores[0].resolve({ status: "nothing_to_restore", entitlement });
+    t.restores[0].resolve({ status: "nothing_to_restore", entitlement: build() });
     const out = await r;
+    const status = t.status();
+    await t.advance(2000);
     check(`L 復元の「対象なし」が${label}: 確認不能として案内し、確認し直す`,
-      out.reason === "verification_failed" && !t.full() && t.status() === "unverified" && t.queries.length === 1, out);
+      out.reason === "verification_failed" && !t.full() && status === "unverified" && t.queries.length === 1, out);
   }
+  for (const [name, status] of [["restore", "purchased"], ["restore", "already_owned"], ["restore", "pending"], ["restore", "price_changed"],
+    ["purchase", "restored"], ["purchase", "nothing_to_restore"], ["purchase", "unknown"], ["purchase", undefined]]) {
+    const t = await ready();
+    const r = name === "restore" ? t.m.restorePurchases() : t.m.purchaseFullVersion();
+    (name === "restore" ? t.restores : t.purchases)[0].resolve({ status, entitlement: owned(1) });
+    const out = await r;
+    check(`M ${name}に無い結果「${status}」では解放せず、確認し直す(R13)`, !t.full() && out.reason === "store_error" && t.queries.length === 1, out);
+  }
+  let t = await ready();
+  const r = t.m.purchaseFullVersion();
+  t.purchases[0].resolve({ status: "purchased", entitlement: none() });
+  check("M 「購入成功」に権利が無ければ、成功と報告しない", (await r).reason === "verification_failed" && !t.full());
+  t = await ready(owned(1));
+  t.emit({ ...revoked(1), hasUnverified: true });
+  check("S8 返金に加えて未検証の購入があれば、ロックした上で確認不能と表示する", !t.full() && t.status() === "unverified");
 }
 
 async function pendingTests() {
+  // 承認待ちの制限中なら、購入を始めずにすぐ結果が返る
+  const held = (t) => Promise.race([t.m.purchaseFullVersion(), tick().then(() => ({ reason: "購入を始めた" }))]);
   let t = await ready();
   let r = t.m.purchaseFullVersion();
   t.purchases[0].resolve({ status: "pending" });
@@ -400,11 +511,39 @@ async function pendingTests() {
   t.purchases[0].resolve({ status: "purchased", entitlement: owned(1) });
   await tick();
   check("K-3 遅れて届いた購入成功は反映する", t.full());
+
+  // 承認待ちの制限は、別の操作の結果では解除されない(R10)
+  for (const result of [{ status: "cancelled" }, { status: "failed", code: "network" }, { status: "price_changed", product: price("¥400") }]) {
+    t = await ready();
+    r = t.m.purchaseFullVersion();
+    await t.advance(5 * 60 * 1000);
+    await r;
+    r = t.m.purchaseFullVersion();
+    t.purchases[1].resolve({ status: "pending" });
+    await r;
+    t.purchases[0].resolve(result);
+    await tick();
+    out = await held(t);
+    check(`K-4 古い購入の遅れた「${result.status}」で、新しい承認待ちを解除しない`, out.reason === "pending_hold" && t.purchases.length === 2, out);
+  }
+  t = await ready();
+  r = t.m.purchaseFullVersion();
+  await t.advance(5 * 60 * 1000);
+  await r;
+  r = t.m.purchaseFullVersion();
+  t.purchases[0].resolve({ status: "pending" });
+  await tick();
+  t.purchases[1].resolve({ status: "cancelled" });
+  await r;
+  check("K-5 逆順) 古い購入の承認待ちは、新しい購入のキャンセルでも解除しない", (await held(t)).reason === "pending_hold");
 }
 
 // ------------------------------------------------------------
-// 無作為な順序。ストア側で購入・返金を進めながら、通知・問い合わせ・購入・
-// 復元の応答を無作為な順に届け、すべて届いた時点で一致することを確かめる
+// 無作為な順序。ストア側で購入・返金・撤回を進めながら、通知・照会・購入・復元の
+// 結果を無作為な順に届ける(通知は前後が入れ替わり、重複し、失われることもある)。
+// ・途中: 状態が変わるのは、それまでに届いたどの通知・操作結果よりも新しい判定が
+//   届いたときだけで、変わった先はその判定と一致する
+// ・最後: アプリに戻ったときの確認で、ストアの実際の状態と一致する
 function random(seed) {
   let x = seed >>> 0;
   return () => { x = (x + 0x6d2b79f5) >>> 0; let y = Math.imul(x ^ (x >>> 15), 1 | x); y ^= y + Math.imul(y ^ (y >>> 7), 61 | y); return ((y ^ (y >>> 14)) >>> 0) / 4294967296; };
@@ -412,53 +551,85 @@ function random(seed) {
 
 async function fuzz(seed) {
   const rnd = random(seed);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
   const t = createApp();
-  const store = { id: 0, state: none() };
-  const inbox = []; // 届いていない通知。発生順に届く
+  const store = { id: 500, state: "none" };
+  const judge = () => (store.state === "none" ? none() : store.state === "owned" ? owned(store.id) : revoked(store.id));
+  const inbox = [];
   const snapshots = new Map(); // 呼び出し → ネイティブ側で確定した応答
+  const problems = [];
+  let newestApplied = 0; // 必ず反映される経路(通知・操作結果)で届いた最大の番号
+  let newestSeen = 0;
   const change = () => {
-    if (store.state.entitled) store.state = revoked(store.id);
-    else { store.id += 1; store.state = owned(store.id); }
-    inbox.push(store.state);
+    // 再購入のIDは、以前より小さいことも大きいこともある
+    if (store.state !== "owned" && rnd() < 0.6) { store.state = "owned"; store.id += Math.floor(rnd() * 9) - 4; }
+    else if (store.state === "none") store.state = "owned";
+    else store.state = store.state === "owned" ? "revoked" : "owned";
+    inbox.push(judge());
+  };
+  const deliver = async (snapshotPayload, ignorable, send) => {
+    const before = t.full();
+    t.history.length = 0;
+    send();
+    await tick();
+    if (!snapshotPayload) {
+      if (t.full() !== before || t.history.some((x) => x !== before)) problems.push("判定が無いのに変化した");
+      return;
+    }
+    const { revision: n, entitled } = snapshotPayload;
+    const changed = t.full() !== before || t.history.some((x) => x !== before);
+    if (changed && (n <= newestApplied || t.full() !== entitled)) problems.push("古い判定で変化した");
+    if (!ignorable && n > newestSeen && t.full() !== entitled) problems.push("最新の判定が反映されない");
+    if (!ignorable) newestApplied = Math.max(newestApplied, n);
+    newestSeen = Math.max(newestSeen, n);
   };
   const answer = (kind) => {
-    if (kind === "queries") return store.state;
     if (kind === "products") return price("¥400");
-    if (store.state.entitled) return { status: kind === "restores" ? "restored" : "already_owned", entitlement: store.state };
-    return kind === "restores" ? { status: "nothing_to_restore", entitlement: store.state } : { status: "cancelled" };
+    const entitlement = judge();
+    if (kind === "queries") return entitlement;
+    if (rnd() < 0.2) return { status: "failed", code: "network", entitlement };
+    if (entitlement.entitled) return { status: kind === "restores" ? "restored" : "already_owned", entitlement };
+    return { status: kind === "restores" ? "nothing_to_restore" : "cancelled", entitlement };
   };
   const pendingCalls = () => ["queries", "products", "purchases", "restores"].flatMap((kind) => t[kind].map((call) => [kind, call]));
-  const settle = (kind, call) => {
-    if (!snapshots.has(call)) snapshots.set(call, answer(kind));
-    call.resolve(snapshots.get(call));
+  const fix = (kind, call) => { if (!snapshots.has(call)) snapshots.set(call, answer(kind)); return snapshots.get(call); };
+  const settle = async ([kind, call]) => {
+    const value = fix(kind, call);
     t[kind].splice(t[kind].indexOf(call), 1);
+    await deliver(kind === "queries" ? value : value.entitlement, kind === "queries", () => call.resolve(value));
   };
+  const notify = async () => {
+    if (!inbox.length) return;
+    const index = Math.floor(rnd() * inbox.length);
+    const payload = inbox[index];
+    if (rnd() < 0.8) inbox.splice(index, 1);
+    if (rnd() < 0.9) await deliver(payload, false, () => t.emit(payload));
+  };
+  const answerOne = async () => { const c = pendingCalls(); if (c.length) await settle(pick(c)); };
   const actions = [
     change, () => { t.m.purchaseFullVersion(); }, () => { t.m.restorePurchases(); }, () => t.events.focus(), () => t.events.online(),
     () => { t.m.refreshFromStore(); }, () => t.emit({ recheck: true }), () => t.advance(rnd() < 0.5 ? 2000 : 11000),
-    () => { if (inbox.length) t.emit(inbox.shift()); }, () => { if (inbox.length) t.emit(inbox.shift()); },
-    () => { const c = pendingCalls(); if (c.length) { const [k, call] = c[Math.floor(rnd() * c.length)]; if (!snapshots.has(call)) snapshots.set(call, answer(k)); } },
-    () => { const c = pendingCalls(); if (c.length) settle(...c[Math.floor(rnd() * c.length)]); },
-    () => { const c = pendingCalls(); if (c.length) settle(...c[Math.floor(rnd() * c.length)]); },
+    notify, notify, () => { const c = pendingCalls(); if (c.length) fix(...pick(c)); }, answerOne, answerOne,
   ];
-  for (let i = 0; i < 40; i += 1) {
-    await actions[Math.floor(rnd() * actions.length)]();
-    if (rnd() < 0.7) await tick();
-  }
-  await tick(); // 最後の応答の処理を終えてから、残りを数える
+  for (let i = 0; i < 40; i += 1) await pick(actions)();
+  await tick();
   let rounds = 0;
-  while ((inbox.length || pendingCalls().length) && rounds < 300) {
-    rounds += 1;
-    const c = pendingCalls();
-    if (inbox.length && (rnd() < 0.5 || !c.length)) t.emit(inbox.shift());
-    else settle(...c[Math.floor(rnd() * c.length)]);
-    await tick();
-  }
-  return { ok: t.full() === store.state.entitled && rounds < 300 && t.m.getStoreState().operation === null, seed, rounds };
+  const drain = async () => {
+    while ((inbox.length || pendingCalls().length) && rounds < 400) {
+      rounds += 1;
+      await (inbox.length && rnd() < 0.5 ? notify() : answerOne());
+    }
+  };
+  await drain();
+  t.events.focus();
+  await drain();
+  if (t.full() !== (store.state === "owned")) problems.push("最後に実際の状態と一致しない");
+  if (rounds >= 400 || t.m.getStoreState().operation !== null) problems.push("処理が終わらない");
+  return { ok: problems.length === 0, seed, problems };
 }
 
 (async () => {
-  for (const group of [operationTests, queryTests, recheckTests, priceTests, payloadTests, pendingTests]) {
+  for (const group of [operationTests, permutationTests, queryTests, recheckTests, priceTests, payloadTests, pendingTests]) {
     await group().catch((err) => check(`${group.name}: 最後まで実行できた`, false, String(err)));
   }
   const COUNT = Number(process.env.FUZZ_COUNT) || 3000;
@@ -467,7 +638,7 @@ async function fuzz(seed) {
     const r = await fuzz(seed);
     if (!r.ok) bad.push(r);
   }
-  check(`Z 無作為な順序${COUNT}通りで、最後に必ずストアの状態と一致する`, bad.length === 0, { count: bad.length, first: bad.slice(0, 3) });
+  check(`Z 無作為な順序${COUNT}通りで、途中で古い状態へ戻らず、最後にストアの状態と一致する`, bad.length === 0, { count: bad.length, first: bad.slice(0, 3) });
   console.log(`\n合計: ${pass + fail}件 / 成功 ${pass}件 / 失敗 ${fail}件`);
   process.exit(fail === 0 ? 0 : 1);
 })();

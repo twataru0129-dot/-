@@ -8,7 +8,7 @@ StoreKit 2による購入・復元・権利確認を実装しました。画面�
 
 **次の項目はクラウド環境(Linux)で実施できないため、未検証です。**
 
-- Swiftコードのコンパイルと、iOSアプリのビルド(構文解析でエラーが無いことだけ確認)
+- Apple純正のSDKを使ったSwiftのコンパイルと、iOSアプリのビルド(Linux上で、模擬StoreKitを使ったコンパイルと動作だけ確認)
 - StoreKitとの実際の通信、Appleの購入画面、署名検証、返金の反映
 - 同梱したXcodeスキームが `.storekit` ファイルを正しく参照すること(手順7-2で確認してください)
 - iPhone実機・iOS WebViewでの表示と操作
@@ -33,6 +33,7 @@ Macでのビルドと、手順7・8の確認が終わるまで、マージの判
   └ EntitlementModule(js/entitlement.js) … 権利の判定と画面への通知
       └ WFQStoreKitPlugin.swift … Capacitorとの橋渡し
           └ WFQStoreManager.swift … StoreKit 2の処理
+              └ WFQEntitlementLedger.swift … 取引の新旧と権利の判定
 ```
 
 | ネイティブ側の機能 | 内容 |
@@ -72,13 +73,14 @@ JavaScriptから購入権利を書き込む機能はありません。
 - **確認する時点**:起動時、アプリ復帰時、通信の再接続時、購入・復元・購入案内の表示時、StoreKitからの通知時。起動時に失敗した場合は2秒・10秒・30秒後に再試行します。
 - **オフライン**:StoreKitは端末内の署名付き取引を参照するため、購入済みなら通信なしでも解放される設計です(実機は未検証)。
 - **「未購入」と「確認できない」の区別**:通信エラー・応答なし・不正な応答では、確認済みの権利を取り消しません。未確認の権利を解放することもありません。
-- **応答の前後**:購入・復元・問い合わせ・通知の順序を共通の規則で判定し、古い結果では権利も価格も上書きしません。
+- **応答の前後**:取引の新旧はSwift側の台帳が署名日時で決め、判定に通し番号を付けます。画面側は新しい番号だけを反映するため、古い結果では上書きされません。詳細は `monetization_stage4a_recheck_fix_report.md` の3章にあります。
 
 ## 5. 変更ファイル一覧
 
 | 区分 | ファイル | 内容 |
 |---|---|---|
 | iOS(新規) | `app/ios/App/App/WFQStoreManager.swift` | StoreKit 2の処理 |
+| iOS(新規) | `app/ios/App/App/WFQEntitlementLedger.swift` | 取引の新旧と権利の判定 |
 | iOS(新規) | `app/ios/App/App/WFQStoreKitPlugin.swift` | Capacitorプラグイン |
 | iOS(新規) | `app/ios/App/WFQStoreKitTest.storekit` | ローカルテスト用の商品設定。アプリには同梱しない |
 | iOS(新規) | `app/ios/App/App.xcodeproj/xcshareddata/xcschemes/App-StoreKitTest.xcscheme` | テスト専用スキーム |
@@ -90,6 +92,7 @@ JavaScriptから購入権利を書き込む機能はありません。
 | 共通 | `css/style.css` | 無効時のボタンの薄い表示(1規則) |
 | テスト | `tests/playwright_monetization_stage4a_storekit.test.js` `tests/_storekit_bridge_stub.js` | 新規 |
 | テスト | `tests/entitlement_ordering_logic.test.js` | 新規。応答の順序の確認 |
+| テスト | `tests/swift/entitlement_ledger/main.swift` | 新規。台帳の単体テスト |
 | テスト | `tests/playwright_entitlement_gates.test.js` `tests/playwright_monetization_stage3_ui.test.js` `tests/playwright_monetization_stage3_revision.test.js` | 偽ブリッジ経由で権利を切り替える形へ変更 |
 
 世界図鑑、トロフィー、プロフィール、謎解き、どこかな？、保存処理、画像、`index.html`、`assemble_www.sh`、Androidのソースは変更していません。
@@ -104,8 +107,9 @@ JavaScriptから購入権利を書き込む機能はありません。
 
 | テスト | 結果 |
 |---|---|
-| Stage 4A専用(新規) | 151/151 |
-| 応答の順序(新規) | 79/79 |
+| Stage 4A専用(新規) | 164/164 |
+| 応答の順序(新規) | 129/129 |
+| Swiftの台帳の単体テスト(新規) | 21/21 |
 | 購入権利ゲート | 138/138 |
 | Stage 3 UI | 74/74 |
 | Stage 3 不具合修正 | 95/95 |
@@ -114,7 +118,7 @@ JavaScriptから購入権利を書き込む機能はありません。
 | `npm run assemble`・`npx cap sync` | 成功。テスト用の偽ブリッジと `.storekit` がアプリに入らないことを確認 |
 | Androidビルド(`assembleDebug`) | 成功 |
 
-- **検出力の確認**:保護処理を1つずつ外した14通りでStage 4A専用テストが、順序制御を外した17通りで順序のテストが、いずれも失敗することを確認しました。
+- **検出力の確認**:保護処理を1つずつ外した36通りで、順序のテストまたはSwiftの検証が失敗することを確認しました。
 - **既存の失敗**:ネームフレーム第6〜10弾のテストは計8件失敗します(第6弾4件、第7〜10弾 各1件)。基準の `61016e0` でも同じ8件が失敗し、新しい失敗はありません。このうち5件は「実装ファイルがmainから変わっていないこと」を確認するテストで、基準の時点で失敗しているため、今回の差分の確認には使えません。
 - 全体回帰テストは実施していません。
 

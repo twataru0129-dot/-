@@ -730,13 +730,11 @@ function renderPurchaseUI() {
 }
 
 function showPurchaseResult(operation, result) {
-  // 結果が届いてからここまでの間に権利が変わっていれば、結果の方が古い。
-  // 「完了」なのにロック中、「対象なし」なのに利用中、とは案内しない
+  // 権利の状態と操作の成否は別のもの。操作が失敗しても、別の経路で完全版が
+  // 有効になっていれば、失敗も成功も案内せず「ご利用中」とだけ表示する
   const hasFull = EntitlementModule.hasFullVersion();
-  const staleFailure = hasFull && !result.ok
-    && (operation === "purchase" || result.reason === "nothing_to_restore" || result.reason === "revoked");
   if (result.ok && !hasFull) result = { ok: false, reason: "verification_failed" };
-  purchaseNotice = staleFailure ? "" : purchaseResultMessage(operation, result);
+  purchaseNotice = hasFull && !result.ok ? "" : purchaseResultMessage(operation, result);
   renderPurchaseUI();
 }
 
@@ -754,7 +752,12 @@ function initMonetizationUI() {
       hadFullVersion = hasFull;
       refreshEntitlementDependentUI();
     });
-    EntitlementModule.onStoreStateChange(renderPurchaseUI);
+    EntitlementModule.onStoreStateChange(() => {
+      // 遅れて価格を取得できたら、「取得できませんでした」の案内は消す
+      if (purchaseNotice === PURCHASE_RESULT_MESSAGES.price_unavailable
+        && EntitlementModule.getFullVersionPriceLabel() !== null) purchaseNotice = "";
+      renderPurchaseUI();
+    });
   }
 
   const banner = $("home-free-version-banner");

@@ -8,6 +8,9 @@
 //   すべてブリッジの応答を通って起きる。
 // ・installScriptedBridge: 第4段階Aの専用テスト用。各メソッドの応答・遅延・
 //   失敗をテスト側から制御する(window.__store)。
+//
+// 本物と同じく、権利の判定には作った順に通し番号(revision)が付く。古い判定が
+// 遅れて届く状況は、先に作っておいた判定を後から渡して再現する。
 "use strict";
 
 // 先にwindow.Capacitorを作っておくこと
@@ -20,9 +23,10 @@ async function installOwnershipBridge(page) {
     const readOwned = () => {
       try { return JSON.parse(localStorage.getItem(KEY)).unlocked === true; } catch (e) { return false; }
     };
+    let revision = 0;
     const payload = () => (readOwned()
-      ? { entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1" }
-      : { entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" });
+      ? { revision: (revision += 1), hasUnverified: false, entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1" }
+      : { revision: (revision += 1), hasUnverified: false, entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" });
     const emit = () => listeners.forEach((cb) => cb(payload()));
 
     window.Capacitor.Plugins = {
@@ -49,6 +53,7 @@ async function installScriptedBridge(page, options) {
     const SESSION_KEY = "__test_store_owned"; // 再読み込み後もストア側の購入記録を保つ
     const listeners = [];
     const saved = sessionStorage.getItem(SESSION_KEY);
+    let revision = 0;
     const store = {
       owned: saved === null ? !!options.owned : saved === "1",
       price: options.price || "¥400",
@@ -59,8 +64,14 @@ async function installScriptedBridge(page, options) {
       setOwned(owned) { store.owned = owned; sessionStorage.setItem(SESSION_KEY, owned ? "1" : "0"); },
       entitlement(owned) {
         return (owned === undefined ? store.owned : owned)
-          ? { entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1001" }
-          : { entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" };
+          ? { revision: (revision += 1), hasUnverified: false, entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1001" }
+          : { revision: (revision += 1), hasUnverified: false, entitled: false, verified: false, reason: "none", productId: "com.prototype.wfqapp.fullversion" };
+      },
+      // 手書きの判定に、いま作ったものとして通し番号を付ける
+      stamp(payload) {
+        if (!payload || typeof payload !== "object") return payload;
+        revision += 1;
+        return { revision, hasUnverified: false, ...payload };
       },
       product() { return { productId: "com.prototype.wfqapp.fullversion", displayName: "完全版", displayPrice: store.price }; },
       emit(data) { listeners.forEach((cb) => cb(data)); },

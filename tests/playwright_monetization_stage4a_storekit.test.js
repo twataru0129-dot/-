@@ -15,6 +15,7 @@ const { installScriptedBridge } = require("./_storekit_bridge_stub.js");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
+// 通し番号は、使うときにwindow.__store.stamp()で付ける
 const GOOD = { entitled: true, verified: true, reason: "owned", productId: "com.prototype.wfqapp.fullversion", transactionId: "1" };
 const PURCHASE_KEY = "wfq_v1_purchase_entitlement";
 
@@ -232,7 +233,7 @@ scenario("10 オフライン: 購入済み", { owned: true, offlineProduct: true
   for (const bad of [null, {}, { entitled: "false" }, { entitled: 0 }, { entitled: false },
     { ...denied, reason: "none", productId: "other" }, { ...denied, reason: "revoked" }, { ...denied, reason: "unverified" }]) {
     const r = await page.evaluate((b) => {
-      window.__store.handlers.getEntitlement = () => Promise.resolve(b);
+      window.__store.handlers.getEntitlement = () => Promise.resolve(window.__store.stamp(b));
       return EntitlementModule.refreshFromStore(true);
     }, bad);
     check(`10-3 不正な応答(${JSON.stringify(bad)})は失効として扱わない`, r.ok === false && await hasFull(page) === true);
@@ -262,21 +263,23 @@ scenario("13 応答が前後した場合", { owned: false }, async (page) => {
     const s = window.__store;
     const slow = s.defer();
     s.handlers.getEntitlement = () => slow.promise;
+    const outdated = s.entitlement(false);
     const query = EntitlementModule.refreshFromStore(true);
     await EntitlementModule.purchaseFullVersion();
     const afterPurchase = EntitlementModule.hasFullVersion();
-    slow.resolve(s.entitlement(false)); // 購入前に始めた問い合わせの古い応答
-    const r = await query;
-    return { afterPurchase, afterStale: EntitlementModule.hasFullVersion(), superseded: r.superseded };
+    slow.resolve(outdated); // 購入前に始めた問い合わせの古い応答
+    await query;
+    return { afterPurchase, afterStale: EntitlementModule.hasFullVersion() };
   });
-  check("13-1 購入直後に届いた古い「未購入」で再ロックしない", result.afterPurchase && result.afterStale && result.superseded === true, result);
+  check("13-1 購入直後に届いた古い「未購入」で再ロックしない", result.afterPurchase && result.afterStale, result);
   const revoked = await page.evaluate(async () => {
     const s = window.__store;
     const slow = s.defer();
     s.handlers.getEntitlement = () => slow.promise;
+    const outdated = s.entitlement(true);
     const query = EntitlementModule.refreshFromStore(true);
     s.emit(s.entitlement(false));
-    slow.resolve(s.entitlement(true)); // 失効前に始めた問い合わせの古い応答
+    slow.resolve(outdated); // 失効前に始めた問い合わせの古い応答
     await query;
     return EntitlementModule.hasFullVersion();
   });
@@ -303,15 +306,19 @@ scenario("14 改ざん・偽の購入記録", { owned: false }, async (page) => 
   for (const bad of [
     { entitled: true }, { ...GOOD, verified: false }, { ...GOOD, productId: "" }, { ...GOOD, productId: "other" },
     { ...GOOD, transactionId: undefined }, { ...GOOD, transactionId: 1 }, { ...GOOD, entitled: 1 },
-    { ...GOOD, reason: "revoked" }, { ...GOOD, reason: undefined }, "owned",
+    { ...GOOD, reason: "revoked" }, { ...GOOD, reason: undefined }, { ...GOOD, transactionId: "bad" }, { ...GOOD, revision: null }, "owned",
   ]) {
     const r = await page.evaluate((b) => {
-      window.__store.handlers.getEntitlement = () => Promise.resolve(b);
-      window.__store.emit(b);
+      window.__store.handlers.getEntitlement = () => Promise.resolve(window.__store.stamp(b));
+      window.__store.emit(window.__store.stamp(b));
       return EntitlementModule.refreshFromStore(true).then(() => EntitlementModule.hasFullVersion());
     }, bad);
     check(`14-3 検証情報の欠けた応答(${JSON.stringify(bad)})では解放しない`, r === false);
   }
+  check("14-3b 対照: 欠けの無い応答なら解放する", await page.evaluate((g) => {
+    window.__store.emit(window.__store.stamp(g));
+    return EntitlementModule.hasFullVersion();
+  }, GOOD) === true);
   const api = await page.evaluate(() => Object.keys(EntitlementModule).filter((k) => /write|set|unlock|mock|cache/i.test(k)));
   check("14-4 権利を直接書き換える公開関数が無い", api.length === 0, api);
 });
@@ -471,28 +478,69 @@ scenario("24 遅れて届いた購入・復元の結果", { owned: false }, asyn
   }, name);
   const denied = { entitled: false, verified: false, productId: GOOD.productId };
   const refund = { ...denied, reason: "revoked", transactionId: "1" };
-  await hold("purchase");
-  await page.click("#btn-purchase-unlock");
-  await page.evaluate(([r, g]) => { window.__store.emit(r); window.__late.resolve({ status: "purchased", entitlement: g }); }, [refund, GOOD]);
-  await waitText(page, "#purchase-compare-status", "返金または取り消し");
-  check("24-1 取消の後に届いた古い購入成功で、解放も成功案内もしない",
-    await hasFull(page) === false && !(await text(page, "#purchase-compare-status")).includes("完了しました"));
+  // 同じ取引・別の取引の、古い購入成功(R2)。その後の確認は通信エラーで失敗する
+  for (const id of ["1", "2"]) {
+    await hold("purchase");
+    await page.click("#btn-purchase-unlock");
+    await page.evaluate(([r, g]) => {
+      const s = window.__store;
+      window.__unlocked = false;
+      EntitlementModule.onEntitlementChange(() => { window.__unlocked = window.__unlocked || EntitlementModule.hasFullVersion(); });
+      const outdated = s.stamp(g);
+      s.handlers.getEntitlement = () => s.reject("network");
+      s.emit(s.stamp(r));
+      window.__late.resolve({ status: "purchased", entitlement: outdated });
+    }, [{ ...refund, transactionId: id }, GOOD]);
+    await waitText(page, "#purchase-compare-status", "返金または取り消し");
+    await page.waitForTimeout(50);
+    check(`24-1 取引${id}の取消の後に届いた取引1の古い購入成功で、一瞬も解放せず、成功とも案内しない`,
+      await hasFull(page) === false && await page.evaluate(() => window.__unlocked) === false
+      && !(await text(page, "#purchase-compare-status")).includes("完了しました"));
+  }
 
+  // 所有の後に届いた、古い取消と「対象なし」(R1)
+  for (const [label, late] of [["対象なし", { ...denied, reason: "none" }], ["取消", refund]]) {
+    await hold("restore");
+    await page.click("#btn-purchase-restore");
+    await page.evaluate(([g, l]) => {
+      const s = window.__store;
+      window.__outdated = s.stamp(l);
+      s.setOwned(true);
+      s.emit(s.stamp(g));
+    }, [GOOD, late]);
+    check(`24-2 ${label}) 復元の途中で購入済みと分かれば、すぐに利用中と表示する`, (await text(page, "#purchase-compare-status")).includes("完全版をご利用中"));
+    await page.evaluate(() => window.__late.resolve({ status: "nothing_to_restore", entitlement: window.__outdated }));
+    await page.waitForFunction(() => EntitlementModule.getStoreState().operation === null);
+    await page.waitForTimeout(50);
+    const shown = await text(page, "#purchase-compare-status");
+    check(`24-3 ${label}) 遅れて届いた古い結果で再ロックせず、利用中とだけ表示する`, await hasFull(page) === true && shown === "✓ 完全版をご利用中です。", shown);
+    await page.evaluate((r) => { window.__store.setOwned(false); window.__store.emit(window.__store.stamp(r)); }, refund);
+  }
+
+  // 復元は通信エラーで失敗し、権利は別の経路で確定した(R25)
   await hold("restore");
   await page.click("#btn-purchase-restore");
-  await page.evaluate((g) => { window.__store.setOwned(true); window.__store.emit(g); }, GOOD);
-  check("24-2 復元の途中で購入済みと分かれば、すぐに利用中と表示する", (await text(page, "#purchase-compare-status")).includes("完全版をご利用中"));
-  await page.evaluate((e) => window.__late.resolve({ status: "nothing_to_restore", entitlement: e }), { ...denied, reason: "none" });
-  await waitText(page, "#purchase-compare-status", "購入を復元しました");
-  check("24-3 遅れて届いた「対象なし」で再ロックせず、失敗とも案内しない", await hasFull(page) === true);
+  await page.evaluate((g) => {
+    window.__store.setOwned(true);
+    window.__store.emit(window.__store.stamp(g));
+    window.__late.resolve({ status: "failed", code: "network" });
+  }, GOOD);
+  await page.waitForFunction(() => EntitlementModule.getStoreState().operation === null);
+  await page.waitForTimeout(50);
+  const afterFailure = await text(page, "#purchase-compare-status");
+  check("24-5 失敗した復元を「復元しました」と案内せず、利用中とだけ表示する", afterFailure === "✓ 完全版をご利用中です。", afterFailure);
 
   // 成功の直後、案内を出す前に再確認で失効した場合
-  await page.evaluate((r) => { window.__store.setOwned(false); window.__store.emit(r); }, refund);
+  await page.evaluate((r) => { window.__store.setOwned(false); window.__store.emit(window.__store.stamp(r)); }, refund);
   await page.evaluate(([r, g]) => {
-    window.__store.handlers.restore = () => {
-      window.__store.emit({ ...r, reason: "none", transactionId: undefined });
-      window.__store.handlers.getEntitlement = () => { window.__store.emit(r); return Promise.resolve(r); };
-      return Promise.resolve({ status: "restored", entitlement: { ...g, transactionId: "2" } });
+    const s = window.__store;
+    s.handlers.restore = () => {
+      const restored = s.stamp({ ...g, transactionId: "2" });
+      const lost = s.stamp({ ...r, reason: "none", transactionId: undefined });
+      // 復元の結果を反映してから案内を出すまでの間に、失効の通知が届く
+      const remove = () => { if (EntitlementModule.hasFullVersion()) queueMicrotask(() => s.emit(lost)); };
+      EntitlementModule.onEntitlementChange(remove);
+      return Promise.resolve({ status: "restored", entitlement: restored });
     };
   }, [refund, GOOD]);
   await page.click("#btn-purchase-restore");
@@ -514,7 +562,7 @@ scenario("25 復元結果の区別", { owned: false }, async (page) => {
   ]) {
     await page.evaluate((e) => {
       window.__store.handlers.restore = () => (e
-        ? Promise.resolve({ status: "nothing_to_restore", entitlement: e }) : window.__store.reject("network"));
+        ? Promise.resolve({ status: "nothing_to_restore", entitlement: window.__store.stamp(e) }) : window.__store.reject("network"));
     }, entitlement);
     await page.click("#btn-purchase-restore");
     await waitText(page, "#purchase-compare-status", message).catch(() => {});
@@ -546,6 +594,32 @@ scenario("26 古い価格", { owned: false }, async (page) => {
   check("26-2 表示中の価格で購入を依頼する", await page.evaluate(() => window.__store.lastPurchaseOptions.expectedDisplayPrice) === "¥500");
 });
 
+scenario("27 遅れて取得できた価格", { owned: false }, async (page) => {
+  await openCompare(page);
+  await page.evaluate(() => {
+    const s = window.__store;
+    s.handlers.getProduct = () => s.reject("network");
+    return EntitlementModule.loadProduct(true);
+  });
+  await page.evaluate(() => {
+    const s = window.__store;
+    window.__price = s.defer();
+    s.handlers.getProduct = () => window.__price.promise;
+    // 10秒の時間切れだけを短くする
+    const original = window.setTimeout.bind(window);
+    window.setTimeout = (fn, ms, ...args) => original(fn, ms === 10000 ? 100 : ms, ...args);
+  });
+  await page.click("#btn-purchase-unlock");
+  await waitText(page, "#purchase-compare-status", "価格を取得できませんでした");
+  check("27-1 時間切れでは、価格を取得できなかったと案内する", await page.evaluate(() => EntitlementModule.getFullVersionPriceLabel()) === null);
+  await page.evaluate(() => window.__price.resolve(window.__store.product()));
+  await page.waitForFunction(() => EntitlementModule.getFullVersionPriceLabel() === "¥400");
+  const shown = await text(page, "#purchase-compare-status");
+  check("27-2 同じ取得が遅れて成功したら、古い失敗案内を消す(R27)",
+    !shown.includes("価格を取得できませんでした") && (await text(page, "#purchase-compare-price-cell")).startsWith("¥400"), shown);
+  check("27-3 購入ボタンを押せる", await page.$eval("#btn-purchase-unlock", (b) => !b.disabled));
+});
+
 // ------------------------------------------------------------
 // ネイティブ側ファイルの整合(ブラウザ不要)
 function checkNativeFiles() {
@@ -558,9 +632,17 @@ function checkNativeFiles() {
   check("N-1 商品IDがInfo.plist・.storekit・js/entitlement.jsで一致する", !!productId && storekit.products.length === 1 && product.productID === productId
     && fs.readFileSync(path.join(ROOT, "js/entitlement.js"), "utf8").includes(`FULL_VERSION_PRODUCT_ID = "${productId}"`));
   const manager = fs.readFileSync(path.join(ROOT, "app/ios/App/App/WFQStoreManager.swift"), "utf8");
-  check("N-1b Swift側で商品ID・商品の種類・取り消しを確認する(静的確認)",
+  const ledger = read("App/WFQEntitlementLedger.swift");
+  check("N-1b Swift側で商品ID・商品の種類・取り消しを確認する(静的確認。判定の動作はtests/swift/で検証する)",
     /productID == productID && transaction\.productType == \.nonConsumable/.test(manager)
-    && /isFullVersion\(transaction\)\s*&& transaction\.revocationDate == nil\s*&& !revokedTransactionIDs\.contains\(transaction\.id\)/.test(manager));
+    && (manager.match(/Self\.fact\(from: transaction\)/g) || []).length === 4
+    && manager.includes("isRevoked: transaction.revocationDate != nil") && manager.includes("signedDate: transaction.signedDate"));
+  check("N-1c 権利の判定は台帳だけで行い、記録を一括消去しない(静的確認)",
+    !/removeAll|ledger = WFQEntitlementLedger\(\)[\s\S]*ledger = WFQEntitlementLedger\(\)/.test(manager) && !/import StoreKit|removeAll|removeValue/.test(ledger));
+  const pbxText = read("App.xcodeproj/project.pbxproj");
+  const sources = pbxText.slice(pbxText.indexOf("isa = PBXSourcesBuildPhase"), pbxText.indexOf("End PBXSourcesBuildPhase"));
+  check("N-1d 課金処理のSwiftファイル3つが、すべてビルド対象に入っている",
+    ["WFQEntitlementLedger", "WFQStoreManager", "WFQStoreKitPlugin"].every((f) => sources.includes(`${f}.swift in Sources`)));
   check("N-2 非消費型・¥400", product.type === "NonConsumable" && product.displayPrice === "400");
   const plugin = read("App/WFQStoreKitPlugin.swift");
   const js = fs.readFileSync(path.join(ROOT, "js/entitlement.js"), "utf8");
