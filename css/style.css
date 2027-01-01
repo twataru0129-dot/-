@@ -4782,6 +4782,12 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   width: 100%;
   white-space: normal;
 }
+/* 処理中・価格取得中に無効化しているボタン */
+.purchase-compare-cta .btn:disabled,
+.purchase-status-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 /* 販売・課金対応 Stage3 マージ前改訂(S3-06追加修正): 568x320等の
    縦に低い画面では、.modal-boxのmax-height(S3-06)内部スクロールを
    許可していても、見出し下の余白とボタン間の間隔の分だけ最後の

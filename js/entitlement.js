@@ -1,46 +1,31 @@
 // ==========================================================
 // 購入権利(entitlement)の共通管理モジュール
-// 販売・課金対応 第2段階A(土台実装、課金プラグイン未統合)。
+// 販売・課金対応 第4段階A(iOS版StoreKit 2連携)。
 //
 // 設計方針:
 // ・Web版は常に全機能無料(window.Capacitorが存在しない=isNativeApp()はfalse)。
-// ・ネイティブ版は、完全版購入済みの場合のみhasFullVersion()がtrueを返す。
+// ・ネイティブ版は、ストアが検証した購入権利をネイティブ側から受け取った
+//   場合のみhasFullVersion()がtrueを返す。権利はメモリ上のverifiedOwnedに
+//   だけ保持し、localStorageには保存も参照もしない(旧段階の
+//   PURCHASE_ENTITLEMENT_KEYに何が書かれていても解放されない)。
+//   起動のたびに問い合わせ直すが、StoreKitは端末内の署名付き取引から
+//   判定するため、オフラインでも購入済みの利用者は解放される。
+// ・「権利が無い」という回答と「確認できなかった」(通信エラー・応答なし・
+//   不正な応答)を区別する。確認できなかっただけなら、このセッションで
+//   検証済みの権利は取り消さず、未検証の権利を解放することもしない。
 // ・fail-closed: isNativeApp()の判定が曖昧な場合(window.Capacitorは存在する
 //   がisNativePlatform()が未定義・例外を投げる等)は、native側に倒す(true)。
-//   これは「Web版は常に無料」というhasFullVersion()側のショートカットが、
-//   ネイティブ環境のブリッジ初期化異常時に誤って全機能解放されることを
-//   防ぐため。window.Capacitorが存在しない(確実にWeb)場合のみfalseを返す。
-//   isNativePlatformが関数として呼び出せて、かつ明示的にfalseを返した場合
-//   だけは、Capacitorの正規のWebプラットフォーム判定として信頼し、falseの
-//   まま扱う(これは曖昧な状態ではなく、Capacitor自身が「これはWeb実行
-//   である」と明言しているケース)。
-//   一方hasFullVersion()自身は、キャッシュの読み取り失敗時など判定不能な
-//   場合は必ずfalse(未購入)を返す。この2つの組み合わせにより、どちらの
-//   判定が失敗しても「誤って完全版を解放してしまう」方向には倒れない。
-// ・window.__WFQ_APP_DISTRIBUTION__ === trueが設定されている場合は、
-//   window.Capacitorの状態によらず常にnative扱いとする。これはアプリ配布物
-//   (Capacitorのwww)側だけに注入する、ビルド時点での明示的な実行環境識別
-//   フラグ用のフック。現時点ではこのフラグを実際にセットする仕組みは
-//   claude/capacitor-app-prototypeブランチのapp/assemble_www.sh側の対応と
-//   して別途必要(本PRのスコープ外、mainマージ後のCapacitorブランチ同期時に
-//   対応予定)であり、今回はWeb版・ネイティブ版とも未設定のため、この分岐
-//   は現時点では発火しない。
-// ・本段階(2A)では実際の課金プラグインを統合しない。purchaseFullVersion()・
-//   restorePurchases()・refreshFromStore()はモック実装で、実際の決済は
-//   行わない。これら3関数は、現時点ではwriteEntitlementCache()を一切
-//   呼び出さない(実際の解放経路がまだ存在しないことの確認)。
-// ・writeEntitlementCache()は意図的に外部公開しない(下記returnを参照)。
-//   本番コードから購入状態を直接書き換える経路は現時点で存在せず、将来
-//   実際の購入処理を実装する際は、この関数と同じクロージャ内にある
-//   purchaseFullVersion()・restorePurchases()からのみ呼び出す設計とする。
-//   テスト側は、このモジュールの関数を一切経由せず、localStorageの
-//   PURCHASE_ENTITLEMENT_KEYへ直接書き込むことで購入状態を注入しており
-//   (tests/playwright_entitlement_gates.test.jsのseedEntitlement参照)、
-//   本番の書き込み経路とテスト専用の注入経路は完全に分離されている。
+//   「Web版は常に無料」というショートカットが、ブリッジ初期化異常時に
+//   全機能を誤って解放することを防ぐため。isNativePlatform()が明示的に
+//   falseを返した場合だけは、Capacitor自身のWeb判定として信頼する。
+// ・window.__WFQ_APP_DISTRIBUTION__ === true(app/assemble_www.shがアプリ
+//   配布物にだけ注入する)の場合は、window.Capacitorの状態によらずnative扱い。
+// ・課金プラグインが無いネイティブ環境(現時点のAndroid版)は未購入のまま
+//   動作し、購入・復元はunsupported_platformを返す。
+// ・本番コードにはモックの購入処理を置かない。テスト用の偽ブリッジは
+//   tests/_storekit_bridge_stub.jsにだけ存在し、アプリには同梱されない。
 // ==========================================================
 const EntitlementModule = (() => {
-  const SCHEMA_VERSION = 1;
-
   const FREE_ENCYCLOPEDIA_COUNTRY_IDS = [
     "jp", "cn", "kr", "in", "th", "fr", "gb", "de", "it", "es",
     "eg", "za", "ke", "ma", "mg", "us", "ca", "mx", "cu", "jm",
@@ -99,70 +84,293 @@ const EntitlementModule = (() => {
     }
   }
 
-  function readEntitlementCache() {
+  // ==========================================================
+  // ストア連携(app/ios/App/App/WFQStoreKitPlugin.swift)
+  // ==========================================================
+  const STORE_PLUGIN_NAME = "WFQStoreKit";
+  const QUERY_TIMEOUT_MS = 10000;
+  const RETRY_DELAYS_MS = [2000, 10000, 30000];
+  const LEGACY_PRICE_LABEL = "¥400";
+
+  // ストアが検証した権利。applyEntitlement()以外からは変更しない
+  let verifiedOwned = false;
+  // "web" | "unsupported" | "checking" | "owned" | "not_owned" | "error"
+  let entitlementStatus = "checking";
+  // "idle" | "loading" | "ready" | "error"
+  let productStatus = "idle";
+  let product = null;
+  // 実行中の操作。null | "purchase" | "restore"
+  let activeOperation = null;
+  // 新しい確定情報を反映するたびに増やす。問い合わせ開始時の値と違って
+  // いれば、その応答は古い情報なので捨てる(購入完了の直後に、購入前に
+  // 始めた問い合わせの「未購入」が届いて再ロックされることを防ぐ)
+  let epoch = 0;
+  let refreshInFlight = null;
+  let retryCount = 0;
+  let retryTimer = null;
+  let productInFlight = null;
+
+  const entitlementChangeListeners = [];
+  const storeStateListeners = [];
+
+  function onEntitlementChange(callback) {
+    if (typeof callback === "function") entitlementChangeListeners.push(callback);
+  }
+
+  // 価格の取得状況や購入処理の進行状況など、権利以外の変化の通知
+  function onStoreStateChange(callback) {
+    if (typeof callback === "function") storeStateListeners.push(callback);
+  }
+
+  function notify(listeners) {
+    listeners.forEach((cb) => {
+      try {
+        cb();
+      } catch (e) {
+        /* noop: 1つのリスナーの例外で他のリスナー・検知処理を止めない */
+      }
+    });
+  }
+
+  function getStorePlugin() {
     try {
-      const raw = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return null;
-      return parsed;
+      const plugin = window.Capacitor.Plugins[STORE_PLUGIN_NAME];
+      return plugin && typeof plugin.getEntitlement === "function" ? plugin : null;
     } catch (e) {
       return null;
     }
   }
 
-  function writeEntitlementCache(data) {
+  function isIosPlatform() {
     try {
-      localStorage.setItem(PURCHASE_ENTITLEMENT_KEY, JSON.stringify(data));
-      return true;
+      return window.Capacitor.getPlatform() === "ios";
     } catch (e) {
       return false;
     }
   }
 
-  function hasFullVersion() {
-    if (!isNativeApp()) return true;
+  function missingPluginReason() {
+    return isIosPlatform() ? "bridge_unavailable" : "unsupported_platform";
+  }
+
+  function invoke(plugin, method, options) {
     try {
-      const cached = readEntitlementCache();
-      return !!(cached && cached.unlocked === true);
+      return Promise.resolve(plugin[method](options || {}));
     } catch (e) {
-      return false; // fail-closed: 判定できない場合は未購入扱い
+      return Promise.reject(e);
     }
   }
 
-  function buildEntitlementRecord(unlocked, source, extra) {
-    return Object.assign(
-      {
-        schemaVersion: SCHEMA_VERSION,
-        unlocked: !!unlocked,
-        source: source || "unknown",
-        lastVerifiedAt: new Date().toISOString(),
-        productId: null,
-        transactionId: null,
-      },
-      extra || {}
-    );
+  function errorCode(err) {
+    return err && typeof err.code === "string" && err.code ? err.code : "store_error";
   }
 
-  // --- 第2段階A: モック実装(課金プラグイン未統合) ---
-  function refreshFromStore() {
-    return Promise.resolve({ ok: true, mocked: true });
+  function withTimeout(promise, onTimeout) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(onTimeout()), QUERY_TIMEOUT_MS);
+      promise.then((value) => {
+        clearTimeout(timer);
+        resolve(value);
+      });
+    });
+  }
+
+  // ネイティブ側の判定結果を厳密に検査する。形が違うものはnull
+  // (=確認できなかった)とし、解放にも失効にも使わない
+  function parseEntitlement(payload) {
+    if (!payload || typeof payload !== "object") return null;
+    if (payload.entitled === false) return { entitled: false };
+    if (payload.entitled === true && payload.verified === true
+      && typeof payload.productId === "string" && payload.productId
+      && typeof payload.transactionId === "string" && payload.transactionId) {
+      return { entitled: true };
+    }
+    return null;
+  }
+
+  function setEntitlementState(owned, status) {
+    const changed = verifiedOwned !== owned || entitlementStatus !== status;
+    verifiedOwned = owned;
+    entitlementStatus = status;
+    if (changed) notify(entitlementChangeListeners);
+  }
+
+  function applyEntitlement(entitled) {
+    epoch += 1;
+    retryCount = 0;
+    clearTimeout(retryTimer);
+    setEntitlementState(entitled, entitled ? "owned" : "not_owned");
+  }
+
+  function markCheckFailed() {
+    if (!verifiedOwned) setEntitlementState(false, "error");
+    if (retryCount >= RETRY_DELAYS_MS.length) return;
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(() => { refreshFromStore(); }, RETRY_DELAYS_MS[retryCount]);
+    retryCount += 1;
+  }
+
+  function hasFullVersion() {
+    if (!isNativeApp()) return true;
+    return verifiedOwned === true;
+  }
+
+  function startEntitlementQuery(plugin) {
+    const startEpoch = epoch;
+    const settled = invoke(plugin, "getEntitlement").then(
+      (payload) => {
+        if (startEpoch !== epoch) return { ok: true, superseded: true };
+        const result = parseEntitlement(payload);
+        if (!result) {
+          markCheckFailed();
+          return { ok: false, reason: "invalid_response" };
+        }
+        applyEntitlement(result.entitled);
+        return { ok: true };
+      },
+      (err) => {
+        if (startEpoch === epoch) markCheckFailed();
+        return { ok: false, reason: errorCode(err) };
+      }
+    );
+    // 時間切れの後に届いた応答も、情報が古くなっていなければ反映される
+    return withTimeout(settled, () => {
+      if (startEpoch === epoch) markCheckFailed();
+      return { ok: false, reason: "timeout" };
+    });
+  }
+
+  // 現在の購入権利をストアに問い合わせる。force=trueは、実行中の問い合わせの
+  // 後で状態が変わった可能性がある場合(ネイティブからの再確認要求)に使う
+  function refreshFromStore(force) {
+    if (!isNativeApp()) return Promise.resolve({ ok: true });
+    const plugin = getStorePlugin();
+    if (!plugin) {
+      const reason = missingPluginReason();
+      setEntitlementState(verifiedOwned, reason === "unsupported_platform" ? "unsupported" : "error");
+      return Promise.resolve({ ok: false, reason });
+    }
+    if (refreshInFlight && force !== true) return refreshInFlight;
+    if (force === true) epoch += 1;
+    const current = startEntitlementQuery(plugin).then((result) => {
+      if (refreshInFlight === current) refreshInFlight = null;
+      return result;
+    });
+    refreshInFlight = current;
+    return current;
+  }
+
+  function parseProduct(payload) {
+    if (!payload || typeof payload !== "object") return null;
+    if (typeof payload.displayPrice !== "string" || !payload.displayPrice.trim()) return null;
+    return { displayPrice: payload.displayPrice };
+  }
+
+  function setProduct(nextProduct, status) {
+    product = nextProduct;
+    productStatus = status;
+    notify(storeStateListeners);
+  }
+
+  // 商品情報(表示価格)をストアから取得する。取得済みでも取り直し、
+  // 失敗した場合は古い価格を残さない
+  function loadProduct() {
+    const plugin = isNativeApp() ? getStorePlugin() : null;
+    if (!plugin) {
+      if (isNativeApp() && isIosPlatform()) setProduct(null, "error");
+      return Promise.resolve({ ok: false, reason: missingPluginReason() });
+    }
+    if (productInFlight) return productInFlight;
+    if (!product) setProduct(null, "loading");
+    let timedOut = false;
+    const settled = invoke(plugin, "getProduct").then(
+      (payload) => {
+        const parsed = parseProduct(payload);
+        if (timedOut && !parsed) return null;
+        setProduct(parsed, parsed ? "ready" : "error");
+        return parsed ? { ok: true } : { ok: false, reason: "invalid_response" };
+      },
+      (err) => {
+        if (!timedOut) setProduct(null, "error");
+        return { ok: false, reason: errorCode(err) };
+      }
+    );
+    productInFlight = withTimeout(settled, () => {
+      timedOut = true;
+      setProduct(null, "error");
+      return { ok: false, reason: "timeout" };
+    }).then((result) => {
+      productInFlight = null;
+      return result;
+    });
+    return productInFlight;
+  }
+
+  // 購入・復元の共通処理。同時に1つだけ実行し、解放は検証済みの権利が
+  // 返ってきた場合にだけ行う
+  function runStoreOperation(name, options) {
+    const plugin = getStorePlugin();
+    if (!plugin) return Promise.resolve({ ok: false, reason: missingPluginReason() });
+    if (activeOperation) return Promise.resolve({ ok: false, reason: "in_progress" });
+    activeOperation = name;
+    notify(storeStateListeners);
+    return invoke(plugin, name, options).then(
+      (result) => {
+        const status = result && typeof result === "object" ? result.status : null;
+        if (status === "purchased" || status === "already_owned" || status === "restored") {
+          const entitlement = parseEntitlement(result.entitlement);
+          if (!entitlement || !entitlement.entitled) return { ok: false, reason: "verification_failed" };
+          applyEntitlement(true);
+          return { ok: true, status };
+        }
+        if (status === "nothing_to_restore") {
+          const entitlement = parseEntitlement(result.entitlement);
+          if (entitlement && !entitlement.entitled) applyEntitlement(false);
+          return { ok: false, reason: status };
+        }
+        if (status === "price_changed") {
+          const parsed = parseProduct(result.product);
+          setProduct(parsed, parsed ? "ready" : "error");
+          return { ok: false, reason: status };
+        }
+        if (status === "cancelled" || status === "pending") return { ok: false, reason: status };
+        return { ok: false, reason: status === "failed" ? errorCode(result) : "store_error" };
+      },
+      (err) => ({ ok: false, reason: errorCode(err) })
+    ).then((outcome) => {
+      activeOperation = null;
+      notify(storeStateListeners);
+      return outcome;
+    });
   }
 
   function purchaseFullVersion() {
-    return Promise.resolve({ ok: false, reason: "not_implemented_yet", mocked: true });
+    if (!isNativeApp()) return Promise.resolve({ ok: false, reason: "web" });
+    if (verifiedOwned) return Promise.resolve({ ok: true, status: "already_owned" });
+    if (getStorePlugin() && !product) return Promise.resolve({ ok: false, reason: "price_unavailable" });
+    return runStoreOperation("purchase", product ? { expectedDisplayPrice: product.displayPrice } : {});
   }
 
   function restorePurchases() {
-    return Promise.resolve({ ok: false, reason: "not_implemented_yet", mocked: true });
+    if (!isNativeApp()) return Promise.resolve({ ok: false, reason: "web" });
+    return runStoreOperation("restore");
   }
 
-  // 販売・課金対応 第3段階: 完全版の表示価格。現時点ではストアからの
-  // 実価格取得を行わない(課金プラグイン未統合)ため暫定値を返すが、
-  // 呼び出し側は必ずこの関数経由で表示することで、実際のストア実装時に
-  // この関数の中身だけを差し替えれば全画面の表示が追従する構造にする。
+  // 完全版の表示価格。ストア連携がある環境では、ストアから取得した価格だけを
+  // 返す(未取得ならnull)。固定の価格を返すのは、購入処理が存在しない環境のみ
   function getFullVersionPriceLabel() {
-    return "¥400";
+    if (isNativeApp() && (getStorePlugin() || isIosPlatform())) {
+      return product ? product.displayPrice : null;
+    }
+    return LEGACY_PRICE_LABEL;
+  }
+
+  function getStoreState() {
+    return {
+      entitlement: isNativeApp() ? entitlementStatus : "web",
+      product: productStatus,
+      operation: activeOperation,
+    };
   }
 
   // マージ前UI修正: 以前はshowLockedNotice()が呼ばれるたびに
@@ -208,69 +416,57 @@ const EntitlementModule = (() => {
       if (text && message) text.textContent = message;
       ensurePaywallModalListeners();
       modal.classList.remove("hidden");
+      // 起動直後の確認が終わっていない・失敗していた場合に備えて確認し直す。
+      // 購入済みと分かれば、この案内は自動的に閉じる(js/app.js)
+      refreshFromStore();
     } catch (e) {
       /* noop */
     }
   }
 
   // ==========================================================
-  // 販売・課金対応 Stage3 追加修正(S3-01): 権利変更の検知と通知。
-  // 購入・復元・失効のいずれでも、購入状態キャッシュ(localStorageの
-  // PURCHASE_ENTITLEMENT_KEY)の実際の中身が変わったタイミングで、
-  // 登録済みリスナー全員へ通知する。検知手段は3つ組み合わせる:
-  // ①storageイベント(他タブでの変更。自タブでの変更では発火しない)
-  // ②visibilitychange/focus(アプリ復帰・タブ復帰時に即座に再確認)
-  // ③軽量なポーリング(1秒間隔。②を取りこぼした場合や、同一タブ内で
-  //   テスト等がlocalStorageへ直接書き込んだ場合でも、storageイベントに
-  //   依存せず変化を検知できるようにするための保険)
-  // 呼び出し側(js/app.js)は、どの経路で検知されたかを意識せず
-  // onEntitlementChange(cb)に登録するだけでよい
+  // 権利変化の検知。①ネイティブ側からの通知(承認待ち購入の承認・返金・
+  // 別端末での購入・バックグラウンドからの復帰) ②画面の復帰 ③再接続
   // ==========================================================
-  let lastKnownRawEntitlement = null;
-  try {
-    lastKnownRawEntitlement = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
-  } catch (e) {
-    lastKnownRawEntitlement = null;
-  }
-  const entitlementChangeListeners = [];
-
-  function onEntitlementChange(callback) {
-    if (typeof callback === "function") entitlementChangeListeners.push(callback);
+  function handleNativeChange(payload) {
+    const result = parseEntitlement(payload);
+    if (result) applyEntitlement(result.entitled);
+    else refreshFromStore(true);
   }
 
-  function checkForExternalEntitlementChange() {
-    let raw = null;
-    try {
-      raw = localStorage.getItem(PURCHASE_ENTITLEMENT_KEY);
-    } catch (e) {
-      return;
-    }
-    if (raw === lastKnownRawEntitlement) return;
-    lastKnownRawEntitlement = raw;
-    entitlementChangeListeners.forEach((cb) => {
+  function recheck() {
+    retryCount = 0;
+    refreshFromStore();
+  }
+
+  function startStoreSync() {
+    if (!isNativeApp()) return;
+    const plugin = getStorePlugin();
+    if (plugin) {
       try {
-        cb();
+        // 問い合わせより先に登録し、その間の変化を取りこぼさない
+        plugin.addListener("entitlementChanged", handleNativeChange);
       } catch (e) {
-        /* noop: 1つのリスナーの例外で他のリスナー・検知処理を止めない */
+        /* noop: 通知が使えなくても、復帰時の再確認で検知できる */
       }
+    }
+    refreshFromStore();
+    loadProduct();
+    if (!plugin) return;
+    window.addEventListener("focus", recheck);
+    window.addEventListener("online", () => {
+      recheck();
+      if (!product) loadProduct();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") recheck();
     });
   }
 
   try {
-    if (typeof window !== "undefined") {
-      window.addEventListener("storage", (e) => {
-        if (e.key === PURCHASE_ENTITLEMENT_KEY) checkForExternalEntitlementChange();
-      });
-      window.addEventListener("focus", checkForExternalEntitlementChange);
-      setInterval(checkForExternalEntitlementChange, 1000);
-    }
-    if (typeof document !== "undefined") {
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") checkForExternalEntitlementChange();
-      });
-    }
+    startStoreSync();
   } catch (e) {
-    /* noop: テスト環境等でwindow/documentが使えない場合は検知機構自体を省略する */
+    /* noop: 確認を始められない場合は未購入のまま(解放方向には倒れない) */
   }
 
   return {
@@ -278,13 +474,13 @@ const EntitlementModule = (() => {
     hasFullVersion,
     isEncyclopediaCountryFreeAllowed,
     getFullVersionPriceLabel,
+    getStoreState,
     refreshFromStore,
+    loadProduct,
     purchaseFullVersion,
     restorePurchases,
     showLockedNotice,
-    buildEntitlementRecord,
-    readEntitlementCache,
     onEntitlementChange,
-    // writeEntitlementCacheは意図的に公開しない。上記コメント参照。
+    onStoreStateChange,
   };
 })();
