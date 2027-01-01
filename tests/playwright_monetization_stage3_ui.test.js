@@ -26,6 +26,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { seedDefaultProfile } = require("./_profile_test_helper");
+const { installOwnershipBridge } = require("./_storekit_bridge_stub.js");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
@@ -58,6 +59,8 @@ async function stubCapacitor(page, mode) {
     if (mode === "none") return;
     window.Capacitor = { isNativePlatform: () => mode === "native" };
   }, mode);
+  // 第4段階A: 購入権利はストアのブリッジからしか得られない
+  if (mode === "native") await installOwnershipBridge(page);
 }
 
 async function seedEntitlement(page, unlocked) {
@@ -131,6 +134,8 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors, "native", false);
+    // 課金プラグインの無いネイティブ環境(現時点のAndroid版)の表示を確認する
+    await page.addInitScript(() => { delete window.Capacitor.Plugins; });
     await page.goto(base, { waitUntil: "load" });
     const bannerVisible = await page.$eval("#home-free-version-banner", (el) => !el.classList.contains("hidden"));
     check("テスト2-1: ネイティブ・未購入ではホームの無料版案内バナーが表示される", bannerVisible === true);

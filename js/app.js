@@ -480,7 +480,9 @@ function updateHomeFreeVersionBanner() {
   if (!banner) return;
   const shouldShow = typeof EntitlementModule !== "undefined"
     && EntitlementModule.isNativeApp()
-    && !EntitlementModule.hasFullVersion();
+    && !EntitlementModule.hasFullVersion()
+    // 起動直後の確認中は、購入済みの利用者に一瞬表示されないよう待つ
+    && EntitlementModule.getStoreState().entitlement !== "checking";
   banner.classList.toggle("hidden", !shouldShow);
 
   // 設定画面に相当する「購入情報」へのアクセス自体は、未購入・購入済みに
@@ -492,35 +494,94 @@ function updateHomeFreeVersionBanner() {
   }
 }
 
-// 比較画面(#screen-purchase-compare)の表示内容を、開くたびに現在の
-// 購入状態に合わせて更新する。Web版・購入済みでは、完全版解放・購入復元
-// ボタン自体を隠し、案内文だけを表示する(購入済み状態を誤って上書き
-// する経路が無いことは、ボタンのクリックハンドラ自体がpurchaseFullVersion
-// ()/restorePurchases()(モック、必ずok:falseを返す)しか呼ばないことで
-// 保証されている。このrender関数はボタンの表示・非表示を切り替えるのみ)
+// 購入・復元の結果として表示する文言。比較画面と購入情報モーダルで共用し、
+// 再描画で消えないように保持する。どちらかを開き直すと消える
+let purchaseNotice = "";
+
+const PURCHASE_RESULT_MESSAGES = {
+  cancelled: "購入手続きをキャンセルしました。料金は発生していません。",
+  pending: "購入は承認待ちです。承認されると、自動的に完全版が解放されます。",
+  pending_hold: "承認待ちの購入があります。却下された場合は、5分ほどたってから、もう一度お試しください。",
+  in_progress: "前の処理が終わっていません。しばらくたっても変わらない場合は、アプリを再起動してください。",
+  no_response: "処理の完了を確認できませんでした。購入が完了していれば、自動的に完全版が解放されます。",
+  network: "ストアに接続できませんでした。通信状況を確認して、もう一度お試しください。",
+  price_unavailable: "価格を取得できませんでした。通信状況を確認して、もう一度お試しください。",
+  price_changed: "価格が更新されました。表示中の価格を確認して、もう一度お試しください。",
+  product_unavailable: "現在、この商品を購入できません。時間をおいてお試しください。",
+  payments_not_allowed: "この端末では購入が制限されています。端末の設定をご確認ください。",
+  verification_failed: "購入情報を確認できませんでした。時間をおいて「購入を復元する」をお試しください。",
+  revoked: "この購入は返金または取り消しされているため、完全版を利用できません。",
+  nothing_to_restore: "復元できる購入が見つかりませんでした。購入時と同じアカウントかご確認ください。",
+};
+
+function purchaseResultMessage(operation, result) {
+  if (result.ok) {
+    if (operation === "restore") return "購入を復元しました。";
+    return result.status === "already_owned" ? "すでに購入済みです。" : "購入が完了しました。";
+  }
+  if (result.reason === "unsupported_platform") {
+    return operation === "restore"
+      ? "現在、購入の復元機能は準備中です。しばらくお待ちください。"
+      : "現在、ストアでの購入処理は準備中です。しばらくお待ちください。";
+  }
+  if (operation === "restore" && result.reason === "cancelled") return "購入の復元をキャンセルしました。";
+  return PURCHASE_RESULT_MESSAGES[result.reason]
+    || "処理を完了できませんでした。時間をおいて、もう一度お試しください。";
+}
+
+function purchaseStatusText() {
+  if (EntitlementModule.hasFullVersion()) return purchaseNotice + "✓ 完全版をご利用中です。";
+  if (purchaseNotice) return purchaseNotice;
+  const status = EntitlementModule.getStoreState().entitlement;
+  if (status === "checking") return "購入状態を確認しています…";
+  if (status === "unverified") return PURCHASE_RESULT_MESSAGES.verification_failed;
+  if (status === "error") return "購入状態を確認できませんでした。通信状況を確認して、もう一度お試しください。";
+  return "現在は無料体験版をご利用中です。";
+}
+
+// 購入情報モーダルの文言とボタンを、現在の状態に合わせる
+function renderPurchaseStatusModal() {
+  const currentEl = $("purchase-status-current");
+  if (currentEl) currentEl.textContent = purchaseStatusText();
+  const restoreBtn = $("btn-purchase-status-restore");
+  if (restoreBtn) restoreBtn.disabled = EntitlementModule.getStoreState().operation !== null;
+}
+
+// 比較画面(#screen-purchase-compare)の表示内容を、現在の購入状態・価格の
+// 取得状況に合わせて更新する。Web版・購入済みでは、完全版解放・購入復元
+// ボタン自体を隠し、案内文だけを表示する。価格は必ず
+// getFullVersionPriceLabel()の値を使い、取得できていない間は金額を出さない
 function renderPurchaseCompareScreen() {
-  const priceLabel = (typeof EntitlementModule !== "undefined" && EntitlementModule.getFullVersionPriceLabel)
-    ? EntitlementModule.getFullVersionPriceLabel()
-    : "¥400";
+  const store = EntitlementModule.getStoreState();
+  const isNative = EntitlementModule.isNativeApp();
+  const hasFull = EntitlementModule.hasFullVersion();
+  const priceLabel = EntitlementModule.getFullVersionPriceLabel();
+
   const priceCell = $("purchase-compare-price-cell");
-  if (priceCell) priceCell.textContent = priceLabel + "(買い切り)";
+  if (priceCell) {
+    if (priceLabel) priceCell.textContent = priceLabel + "(買い切り)";
+    else if (hasFull) priceCell.textContent = "買い切り";
+    else priceCell.textContent = store.product === "error" ? "価格を取得できません" : "価格を確認中…";
+  }
   const unlockPrice = $("purchase-compare-unlock-price");
-  if (unlockPrice) unlockPrice.textContent = priceLabel;
+  if (unlockPrice) unlockPrice.textContent = priceLabel || "";
+
+  const unlockBtn = $("btn-purchase-unlock");
+  // 価格の取得に失敗した場合は、押すと取得し直せるように有効のままにする
+  if (unlockBtn) unlockBtn.disabled = store.operation !== null || store.product === "loading";
+  const restoreBtn = $("btn-purchase-restore");
+  if (restoreBtn) restoreBtn.disabled = store.operation !== null;
 
   const statusEl = $("purchase-compare-status");
   const cta = document.querySelector(".purchase-compare-cta");
-  const isNative = typeof EntitlementModule !== "undefined" && EntitlementModule.isNativeApp();
-  const hasFull = typeof EntitlementModule !== "undefined" && EntitlementModule.hasFullVersion();
-  if (!isNative) {
-    if (statusEl) statusEl.textContent = "Web版は現在、すべての機能を無料でご利用いただけます。";
-    if (cta) cta.classList.add("hidden");
-  } else if (hasFull) {
-    if (statusEl) statusEl.textContent = "✓ 完全版をご利用中です。";
-    if (cta) cta.classList.add("hidden");
-  } else {
-    if (statusEl) statusEl.textContent = "";
-    if (cta) cta.classList.remove("hidden");
-  }
+  let text = "";
+  if (!isNative) text = "Web版は現在、すべての機能を無料でご利用いただけます。";
+  else if (hasFull) text = purchaseStatusText();
+  else if (store.operation === "purchase") text = "購入手続きを進めています…";
+  else if (store.operation === "restore") text = "購入を確認しています…";
+  else if (purchaseNotice || store.entitlement === "error" || store.entitlement === "unverified") text = purchaseStatusText();
+  if (statusEl) statusEl.textContent = text;
+  if (cta) cta.classList.toggle("hidden", !isNative || hasFull);
 }
 
 // 販売・課金対応 Stage3 マージ前最終点検(Codex指摘S3-05): トロフィー一覧を
@@ -575,18 +636,20 @@ function openPurchaseCompareScreen() {
     state.purchaseCompareReturnScroll = window.scrollY;
     state.purchaseCompareReturnAnchor = (activeId === "screen-trophy-list") ? findNearestTrophyCardAnchor() : null;
   }
+  purchaseNotice = "";
   renderPurchaseCompareScreen();
   showScreen("screen-purchase-compare");
+  // 表示価格と購入状態を最新にする(失敗していた場合の再試行も兼ねる)
+  EntitlementModule.loadProduct();
+  EntitlementModule.refreshFromStore();
 }
 
 // 販売・課金対応 Stage3 追加修正(S3-01): 権利が変化した(購入・復元・
 // 失効のいずれか)タイミングで、現在アクティブな画面に関係するUIだけを
 // その場で更新する共通処理。EntitlementModule.onEntitlementChange()に
-// 登録され、storageイベント・visibilitychange/focus・軽量ポーリングの
-// いずれで検知された場合でも同じこの関数が呼ばれる(呼び出し元は検知
-// 経路を意識しない)。将来Stage4で実際のストアの購入完了コールバックを
-// 統合する際も、そのコールバックの末尾でこの関数(または上記3経路のいずれか
-// 経由)を呼ぶだけで、ここに挙げた全画面が追従する設計にしてある
+// 登録され、購入・復元の完了、ネイティブ側からの通知、アプリ復帰時の
+// 再確認のいずれで変化した場合でも同じこの関数が呼ばれる(呼び出し元は
+// 検知経路を意識しない)
 function refreshEntitlementDependentUI() {
   // ホーム画面のバナー・「購入情報」ボタンの表示切替は、画面を問わず
   // 常に最新化しておく(次にホームへ戻った時に古い表示が一瞬でも
@@ -599,12 +662,7 @@ function refreshEntitlementDependentUI() {
   // 購入情報モーダルを開いたままの場合、文言をその場で更新する
   const statusModal = $("purchase-status-modal");
   if (statusModal && !statusModal.classList.contains("hidden")) {
-    const currentEl = $("purchase-status-current");
-    if (currentEl && typeof EntitlementModule !== "undefined") {
-      currentEl.textContent = EntitlementModule.hasFullVersion()
-        ? "✓ 完全版をご利用中です。"
-        : "現在は無料体験版をご利用中です。";
-    }
+    renderPurchaseStatusModal();
   }
 
   // 販売・課金対応 Stage3 マージ前最終点検(Codex指摘S3-01): 有料機能選択時
@@ -663,9 +721,43 @@ function refreshEntitlementDependentUI() {
   }
 }
 
+// 購入・復元・価格の表示がある2か所だけを更新する
+function renderPurchaseUI() {
+  const active = document.querySelector(".screen.active");
+  if (active && active.id === "screen-purchase-compare") renderPurchaseCompareScreen();
+  const statusModal = $("purchase-status-modal");
+  if (statusModal && !statusModal.classList.contains("hidden")) renderPurchaseStatusModal();
+}
+
+function showPurchaseResult(operation, result) {
+  // 権利の状態と操作の成否は別のもの。操作が失敗しても、別の経路で完全版が
+  // 有効になっていれば、失敗も成功も案内せず「ご利用中」とだけ表示する
+  const hasFull = EntitlementModule.hasFullVersion();
+  if (result.ok && !hasFull) result = { ok: false, reason: "verification_failed" };
+  purchaseNotice = hasFull && !result.ok ? "" : purchaseResultMessage(operation, result);
+  renderPurchaseUI();
+}
+
+function restorePurchasesFromUI() {
+  EntitlementModule.restorePurchases().then((result) => showPurchaseResult("restore", result));
+}
+
 function initMonetizationUI() {
   if (typeof EntitlementModule !== "undefined" && typeof EntitlementModule.onEntitlementChange === "function") {
-    EntitlementModule.onEntitlementChange(refreshEntitlementDependentUI);
+    let hadFullVersion = EntitlementModule.hasFullVersion();
+    EntitlementModule.onEntitlementChange(() => {
+      const hasFull = EntitlementModule.hasFullVersion();
+      // 購入済み⇔未購入が切り替わったら、切り替わる前の結果文言は消す
+      if (hasFull !== hadFullVersion) purchaseNotice = "";
+      hadFullVersion = hasFull;
+      refreshEntitlementDependentUI();
+    });
+    EntitlementModule.onStoreStateChange(() => {
+      // 遅れて価格を取得できたら、「取得できませんでした」の案内は消す
+      if (purchaseNotice === PURCHASE_RESULT_MESSAGES.price_unavailable
+        && EntitlementModule.getFullVersionPriceLabel() !== null) purchaseNotice = "";
+      renderPurchaseUI();
+    });
   }
 
   const banner = $("home-free-version-banner");
@@ -675,38 +767,30 @@ function initMonetizationUI() {
     });
   }
 
-  // 第3段階ではStoreKit・Google Play Billingを一切統合しない。
-  // purchaseFullVersion()/restorePurchases()は常に{ok:false,
-  // reason:"not_implemented_yet"}を返すモックのため、この2つのボタンが
-  // 購入状態を書き換えることは無い(未接続である旨を案内するのみ)
   const unlockBtn = $("btn-purchase-unlock");
   if (unlockBtn) {
     unlockBtn.addEventListener("click", () => {
-      const statusEl = $("purchase-compare-status");
-      // 販売・課金対応 Stage3 追加修正(S3-01 購入開始前の権利再確認):
-      // 比較画面を開いたまま他タブ等で既に完全版が解放されていた場合、
-      // 今さら購入処理(モック)を開始する意味が無いだけでなく、Stage4で
-      // 実際のストア連携後は二重購入の確認ダイアログが不要に出てしまう
-      // 可能性もある。クリック時点の最新の権利を必ず確認し、既に解放済み
-      // ならpurchaseFullVersion()自体を呼ばずに画面を更新するだけにする
-      if (typeof EntitlementModule !== "undefined" && EntitlementModule.hasFullVersion()) {
+      // 比較画面を開いたまま権利が解放されていた場合は、購入を始めずに
+      // 画面を更新するだけにする(二重購入の確認画面を出さない)
+      if (EntitlementModule.hasFullVersion()) {
         refreshEntitlementDependentUI();
         return;
       }
-      EntitlementModule.purchaseFullVersion().then(() => {
-        if (statusEl) statusEl.textContent = "現在、ストアでの購入処理は準備中です。しばらくお待ちください。";
-      });
+      // 金額が画面に出ていない状態では購入を始めない。価格を取得し直し、
+      // 表示された金額を確認してから、もう一度押してもらう
+      if (EntitlementModule.getFullVersionPriceLabel() === null) {
+        purchaseNotice = "";
+        EntitlementModule.loadProduct().then(() => {
+          // 待っている間に別の取得で価格が出ていれば、失敗とは案内しない
+          if (EntitlementModule.getStoreState().product === "error") showPurchaseResult("purchase", { ok: false, reason: "price_unavailable" });
+        });
+        return;
+      }
+      EntitlementModule.purchaseFullVersion().then((result) => showPurchaseResult("purchase", result));
     });
   }
   const restoreBtn = $("btn-purchase-restore");
-  if (restoreBtn) {
-    restoreBtn.addEventListener("click", () => {
-      const statusEl = $("purchase-compare-status");
-      EntitlementModule.restorePurchases().then(() => {
-        if (statusEl) statusEl.textContent = "現在、購入の復元機能は準備中です。しばらくお待ちください。";
-      });
-    });
-  }
+  if (restoreBtn) restoreBtn.addEventListener("click", restorePurchasesFromUI);
 
   // 「購入情報」(設定画面に相当): 購入状態の確認・購入復元への導線。
   // アプリ版なら未購入・購入済みどちらでも開ける(Web版ではボタン自体が
@@ -719,13 +803,10 @@ function initMonetizationUI() {
       // updateHomeFreeVersionBannerで既に常時hiddenのため、本来は
       // 到達しない防御的なガード)
       if (typeof EntitlementModule !== "undefined" && !EntitlementModule.isNativeApp()) return;
-      const currentEl = $("purchase-status-current");
-      if (currentEl) {
-        currentEl.textContent = EntitlementModule.hasFullVersion()
-          ? "✓ 完全版をご利用中です。"
-          : "現在は無料体験版をご利用中です。";
-      }
+      purchaseNotice = "";
+      renderPurchaseStatusModal();
       statusModal.classList.remove("hidden");
+      EntitlementModule.refreshFromStore();
     });
   }
   const statusCloseBtn = $("btn-purchase-status-close");
@@ -742,14 +823,7 @@ function initMonetizationUI() {
     });
   }
   const statusRestoreBtn = $("btn-purchase-status-restore");
-  if (statusRestoreBtn) {
-    statusRestoreBtn.addEventListener("click", () => {
-      const currentEl = $("purchase-status-current");
-      EntitlementModule.restorePurchases().then(() => {
-        if (currentEl) currentEl.textContent = "現在、購入の復元機能は準備中です。しばらくお待ちください。";
-      });
-    });
-  }
+  if (statusRestoreBtn) statusRestoreBtn.addEventListener("click", restorePurchasesFromUI);
 }
 
 function updateSoundButton() {
