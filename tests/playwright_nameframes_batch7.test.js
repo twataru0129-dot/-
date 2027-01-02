@@ -517,7 +517,7 @@ function areaMaxAlpha(img, area) {
     // 外し、下のverifyStage2aPureAddition()で追加内容そのものを厳密に検証する
     // (「変更禁止」のリストから丸ごと除外するのではなく、より厳密な
     // 「この内容の追加だけを許可」という個別検証に置き換える)
-    const STRICT_PROTECTED = ["js/profile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "css/findcountry.css", "css/puzzle.css"];
+    const STRICT_PROTECTED = ["js/profile.js", "js/profileshare.js", "js/gameshare.js", "js/puzzle-judge.js", "js/puzzle-questions.js", "css/findcountry.css", "css/puzzle.css"];
     // 著作権・素材ライセンス点検 第2弾(2026-12)により、js/trophy.jsの
     // No.215・223・226・244・247・233の6件のname文字列のみ意図的に書き換えた
     // (ID・condition・check関数は無変更)。js/trophy.jsはSTRICT_PROTECTEDの
@@ -542,67 +542,11 @@ function areaMaxAlpha(img, area) {
     let protectedOk = false;
     let indexHtmlOk = false;
     try {
-      // index.htmlは世界図鑑「特別編第1弾」で<section id="screen-encyclopedia-detail">内と
-      // encyclopedia-regions.js読み込み行のみ変更が許可されているため、その2箇所を除いた
-      // 残り全体がorigin/mainと完全一致することを確認する(ネームフレーム関連DOMは対象外)
-      const stripSpecialSections = (html) => html
-        .replace(/<section id="screen-encyclopedia-detail"[\s\S]*?\n<\/section>\n/, "")
-        .replace(/<!-- 世界図鑑 特別編第1弾: その他の地域\(mapOnly\)専用の拡張データ。\n     通常編198件のENCYCLOPEDIA_PROFILES\/COUNTRIESには一切影響しない -->\n<script src="\.\/js\/encyclopedia-regions\.js"><\/script>\n/, "")
-        // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で変更された、
-        // ネームフレーム選択画面セクション全体(戦るボタンへのid付与・フローティング
-        // スクロールボタン4種の追加)を比較対象から除外する
-        .replace(/<section id="screen-nameframe-select"[\s\S]*?\n<\/section>\n/, "")
-        // マイプロフィール画面のネームフレーム要素(div→buttonへの変更・鉛筆バッジ追加)を、
-        // 直後の不変な称号編集ボタン(btn-myprofile-title-edit)の直前までの範囲で除外する
-        .replace(/<span class="myprofile-nameframe-wrap">\s*(?=<button type="button" id="myprofile-name-frame")/, "")
-        .replace(/<(?:div|button)[^>]*\sid="myprofile-name-frame"[\s\S]*?(?=<button type="button" id="btn-myprofile-title-edit")/, "")
-        // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一
-        // (旧様。2ボタン→新様2ボタン)で変更されたナビ全体を比較対象から除外する
-        // (両バージョンでidが異なるため、どちらにもマッチする代替パターンで指定する)
-        .replace(/<!-- 【PR #(?:89 第4回】⑤|187】)452件規模の一覧[\s\S]*?-->\n\s*<div id="trophy-scroll-(?:buttons|nav)"[\s\S]*?<\/div>\n/, "")
-        // 称号編集ボタン内の鉛筆アイコン(撤去済み)を、不変な称号span直後から
-        // ボタンの閉じタグ直前までの範囲で除外する
-        .replace(/(<span id="myprofile-title" class="myprofile-title">称号未設定<\/span>)[\s\S]*?(?=\s*<\/button>)/, "$1")
-        // マイプロフィールカード下に新設した案内文(鉛筆マーク撤去に伴う追加)を除外する
-        .replace(/\s*<!-- 【PR #187】[\s\S]*?-->\n\s*<p class="myprofile-tap-hint">[\s\S]*?<\/p>\n/, "\n")
-        // 著作権・素材ライセンス点検 第4弾(2026-12)で新設した、ホーム画面の
-        // 「著作権・ライセンス」ボタン・専用画面(#screen-license)・script
-        // 読み込み行の3箇所を比較対象から除外する(いずれも既存行の変更を
-        // 伴わない純粋な追加のため、origin/main側ではこの正規表現は
-        // 一致せずno-opとなる)
-        .replace(/\s*<button id="btn-open-license" class="btn-link-small">著作権・ライセンス<\/button>\n/, "\n")
-        .replace(/<!-- ============ 著作権・ライセンス表示画面\(著作権・素材ライセンス対策 第4弾\) ============[\s\S]*?\n<section id="screen-license"[\s\S]*?\n<\/section>\n\n/, "")
-        .replace(/<script src="\.\/js\/license-view\.js"><\/script>\n/, "")
-        // 正式アプリアイコン「世界への扉 WORLD」導入(2026-12-30)で、favicon参照を
-        // 既存の国旗SVG流用(assets/flags/jp.svg)から専用favicon.icoへ差し替えた。
-        // ネームフレーム関連DOMとは無関係な1行のみの変更のため、両バージョンを
-        // 同一の仮文字列へ正規化してから比較する(新旧どちらのリンクでも一致する)
-        .replace(/<link rel="icon" href="\.\/assets\/flags\/jp\.svg">\n/, '<link rel="icon">\n')
-        .replace(/<link rel="icon" href="\.\/favicon\.ico" sizes="48x48">\n/, '<link rel="icon">\n')
-        // 販売・課金対応 第2段階A: 完全版限定機能タップ時の案内モーダル(paywall-modal)と
-        // js/entitlement.js読み込み行は、ネームフレーム関連DOMとは無関係な純粋追加のため
-        // 比較対象から除外する(いずれも既存行の変更を伴わない追加のため、origin/main側では
-        // この置換は一致せずno-opとなる)
-        .replace(`<!-- 販売・課金対応 第2段階A: 完全版限定機能をタップした際の案内モーダル
-     (仮デザイン。正式なデザイン・案内文は後工程で決定する。Web版では
-     EntitlementModule.hasFullVersion()が常にtrueのためこのモーダルは
-     表示されない) -->
-<div id="paywall-modal" class="modal hidden">
-  <div class="modal-box">
-    <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
-    <p id="paywall-modal-text" class="modal-text">この機能は完全版でご利用いただけます。</p>
-    <div class="modal-buttons">
-      <button id="paywall-modal-close" class="btn btn-plain">閉じる</button>
-    </div>
-  </div>
-</div>
-
-`, "")
-        .replace('<script src="./js/entitlement.js"></script>\n', "");
-      const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
-      const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-      indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
-      if (!indexHtmlOk) console.log("テスト81 NG(index.htmlの保護範囲外に差分がある)");
+      // index.htmlも、比較から除外する範囲を設けず、承認済みの変更だけが
+      // 当てはめられていることをファイル全体で確かめる(第4段階B-2)
+      const reason = checkApprovedFile(ROOT, "index.html");
+      indexHtmlOk = reason === null;
+      if (!indexHtmlOk) console.log("テスト81 NG(index.htmlに承認されていない差分がある)", reason);
     } catch (e) { indexHtmlOk = false; }
     try {
       const changed = execSync(`git diff --name-only origin/main -- ${STRICT_PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
@@ -685,7 +629,7 @@ const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
       // js/app.js・css/style.css: origin/mainに承認済みの変更だけを当てはめた
       // 結果と、ファイル全体で完全に一致することを求める。比較から除外する
       // 範囲は無い(承認済みの変更の一覧はtests/helpers/approved_changes.js)
-      for (const file of ["js/app.js", "css/style.css"]) {
+      for (const file of ["js/app.js", "css/style.css", "js/sharecore.js"]) {
         const problem = checkApprovedFile(ROOT, file);
         if (problem) { rewriteOk = false; console.log(`テスト81 NG(${file}に承認されていない差分がある):`, problem); }
       }

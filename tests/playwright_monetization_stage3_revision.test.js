@@ -231,7 +231,7 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await page.click("#btn-purchase-status");
     await page.waitForSelector("#purchase-status-modal:not(.hidden)", { timeout: 5000 });
     const textBefore = await page.$eval("#purchase-status-current", (el) => el.textContent);
-    check("テストD-1: モーダルを開いた直後、未購入では「無料体験版」の旨が表示される", textBefore.includes("無料体験版"));
+    check("テストD-1: モーダルを開いた直後、未購入では「無料版」の旨が表示される", textBefore.includes("無料版"));
 
     await writeEntitlementDirect(page, true);
     await page.waitForFunction(

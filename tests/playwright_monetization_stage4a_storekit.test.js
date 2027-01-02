@@ -130,16 +130,16 @@ scenario("4 保留中の購入が後から承認される", { owned: false }, as
   await openCompare(page);
   await page.evaluate(() => { window.__store.handlers.purchase = () => Promise.resolve({ status: "pending" }); });
   await page.click("#btn-purchase-unlock");
-  await waitText(page, "#purchase-compare-status", "承認待ち");
+  await waitText(page, "#purchase-compare-status", "購入はまだ完了していません");
   check("4-0 保留では解放しない", await hasFull(page) === false);
   await page.click("#btn-purchase-unlock");
-  await waitText(page, "#purchase-compare-status", "承認待ちの購入があります");
+  await waitText(page, "#purchase-compare-status", "先ほど購入の手続きをしています");
   check("4-0b 承認待ちの間は、購入の申請を重ねない", (await calls(page)).purchase === 1);
   check("4-0c 承認待ちの間もボタンは操作できる", await page.$eval("#btn-purchase-unlock", (b) => !b.disabled));
   await page.evaluate(() => { window.__store.setOwned(true); window.__store.emit(window.__store.entitlement()); });
   check("4-1 承認の通知で、操作なしに解放される", await hasFull(page) === true);
   const t = await text(page, "#purchase-compare-status");
-  check("4-2 「承認待ち」の表示が残らない", t.includes("完全版をご利用中") && !t.includes("承認待ち"), t);
+  check("4-2 保留の案内が残らない", t === "✓ 完全版をご利用中です。", t);
 });
 
 scenario("4b 承認待ちのまま・承認の拒否", { owned: false }, async (page) => {
@@ -148,7 +148,7 @@ scenario("4b 承認待ちのまま・承認の拒否", { owned: false }, async (
     window.__store.handlers.purchase = () => Promise.resolve({ status: "pending", entitlement: window.__store.entitlement(false) });
   });
   await page.click("#btn-purchase-unlock");
-  await waitText(page, "#purchase-compare-status", "承認待ち");
+  await waitText(page, "#purchase-compare-status", "購入はまだ完了していません");
   // アプリへの復帰・起動中の変化で何度確認し直しても、権利が無ければ無料版のまま
   for (let i = 0; i < 3; i += 1) {
     const before = (await calls(page)).getEntitlement;
@@ -425,7 +425,7 @@ scenario("19 Web版", { web: true }, async (page) => {
 });
 
 scenario("20 Android版(課金プラグインなし)", { android: true }, async (page) => {
-  check("20-1 無料体験版として動作する", await hasFull(page) === false && (await storeState(page)).entitlement === "unsupported");
+  check("20-1 無料版として動作する", await hasFull(page) === false && (await storeState(page)).entitlement === "unsupported");
   check("20-2 無料版案内が出る", await isHidden(page, "#home-free-version-banner") === false);
   await openCompare(page);
   check("20-3 価格表示は従来どおり", await text(page, "#purchase-compare-price-cell") === "¥400(買い切り)");

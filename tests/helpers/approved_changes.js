@@ -8,6 +8,8 @@
 //   (以前の方式は「mainとの差として1回だけ現れる」ことを条件にしていたため、
 //   取り込まれた後はmain自体を調べても必ず失敗していた)
 // - 承認済みの変更が一部でも欠けた場合も、余分な変更と同じく失敗にする
+// - 後の変更が、前の承認済みの変更と同じ場所を書き換えてもよい。その場合も
+//   mainへの取り込みの前後で同じ判定になる(第4段階B-2)
 //
 // 変更を新しく承認するときは、PRの差分をtests/fixtures/approved_changes/に
 // 保存し、下のAPPROVED_PATCHESに追加する(手順はtests/README.md)。
@@ -21,8 +23,10 @@ const PATCH_DIR = path.join(__dirname, "..", "fixtures", "approved_changes");
 
 // ファイルごとの承認済みの変更。承認した順に並べる
 const APPROVED_PATCHES = {
-  "js/app.js": ["pr224_js_app_js.patch"],
-  "css/style.css": ["pr224_css_style_css.patch"],
+  "js/app.js": ["pr224_js_app_js.patch", "stage4b2_js_app_js.patch"],
+  "css/style.css": ["pr224_css_style_css.patch", "stage4b2_css_style_css.patch"],
+  "index.html": ["stage4b2_index_html.patch"],
+  "js/sharecore.js": ["stage4b2_js_sharecore_js.patch"],
 };
 
 // 承認済みで、すでにmainにある変更のうち、1回だけ含まれることを確かめるもの
@@ -65,21 +69,33 @@ function parsePatch(patchText) {
   return hunks.map(({ before, after }) => ({ before, after }));
 }
 
-// mainの内容に承認済みの変更を当てはめる。すでに取り込まれている変更は
-// そのまま使う。場所を1か所に決められない変更があれば例外にする
+// mainの内容に承認済みの変更を当てはめる。すでに取り込まれている変更は、
+// 新しい順にいったん元へ戻し、すべてを承認した順に当てはめ直す(後の変更が
+// 前の変更と同じ場所を書き換えていても、取り込みの前後で同じ結果になる)。
+// 場所を1か所に決められない変更があれば例外にする
 function applyApproved(mainSrc, patchTexts) {
+  const hunks = patchTexts.flatMap(parsePatch);
   let text = mainSrc;
-  for (const patchText of patchTexts) {
-    for (const { before, after } of parsePatch(patchText)) {
-      const merged = countOf(text, after);
-      const pending = countOf(text, before);
-      if (merged === 1 && pending === 0) continue;
-      if (merged !== 0 || pending !== 1) {
-        throw new Error(`承認済みの変更の場所を特定できない(変更後${merged}か所・変更前${pending}か所): ${after.split("\n")[0].trim()}`);
-      }
-      const at = text.indexOf(before);
-      text = text.slice(0, at) + after + text.slice(at + before.length);
+  const replaceOnly = (from, to) => {
+    const at = text.indexOf(from);
+    text = text.slice(0, at) + to + text.slice(at + from.length);
+  };
+  // 追加した部分が前後の行と同じ形で終わると、変更後の文章の中にも変更前の
+  // 文章が現れる。その分は、まだ取り込まれていない箇所として数えない
+  const places = ({ before, after }) => {
+    const merged = countOf(text, after);
+    return { merged, pending: countOf(text, before) - merged * countOf(after, before) };
+  };
+  for (const { before, after } of [...hunks].reverse()) {
+    const { merged, pending } = places({ before, after });
+    if (merged === 1 && pending === 0) replaceOnly(after, before);
+  }
+  for (const { before, after } of hunks) {
+    const { merged, pending } = places({ before, after });
+    if (merged !== 0 || pending !== 1) {
+      throw new Error(`承認済みの変更の場所を特定できない(変更後${merged}か所・変更前${pending}か所): ${after.split("\n")[0].trim()}`);
     }
+    replaceOnly(before, after);
   }
   return text;
 }

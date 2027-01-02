@@ -407,7 +407,7 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
   }
 
   // ========================================================
-  // テスト9: 比較画面の2カードレイアウト(無料体験版/完全版)
+  // テスト9: 比較画面の2カードレイアウト(無料版/完全版)
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors, "native", false);
@@ -416,13 +416,13 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await page.waitForSelector("#screen-purchase-compare.active", { timeout: 5000 });
 
     const cardCount = await page.$$eval(".purchase-compare-card", (els) => els.length);
-    check("テスト9-1: 比較画面に2枚のカード(無料体験版/完全版)が表示される", cardCount === 2);
+    check("テスト9-1: 比較画面に2枚のカード(無料版/完全版)が表示される", cardCount === 2);
     const fullCardCount = await page.$$eval(".purchase-compare-card-full", (els) => els.length);
     check("テスト9-2: うち1枚は完全版カード(.purchase-compare-card-full)として強調表示される", fullCardCount === 1);
     const cardNames = await page.$$eval(".purchase-compare-card-name", (els) => els.map((e) => e.textContent.trim()));
-    check("テスト9-3: カード名が「無料体験版」「完全版」の2つ", cardNames.includes("無料体験版") && cardNames.includes("完全版"));
+    check("テスト9-3: カード名が「無料版」「完全版」の2つ", cardNames.includes("無料版") && cardNames.includes("完全版"));
     const freePriceText = await page.$eval(".purchase-compare-card:not(.purchase-compare-card-full) .purchase-compare-card-price", (el) => el.textContent.trim());
-    check("テスト9-4: 無料体験版カードの価格表示に「0」が含まれる", freePriceText.includes("0"));
+    check("テスト9-4: 無料版カードの価格表示に「0」が含まれる", freePriceText.includes("0"));
     const featureListCount = await page.$$eval(".purchase-compare-card .purchase-compare-feature-list li", (els) => els.length);
     check("テスト9-5: 機能一覧の項目が両カード合計で16件(8項目x2カード)表示される", featureListCount === 16);
 

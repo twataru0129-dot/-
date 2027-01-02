@@ -1,0 +1,72 @@
+diff --git a/js/app.js b/js/app.js
+index ba8d277..3c2ceef 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -403,6 +403,7 @@ function initTopScreen() {
+   if (typeof MyProfileModule !== "undefined") MyProfileModule.initUI();
+   if (typeof ProfileShareModule !== "undefined") ProfileShareModule.initUI();
+   if (typeof GameShareModule !== "undefined") GameShareModule.initUI();
++  if (typeof AppInfoModule !== "undefined") AppInfoModule.initUI();
+   if (typeof FavoriteSelectModule !== "undefined") FavoriteSelectModule.initUI();
+   if (typeof TitleSelectModule !== "undefined") TitleSelectModule.initUI();
+   initMonetizationUI();
+@@ -498,10 +499,25 @@ function updateHomeFreeVersionBanner() {
+ // 再描画で消えないように保持する。どちらかを開き直すと消える
+ let purchaseNotice = "";
+ 
++// 承認が必要な購入(Ask to Buy)は、拒否されてもアプリには何も届かない。
++// 「承認待ち」を表示し続けると、拒否の後も残ってしまうため、承認待ちとは
++// 断定せず、短い案内を一度だけ出して消す(Appleの「Testing Ask to Buy in the
++// sandbox environment」も、承認待ちの状態を画面に表示しないよう求めている)
++const TEMPORARY_PURCHASE_REASONS = ["pending", "pending_hold"];
++const TEMPORARY_PURCHASE_NOTICE_MS = 10000;
++let temporaryNoticeTimer = null;
++
++function clearTemporaryPurchaseNotice() {
++  clearTimeout(temporaryNoticeTimer);
++  if (!TEMPORARY_PURCHASE_REASONS.some((reason) => purchaseNotice === PURCHASE_RESULT_MESSAGES[reason])) return;
++  purchaseNotice = "";
++  renderPurchaseUI();
++}
++
+ const PURCHASE_RESULT_MESSAGES = {
+   cancelled: "購入手続きをキャンセルしました。料金は発生していません。",
+-  pending: "購入は承認待ちです。承認されると、自動的に完全版が解放されます。",
+-  pending_hold: "承認待ちの購入があります。却下された場合は、5分ほどたってから、もう一度お試しください。",
++  pending: "購入はまだ完了していません。承認が必要な場合は、承認された後、自動的に完全版が使えるようになります。",
++  pending_hold: "先ほど購入の手続きをしています。もう一度手続きをする場合は、5分ほどたってからお試しください。",
+   in_progress: "前の処理が終わっていません。しばらくたっても変わらない場合は、アプリを再起動してください。",
+   no_response: "処理の完了を確認できませんでした。購入が完了していれば、自動的に完全版が解放されます。",
+   network: "ストアに接続できませんでした。通信状況を確認して、もう一度お試しください。",
+@@ -536,7 +552,7 @@ function purchaseStatusText() {
+   if (status === "checking") return "購入状態を確認しています…";
+   if (status === "unverified") return PURCHASE_RESULT_MESSAGES.verification_failed;
+   if (status === "error") return "購入状態を確認できませんでした。通信状況を確認して、もう一度お試しください。";
+-  return "現在は無料体験版をご利用中です。";
++  return "現在は無料版をご利用中です。";
+ }
+ 
+ // 購入情報モーダルの文言とボタンを、現在の状態に合わせる
+@@ -735,6 +751,10 @@ function showPurchaseResult(operation, result) {
+   const hasFull = EntitlementModule.hasFullVersion();
+   if (result.ok && !hasFull) result = { ok: false, reason: "verification_failed" };
+   purchaseNotice = hasFull && !result.ok ? "" : purchaseResultMessage(operation, result);
++  clearTimeout(temporaryNoticeTimer);
++  if (!hasFull && TEMPORARY_PURCHASE_REASONS.includes(result.reason)) {
++    temporaryNoticeTimer = setTimeout(clearTemporaryPurchaseNotice, TEMPORARY_PURCHASE_NOTICE_MS);
++  }
+   renderPurchaseUI();
+ }
+ 
+@@ -760,6 +780,11 @@ function initMonetizationUI() {
+     });
+   }
+ 
++  // アプリを離れている間に承認・拒否されることがあるため、戻ったときに残さない
++  document.addEventListener("visibilitychange", () => {
++    if (document.visibilityState === "hidden") clearTemporaryPurchaseNotice();
++  });
++
+   const banner = $("home-free-version-banner");
+   if (banner) {
+     banner.addEventListener("click", () => {

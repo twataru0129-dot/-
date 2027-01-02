@@ -1,0 +1,78 @@
+diff --git a/js/sharecore.js b/js/sharecore.js
+index 9674a24..8bd0375 100644
+--- a/js/sharecore.js
++++ b/js/sharecore.js
+@@ -29,7 +29,22 @@ const ShareCore = (() => {
+   // 3つのシェア機能すべてがこの1関数を呼ぶため、正式な公開URLが
+   // 確定した際はここを1箇所書き換えるだけで全機能に反映される
+   // (公開前の残作業。詳細は各報告書参照)
++  //
++  // iOSアプリ版(第4段階B-2): 配信元がcapacitor://localhostで、受け取った人は
++  // 開けない。App StoreのURLが確定するまでは空文字を返し、URLなしで共有する
++  function isIosAppOrigin() {
++    if (location.protocol === "capacitor:") return true;
++    try {
++      return window.Capacitor.getPlatform() === "ios";
++    } catch (e) {
++      return false; // Web版(window.Capacitorが無い)
++    }
++  }
++
+   function getGameShareUrl() {
++    if (isIosAppOrigin()) {
++      return (typeof AppInfoModule !== "undefined" && AppInfoModule.getValues().appStoreUrl) || "";
++    }
+     try {
+       let path = location.pathname || "/";
+       if (!path.endsWith("/")) {
+@@ -42,6 +57,11 @@ const ShareCore = (() => {
+     }
+   }
+ 
++  // 「キャッチフレーズ+改行+URL」の形の文章から、URLが無いときに残る改行を除く
++  function finishShareText(text) {
++    return getGameShareUrl() ? text : text.trimEnd();
++  }
++
+   // ---------- 画像読み込み ----------
+   // 読み込んだ画像を、必ず専用の真っさらなcanvasへ等倍でラスタライズしてから
+   // 返す(戻り値はHTMLImageElementではなくHTMLCanvasElementになるが、
+@@ -193,7 +213,7 @@ const ShareCore = (() => {
+           await navigator.share({
+             files: [file],
+             title: options.shareTitle || "世界の国旗クイズ",
+-            text: options.buildShareText ? options.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`,
++            text: finishShareText(options.buildShareText ? options.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`),
+           });
+           notifyStatus("シェアしました");
+           notifySuccess("share");
+@@ -403,7 +423,7 @@ const ShareCore = (() => {
+             await navigator.share({
+               files: [file],
+               title: opts.shareTitle || "世界の国旗クイズ",
+-              text: opts.buildShareText ? opts.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`,
++              text: finishShareText(opts.buildShareText ? opts.buildShareText() : `${CATCHPHRASE}\n${getGameShareUrl()}`),
+             });
+             // 同段階 独立検証の追加指摘(必須3): ここまでの処理中にモーダルが
+             // 閉じられて/再度開かれていた(＝世代が進んだ)場合や、別タブで
+@@ -526,6 +546,7 @@ const ShareCore = (() => {
+ 
+     async function handleCopyUrlClick() {
+       const url = getGameShareUrl();
++      if (!url) return;
+       // 販売前総合点検 第8段階(SHARE-04推奨修正): 実行前にフォーカスを
+       // 記録しておき、フォールバック用の一時textareaを除去した後、
+       // モーダル外(BODY)へフォーカスが抜けないよう安全な位置へ復帰させる
+@@ -594,7 +615,11 @@ const ShareCore = (() => {
+       const saveBtn = $(ids.saveBtn);
+       if (saveBtn) saveBtn.addEventListener("click", handleSaveClick);
+       const copyBtn = $(ids.copyBtn);
+-      if (copyBtn) copyBtn.addEventListener("click", handleCopyUrlClick);
++      if (copyBtn) {
++        copyBtn.addEventListener("click", handleCopyUrlClick);
++        // 共有できるURLが無い間は、ボタン自体を出さない
++        if (!getGameShareUrl()) copyBtn.classList.add("hidden");
++      }
+     }
+ 
+     return { initUI, openPreview, closePreview };
