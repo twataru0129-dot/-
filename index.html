@@ -141,7 +141,7 @@
       <button id="home-free-version-banner" class="home-free-version-banner hidden" type="button">
         <span class="home-free-version-banner-main">
           <span class="home-free-version-banner-title">世界をもっと知ろう！</span>
-          <span class="home-free-version-banner-sub">現在は無料体験版をご利用中です</span>
+          <span class="home-free-version-banner-sub">現在は無料版をご利用中です</span>
         </span>
         <span class="home-free-version-banner-link">無料版と完全版の違いを見る ＞</span>
       </button>
@@ -155,6 +155,11 @@
         <!-- 販売・課金対応 第3段階: Web版では常にhidden(アプリ版のみ表示)。
              購入状態の確認・購入復元への導線(設定画面に相当)。 -->
         <button id="btn-purchase-status" class="btn-link-small hidden">購入情報</button>
+        <!-- 販売・課金対応 第4段階B-2: アプリ版のみ表示(js/app-info.js) -->
+        <div id="home-app-info-links" class="home-app-info-links hidden">
+          <button id="btn-open-privacy" class="btn-link-small" type="button">プライバシーポリシー</button>
+          <button id="btn-open-contact" class="btn-link-small" type="button">お問い合わせ</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1238,7 +1243,7 @@
     <!-- 販売・課金対応 第3段階: アプリ版・未購入時のみ表示する無料版案内と
          「無料版のみ表示」フィルター。Web版・購入済みでは常にhidden -->
     <div id="ency-monetization-bar" class="ency-monetization-bar hidden">
-      <p id="ency-free-notice" class="ency-free-notice">無料体験版では216件中30件を閲覧できます</p>
+      <p id="ency-free-notice" class="ency-free-notice">無料版では216件中30件を閲覧できます</p>
       <button id="ency-free-only-toggle" class="ency-free-only-toggle" type="button" aria-pressed="false">無料版のみ表示</button>
     </div>
 
@@ -1558,6 +1563,76 @@
   </div>
 </section>
 
+<!-- 販売・課金対応 第4段階B-2: プライバシーポリシー・お問い合わせ。入口は
+     アプリ版のホーム画面だけに表示する。未確定の項目(運営者名・連絡先・
+     制定日・公開URL)はjs/app-info.jsのRELEASE_VALUESで確定する -->
+<section id="screen-privacy" class="screen">
+  <div class="ency-wrap license-wrap">
+    <div class="ency-topbar">
+      <button class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
+      <h2 class="ency-title">プライバシーポリシー</h2>
+    </div>
+    <div class="license-content">
+      <p id="privacy-draft-note" class="app-info-note"></p>
+      <p>「世界の国旗クイズ」（以下「本アプリ」）での、情報の取り扱いについて説明します。</p>
+
+      <h2>保存する情報</h2>
+      <p>次の情報を、お使いの端末の中に保存します。</p>
+      <ul>
+        <li>プレイヤー名、国旗のアイコン、ネームフレームなどのプロフィール</li>
+        <li>クイズの記録、ランキング、トロフィー、図鑑と復習の記録</li>
+        <li>効果音や地図の表示の設定</li>
+      </ul>
+      <p>これらを運営者や第三者へ送信することはありません。会員登録はなく、メールアドレスや位置情報も求めません。端末のバックアップを利用している場合は、バックアップに含まれることがあります。</p>
+
+      <h2>広告と利用状況の解析</h2>
+      <p>広告の表示、利用状況の解析、ほかのアプリやWebサイトをまたぐ追跡は行いません。</p>
+
+      <h2>完全版の購入</h2>
+      <p>購入と復元の手続きは、アプリストアが行います。本アプリは、価格と、購入済みかどうかを確かめるための取引情報（取引番号など）をストアから受け取り、端末の中だけで使います。お名前やクレジットカード番号などの支払い情報は受け取りません。</p>
+
+      <h2>シェアと画像の保存</h2>
+      <p>シェアする画像には、プレイヤー名や記録が含まれることがあります。送り先はご自身で選びます。送った後の取り扱いは、送り先のアプリやサービスの規約に従います。プレイヤー名には、本名や学校名を使わないことをおすすめします。</p>
+      <p>画像を写真に保存するのは、ご自身が操作したときだけです。本アプリが、端末にある写真を読み取ることはありません。</p>
+
+      <h2>情報の削除</h2>
+      <p>ホーム画面の「データをリセット」で、使用中のプロフィールの記録を削除できます。本アプリを端末から削除すると、端末の中に保存した情報も削除されます。</p>
+
+      <h2>内容の変更</h2>
+      <p>内容を変更したときは、この画面に掲載します。</p>
+
+      <h2>運営者とお問い合わせ</h2>
+      <p id="privacy-operator"></p>
+      <p id="privacy-date"></p>
+      <div class="app-info-actions">
+        <button id="btn-privacy-contact" class="btn btn-secondary" type="button">お問い合わせ</button>
+        <a id="privacy-public-link" class="btn btn-secondary hidden" target="_blank" rel="noopener noreferrer">公開ページを開く</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-contact" class="screen">
+  <div class="ency-wrap license-wrap">
+    <div class="ency-topbar">
+      <button class="btn-back" data-back="screen-top" aria-label="戻る">← 戻る</button>
+      <h2 class="ency-title">お問い合わせ</h2>
+    </div>
+    <div class="license-content">
+      <p id="contact-pending" class="app-info-note"></p>
+      <div id="contact-ready" class="hidden">
+        <p>端末の種類、OSのバージョン、起きたことと直前の操作を書いてお送りください。</p>
+        <p>クレジットカード番号などの支払い情報は送らないでください。</p>
+        <div class="app-info-actions">
+          <a id="contact-form-link" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a>
+          <a id="contact-email-link" class="btn btn-secondary hidden">メールを作成する</a>
+        </div>
+        <p id="contact-email-text" class="app-info-email"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 販売・課金対応 第3段階: 無料版/完全版の比較画面。Web版からはどの
      導線からも開かれない(isNativeApp()がfalseのため案内バナー・鍵アイコン・
      案内モーダルのリンクがいずれも表示されない)ため、この画面自体は常に
@@ -1571,7 +1646,7 @@
     <div class="purchase-compare-content">
       <div class="purchase-compare-cards">
         <div class="purchase-compare-card">
-          <p class="purchase-compare-card-name">無料体験版</p>
+          <p class="purchase-compare-card-name">無料版</p>
           <p class="purchase-compare-card-price">0<span class="purchase-compare-card-price-unit">円</span></p>
           <p class="purchase-compare-card-sub">期限・回数制限なし</p>
           <ul class="purchase-compare-feature-list">
@@ -1582,7 +1657,7 @@
             <li>世界図鑑：30件</li>
             <li>謎解き：10問</li>
             <li class="purchase-compare-feature-na">世界七不思議：対象外</li>
-            <li>トロフィー：213種への挑戦</li>
+            <li>トロフィー：213個への挑戦</li>
           </ul>
         </div>
         <div class="purchase-compare-card purchase-compare-card-full">
@@ -1597,14 +1672,14 @@
             <li>世界図鑑：全216件</li>
             <li>謎解き：全問題</li>
             <li>世界七不思議：挑戦可能</li>
-            <li>トロフィー：全456種への挑戦</li>
+            <li>トロフィー：全456個（424種類）への挑戦</li>
           </ul>
         </div>
       </div>
 
       <ul class="purchase-compare-notes">
         <li>広告なし・月額料金なし・買い切り</li>
-        <li>無料体験版は期限・回数制限なし</li>
+        <li>無料版は期限・回数制限なし</li>
         <li>PRO・世界七不思議・トロフィーには、それぞれ既存の達成条件があります</li>
       </ul>
 
@@ -1856,6 +1931,7 @@
 <script src="./js/sound.js"></script>
 <script src="./js/quiz.js"></script>
 <script src="./js/certificate.js"></script>
+<script src="./js/app-info.js"></script>
 <script src="./js/sharecore.js"></script>
 <script src="./js/profileshare.js"></script>
 <script src="./js/map.js"></script>

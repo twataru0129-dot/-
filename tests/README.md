@@ -100,7 +100,7 @@ const browser = await chromium.launch(fixedFontLaunchOptions());
 
 ## 保護対象ファイルの変更を承認するとき
 
-第6〜10弾のテスト(73・81・91・101・111)は、`js/app.js`と`css/style.css`が「origin/mainに承認済みの変更だけを当てはめた内容」と完全に一致することを求めます。この2つを変更すると、正当な変更でも失敗します。失敗したら、次の順に対応します。
+第6〜10弾のテスト(73・81・91・101・111)は、`js/app.js`・`css/style.css`・`index.html`・`js/sharecore.js`が「origin/mainに承認済みの変更だけを当てはめた内容」と完全に一致することを求めます。この4つを変更すると、正当な変更でも失敗します。失敗したら、次の順に対応します。
 
 1. 差分を読み、意図した変更だけであることを確かめる。
 2. PRのレビューで承認された差分を保存する。
@@ -112,7 +112,7 @@ const browser = await chromium.launch(fixedFontLaunchOptions());
 3. `tests/helpers/approved_changes.js`の`APPROVED_PATCHES`に、承認した順で追加する。
 4. `node tests/approved_changes_logic.test.js`で、想定外の変更を今も検出できることを確かめる。
 
-mainに取り込まれた変更は、一覧に残したままでも外しても、判定は変わりません。ただし、後の変更が同じ場所を書き換えるときは、取り込み済みの古い差分を一覧から外してください(場所を特定できず、失敗になります)。
+mainに取り込まれた変更は、一覧に残したままでも外しても、判定は変わりません。後の変更が同じ場所を書き換えた場合も、承認した順に並べておけば、取り込みの前後で同じ判定になります。
 
 ## 既知のタイムアウトに敏感なテスト
 
