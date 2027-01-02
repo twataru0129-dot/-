@@ -25,7 +25,7 @@ const PATCH_DIR = path.join(__dirname, "..", "fixtures", "approved_changes");
 const APPROVED_PATCHES = {
   "js/app.js": ["pr224_js_app_js.patch", "stage4b2_js_app_js.patch"],
   "css/style.css": ["pr224_css_style_css.patch", "stage4b2_css_style_css.patch"],
-  "index.html": ["stage4b2_index_html.patch"],
+  "index.html": ["stage4b2_index_html.patch", "stage4b3_index_html.patch"],
   "js/sharecore.js": ["stage4b2_js_sharecore_js.patch"],
 };
 

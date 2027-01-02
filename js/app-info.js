@@ -1,20 +1,24 @@
 // ==========================================================
-// プライバシーポリシー・お問い合わせ(販売・課金対応 第4段階B-2)。
+// プライバシーポリシー・お問い合わせ(販売・課金対応 第4段階B-2、B-3)。
 //
 // 正式公開の前に決まる値は、下のRELEASE_VALUESだけに書く。未確定の間は
 // nullのままにし、仮の連絡先やURLは入れない。nullや形式の正しくない値は
 // 「未確定」として扱い、画面には準備中と表示し、リンクは作らない。
 // 未確定の項目の一覧は tools/check-release-readiness.js で確認できる。
 //
+// 公開するサポートページとプライバシーポリシー(support-site/)も、この値と
+// index.htmlの本文から作る。変更したら tools/build-support-site.js を実行する。
+//
 // この2画面への入口は、アプリ版だけに表示する(Web版の表示は変えない)。
 // ==========================================================
 const AppInfoModule = (() => {
-  // 第4段階B-3で確定する値。お問い合わせ先は、メールとフォームのどちらか一方で
-  // よい。使わないと決めた項目は、未確定のnullと区別するため""にする
+  // 正式公開までに確定する値。お問い合わせ先は、メールとフォームのどちらか
+  // 一方でよい(使わない方はnullのままでよい)
   const RELEASE_VALUES = {
     operatorName: null,      // 運営者名
     contactEmail: null,      // お問い合わせ用のメールアドレス
     contactFormUrl: null,    // お問い合わせフォームのURL(https)
+    inquiryRetention: null,  // お問い合わせの情報を保存する期間(例: 対応が終わってから○年間)
     privacyPolicyUrl: null,  // 公開するプライバシーポリシーのURL(https)
     privacyPolicyDate: null, // プライバシーポリシーの制定日(画面に出す文字列)
     appStoreUrl: null,       // App Storeの製品ページのURL(https://apps.apple.com/…)
@@ -46,9 +50,21 @@ const AppInfoModule = (() => {
       operatorName: textValue(RELEASE_VALUES.operatorName),
       contactEmail: emailAddress(RELEASE_VALUES.contactEmail),
       contactFormUrl: httpsUrl(RELEASE_VALUES.contactFormUrl),
+      inquiryRetention: textValue(RELEASE_VALUES.inquiryRetention),
       privacyPolicyUrl: httpsUrl(RELEASE_VALUES.privacyPolicyUrl),
       privacyPolicyDate: textValue(RELEASE_VALUES.privacyPolicyDate),
       appStoreUrl: httpsUrl(RELEASE_VALUES.appStoreUrl, "apps.apple.com"),
+    };
+  }
+
+  // アプリの画面と公開ページで共通の、値から決まる表示
+  function getPolicyTexts(v) {
+    const ready = !!(v.operatorName && v.privacyPolicyDate && v.inquiryRetention && (v.contactEmail || v.contactFormUrl));
+    return {
+      "privacy-draft-note": ready ? "" : "この内容は正式公開前の案です。未確定の項目は、正式公開までに掲載します。",
+      "privacy-retention": `お問い合わせの情報を保存する期間：${v.inquiryRetention || "準備中"}`,
+      "privacy-operator": `運営者：${v.operatorName || "準備中"}`,
+      "privacy-date": `制定日：${v.privacyPolicyDate || "準備中"}`,
     };
   }
 
@@ -72,10 +88,7 @@ const AppInfoModule = (() => {
     const v = getValues();
     const hasContact = !!(v.contactEmail || v.contactFormUrl);
 
-    setText("privacy-draft-note", v.operatorName && v.privacyPolicyDate && hasContact
-      ? "" : "この内容は正式公開前の案です。未確定の項目は、正式公開までに掲載します。");
-    setText("privacy-operator", `運営者：${v.operatorName || "準備中"}`);
-    setText("privacy-date", `制定日：${v.privacyPolicyDate || "準備中"}`);
+    for (const [id, text] of Object.entries(getPolicyTexts(v))) setText(id, text);
     setLink("privacy-public-link", v.privacyPolicyUrl);
 
     setText("contact-pending", hasContact ? "" : "お問い合わせ先は準備中です。正式公開までに、この画面に掲載します。");
@@ -100,5 +113,5 @@ const AppInfoModule = (() => {
     document.getElementById("btn-privacy-contact").addEventListener("click", () => openContact("screen-privacy"));
   }
 
-  return { initUI, getValues };
+  return { initUI, getValues, getPolicyTexts };
 })();

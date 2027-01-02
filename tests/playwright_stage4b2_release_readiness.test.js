@@ -16,7 +16,7 @@ const vm = require("vm");
 const { chromium } = require("playwright");
 const { seedDefaultProfile } = require("./_profile_test_helper.js");
 const { installScriptedBridge } = require("./_storekit_bridge_stub.js");
-const { findRemaining } = require("../tools/check-release-readiness.js");
+const { checkIos } = require("../tools/check-release-readiness.js");
 
 const ROOT = path.join(__dirname, "..");
 const SHOTS = process.env.STAGE4B2_SHOTS;
@@ -47,6 +47,7 @@ const READY = {
   operatorName: "テスト運営者",
   contactEmail: "support@example.com",
   contactFormUrl: "https://example.com/contact",
+  inquiryRetention: "対応が終わってから1年間",
   privacyPolicyUrl: "https://example.com/privacy",
   privacyPolicyDate: "2027年1月1日",
   appStoreUrl: "https://apps.apple.com/jp/app/id0000000000",
@@ -371,12 +372,10 @@ function checkFiles() {
   const shipped = ["index.html", ...fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)];
   check("T-6 配布物に「無料体験版」の表記が残っていない", shipped.every((f) => !read(f).includes("無料体験版")));
   check("T-7 アプリの画面には「試作版」の表記が無い", shipped.every((f) => !read(f).includes("試作版")));
-  const [trial, ids, undecided] = findRemaining().map((r) => r.places);
-  check("T-8 正式版で差し替える箇所の一覧に、試作版の表記・仮のID・未確定の項目が出る",
-    trial.some((p) => p.file.endsWith("Info.plist")) && ids.length > 0 && undecided.length > 0);
-  check("T-9 すべて差し替えると、一覧が空になる", findRemaining((file) => read(file)
-    .replace(/\(?試作版\)?|-prototype/g, "").replace(/com\.prototype\.wfqapp/g, "com.example.app").replace(/^( {4}\w+: )null,/gm, '$1"",'))
-    .every((r) => r.places.length === 0));
+  // 一覧の判定そのものは、playwright_stage4b3_support_site.test.jsで確かめる
+  const [bundleIds, productIds, trialNames, appInfo] = checkIos().map((r) => r.problems);
+  check("T-8 正式版で差し替える箇所の一覧に、仮のID・試作版の表記・未確定の項目が出る",
+    bundleIds.length === 2 && productIds.length === 3 && trialNames.some((p) => p.file.endsWith("Info.plist")) && appInfo.length > 0);
 }
 
 (async () => {
