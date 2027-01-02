@@ -4528,6 +4528,26 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 }
 
 /* ==========================================================
+   販売・課金対応 第4段階B-2: プライバシーポリシー・お問い合わせ。
+   本文の見た目はライセンス画面(.license-content)を使う
+   ========================================================== */
+.home-app-info-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; }
+.home-app-info-links .btn-link-small { white-space: nowrap; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#screen-privacy .ency-title { white-space: nowrap; font-size: clamp(1.1rem, 5.6vw, 1.3rem); }
+.app-info-note {
+  padding: 12px 14px;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.app-info-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.license-content .app-info-actions a { text-decoration: none; }
+.license-content .app-info-actions a.btn-primary { color: #fff; }
+.license-content .app-info-actions .btn-secondary { color: var(--color-primary-dark); }
+.app-info-email { color: var(--color-text); user-select: text; -webkit-user-select: text; }
+
+/* ==========================================================
    販売・課金対応 第3段階: 無料版/完全版の案内画面・UI整備
    ========================================================== */
 
@@ -4620,7 +4640,7 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
 /* ---------- 無料版/完全版 比較画面(#screen-purchase-compare) ----------
    マージ前UI修正: 既存のトロフィー一覧画面(#screen-trophy-list)と同じ
    ダークネイビー×ゴールド配色・固定ヘッダーパターンに統一する。
-   表形式(.purchase-compare-table)から、無料体験版/完全版の左右2カード
+   表形式(.purchase-compare-table)から、無料版/完全版の左右2カード
    (.purchase-compare-cards)構成に変更。320〜430px幅では
    .purchase-compare-cardsがflex-direction: columnで縦に積み重なり、
    横スクロールや文字切れが起きないようにする(700px以上でのみ左右並び)。
@@ -4781,6 +4801,12 @@ input, textarea, [contenteditable="true"], [contenteditable=""] {
   flex: none;
   width: 100%;
   white-space: normal;
+}
+/* 処理中・価格取得中に無効化しているボタン */
+.purchase-compare-cta .btn:disabled,
+.purchase-status-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 /* 販売・課金対応 Stage3 マージ前改訂(S3-06追加修正): 568x320等の
    縦に低い画面では、.modal-boxのmax-height(S3-06)内部スクロールを

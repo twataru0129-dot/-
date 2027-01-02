@@ -13,8 +13,9 @@ const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
   awardTrophyForTest, startServer, ensureOriginMainRef,
-  LICENSE_BATCH4_STYLE_CSS_APPEND,
 } = require("./helpers/nameframes_test_helpers");
+const { checkApprovedFile } = require("./helpers/approved_changes");
+const { fixedFontLaunchOptions, findFontProblems } = require("./helpers/fixed_test_font");
 
 // 依頼表とjs/trophy.jsの正式定義を照合した対応表(内部番号=表示番号、全10件が
 // 隠しトロフィー61種類(#195〜255)の範囲で hidden:true)。No.232は依頼表の
@@ -73,7 +74,8 @@ function areaMaxAlpha(img, area) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  // 文字幅の基準は書体で変わるため、テスト用の書体に固定する
+  const browser = await chromium.launch(fixedFontLaunchOptions());
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}/`;
 
@@ -190,6 +192,11 @@ function areaMaxAlpha(img, area) {
     }
     check("テスト69: 第6弾10種類のtextArea・textAreaVariantsがすべて有効な候補(short/longのみ、left+right<100等)", validOk);
     check("テスト69: 第6弾10種類のtextArea・textAreaVariantsがすべて装飾(alpha>12)と重ならない(ピクセル単位)", safeOk);
+
+    // 書体の固定が効いていなければ、以降の文字幅の判定に意味が無いため失敗にする
+    const fontProblems = await findFontProblems(browser, ["sans-serif", RANK_FONT]);
+    if (fontProblems.length) console.log("テスト69 NG(書体):", fontProblems.join(" / "));
+    check("テスト69: 文字幅を測る書体が固定されている(かな・漢字12文字の幅が文字サイズの12倍)", fontProblems.length === 0);
 
     const fonts = await page.evaluate(({ names, w, h }) => {
       const out = {};
@@ -498,7 +505,7 @@ function areaMaxAlpha(img, area) {
     // 外し、下のSTAGE2A_PURE_ADDITION_FILESで追加内容そのものを厳密に検証する
     // (「変更禁止」のリストから丸ごと除外するのではなく、より厳密な
     // 「この内容の追加だけを許可」という個別検証に置き換える)
-    const STRICT_PROTECTED = ["js/profile.js", "js/profileshare.js", "js/gameshare.js", "js/sharecore.js", "js/puzzle-judge.js", "css/findcountry.css", "css/puzzle.css"];
+    const STRICT_PROTECTED = ["js/profile.js", "js/profileshare.js", "js/gameshare.js", "js/puzzle-judge.js", "css/findcountry.css", "css/puzzle.css"];
     // 著作権・素材ライセンス点検 第2弾(2026-12)により、js/trophy.jsの
     // No.215・223・226・244・247・233の6件のname文字列のみ、既存作品固有の
     // 名称を避けるため意図的に書き換えた(ID・condition・check関数・
@@ -513,29 +520,8 @@ function areaMaxAlpha(img, area) {
       ['name: "ミッション・インポッシブル"', 'name: "不可能への挑戦"'],
       ['name: "そして伝説へ…"', 'name: "新たなる伝説へ"'],
     ];
-    // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一・マイプロフィール
-    // 鉛筆マーク撤去(2026-12-19)により、js/app.js・js/myprofile.js・
-    // css/style.cssの一部領域が、追記だけでなく既存行の削除を伴って
-    // 正当に書き換えられた。これらは、既知の書き換え範囲
-    // (アンカー文字列で特定)を両バージョンから取り除いた「残りの
-    // 部分」が完全一致することを求める(index.htmlの既存の検証
-    // 手法と同じ方式)。これ以外の削除・変更は引き続き一切禁止する
-    function stripBetween(src, startMarker, endMarker) {
-      const s = src.indexOf(startMarker);
-      if (s === -1) return null;
-      const afterStart = s + startMarker.length;
-      const e = src.indexOf(endMarker, afterStart);
-      if (e === -1) return null;
-      return src.slice(0, afterStart) + src.slice(e);
-    }
-    const APP_JS_START = "// トロフィー一覧: スクロール移動ボタン";
-    const APP_JS_END = "// ==========================================================\n// トロフィー詳細モーダル(新規)。";
-    const STYLE_CSS_ANCHORS = [
-      { start: ".myprofile-name-frame-img { display: none; }\n", end: "/* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は" },
-      { start: "text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.6);\n}\n", end: ".myprofile-link-btn {" },
-      { start: ".puzzle-award-icon-wrap.puzzle-award-icon-wrap-landscape .trophy-mark-image {\n  width: 100%;\n  height: auto;\n  object-fit: contain;\n  border-radius: 12px;\n  display: block;\n}\n", end: "/* ==========================================================\n   ネームフレーム選択画面(第4段階)。" },
-      { start: ".trophy-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 14px;\n  margin-bottom: 20px;\n}\n", end: "@media (min-width: 560px) {\n  .trophy-grid { grid-template-columns: repeat(2, 1fr); }\n}" },
-    ];
+    // 【PR #187】マイプロフィールの鉛筆マーク撤去(2026-12-19)で、js/myprofile.js
+    // から下記の6行だけが正当に取り除かれた
     const MYPROFILE_JS_PENCIL_BLOCK = "    // 鉛筆バッジは枠の外側へわずかにはみ出す位置に配置しており(CSS参照)、\n"
       + "    // その「はみ出した部分」は#myprofile-name-frame(button)自体の矩形に\n"
       + "    // 含まれないため、バッジ自身にも同じクリック処理を登録し、バッジの\n"
@@ -545,67 +531,11 @@ function areaMaxAlpha(img, area) {
     let protectedOk = false;
     let indexHtmlOk = false;
     try {
-      // index.htmlは世界図鑑「特別編第1弾」で<section id="screen-encyclopedia-detail">内と
-      // encyclopedia-regions.js読み込み行のみ変更が許可されているため、その2箇所を除いた
-      // 残り全体がorigin/mainと完全一致することを確認する(ネームフレーム関連DOMは対象外)
-      const stripSpecialSections = (html) => html
-        .replace(/<section id="screen-encyclopedia-detail"[\s\S]*?\n<\/section>\n/, "")
-        .replace(/<!-- 世界図鑑 特別編第1弾: その他の地域\(mapOnly\)専用の拡張データ。\n     通常編198件のENCYCLOPEDIA_PROFILES\/COUNTRIESには一切影響しない -->\n<script src="\.\/js\/encyclopedia-regions\.js"><\/script>\n/, "")
-        // ネームフレームのマイプロフィール直接編集・スクロールボタン機能(2026-12-18)で変更された、
-        // ネームフレーム選択画面セクション全体(戦るボタンへのid付与・フローティング
-        // スクロールボタン4種の追加)を比較対象から除外する
-        .replace(/<section id="screen-nameframe-select"[\s\S]*?\n<\/section>\n/, "")
-        // マイプロフィール画面のネームフレーム要素(div→buttonへの変更・鉛筆バッジ追加)を、
-        // 直後の不変な称号編集ボタン(btn-myprofile-title-edit)の直前までの範囲で除外する
-        .replace(/<span class="myprofile-nameframe-wrap">\s*(?=<button type="button" id="myprofile-name-frame")/, "")
-        .replace(/<(?:div|button)[^>]*\sid="myprofile-name-frame"[\s\S]*?(?=<button type="button" id="btn-myprofile-title-edit")/, "")
-        // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一
-        // (旧様。2ボタン→新様2ボタン)で変更されたナビ全体を比較対象から除外する
-        // (両バージョンでidが異なるため、どちらにもマッチする代替パターンで指定する)
-        .replace(/<!-- 【PR #(?:89 第4回】⑤|187】)452件規模の一覧[\s\S]*?-->\n\s*<div id="trophy-scroll-(?:buttons|nav)"[\s\S]*?<\/div>\n/, "")
-        // 称号編集ボタン内の鉛筆アイコン(撤去済み)を、不変な称号span直後から
-        // ボタンの閉じタグ直前までの範囲で除外する
-        .replace(/(<span id="myprofile-title" class="myprofile-title">称号未設定<\/span>)[\s\S]*?(?=\s*<\/button>)/, "$1")
-        // マイプロフィールカード下に新設した案内文(鉛筆マーク撤去に伴う追加)を除外する
-        .replace(/\s*<!-- 【PR #187】[\s\S]*?-->\n\s*<p class="myprofile-tap-hint">[\s\S]*?<\/p>\n/, "\n")
-        // 著作権・素材ライセンス点検 第4弾(2026-12)で新設した、ホーム画面の
-        // 「著作権・ライセンス」ボタン・専用画面(#screen-license)・script
-        // 読み込み行の3箇所を比較対象から除外する(いずれも既存行の変更を
-        // 伴わない純粋な追加のため、origin/main側ではこの正規表現は
-        // 一致せずno-opとなる)
-        .replace(/\s*<button id="btn-open-license" class="btn-link-small">著作権・ライセンス<\/button>\n/, "\n")
-        .replace(/<!-- ============ 著作権・ライセンス表示画面\(著作権・素材ライセンス対策 第4弾\) ============[\s\S]*?\n<section id="screen-license"[\s\S]*?\n<\/section>\n\n/, "")
-        .replace(/<script src="\.\/js\/license-view\.js"><\/script>\n/, "")
-        // 正式アプリアイコン「世界への扉 WORLD」導入(2026-12-30)で、favicon参照を
-        // 既存の国旗SVG流用(assets/flags/jp.svg)から専用favicon.icoへ差し替えた。
-        // ネームフレーム関連DOMとは無関係な1行のみの変更のため、両バージョンを
-        // 同一の仮文字列へ正規化してから比較する(新旧どちらのリンクでも一致する)
-        .replace(/<link rel="icon" href="\.\/assets\/flags\/jp\.svg">\n/, '<link rel="icon">\n')
-        .replace(/<link rel="icon" href="\.\/favicon\.ico" sizes="48x48">\n/, '<link rel="icon">\n')
-        // 販売・課金対応 第2段階A: 完全版限定機能タップ時の案内モーダル(paywall-modal)と
-        // js/entitlement.js読み込み行は、ネームフレーム関連DOMとは無関係な純粋追加のため
-        // 比較対象から除外する(いずれも既存行の変更を伴わない追加のため、origin/main側では
-        // この置換は一致せずno-opとなる)
-        .replace(`<!-- 販売・課金対応 第2段階A: 完全版限定機能をタップした際の案内モーダル
-     (仮デザイン。正式なデザイン・案内文は後工程で決定する。Web版では
-     EntitlementModule.hasFullVersion()が常にtrueのためこのモーダルは
-     表示されない) -->
-<div id="paywall-modal" class="modal hidden">
-  <div class="modal-box">
-    <div class="seven-wonder-locked-icon" aria-hidden="true">🔒</div>
-    <p id="paywall-modal-text" class="modal-text">この機能は完全版でご利用いただけます。</p>
-    <div class="modal-buttons">
-      <button id="paywall-modal-close" class="btn btn-plain">閉じる</button>
-    </div>
-  </div>
-</div>
-
-`, "")
-        .replace('<script src="./js/entitlement.js"></script>\n', "");
-      const beforeHtml = execSync("git show origin/main:index.html", { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 }).toString("utf8");
-      const afterHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-      indexHtmlOk = stripSpecialSections(beforeHtml) === stripSpecialSections(afterHtml);
-      if (!indexHtmlOk) console.log("テスト73 NG(index.htmlの保護範囲外に差分がある)");
+      // index.htmlも、比較から除外する範囲を設けず、承認済みの変更だけが
+      // 当てはめられていることをファイル全体で確かめる(第4段階B-2)
+      const reason = checkApprovedFile(ROOT, "index.html");
+      indexHtmlOk = reason === null;
+      if (!indexHtmlOk) console.log("テスト73 NG(index.htmlに承認されていない差分がある)", reason);
     } catch (e) { indexHtmlOk = false; }
     try {
       const changed = execSync(`git diff --name-only origin/main -- ${STRICT_PROTECTED.join(" ")}`, { cwd: ROOT }).toString("utf8").trim();
@@ -685,19 +615,12 @@ const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
       if (!verifyStage2aPureAddition("js/findcountry.js", STAGE2A_FINDCOUNTRY_JS_ADDED)) { rewriteOk = false; console.log("テスト73 NG(js/findcountry.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
       if (!verifyStage2aPureAddition("js/puzzle.js", STAGE2A_PUZZLE_JS_ADDED)) { rewriteOk = false; console.log("テスト73 NG(js/puzzle.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
 
-      // js/app.js: 既知のトロフィー一覧スクロールボタン機能ブロック
-      // だけを両バージョンから取り除き、残りが完全一致することを求める
-      {
-        const beforeSrc = execSync("git show origin/main:js/app.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
-        const afterSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
-        const a = stripBetween(beforeSrc, APP_JS_START, APP_JS_END);
-        const b = stripBetween(afterSrc, APP_JS_START, APP_JS_END);
-        // 著作権・素材ライセンス点検 第4弾(2026-12)で、ホーム画面に
-        // 「著作権・ライセンス」ボタンのクリック処理を追加した(既存行の
-        // 変更・削除を伴わない純粋な追記のため、afterSrc側からこの既知の
-        // 追記ブロックだけを取り除いて比較する)
-        const bWithoutLicenseBtn = b === null ? null : b.split('  $("btn-open-license").addEventListener("click", () => {\n    showScreen("screen-license");\n    if (typeof LicenseViewModule !== "undefined") LicenseViewModule.render($("license-content"));\n  });\n\n').join("");
-        if (a === null || b === null || a !== bWithoutLicenseBtn) { rewriteOk = false; console.log("テスト73 NG(js/app.jsの既知の書き換え範囲外に差分がある)"); }
+      // js/app.js・css/style.css: origin/mainに承認済みの変更だけを当てはめた
+      // 結果と、ファイル全体で完全に一致することを求める。比較から除外する
+      // 範囲は無い(承認済みの変更の一覧はtests/helpers/approved_changes.js)
+      for (const file of ["js/app.js", "css/style.css", "js/sharecore.js"]) {
+        const problem = checkApprovedFile(ROOT, file);
+        if (problem) { rewriteOk = false; console.log(`テスト73 NG(${file}に承認されていない差分がある):`, problem); }
       }
 
       // js/myprofile.js: 鉛筆バッジのクリック処理登録(6行)だけが取り除かれて
@@ -729,32 +652,9 @@ const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
         if (beforeSrc !== afterSrc) { rewriteOk = false; console.log("テスト73 NG(js/trophy.jsの既知の名称変更範囲外に差分がある)"); }
       }
 
-      // css/style.css: 既知の4箇所(鉛筆バッジ関連・カード下部案内文・
-      // トロフィーグリッドの余白確保・スクロールボタン本体)だけを
-      // 両バージョンから取り除いた「残りの部分」が完全一致することを求める。
-      // 著作権・素材ライセンス点検 第4弾(2026-12)で、ファイル末尾に
-      // 著作権・ライセンス表示画面専用のCSS(+ホーム画面「著作権・ライセンス」
-      // ボタンの折り返し対策)を追記した(既存行の変更・削除はない純粋な追記)。
-      // 任意の末尾追記を無条件に許容する緩い条件(startsWith)ではなく、
-      // afterSrc側がbeforeSrc側に対してLICENSE_BATCH4_STYLE_CSS_APPEND
-      // (承認済みの追記内容そのもの)を1回だけ追記した結果と完全一致する
-      // ことを条件とする(承認範囲外の追記・削除・変更は引き続き禁止)
-      {
-        const beforeSrc = execSync("git show origin/main:css/style.css", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
-        const afterSrc = fs.readFileSync(path.join(ROOT, "css", "style.css"), "utf8");
-        let a = beforeSrc, b = afterSrc, ok = true;
-        for (const { start, end } of STYLE_CSS_ANCHORS) {
-          const na = stripBetween(a, start, end);
-          const nb = stripBetween(b, start, end);
-          if (na === null || nb === null) { ok = false; break; }
-          a = na; b = nb;
-        }
-        if (!ok || b !== a + LICENSE_BATCH4_STYLE_CSS_APPEND) { rewriteOk = false; console.log("テスト73 NG(css/style.cssの既知の書き換え範囲外に差分がある、または著作権・素材ライセンス対策第4弾の承認済み追記と完全一致しない)"); }
-      }
-
       protectedOk = changed === "" && rewriteOk;
       if (changed !== "") console.log("テスト73 NG(保護対象ファイルが変更されている):", changed);
-    } catch (e) { protectedOk = false; }
+    } catch (e) { protectedOk = false; console.log("テスト73 NG(判定を実行できない):", e.message); }
     check("テスト73: トロフィー(番号・名称・条件・判定・コレクターランク・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない(index.htmlは世界図鑑詳細画面専用セクションの追加のみ許可)", protectedOk && indexHtmlOk);
     await page.close();
   }

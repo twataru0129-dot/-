@@ -23,6 +23,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { seedDefaultProfile } = require("./_profile_test_helper");
+const { installOwnershipBridge } = require("./_storekit_bridge_stub.js");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
@@ -55,6 +56,8 @@ async function stubCapacitor(page, mode) {
     if (mode === "none") return;
     window.Capacitor = { isNativePlatform: () => mode === "native" };
   }, mode);
+  // 第4段階A: 購入権利はストアのブリッジからしか得られない
+  if (mode === "native") await installOwnershipBridge(page);
 }
 
 function entitlementStorageKey(page) {
@@ -228,7 +231,7 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
     await page.click("#btn-purchase-status");
     await page.waitForSelector("#purchase-status-modal:not(.hidden)", { timeout: 5000 });
     const textBefore = await page.$eval("#purchase-status-current", (el) => el.textContent);
-    check("テストD-1: モーダルを開いた直後、未購入では「無料体験版」の旨が表示される", textBefore.includes("無料体験版"));
+    check("テストD-1: モーダルを開いた直後、未購入では「無料版」の旨が表示される", textBefore.includes("無料版"));
 
     await writeEntitlementDirect(page, true);
     await page.waitForFunction(
@@ -263,11 +266,11 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
 
     await page.evaluate(() => FindCountryModule.openDifficultyScreen());
     await page.waitForSelector("#screen-findcountry-difficulty.active", { timeout: 5000 });
-    const diffBadgesBefore = await page.$$eval(".count-monetization-badge-paid", (els) => els.length);
+    const diffBadgesBefore = await page.$$eval("#screen-findcountry-difficulty .count-monetization-badge-paid", (els) => els.length);
     check("テストE-3: 未購入ではfindcountry難易度選択画面に完全版バッジが表示される", diffBadgesBefore > 0);
     await writeEntitlementDirect(page, true);
     await page.waitForFunction(
-      () => document.querySelectorAll(".count-monetization-badge-paid").length === 0,
+      () => document.querySelectorAll("#screen-findcountry-difficulty .count-monetization-badge-paid").length === 0,
       { timeout: 3000 }
     );
     check("テストE-4: 難易度選択画面を開いたまま権利が解放されると、完全版バッジが自動的に消える", true);
@@ -575,6 +578,8 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
   // ========================================================
   {
     const page = await newPage(browser, consoleErrors, "native", false, { width: 568, height: 320 });
+    // 課金プラグインの無いネイティブ環境(現時点のAndroid版)の表示を確認する
+    await page.addInitScript(() => { delete window.Capacitor.Plugins; });
     await page.goto(base, { waitUntil: "load" });
     await page.click("#btn-purchase-status");
     await page.waitForSelector("#purchase-status-modal:not(.hidden)", { timeout: 5000 });

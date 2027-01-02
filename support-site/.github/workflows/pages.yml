@@ -1,0 +1,47 @@
+name: サポートページの確認と公開
+
+# このファイルは、サポートページ専用のリポジトリに置いたときだけ動く。
+# ゲーム本体のリポジトリでは、support-site/の中にあるため動かない。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 未確定の項目が残っていないことを確かめる
+        run: |
+          set -eu
+          test -s public/index.html
+          test -s public/privacy.html
+          if grep -nE '準備中|公開前の確認用|noindex' public/*.html; then
+            echo "::error::未確定の項目が残っているため、公開しません。"
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

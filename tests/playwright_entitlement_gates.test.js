@@ -50,6 +50,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { seedDefaultProfile } = require("./_profile_test_helper");
+const { installOwnershipBridge } = require("./_storekit_bridge_stub.js");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp" };
@@ -130,6 +131,8 @@ async function stubCapacitor(page, mode) {
     }
     window.Capacitor = { isNativePlatform: () => mode === "native" };
   }, mode);
+  // 第4段階A: 購入権利はストアのブリッジからしか得られない
+  if (mode === "native") await installOwnershipBridge(page);
 }
 
 // 購入権利キャッシュを、addInitScript(=以後のreload全てで再実行される)
@@ -701,7 +704,7 @@ async function openEncyclopediaDetail(page, id) {
       typeof EntitlementModule.hasFullVersion === "function" &&
       typeof EntitlementModule.isNativeApp === "function" &&
       typeof EntitlementModule.isEncyclopediaCountryFreeAllowed === "function" &&
-      typeof EntitlementModule.readEntitlementCache === "function"
+      typeof EntitlementModule.refreshFromStore === "function"
     ));
     check("テスト13-4: 他の公開APIは従来どおり利用できる", otherApisStillWork === true);
 

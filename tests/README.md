@@ -12,13 +12,13 @@ node tools/run-regression.js --filter=nameframes # ファイル名に部分一�
 node tools/run-regression.js --out=/tmp/reglog   # 各ファイルのログ+summary.jsonを出力
 ```
 
-初回は事前に依存関係(`sharp`)をインストールしてください。
+初回は事前に依存関係(`sharp`と、文字幅のテストに使う書体)をインストールしてください。
 
 ```
 npm install
 ```
 
-(本体アプリはビルド不要の静的HTML/CSS/JSです。ルートの`package.json`はテスト・ツールが使う`sharp`のためだけに存在し、本体アプリの依存ではありません。)
+(本体アプリはビルド不要の静的HTML/CSS/JSです。ルートの`package.json`はテスト・ツールが使う`sharp`とテスト用の書体のためだけに存在し、本体アプリの依存ではありません。)
 
 ## 単体テストファイルの実行
 
@@ -87,6 +87,32 @@ node tests/playwright_nameframes_smoke.test.js
 4. `node tests/playwright_nameframes_batch6.test.js` で単体実行して確認してから、`node tools/run-regression.js`で全体回帰を確認する。
 
 5. `playwright_nameframes_smoke.test.js`は編集不要(全フレームを動的に走査するため、新しいバッチも自動的にカバーされる)。ただし、新バッチに特有の詳細な非劣化保証・ピクセル安全性の検証は、必ず専用ファイル側に書くこと(スモークテストはそれらの代替にはならない)。
+
+## 文字幅を測るテストの書体
+
+文字の幅は、パソコンに入っている日本語の書体によって変わります。`playwright_nameframes_batch6.test.js`は、`tests/helpers/fixed_test_font.js`で書体を「Noto Sans JP」に固定しています。文字幅の基準を持つテストを新しく作るときは、同じ方法で起動してください。
+
+```js
+const browser = await chromium.launch(fixedFontLaunchOptions());
+```
+
+書体が原因で失敗したときに、11pxなどの基準を下げて対応しないでください。
+
+## 保護対象ファイルの変更を承認するとき
+
+第6〜10弾のテスト(73・81・91・101・111)は、`js/app.js`・`css/style.css`・`index.html`・`js/sharecore.js`が「origin/mainに承認済みの変更だけを当てはめた内容」と完全に一致することを求めます。この4つを変更すると、正当な変更でも失敗します。失敗したら、次の順に対応します。
+
+1. 差分を読み、意図した変更だけであることを確かめる。
+2. PRのレビューで承認された差分を保存する。
+
+   ```
+   git diff --no-color --no-ext-diff -U3 <変更前のコミット> <変更後のコミット> -- js/app.js > tests/fixtures/approved_changes/pr<番号>_js_app_js.patch
+   ```
+
+3. `tests/helpers/approved_changes.js`の`APPROVED_PATCHES`に、承認した順で追加する。
+4. `node tests/approved_changes_logic.test.js`で、想定外の変更を今も検出できることを確かめる。
+
+mainに取り込まれた変更は、一覧に残したままでも外しても、判定は変わりません。後の変更が同じ場所を書き換えた場合も、承認した順に並べておけば、取り込みの前後で同じ判定になります。
 
 ## 既知のタイムアウトに敏感なテスト
 
