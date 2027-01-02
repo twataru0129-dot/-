@@ -175,6 +175,38 @@ async function newPage(browser, consoleErrors, capacitorMode, entitlementUnlocke
   return page;
 }
 
+// 画面が切り替わるまで待つ。「何ミリ秒待つ」では負荷が高いと足りないため、
+// 実際の状態で待つ。現れなくても例外にはせず、直後のcheck()に失敗として
+// 報告させる(判定そのものはcheck()が行い、ここでは合否を決めない)
+async function waitForActiveScreen(page, id) {
+  await page.waitForSelector(`#${id}.active, #screen-trophy-award.active, #screen-trophy-legend.active`, { timeout: 5000 }).catch(() => {});
+}
+async function waitForPaywall(page) {
+  await page.waitForSelector("#paywall-modal:not(.hidden)", { timeout: 5000 }).catch(() => {});
+}
+async function closePaywall(page) {
+  await page.click("#paywall-modal-close");
+  await page.waitForSelector("#paywall-modal", { state: "hidden", timeout: 5000 });
+}
+async function waitForEarned(page, trophyId) {
+  await page.waitForFunction((id) => TrophyModule.isEarned(id), trophyId, { timeout: 5000 }).catch(() => {});
+}
+
+// ページの再読み込み(location.reload())を起こす操作を行い、新しいページの
+// 読み込みが終わるまで待つ。操作の後にwaitForLoadState("load")を呼ぶだけでは、
+// 再読み込みが始まる前の古いページの状態で即座に通過し、読み込みの途中で
+// 次の確認に進んでしまう(負荷が高いときに失敗していた原因)。そのため、
+// 操作の前から、次のページの読み込み完了を待ち始める。
+// 再読み込みが起きなければ、例外で失敗にする
+async function runAndWaitForReload(page, fn, arg) {
+  const [, result] = await Promise.all([
+    page.waitForEvent("load", { timeout: 15000 }),
+    page.evaluate(fn, arg),
+  ]);
+  await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+  return result;
+}
+
 async function dismissAwardIfShown(page) {
   for (let i = 0; i < 10; i += 1) {
     const active = await page.$eval(".screen.active", (el) => el.id);
@@ -214,7 +246,7 @@ async function openEncyclopediaDetail(page, id) {
 
     // 国旗クイズ20問(無料範囲=10問コース外)を開始してもブロックされない
     await page.evaluate(() => { startQuiz(20); });
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-quiz");
     await dismissAwardIfShown(page);
     const quizActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト1-3: Web版は20問コースも制限なく開始できる", quizActive === "screen-quiz");
@@ -248,7 +280,7 @@ async function openEncyclopediaDetail(page, id) {
 
     // 10問コース(無料)は許可される
     await page.evaluate(() => { startQuiz(10); });
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-quiz");
     await dismissAwardIfShown(page);
     const quiz10Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト2-2: 未購入でも10問コースは開始できる", quiz10Active === "screen-quiz");
@@ -257,20 +289,19 @@ async function openEncyclopediaDetail(page, id) {
 
     // 20問コース(有料)はブロックされ、画面遷移しない
     await page.evaluate(() => { startQuiz(20); });
-    await page.waitForTimeout(100);
+    await waitForPaywall(page);
     const quiz20Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト2-3: 未購入では20問コースはブロックされクイズ画面に遷移しない", quiz20Active !== "screen-quiz");
     const paywallShown = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
     check("テスト2-4: 20問コースのブロック時にペイウォールが表示される", paywallShown === true);
-    await page.click("#paywall-modal-close");
-    await page.waitForTimeout(80);
+    await closePaywall(page);
 
     // どこかな?: 初級5問(無料)は実際の画面操作(難易度カード→問題数カード)
     // 経由でも開始できる(screen-mapへ遷移する)
     await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
     await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(1)"); // 初級
     await page.click("#findcountry-count-options .count-card:nth-child(1)"); // 5問
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-map");
     const fc5Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト2-5: どこかな?初級5問は未購入でも実際の画面操作で開始できる", fc5Active === "screen-map");
 
@@ -278,19 +309,18 @@ async function openEncyclopediaDetail(page, id) {
     await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
     await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(1)"); // 初級
     await page.click("#findcountry-count-options .count-card:nth-child(3)"); // 20問
-    await page.waitForTimeout(100);
+    await waitForPaywall(page);
     const fc20Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト2-6: どこかな?初級20問は未購入でブロックされscreen-mapに遷移しない", fc20Active !== "screen-map");
     const paywallShownFc = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
     check("テスト2-6b: どこかな?初級20問ブロック時にペイウォールが表示される", paywallShownFc === true);
-    await page.click("#paywall-modal-close");
-    await page.waitForTimeout(80);
+    await closePaywall(page);
 
     // どこかな?: 中級5問(有料、初級以外は問題数に関わらず完全版が前提)はブロックされる
     await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
     await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(2)"); // 中級
     await page.click("#findcountry-count-options .count-card:nth-child(1)"); // 5問
-    await page.waitForTimeout(100);
+    await waitForPaywall(page);
     const fcInterActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト2-7: どこかな?中級5問は未購入でブロックされscreen-mapに遷移しない", fcInterActive !== "screen-map");
 
@@ -358,8 +388,7 @@ async function openEncyclopediaDetail(page, id) {
     check("テスト4-2: 謎解き無料範囲外(puzzle-011)は未購入でブロックされる", paidOpen === false);
     const paywallShownPuzzle = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
     check("テスト4-3: 謎解きブロック時にペイウォールが表示される", paywallShownPuzzle === true);
-    await page.click("#paywall-modal-close");
-    await page.waitForTimeout(80);
+    await closePaywall(page);
 
     // 世界七不思議: 既存の解放条件(ロック中)が優先され、完全版判定より先にfalseになる
     const wonderLocked = await page.evaluate(() => {
@@ -392,7 +421,7 @@ async function openEncyclopediaDetail(page, id) {
     check("テスト5-1: 購入済みではhasFullVersion()がtrue", purchasedHasFull === true);
 
     await page.evaluate(() => { startQuiz(20); });
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-quiz");
     await dismissAwardIfShown(page);
     const quiz20Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト5-2: 購入済みでは20問コースも開始できる", quiz20Active === "screen-quiz");
@@ -402,7 +431,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
     await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(3)"); // 上級
     await page.click("#findcountry-count-options .count-card:nth-child(4)"); // 30問
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-map");
     const fcAdvancedActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト5-3: 購入済みではどこかな?上級30問も開始できる", fcAdvancedActive === "screen-map");
     await page.goto(base, { waitUntil: "load" });
@@ -496,9 +525,9 @@ async function openEncyclopediaDetail(page, id) {
 
     // 国旗クイズ(data-mode="flag")→問題数選択画面→10問(無料)
     await page.click('#btn-mode-flag');
-    await page.waitForTimeout(80);
+    await page.waitForSelector("#count-options .count-card");
     await page.click('#count-options .count-card:nth-child(1)'); // QUESTION_COUNTS[0] = 10
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-quiz");
     const quiz10UiActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト8-1: 実際の画面操作(国旗クイズ→10問)は未購入でも開始できる", quiz10UiActive === "screen-quiz");
     await page.goto(base, { waitUntil: "load" });
@@ -506,23 +535,22 @@ async function openEncyclopediaDetail(page, id) {
 
     // 国旗クイズ→20問(有料)はブロックされる
     await page.click('#btn-mode-flag');
-    await page.waitForTimeout(80);
+    await page.waitForSelector("#count-options .count-card");
     await page.click('#count-options .count-card:nth-child(2)'); // QUESTION_COUNTS[1] = 20
-    await page.waitForTimeout(100);
+    await waitForPaywall(page);
     const quiz20UiActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト8-2: 実際の画面操作(国旗クイズ→20問)は未購入でブロックされscreen-quizに遷移しない", quiz20UiActive !== "screen-quiz");
     const paywallShown8 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
     check("テスト8-3: 20問ブロック時にペイウォールが表示される(画面操作経由)", paywallShown8 === true);
-    await page.click("#paywall-modal-close");
-    await page.waitForTimeout(80);
+    await closePaywall(page);
 
     // 首都クイズ(data-mode="capital")→10問(無料)も同様に確認する
     await page.goto(base, { waitUntil: "load" });
     await dismissAwardIfShown(page);
     await page.click('#btn-mode-capital');
-    await page.waitForTimeout(80);
+    await page.waitForSelector("#count-options .count-card");
     await page.click('#count-options .count-card:nth-child(1)');
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-quiz");
     const capital10UiActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト8-4: 実際の画面操作(首都クイズ→10問)は未購入でも開始できる", capital10UiActive === "screen-quiz");
 
@@ -543,7 +571,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.evaluate(() => { FindCountryModule.openDifficultyScreen(); });
     await page.click("#findcountry-difficulty-options .difficulty-card:nth-child(1)"); // 初級
     await page.click("#findcountry-count-options .count-card:nth-child(2)"); // QUESTION_COUNTS[1] = 10
-    await page.waitForTimeout(100);
+    await waitForActiveScreen(page, "screen-map");
     const fc10Active = await page.$eval(".screen.active", (el) => el.id);
     check("テスト9-1: どこかな?初級ちょうど10問は未購入でも開始できる(境界値)", fc10Active === "screen-map");
 
@@ -599,7 +627,7 @@ async function openEncyclopediaDetail(page, id) {
     // 地図画面への遷移自体はブロックされない(無料のまま)
     await openEncyclopediaDetail(page, "cz");
     await page.click("#ency-detail-map-btn");
-    await page.waitForTimeout(150);
+    await waitForActiveScreen(page, "screen-map");
     const mapScreenActiveLocked = await page.$eval(".screen.active", (el) => el.id);
     check("テスト11-1: 無料対象外の国(cz)でも「地図で場所を見る」で地図画面へ遷移できる(地図閲覧は無料のまま)", mapScreenActiveLocked === "screen-map");
     const usedMapAfterLockedNav = await page.evaluate(() => {
@@ -662,7 +690,7 @@ async function openEncyclopediaDetail(page, id) {
 
     // 無料範囲(puzzle-01)は一覧画面から実際にクリックして開始できる
     await page.click('.btn-puzzle-challenge[data-question-id="puzzle-01"]');
-    await page.waitForTimeout(150);
+    await waitForActiveScreen(page, "screen-puzzle-flag-select");
     const puzzleFreeUiActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト12-1: 謎解き無料範囲(puzzle-01)はトロフィー一覧からの実クリックで開始できる", puzzleFreeUiActive === "screen-puzzle-flag-select");
     await page.goto(base, { waitUntil: "load" });
@@ -672,7 +700,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.evaluate(() => { renderTrophyListScreen(); showScreen("screen-trophy-list"); });
     await page.waitForSelector('.btn-puzzle-challenge[data-question-id="puzzle-011"]', { timeout: 5000 });
     await page.click('.btn-puzzle-challenge[data-question-id="puzzle-011"]');
-    await page.waitForTimeout(150);
+    await waitForPaywall(page);
     const puzzlePaidUiActive = await page.$eval(".screen.active", (el) => el.id);
     check("テスト12-2: 謎解き無料範囲外(puzzle-011)はトロフィー一覧からの実クリックでもブロックされる", puzzlePaidUiActive !== "screen-puzzle-flag-select");
     const paywallShown12 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
@@ -749,20 +777,16 @@ async function openEncyclopediaDetail(page, id) {
     // addInitScriptでの再注入が無いため、購入権利キーが本当に保持された
     // かどうかを正しく検証できる。ここではp2(アクティブ)→p1(非アクティブ)
     // という、IDが実際に異なる genuine な切替を行う
-    const switchToP1Result = await page.evaluate(() => ProfileModule.switchProfile("p1"));
+    const switchToP1Result = await runAndWaitForReload(page, () => ProfileModule.switchProfile("p1"));
     check("テスト14-3(前提確認): p2からp1への切替がreloaded:trueを返す(早期returnで素通りしていない)", switchToP1Result && switchToP1Result.ok === true && switchToP1Result.reloaded === true);
-    await page.waitForLoadState("load");
-    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
     const activeAfterSwitchToP1 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
     check("テスト14-3a: switchProfile(\"p1\")後、実際にアクティブプロフィールがp1になっている", activeAfterSwitchToP1 === "p1");
     const afterSwitchToP1 = await page.evaluate(() => EntitlementModule.hasFullVersion());
     check("テスト14-3b: p2→p1への実際の切替・再読み込み後も購入済み状態が維持される", afterSwitchToP1 === true);
 
     // 続けてp1(アクティブ)→p2(非アクティブ)への逆方向の切替も検証する
-    const switchToP2Result = await page.evaluate((id) => ProfileModule.switchProfile(id), p2Id);
+    const switchToP2Result = await runAndWaitForReload(page, (id) => ProfileModule.switchProfile(id), p2Id);
     check("テスト14-4(前提確認): p1からp2への切替がreloaded:trueを返す", switchToP2Result && switchToP2Result.ok === true && switchToP2Result.reloaded === true);
-    await page.waitForLoadState("load");
-    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
     const activeAfterSwitchToP2 = await page.evaluate(() => ProfileModule.getActiveProfile().id);
     check("テスト14-4a: switchProfile(p2Id)後、実際にアクティブプロフィールがp2になっている", activeAfterSwitchToP2 === p2Id);
     const afterSwitchToP2 = await page.evaluate(() => EntitlementModule.hasFullVersion());
@@ -770,9 +794,7 @@ async function openEncyclopediaDetail(page, id) {
 
     // 現在アクティブなp2を削除し、残る1人(p1)に戻る形でdeleteProfile()
     // を検証する。これも内部でreloadが発生する
-    await page.evaluate((id) => { ProfileModule.deleteProfile(id); }, p2Id);
-    await page.waitForLoadState("load");
-    await page.waitForSelector("#screen-top.active", { timeout: 10000 });
+    await runAndWaitForReload(page, (id) => { ProfileModule.deleteProfile(id); }, p2Id);
     const activeAfterDelete = await page.evaluate(() => ProfileModule.getActiveProfile().id);
     check("テスト14-5a: アクティブなp2を削除後、残るp1へアクティブIDが戻っている", activeAfterDelete === "p1");
     const afterDelete = await page.evaluate(() => EntitlementModule.hasFullVersion());
@@ -891,6 +913,7 @@ async function openEncyclopediaDetail(page, id) {
     // 正解(mn=モンゴル)を選択して送信する
     await page.click('.puzzle-flag-card[data-id="mn"]');
     await page.click("#puzzle-answer-submit");
+    await waitForPaywall(page);
     await page.waitForTimeout(300);
 
     const earnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
@@ -910,7 +933,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click("#puzzle-answer-clear");
     await page.click('.puzzle-flag-card[data-id="mn"]');
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(300);
+    await waitForEarned(page, "trophy_270");
     const earnedAfterRestore = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
     check("テスト16-4回帰確認: 完全版を復元して改めて正解すると、正常にトロフィーが付与される(ガードが正当な操作まで阻害していない)", earnedAfterRestore === true);
 
@@ -940,6 +963,7 @@ async function openEncyclopediaDetail(page, id) {
     // 正解(pe=ペルー)を選択して送信する
     await page.click('.puzzle-flag-card[data-id="pe"]');
     await page.click("#puzzle-answer-submit");
+    await waitForPaywall(page);
     await page.waitForTimeout(300);
 
     const wonderEarnedAfterRevoke = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
@@ -955,7 +979,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click("#puzzle-answer-clear");
     await page.click('.puzzle-flag-card[data-id="pe"]');
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(300);
+    await waitForEarned(page, "trophy_386");
     const wonderEarnedAfterRestore = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
     check("テスト16-7回帰確認: 完全版を復元して改めて正解すると、世界7不思議も正常にトロフィーが付与される(ガードが正当な操作まで阻害していない)", wonderEarnedAfterRestore === true);
 
@@ -1026,6 +1050,7 @@ async function openEncyclopediaDetail(page, id) {
     await seedEntitlementOnce(page, false);
     await page.click('.puzzle-flag-card[data-id="mn"]');
     await page.click("#puzzle-answer-submit");
+    await waitForPaywall(page);
     await page.waitForTimeout(200);
 
     const paywallShown18 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
@@ -1040,7 +1065,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click("#paywall-modal-close");
     await seedEntitlementOnce(page, true);
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(200);
+    await waitForEarned(page, "trophy_270");
     const earnedAfterRestore18 = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
     check("テスト18-5: 完全版を復元すれば、選択内容を変更せずそのまま再送信するだけで正常に正解・付与される", earnedAfterRestore18 === true);
 
@@ -1067,6 +1092,7 @@ async function openEncyclopediaDetail(page, id) {
     await seedEntitlementOnce(page, false);
     await page.click('.puzzle-flag-card[data-id="pe"]');
     await page.click("#puzzle-answer-submit");
+    await waitForPaywall(page);
     await page.waitForTimeout(200);
 
     const paywallShownWonder18 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
@@ -1077,7 +1103,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click("#paywall-modal-close");
     await seedEntitlementOnce(page, true);
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(200);
+    await waitForEarned(page, "trophy_386");
     const earnedWonderAfterRestore18 = await page.evaluate(() => TrophyModule.isEarned("trophy_386"));
     check("テスト18-9: 完全版を復元すればそのまま再送信するだけで世界7不思議も正常に付与される", earnedWonderAfterRestore18 === true);
 
@@ -1102,7 +1128,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click('.puzzle-flag-card[data-id="cn"]');
     await page.click('.puzzle-flag-card[data-id="tr"]');
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(200);
+    await waitForEarned(page, "trophy_256");
     const earnedFree18 = await page.evaluate(() => TrophyModule.isEarned("trophy_256"));
     check("テスト18-11: 無料範囲の謎解きは未購入のままでも正常に採点・付与される(今回の修正による影響を受けない)", earnedFree18 === true);
     const paywallHiddenFree18 = await page.$eval("#paywall-modal", (el) => el.classList.contains("hidden"));
@@ -1126,7 +1152,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.waitForSelector("#screen-puzzle-flag-select.active", { timeout: 10000 });
     await page.click('.puzzle-flag-card[data-id="mn"]');
     await page.click("#puzzle-answer-submit");
-    await page.waitForTimeout(200);
+    await waitForEarned(page, "trophy_270");
     const earnedWeb18 = await page.evaluate(() => TrophyModule.isEarned("trophy_270"));
     check("テスト18-14: Web版は無料対象外の謎解きも正常に採点・付与される(全機能無料が維持される)", earnedWeb18 === true);
     check("テスト18: コンソール/ページエラーが発生していない(Web版)", consoleErrors.length === 0);
@@ -1167,6 +1193,7 @@ async function openEncyclopediaDetail(page, id) {
 
     // 確定ボタンを押す
     await page.click("#seven-wonder-confirm-yes");
+    await waitForPaywall(page);
     await page.waitForTimeout(200);
 
     const paywallShown19 = await page.$eval("#paywall-modal", (el) => !el.classList.contains("hidden"));
@@ -1182,7 +1209,7 @@ async function openEncyclopediaDetail(page, id) {
     await page.click("#puzzle-answer-submit"); // 選択(jp)は保持されたまま再送信
     await page.waitForSelector("#seven-wonder-confirm-modal:not(.hidden)", { timeout: 3000 });
     await page.click("#seven-wonder-confirm-yes");
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => typeof TrophyModule.getSevenWonderUnlockAt("wonder-01") === "number", null, { timeout: 5000 }).catch(() => {});
     // このページではopen()を通すためTrophyModule.getSevenWonderStateを
     // 恒久的に"available"固定で上書きしているため(前提確認19-1)、以降は
     // 実データを直接見るgetSevenWonderUnlockAt()(上書きしていない)で
