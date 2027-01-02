@@ -33,9 +33,19 @@ node tests/playwright_nameframes_smoke.test.js
 `waitForTimeout` で「何ミリ秒待つ」と書くと、速い環境では待ちすぎ、負荷が高いと足りずに失敗します。画面や状態が変わったことを確かめて、先へ進んでください。
 
 - **地図(地球儀)を使うテスト**:`tests/helpers/globe_wait_helpers.js` を使います。準備の完了(`waitForGlobeReady`)、カメラの停止(`waitForCameraStill`)、国の選択(`selectCountryBySearch`)、ドラッグ(`dragGlobe`)があります。ドラッグの刻みを増やしても回転量は変わらず、時間だけが延びます。
+- **「世界の国どこかな？」を最後まで遊ぶテスト**:`tests/helpers/findcountry_play_helpers.js` を使います。地球儀の描画中は、ページへの問い合わせ1回ごとに約0.2秒かかるため、操作と結果の確認は1回の `evaluate` にまとめます。コースは、ページを開き直さずに「もう一度」(`retryCourse`)か中断(`abandonCourse`)で続けます。続けて遊ぶときは、結果画面に着いたことを確かめてから記録を読み、前のプレイの記録で合格にしないようにします。
 - **再読み込みを伴う操作(プロフィールの切り替え・削除など)**:操作の**前から**次の `load` を待ち始めます(`playwright_entitlement_gates.test.js` の `runAndWaitForReload`)。操作の後に `waitForLoadState("load")` を呼ぶと、再読み込み前のページですぐに通過します。
 - **「何も起きないこと」の確認**:起きるはずの別の変化(購入の案内の表示など)を待ってから判定します。待つ目印が無い場合だけ、短い固定の待ち時間を残します。
 - 待っても変化しない場合に、合格にしないこと。例外にするか、直後の `check()` で失敗させます。
+
+## Swiftの単体テストと、iOSの配布用ビルドの確認
+
+Swiftコンパイラがあれば、XcodeやiPhoneが無くても、購入権利の台帳と、返金テストの条件を確かめられます。手順は各 `main.swift` の先頭にあります。
+
+- `tests/swift/entitlement_ledger/main.swift`:購入権利の台帳(71件)
+- `tests/swift/refund_gate/main.swift`:返金テストで申請してよい取引の条件(12件)
+
+Macで作ったアプリ(`.xcarchive` か `.app`)に開発専用の機能が混ざっていないことは、`node tools/check-ios-build.js "<場所>"` で確かめます。
 
 ## ネームフレームのテスト構成(2026-12改修で分割済み)
 
