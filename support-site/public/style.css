@@ -1,0 +1,119 @@
+/* 世界の国旗クイズ サポートページ。色はアプリ本体(css/style.css)に合わせる */
+:root {
+  --navy: #0a0f1e;
+  --blue: #2f6fed;
+  --blue-dark: #1f52c0;
+  --gold: #e7c468;
+  --bg: #f6f9fd;
+  --text: #1c2733;
+  --sub: #566477;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+a { color: var(--blue-dark); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+
+.hero {
+  padding: 32px 0 36px;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 118%, rgba(64, 128, 226, 0.55), transparent 70%),
+    linear-gradient(160deg, var(--navy) 0%, #16305f 100%);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 0 0 28px 28px;
+}
+.hero img { display: block; margin: 0 auto 12px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.hero p { margin: 0; }
+.hero-app { color: var(--gold); font-weight: 700; letter-spacing: 0.06em; }
+.hero h1 { margin: 2px 0 4px; font-size: clamp(1.5rem, 6.4vw, 2.1rem); line-height: 1.4; }
+.hero .hero-lead { color: #d5def0; font-size: 0.95rem; }
+
+main { padding-top: 20px; padding-bottom: 32px; }
+.card {
+  margin-bottom: 18px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(30, 40, 60, 0.08);
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--gold);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.policy h2:not(:first-child) { margin-top: 30px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 1.4em; }
+li { margin-bottom: 6px; }
+.card > :last-child { margin-bottom: 0; }
+.small { color: var(--sub); font-size: 0.88rem; }
+.note { padding: 12px 14px; background: #fff8e6; border: 1px solid var(--gold); border-radius: 14px; }
+.preview { margin-bottom: 18px; font-weight: 700; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--blue-dark);
+  background: #eef4ff;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+table { width: 100%; margin: 0 0 12px; border-collapse: collapse; font-size: 0.92rem; line-height: 1.6; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+thead th { color: #fff; background: #16305f; }
+thead th:first-child { border-radius: 10px 0 0 0; }
+thead th:last-child { border-radius: 0 10px 0 0; }
+tbody th { width: 27%; font-weight: 700; }
+tbody td { width: 36.5%; }
+@media (max-width: 480px) {
+  table { font-size: 0.84rem; }
+  th, td { padding: 10px 5px; }
+  tbody th { width: 34%; }
+  tbody td { width: 33%; }
+}
+
+details { border-bottom: 1px solid var(--border); }
+details:last-child { border-bottom: 0; }
+summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  color: #fff;
+  background: var(--blue-dark);
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer { padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--sub); text-align: center; font-size: 0.9rem; }
+footer p { margin: 0 0 6px; }
