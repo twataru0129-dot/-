@@ -28,6 +28,15 @@ npm install
 node tests/playwright_nameframes_smoke.test.js
 ```
 
+## 待ち方の決まり(Stage 4B-4)
+
+`waitForTimeout` で「何ミリ秒待つ」と書くと、速い環境では待ちすぎ、負荷が高いと足りずに失敗します。画面や状態が変わったことを確かめて、先へ進んでください。
+
+- **地図(地球儀)を使うテスト**:`tests/helpers/globe_wait_helpers.js` を使います。準備の完了(`waitForGlobeReady`)、カメラの停止(`waitForCameraStill`)、国の選択(`selectCountryBySearch`)、ドラッグ(`dragGlobe`)があります。ドラッグの刻みを増やしても回転量は変わらず、時間だけが延びます。
+- **再読み込みを伴う操作(プロフィールの切り替え・削除など)**:操作の**前から**次の `load` を待ち始めます(`playwright_entitlement_gates.test.js` の `runAndWaitForReload`)。操作の後に `waitForLoadState("load")` を呼ぶと、再読み込み前のページですぐに通過します。
+- **「何も起きないこと」の確認**:起きるはずの別の変化(購入の案内の表示など)を待ってから判定します。待つ目印が無い場合だけ、短い固定の待ち時間を残します。
+- 待っても変化しない場合に、合格にしないこと。例外にするか、直後の `check()` で失敗させます。
+
 ## ネームフレームのテスト構成(2026-12改修で分割済み)
 
 以前は`playwright_nameframes.test.js`という単一ファイル(65テストセクション・2600行超)に全ラウンドのテストを追記していましたが、100種類到達を見据えて**ラウンドごとに1ファイル**へ分割しました。

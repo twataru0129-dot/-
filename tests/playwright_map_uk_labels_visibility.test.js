@@ -12,10 +12,9 @@
 // クランプより先に行い、画面内にない構成国は問答無用でラベルと指示線
 // の両方を隠すようにした(ラベル/指示線は常にペアで制御)。
 //
-// このテストは、以下をPlaywrightの実ドラッグ操作(mouse.down→小刻みな
-// mouse.move→mouse.up、各stepの間に短い待機を挟む)で検証する。
-// この刻み方でないとOrbitControlsが連続ドラッグと認識せず回転しない
-// ことを確認済み(1回の大きなmouse.moveでは回転が発生しない)。
+// このテストは、以下をPlaywrightの実ドラッグ操作で検証する。ドラッグの後は
+// 慣性でしばらく回り続けるため、カメラが実際に止まってから判定する
+// (tests/helpers/globe_wait_helpers.js)。
 //
 // 1. イギリス全体が画面内にあるとき:4構成国のラベルが表示される。
 // 2. ドラッグでイギリスが完全に画面外へ出たとき:4つのラベルと
@@ -53,6 +52,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { seedDefaultProfile } = require("./_profile_test_helper");
+const { installGlobeHook, waitForGlobeReady, waitForCameraStill, waitForInfoCard, selectCountryBySearch, dragGlobe } = require("./helpers/globe_wait_helpers");
 
 const ROOT = path.join(__dirname, "..");
 const MIME = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".geojson": "application/json" };
@@ -82,6 +82,7 @@ function check(name, cond) {
 
 async function newPage(browser, consoleErrors, viewport) {
   const page = await browser.newPage(viewport ? { viewport } : { viewport: { width: 390, height: 844 } });
+  await installGlobeHook(page);
   await seedDefaultProfile(page);
   page.on("pageerror", (e) => consoleErrors.push(String(e)));
   page.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(msg.text()); });
@@ -91,33 +92,21 @@ async function newPage(browser, consoleErrors, viewport) {
 async function openMapAndSelectUk(page, base) {
   await page.goto(base, { waitUntil: "load" });
   await page.click("#btn-mode-map");
-  await page.waitForSelector("#map-globe-container canvas", { timeout: 15000 });
-  await page.waitForTimeout(3200);
-  await page.fill("#map-search-input", "イギリス");
-  await page.waitForTimeout(350);
-  await page.click("#map-search-results li, #map-search-results button");
-  await page.waitForTimeout(2000);
+  await waitForGlobeReady(page);
+  await selectCountryBySearch(page, "イギリス");
 }
 
-// OrbitControlsを実ドラッグとして認識させるため、小刻みなmouse.moveを
-// 短い待機を挟みながら繰り返す(1回の大きな移動では回転しない)。
-// yOffsetで、下部の情報カードに重ならない高さ(キャンバス上部寄り)を
-// ドラッグ開始点にできるようにする。
-async function dragRotate(page, canvas, totalDx, totalDy, opts = {}) {
-  const steps = opts.steps || 45;
-  const stepDelay = opts.stepDelay || 20;
-  const yOffset = opts.yOffset || 0;
-  const box = await canvas.boundingBox();
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2 + yOffset;
-  await page.mouse.move(cx, cy);
-  await page.mouse.down();
-  for (let i = 1; i <= steps; i++) {
-    await page.mouse.move(cx + (totalDx * i) / steps, cy + (totalDy * i) / steps, { steps: 2 });
-    await page.waitForTimeout(stepDelay);
-  }
-  await page.mouse.up();
-  await page.waitForTimeout(800);
+// 指定した位置でホイールを回してズームインし、止まるまで待つ
+async function zoomIn(page, offsetX, offsetY) {
+  const box = await page.locator("#map-globe-container canvas").boundingBox();
+  await page.mouse.move(box.x + box.width / 2 + offsetX, box.y + box.height / 2 + offsetY);
+  const before = await cameraDistance(page);
+  await page.mouse.wheel(0, -600);
+  await page.waitForFunction((before) => window.__testGlobeInstance.camera().position.length() < before - 0.01, before, { timeout: 5000 });
+  await waitForCameraStill(page);
+}
+function cameraDistance(page) {
+  return page.evaluate(() => window.__testGlobeInstance.camera().position.length());
 }
 
 async function labelLineState(page) {
@@ -150,17 +139,15 @@ async function labelLineState(page) {
       JSON.stringify(initial.visibleLabelKeys) === JSON.stringify(initial.visibleLineKeys) || initial.visibleLineKeys.length <= initial.visibleLabelKeys.length
     );
 
-    const canvas = await page.$("#map-globe-container canvas");
-
     // カード上部(キャンバス上部寄り)でドラッグし、イギリスを完全に画面外へ押し出す。
-    await dragRotate(page, canvas, -1600, 0, { steps: 50, stepDelay: 20, yOffset: -250 });
+    await dragGlobe(page, -1600, 0, { yOffset: -250 });
 
     const offscreen = await labelLineState(page);
     check("テスト2: ドラッグでイギリスが完全に画面外へ出ると、4つのラベルがすべて非表示になる", offscreen.visibleLabelKeys.length === 0);
     check("テスト2: 同時に4つの指示線もすべて非表示になる(ラベルだけ消えて線が残らない)", offscreen.visibleLineKeys.length === 0);
 
     // 元の位置までドラッグで戻す。
-    await dragRotate(page, canvas, 1600, 0, { steps: 50, stepDelay: 20, yOffset: -250 });
+    await dragGlobe(page, 1600, 0, { yOffset: -250 });
 
     const restored = await labelLineState(page);
     check("テスト3: ドラッグで画面内へ戻すと、ラベルが自動的に復活する", restored.visibleLabelKeys.length === 4);
@@ -170,25 +157,21 @@ async function labelLineState(page) {
     );
 
     check("テスト1-4: コンソール/ページエラーが発生していない", consoleErrors.length === 0);
-    await page.close();
-  }
 
-  // ========================================================
-  // テスト5: 情報カードを閉じると、構成国ラベル機能自体が既存仕様どおり
-  // 完全に終了する(ukRegionLabelsTracking=falseとなり、ラベル・指示線
-  // のDOMも空になる)。この機能はカードが開いている間だけ動作する設計
-  // であり、本修正でこの既存のオン/オフ挙動が崩れていないことを確認する。
-  // 再度イギリスを選択してカードを開き直すと、ラベル追従が正しく
-  // 再開することも合わせて確認する。
-  // ========================================================
-  {
-    const page = await newPage(browser, consoleErrors);
-    await openMapAndSelectUk(page, base);
+    // ========================================================
+    // テスト5: 情報カードを閉じると、構成国ラベル機能自体が既存仕様どおり
+    // 完全に終了する(ukRegionLabelsTracking=falseとなり、ラベル・指示線
+    // のDOMも空になる)。この機能はカードが開いている間だけ動作する設計
+    // であり、本修正でこの既存のオン/オフ挙動が崩れていないことを確認する。
+    // 再度イギリスを選択してカードを開き直すと、ラベル追従が正しく
+    // 再開することも合わせて確認する。テスト3で元の向きに戻したため、
+    // 地球儀を読み込み直さずに続ける。
+    // ========================================================
     const beforeClose = await labelLineState(page);
     check("テスト5: カードを閉じる前は4構成国のラベルが表示されている", beforeClose.visibleLabelKeys.length === 4);
 
     await page.click("#map-card-close");
-    await page.waitForTimeout(600);
+    await waitForInfoCard(page, false);
 
     const afterClose = await page.evaluate(() => ({
       labelsHidden: document.getElementById("map-uk-region-labels").classList.contains("hidden"),
@@ -200,10 +183,7 @@ async function labelLineState(page) {
     check("テスト5: 情報カードを閉じると指示線レイヤーも既存仕様どおり非表示・空になる(本修正で退行していない)", afterClose.linesHidden && afterClose.lineCount === 0);
 
     // 再度イギリスを選択してカードを開き直すと、ラベル追従が正しく再開する
-    await page.fill("#map-search-input", "イギリス");
-    await page.waitForTimeout(350);
-    await page.click("#map-search-results li, #map-search-results button");
-    await page.waitForTimeout(2000);
+    await selectCountryBySearch(page, "イギリス");
     const reopened = await labelLineState(page);
     check("テスト5: 再度カードを開くと4構成国のラベルが再表示される", reopened.visibleLabelKeys.length === 4);
 
@@ -218,17 +198,13 @@ async function labelLineState(page) {
     const page = await newPage(browser, consoleErrors);
     await openMapAndSelectUk(page, base);
 
-    const canvas = await page.$("#map-globe-container canvas");
-    const box = await canvas.boundingBox();
     // マウスホイールでズームイン(地図のズーム操作の既存パターン)
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 200);
-    await page.mouse.wheel(0, -600);
-    await page.waitForTimeout(1200);
+    await zoomIn(page, 0, -200);
 
     const zoomedIn = await labelLineState(page);
     check("テスト6: ズームイン後もイギリス全体(またはその一部)のラベルが表示されている", zoomedIn.visibleLabelKeys.length > 0);
 
-    await dragRotate(page, canvas, -1600, 0, { steps: 50, stepDelay: 20, yOffset: -250 });
+    await dragGlobe(page, -1600, 0, { yOffset: -250 });
     const zoomedOffscreen = await labelLineState(page);
     check("テスト6: ズームイン状態でもドラッグで画面外へ出すとラベル・指示線がすべて非表示になる", zoomedOffscreen.visibleLabelKeys.length === 0 && zoomedOffscreen.visibleLineKeys.length === 0);
 
@@ -243,11 +219,10 @@ async function labelLineState(page) {
   {
     const page = await newPage(browser, consoleErrors);
     await openMapAndSelectUk(page, base);
-    const canvas = await page.$("#map-globe-container canvas");
 
     // 小刻みなドラッグで、一部の構成国(北側のイングランド・スコットランド)
     // だけが画面内に残る位置まで動かす。
-    await dragRotate(page, canvas, -150, 0, { steps: 30, stepDelay: 20, yOffset: -250 });
+    await dragGlobe(page, -150, 0, { yOffset: -250 });
     const partial = await labelLineState(page);
     check("テスト7: 一部の構成国だけが画面内のとき、1つ以上かつ4つ未満のラベルが表示される", partial.visibleLabelKeys.length > 0 && partial.visibleLabelKeys.length < 4);
     check(
@@ -271,14 +246,17 @@ async function labelLineState(page) {
   {
     const page = await newPage(browser, consoleErrors);
     await openMapAndSelectUk(page, base);
-    const canvas = await page.$("#map-globe-container canvas");
 
     // 上部寄り(カードに重ならない位置)でドラッグし、イギリスをカードの
     // 裏側へ向けて少しずつ押し下げる。途中経過も含め、カード上端付近に
     // ラベル・指示線が「消え残る」瞬間がないことを確認する
     let stuckAboveCard = false;
-    for (const dy of [60, 100, 140, 180]) {
-      await dragRotate(page, canvas, 0, dy, { steps: 40, stepDelay: 20, yOffset: -250 });
+    // js/map.jsは、代表座標が見えている範囲(カードの上端の8px上まで)から
+    // 24pxまで外れても、陸地の一部が見えているとみなしてラベルを残す。
+    // そのため、慣性で動いている途中は、カードに16pxより深く隠れた場合だけを
+    // 異常とする。止まった後は、少しでも隠れていれば異常とする
+    const DESIGN_TOLERANCE_PX = 24 - 8;
+    const checkStuck = async (allowedDepthPx) => {
       // 販売前追加調査(PR #208フォローアップ)での指摘: 以前はラベルの
       // el.style.top(position: absoluteの.map-uk-region-labelsは
       // .map-wrap基準で配置されるため、.map-wrap相対の値になる)と、
@@ -289,7 +267,7 @@ async function labelLineState(page) {
       // 矩形と実際に重なっているか」と「アンカー座標(指示線のx1/y1、
       // こちらも.map-wrap相対のためビューポート相対に変換する)がカードの
       // 裏側に入っているか」を、それぞれ独立した検査として行う
-      const state = await page.evaluate(() => {
+      const state = await page.evaluate((allowedDepthPx) => {
         const wrapRect = document.querySelector(".map-wrap").getBoundingClientRect();
         const cardRect = document.getElementById("map-info-card").getBoundingClientRect();
         const labelEls = Array.from(document.querySelectorAll("#map-uk-region-labels .map-uk-region-label:not(.hidden)"));
@@ -301,7 +279,7 @@ async function labelLineState(page) {
           const y1 = parseFloat(el.getAttribute("y1"));
           const vx = wrapRect.left + x1;
           const vy = wrapRect.top + y1;
-          return vx >= cardRect.left && vx <= cardRect.right && vy >= cardRect.top && vy <= cardRect.bottom;
+          return vx >= cardRect.left && vx <= cardRect.right && vy >= cardRect.top + allowedDepthPx && vy <= cardRect.bottom;
         });
         return {
           visibleLabelCount: labelEls.length,
@@ -309,11 +287,16 @@ async function labelLineState(page) {
           labelTextOverlapsCard,
           anchorCoveredByCard,
         };
-      });
+      }, allowedDepthPx);
       // ラベルの文字矩形がカードと実際に重なっている、またはアンカー座標が
       // カードの裏側に入っているのに、ラベル・指示線が非表示になっていない
       // 場合は、陸地が実際には見えていないのに残っている疑いが強い
       if (state.visibleLabelCount > 0 && (state.labelTextOverlapsCard || state.anchorCoveredByCard)) stuckAboveCard = true;
+    };
+    // 手を離した直後(慣性で動いている途中)と、止まった後の両方で調べる
+    for (const dy of [60, 100, 140, 180]) {
+      await dragGlobe(page, 0, dy, { yOffset: -250, onReleased: () => checkStuck(DESIGN_TOLERANCE_PX) });
+      await checkStuck(0);
     }
     check("テスト8: ドラッグでイギリスをカードの裏側へ動かしても、ラベルがカード上端に張り付いたまま残らない", !stuckAboveCard);
 
@@ -324,7 +307,7 @@ async function labelLineState(page) {
     check("テスト8: カードの裏側まで押し下げた最終状態で、指示線もすべて非表示になる(ラベルだけ消えて線が残らない)", finalState.visibleLineKeys.length === 0);
 
     // 元に戻すと復活する
-    await dragRotate(page, canvas, 0, -480, { steps: 60, stepDelay: 20, yOffset: -250 });
+    await dragGlobe(page, 0, -480, { yOffset: -250 });
     const restoredFromCard = await labelLineState(page);
     check("テスト8: 元の位置までドラッグで戻すと、ラベルが再表示される", restoredFromCard.visibleLabelKeys.length > 0);
 
@@ -347,20 +330,16 @@ async function labelLineState(page) {
     const page = await newPage(browser, consoleErrors, { width: 844, height: 390 });
     await openMapAndSelectUk(page, base);
 
-    const canvas = await page.$("#map-globe-container canvas");
-    const box = await canvas.boundingBox();
-    await page.mouse.move(box.x + box.width / 2 - 150, box.y + box.height / 2);
-    await page.mouse.wheel(0, -600);
-    await page.waitForTimeout(1200);
+    await zoomIn(page, -150, 0);
 
     const initial = await labelLineState(page);
     check("テスト9(横画面): ズームイン後、構成国のラベルが表示されている", initial.visibleLabelKeys.length > 0);
 
-    await dragRotate(page, canvas, -1600, 0, { steps: 50, stepDelay: 20, yOffset: 0 });
+    await dragGlobe(page, -1600, 0, { yOffset: 0 });
     const offscreen = await labelLineState(page);
     check("テスト9(横画面): ドラッグで画面外へ出すとラベル・指示線がすべて非表示になる", offscreen.visibleLabelKeys.length === 0 && offscreen.visibleLineKeys.length === 0);
 
-    await dragRotate(page, canvas, 1600, 0, { steps: 50, stepDelay: 20, yOffset: 0 });
+    await dragGlobe(page, 1600, 0, { yOffset: 0 });
     const restored = await labelLineState(page);
     check("テスト9(横画面): ドラッグで画面内へ戻すとラベルが復活する", restored.visibleLabelKeys.length > 0);
 
