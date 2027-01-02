@@ -13,8 +13,8 @@ const { chromium } = require("playwright");
 const {
   ROOT, check, getSummary, waitForHomeReady, newPageWithProfiles, baseProfile,
   awardTrophyForTest, startServer, ensureOriginMainRef,
-  LICENSE_BATCH4_STYLE_CSS_APPEND,
 } = require("./helpers/nameframes_test_helpers");
+const { checkApprovedFile } = require("./helpers/approved_changes");
 
 // 依頼表とjs/trophy.js・js/puzzle-questions.js・js/seven-wonders-questions.js
 // の正式定義を照合した対応表。No.370は謎解きトロフィー(STAGE_PUZZLE_DEFINITIONS
@@ -641,29 +641,8 @@ function areaMaxAlpha(img, area) {
       ['name: "ミッション・インポッシブル"', 'name: "不可能への挑戦"'],
       ['name: "そして伝説へ…"', 'name: "新たなる伝説へ"'],
     ];
-    // 【PR #187】トロフィー一覧スクロールボタンの4ボタン統一・マイプロフィール
-    // 鉛筆マーク撤去(2026-12-19)により、js/app.js・js/myprofile.js・
-    // css/style.cssの一部領域が、追記だけでなく既存行の削除を伴って
-    // 正当に書き換えられた。これらは、既知の書き換え範囲
-    // (アンカー文字列で特定)を両バージョンから取り除いた「残りの
-    // 部分」が完全一致することを求める(index.htmlの既存の検証
-    // 手法と同じ方式)。これ以外の削除・変更は引き続き一切禁止する
-    function stripBetween(src, startMarker, endMarker) {
-      const s = src.indexOf(startMarker);
-      if (s === -1) return null;
-      const afterStart = s + startMarker.length;
-      const e = src.indexOf(endMarker, afterStart);
-      if (e === -1) return null;
-      return src.slice(0, afterStart) + src.slice(e);
-    }
-    const APP_JS_START = "// トロフィー一覧: スクロール移動ボタン";
-    const APP_JS_END = "// ==========================================================\n// トロフィー詳細モーダル(新規)。";
-    const STYLE_CSS_ANCHORS = [
-      { start: ".myprofile-name-frame-img { display: none; }\n", end: "/* 専用ネームフレーム装備時(第4段階): 標準フレームの枠線・背景・角丸は" },
-      { start: "text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.6);\n}\n", end: ".myprofile-link-btn {" },
-      { start: ".puzzle-award-icon-wrap.puzzle-award-icon-wrap-landscape .trophy-mark-image {\n  width: 100%;\n  height: auto;\n  object-fit: contain;\n  border-radius: 12px;\n  display: block;\n}\n", end: "/* ==========================================================\n   ネームフレーム選択画面(第4段階)。" },
-      { start: ".trophy-grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 14px;\n  margin-bottom: 20px;\n}\n", end: "@media (min-width: 560px) {\n  .trophy-grid { grid-template-columns: repeat(2, 1fr); }\n}" },
-    ];
+    // 【PR #187】マイプロフィールの鉛筆マーク撤去(2026-12-19)で、js/myprofile.js
+    // から下記の6行だけが正当に取り除かれた
     const MYPROFILE_JS_PENCIL_BLOCK = "    // 鉛筆バッジは枠の外側へわずかにはみ出す位置に配置しており(CSS参照)、\n"
       + "    // その「はみ出した部分」は#myprofile-name-frame(button)自体の矩形に\n"
       + "    // 含まれないため、バッジ自身にも同じクリック処理を登録し、バッジの\n"
@@ -813,19 +792,12 @@ const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
       if (!verifyStage2aPureAddition("js/findcountry.js", STAGE2A_FINDCOUNTRY_JS_ADDED)) { rewriteOk = false; console.log("テスト91 NG(js/findcountry.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
       if (!verifyStage2aPureAddition("js/puzzle.js", STAGE2A_PUZZLE_JS_ADDED)) { rewriteOk = false; console.log("テスト91 NG(js/puzzle.jsの販売・課金対応第2段階Aによる既知の追加範囲外に差分がある)"); }
 
-      // js/app.js: 既知のトロフィー一覧スクロールボタン機能ブロック
-      // だけを両バージョンから取り除き、残りが完全一致することを求める
-      {
-        const beforeSrc = execSync("git show origin/main:js/app.js", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
-        const afterSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
-        const a = stripBetween(beforeSrc, APP_JS_START, APP_JS_END);
-        const b = stripBetween(afterSrc, APP_JS_START, APP_JS_END);
-        // 著作権・素材ライセンス点検 第4弾(2026-12)で、ホーム画面に
-        // 「著作権・ライセンス」ボタンのクリック処理を追加した(既存行の
-        // 変更・削除を伴わない純粋な追記のため、afterSrc側からこの既知の
-        // 追記ブロックだけを取り除いて比較する)
-        const bWithoutLicenseBtn = b === null ? null : b.split('  $("btn-open-license").addEventListener("click", () => {\n    showScreen("screen-license");\n    if (typeof LicenseViewModule !== "undefined") LicenseViewModule.render($("license-content"));\n  });\n\n').join("");
-        if (a === null || b === null || a !== bWithoutLicenseBtn) { rewriteOk = false; console.log("テスト91 NG(js/app.jsの既知の書き換え範囲外に差分がある)"); }
+      // js/app.js・css/style.css: origin/mainに承認済みの変更だけを当てはめた
+      // 結果と、ファイル全体で完全に一致することを求める。比較から除外する
+      // 範囲は無い(承認済みの変更の一覧はtests/helpers/approved_changes.js)
+      for (const file of ["js/app.js", "css/style.css"]) {
+        const problem = checkApprovedFile(ROOT, file);
+        if (problem) { rewriteOk = false; console.log(`テスト91 NG(${file}に承認されていない差分がある):`, problem); }
       }
 
       // js/myprofile.js: 鉛筆バッジのクリック処理登録(6行)だけが取り除かれて
@@ -857,32 +829,9 @@ const PURCHASE_ENTITLEMENT_KEY = SHARED_STORAGE_PREFIX + "purchase_entitlement";
         if (beforeSrc !== afterSrc) { rewriteOk = false; console.log("テスト91 NG(js/trophy.jsの既知の名称変更範囲外に差分がある)"); }
       }
 
-      // css/style.css: 既知の4箇所(鉛筆バッジ関連・カード下部案内文・
-      // トロフィーグリッドの余白確保・スクロールボタン本体)だけを
-      // 両バージョンから取り除いた「残りの部分」が完全一致することを求める。
-      // 著作権・素材ライセンス点検 第4弾(2026-12)で、ファイル末尾に
-      // 著作権・ライセンス表示画面専用のCSS(+ホーム画面「著作権・ライセンス」
-      // ボタンの折り返し対策)を追記した(既存行の変更・削除はない純粋な追記)。
-      // 任意の末尾追記を無条件に許容する緩い条件(startsWith)ではなく、
-      // afterSrc側がbeforeSrc側に対してLICENSE_BATCH4_STYLE_CSS_APPEND
-      // (承認済みの追記内容そのもの)を1回だけ追記した結果と完全一致する
-      // ことを条件とする(承認範囲外の追記・削除・変更は引き続き禁止)
-      {
-        const beforeSrc = execSync("git show origin/main:css/style.css", { cwd: ROOT, maxBuffer: 1024 * 1024 * 10 }).toString("utf8");
-        const afterSrc = fs.readFileSync(path.join(ROOT, "css", "style.css"), "utf8");
-        let a = beforeSrc, b = afterSrc, ok = true;
-        for (const { start, end } of STYLE_CSS_ANCHORS) {
-          const na = stripBetween(a, start, end);
-          const nb = stripBetween(b, start, end);
-          if (na === null || nb === null) { ok = false; break; }
-          a = na; b = nb;
-        }
-        if (!ok || b !== a + LICENSE_BATCH4_STYLE_CSS_APPEND) { rewriteOk = false; console.log("テスト91 NG(css/style.cssの既知の書き換え範囲外に差分がある、または著作権・素材ライセンス対策第4弾の承認済み追記と完全一致しない)"); }
-      }
-
       protectedOk = changed === "" && rewriteOk;
       if (changed !== "") console.log("テスト91 NG(保護対象ファイルが変更されている):", changed);
-    } catch (e) { protectedOk = false; }
+    } catch (e) { protectedOk = false; console.log("テスト91 NG(判定を実行できない):", e.message); }
     check("テスト91: トロフィー(番号・名称・条件・判定・世界7不思議・謎解き)、プロフィール保存、ランキング保存、シェア、画面構成の実装ファイルがorigin/mainから一切変更されていない(index.htmlは世界図鑑詳細画面専用セクションの追加のみ許可)", protectedOk && indexHtmlOk);
     await page.close();
   }
