@@ -103,6 +103,14 @@ async function dumpDetail(page) {
   });
 }
 
+// 世界図鑑のトロフィー通知は、詳細画面が確定した後にsetTimeout(0)で遅れて
+// 表示される(js/encyclopedia.jsのrecordEncyclopediaVisitFacts)。タイマーは
+// 登録順に実行されるため、後から登録したタイマーの完了を待てば、先に登録された
+// 通知は必ず表示済みになる。固定の時間(以前は1回50ミリ秒、合計742回)は待たない
+async function flushTimers(page) {
+  await page.evaluate(() => new Promise((resolve) => setTimeout(() => setTimeout(resolve, 0), 0)));
+}
+
 async function dismissAwardIfShown(page) {
   // 第1弾(10か国)の追加により、図鑑の新規国を連続して閲覧すると複数の
   // トロフィー(award)が連続して付与されることがあるため、award→legend→
@@ -111,10 +119,10 @@ async function dismissAwardIfShown(page) {
     const active = await page.$eval(".screen.active", (el) => el.id);
     if (active === "screen-trophy-award") {
       await page.click("#btn-trophy-award-continue");
-      await page.waitForTimeout(100);
+      await flushTimers(page);
     } else if (active === "screen-trophy-legend") {
       await page.click("#btn-trophy-legend-continue");
-      await page.waitForTimeout(100);
+      await flushTimers(page);
     } else {
       break;
     }
@@ -131,11 +139,9 @@ async function openDetail(page, countryId) {
   await page.waitForSelector("#screen-trophy-award.active, #screen-encyclopedia-detail.active", { timeout: 15000 });
   await dismissAwardIfShown(page);
   await page.waitForSelector("#screen-encyclopedia-detail.active");
-  // 世界図鑑のトロフィー通知は、詳細画面が確定した直後にsetTimeout(0)で
-  // 遅延dispatchされる仕様(js/encyclopedia.js)のため、詳細画面が一瞬
-  // activeになった直後に遅れてaward画面へ切り替わることがある。
-  // 1tick待ってから再度award/legendを消化し、取りこぼしを防ぐ
-  await page.waitForTimeout(50);
+  // 詳細画面が一瞬activeになった直後に、遅れてaward画面へ切り替わることが
+  // ある。遅れて出る通知まで待ってから再度award/legendを消化する
+  await flushTimers(page);
   await dismissAwardIfShown(page);
 }
 
@@ -155,7 +161,7 @@ async function openRegionDetail(page, regionId) {
   await page.waitForSelector("#screen-trophy-award.active, #screen-encyclopedia-detail.active", { timeout: 15000 });
   await dismissAwardIfShown(page);
   await page.waitForSelector("#screen-encyclopedia-detail.active");
-  await page.waitForTimeout(50);
+  await flushTimers(page);
   await dismissAwardIfShown(page);
 }
 
@@ -164,7 +170,7 @@ async function backToList(page) {
   // ため(第1弾10か国の連続閲覧でも発生しうる)、戻るボタンを押す直前にも
   // 一度award/legend画面を消化してから操作する。openDetail側で既に1回
   // 待機・消化済みだが、安全のためここでも同様に待機してから再確認する
-  await page.waitForTimeout(50);
+  await flushTimers(page);
   await dismissAwardIfShown(page);
   await page.click("#btn-ency-detail-back");
   await page.waitForSelector("#screen-encyclopedia-list.active");
@@ -1247,13 +1253,13 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
     const nextDisabled1 = await page.$eval("#ency-detail-next", (el) => el.disabled);
     if (!nextDisabled1) {
       await page.click("#ency-detail-next");
-      await page.waitForTimeout(80);
+      await flushTimers(page);
       await dismissAwardIfShown(page);
       const afterNext = await dumpDetail(page);
       check("テスト34: 「次へ」でスイス以外に移動すると正方形表示クラスが外れる", afterNext.flagSquareClass === false && afterNext.name !== "スイス");
 
       await page.click("#ency-detail-prev");
-      await page.waitForTimeout(80);
+      await flushTimers(page);
       await dismissAwardIfShown(page);
       const afterPrevBack = await dumpDetail(page);
       check("テスト34: 「前へ」でスイスに戻ると正方形表示クラスが再び付与される", afterPrevBack.name === "スイス" && afterPrevBack.flagSquareClass === true);
@@ -1262,13 +1268,13 @@ if (typeof module !== "undefined" && module.exports) { module.exports = ENCYCLOP
       const prevDisabled = await page.$eval("#ency-detail-prev", (el) => el.disabled);
       check("テスト34: 「次へ」「前へ」の両方が無効という想定外の状態ではない", !prevDisabled);
       await page.click("#ency-detail-prev");
-      await page.waitForTimeout(80);
+      await flushTimers(page);
       await dismissAwardIfShown(page);
       const afterPrev = await dumpDetail(page);
       check("テスト34: 「前へ」でスイス以外に移動すると正方形表示クラスが外れる", afterPrev.flagSquareClass === false && afterPrev.name !== "スイス");
 
       await page.click("#ency-detail-next");
-      await page.waitForTimeout(80);
+      await flushTimers(page);
       await dismissAwardIfShown(page);
       const afterNextBack = await dumpDetail(page);
       check("テスト34: 「次へ」でスイスに戻ると正方形表示クラスが再び付与される", afterNextBack.name === "スイス" && afterNextBack.flagSquareClass === true);

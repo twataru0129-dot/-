@@ -20,6 +20,8 @@
 		A4F1C0012F00000100000001 /* WFQStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F1C0012F00000100000011 /* WFQStoreManager.swift */; };
 		A4F1C0012F00000100000004 /* WFQEntitlementLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F1C0012F00000100000014 /* WFQEntitlementLedger.swift */; };
 		A4F1C0012F00000100000002 /* WFQStoreKitPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F1C0012F00000100000012 /* WFQStoreKitPlugin.swift */; };
+		A4F1C0012F00000100000005 /* WFQSandboxRefundGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F1C0012F00000100000015 /* WFQSandboxRefundGate.swift */; };
+		A4F1C0012F00000100000006 /* WFQSandboxRefundTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4F1C0012F00000100000016 /* WFQSandboxRefundTest.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +40,8 @@
 		A4F1C0012F00000100000014 /* WFQEntitlementLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WFQEntitlementLedger.swift; sourceTree = "<group>"; };
 		A4F1C0012F00000100000012 /* WFQStoreKitPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WFQStoreKitPlugin.swift; sourceTree = "<group>"; };
 		A4F1C0012F00000100000013 /* WFQStoreKitTest.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = WFQStoreKitTest.storekit; sourceTree = "<group>"; };
+		A4F1C0012F00000100000015 /* WFQSandboxRefundGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WFQSandboxRefundGate.swift; sourceTree = "<group>"; };
+		A4F1C0012F00000100000016 /* WFQSandboxRefundTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WFQSandboxRefundTest.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -80,6 +84,8 @@
 				A4F1C0012F00000100000011 /* WFQStoreManager.swift */,
 				A4F1C0012F00000100000014 /* WFQEntitlementLedger.swift */,
 				A4F1C0012F00000100000012 /* WFQStoreKitPlugin.swift */,
+				A4F1C0012F00000100000015 /* WFQSandboxRefundGate.swift */,
+				A4F1C0012F00000100000016 /* WFQSandboxRefundTest.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
@@ -172,6 +178,8 @@
 				A4F1C0012F00000100000001 /* WFQStoreManager.swift in Sources */,
 				A4F1C0012F00000100000004 /* WFQEntitlementLedger.swift in Sources */,
 				A4F1C0012F00000100000002 /* WFQStoreKitPlugin.swift in Sources */,
+				A4F1C0012F00000100000005 /* WFQSandboxRefundGate.swift in Sources */,
+				A4F1C0012F00000100000006 /* WFQSandboxRefundTest.swift in Sources */,
 				9575E845302683A8004C1ED7 /* App.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
